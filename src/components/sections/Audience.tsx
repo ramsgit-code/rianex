@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Square } from "lucide-react";
 import { useLang } from "@/components/LanguageProvider";
 import { home } from "@/lib/home";
+import { RAIL, RAIL_ITEM } from "@/components/rail";
 
 // "Para quién trabajamos": sectores destacados (primero agencias de
 // marketing y eventos, donde están los casos propios; después clínicas y
@@ -61,17 +62,17 @@ export function Audience() {
         </div>
 
         {/* Sectores destacados: qué duele (rojo) y qué automatizamos (verde) */}
-        <h3 className="mt-14 font-display text-[13px] font-bold uppercase tracking-[0.08em] text-foreground">
+        <h3 className="mt-10 font-display text-[13px] font-bold uppercase tracking-[0.08em] text-foreground sm:mt-14">
           {a.sectorsTitle}
         </h3>
         {/* Las dos primeras (con casos propios) van más anchas. El resto va de
             tres en tres si cuadran filas completas; si no, de dos en dos, para
             que ninguna tarjeta quede sola en su fila. */}
-        <ul className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6">
+        <ul className={`mt-4 ${RAIL} sm:grid-cols-2 sm:gap-4 lg:grid-cols-6`}>
           {a.sectors.map((sec, i) => (
             <li
               key={sec.name}
-              className={`flex flex-col border-2 border-ink bg-white ${i < 2 || (a.sectors.length - 2) % 3 !== 0 ? "lg:col-span-3" : "lg:col-span-2"}`}
+              className={`${RAIL_ITEM} flex flex-col border-2 border-ink bg-white ${i < 2 || (a.sectors.length - 2) % 3 !== 0 ? "lg:col-span-3" : "lg:col-span-2"}`}
             >
               <div className="flex flex-1 flex-col p-6">
                 <p className="font-display text-2xl font-extrabold uppercase leading-[0.95] text-foreground">{sec.name}</p>
@@ -111,14 +112,14 @@ export function Audience() {
         </div>
 
         {/* Quién nos llama y encaje */}
-        <div className="mt-14 grid grid-cols-1 gap-10 lg:grid-cols-12">
+        <div className="mt-12 grid grid-cols-1 gap-8 sm:mt-14 sm:gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <h3 className="font-display text-[13px] font-bold uppercase tracking-[0.08em] text-foreground">
               {a.profilesTitle}
             </h3>
-            <ul className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <ul className={`mt-4 ${RAIL} sm:grid-cols-2 sm:gap-4`}>
               {a.profiles.map((p, i) => (
-                <li key={p.name} className="card">
+                <li key={p.name} className={`${RAIL_ITEM} card`}>
                   <span className="font-mono text-xs text-accent-text">0{i + 1}</span>
                   <p className="mt-2 font-display text-xl font-extrabold uppercase leading-[0.95] text-foreground">{p.name}</p>
                   <p className="mt-2 text-[15px] leading-relaxed text-foreground-muted">{p.line}</p>
@@ -140,14 +141,14 @@ export function Audience() {
         </div>
 
         {/* Empresas reales */}
-        <h3 className="mt-14 font-display text-[13px] font-bold uppercase tracking-[0.08em] text-foreground">
+        <h3 className="mt-12 font-display text-[13px] font-bold uppercase tracking-[0.08em] text-foreground sm:mt-14">
           {a.clientsTitle}
         </h3>
-        <ul className="mt-4 grid grid-cols-1 gap-px border border-border bg-border md:grid-cols-3">
+        <ul className={`mt-4 ${RAIL} sm:grid-cols-1 sm:gap-px sm:border sm:border-border sm:bg-border md:grid-cols-3`}>
           {clients.map((cl) => {
             const size = LOGO_SIZE[cl.slug] ?? { w: 400, h: 120, cls: "h-8" };
             return (
-              <li key={cl.slug} className="bg-white">
+              <li key={cl.slug} className={`${RAIL_ITEM} border border-border bg-white sm:border-0`}>
                 <Link
                   href={localize(`/casos-de-exito/${cl.slug}`)}
                   className="group flex h-full flex-col p-6 transition-colors hover:bg-background"

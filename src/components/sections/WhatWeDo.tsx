@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { useLang } from "@/components/LanguageProvider";
 import { home } from "@/lib/home";
+import { RAIL, RAIL_ITEM } from "@/components/rail";
 
 // "Qué hacemos": la oferta en tres pasos. El primero (gratis) va sobre cinta
 // amarilla: es la acción principal de toda la web.
@@ -22,16 +23,16 @@ export function WhatWeDo() {
           </p>
         </div>
 
-        <ol className="mt-12 grid grid-cols-1 lg:grid-cols-3">
+        <ol className={`mt-10 sm:mt-12 ${RAIL} sm:grid-cols-1 sm:gap-0 lg:grid-cols-3`}>
           {o.steps.map((step, i) => {
             const free = i === 0;
             return (
               <li
                 key={step.name}
-                className={`flex flex-col p-7 sm:p-9 ${
+                className={`${RAIL_ITEM} flex flex-col p-6 sm:p-9 ${
                   free
                     ? "bg-accent text-ink"
-                    : "border-2 border-t-0 border-ink bg-white lg:border-l-0 lg:border-t-2"
+                    : "border-2 border-ink bg-white sm:border-t-0 lg:border-l-0 lg:border-t-2"
                 }`}
               >
                 <div className="flex flex-wrap items-center justify-between gap-3 font-display text-[13px] font-bold uppercase tracking-[0.08em]">
@@ -40,7 +41,7 @@ export function WhatWeDo() {
                     {step.chip}
                   </span>
                 </div>
-                <h3 className="mt-8 font-display text-4xl font-extrabold uppercase leading-[0.95]">
+                <h3 className="mt-6 font-display text-3xl sm:mt-8 sm:text-4xl sm:leading-[0.95] font-extrabold uppercase leading-[0.95]">
                   {step.name}
                 </h3>
                 <p className={`mt-5 text-pretty leading-relaxed ${free ? "text-ink/85" : "text-foreground-muted"}`}>
