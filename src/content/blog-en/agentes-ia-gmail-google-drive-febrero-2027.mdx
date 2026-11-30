@@ -1,0 +1,103 @@
+---
+title: "AI agents in Gmail and Drive: what changes on 1 February 2027"
+seoTitle: "AI agents in Gmail and Drive: what changes in February"
+description: "From 1 February 2027, AI agents can only reach Gmail, Drive and Calendar through Google's MCP servers. What changes, what it costs and what to check."
+date: "2026-11-30"
+tags: ["google workspace", "mcp", "ai agents", "gmail", "automation"]
+cluster: "agentes-ia"
+author: "Ramiro Pérez Rodero"
+linkPolicy: "follow"
+draft: false
+---
+
+Many of the automations we build start with an email. An order, a request for a quote or an invoice lands in a Gmail inbox, something reads it, pulls out the data and puts it where it belongs. For years, how that "something" connected to Google was a technical detail that only mattered to whoever built it.
+
+Since 24 November 2026 that is no longer the case. Google has changed the terms for AI agents working on Gmail, Drive, Calendar and the rest of Workspace, with two dates worth writing down: 1 February and 1 April 2027.
+
+## The short answer
+
+From 1 February 2027, an AI agent that reads or writes in Gmail, Drive, Calendar or any other Google Workspace app has to do so through Google's official MCP servers or its command-line tool. If it keeps calling the usual API directly, it stays on the basic quota even if the project pays for more. The basic quota is free and Google estimates it is enough for more than 99% of developers. From 1 April 2027, anyone who needs more volume and moves to the scaled usage tier pays for Gmail, Calendar and Drive MCP usage from the first request. Integrations that do not use AI are outside this change.
+
+## The three dates
+
+**24 November 2026.** Google [launches two quota tiers](https://developers.google.com/workspace/guides/quota-usage-tiers) and makes its eight Workspace MCP servers generally available: Gmail, Calendar, Drive, Docs, Sheets, Slides, Chat and Tasks. An MCP server is the standard door through which an AI agent uses a tool: instead of programming each call, the agent sees a list of actions (search emails, create a draft, read a document) and uses them when it needs them.
+
+**1 February 2027.** The rule takes effect. In Google's words: *"AI agents or similar access tools accessing Google Workspace data must use Google Workspace MCP servers or the Google Workspace CLI"*. The same day, an [addendum for AI tools](https://workspace.google.com/terms/ai-tools) starts to apply, setting what the agent may keep (more on that below). Agents that keep calling the API directly are limited to the basic tier, whatever tier they choose.
+
+**1 April 2027.** Billing for the scaled usage tier begins. On the usual API you pay for what goes beyond the daily free allowance; on that tier's Gmail, Calendar and Drive MCP servers, from the first request.
+
+## Is my automation an agent?
+
+This is the question we expect to hear most until February, and the answer is not always obvious.
+
+Google talks about *"AI agents or similar access tools"*. What is clearly out is a nightly backup, a CRM-to-calendar sync or an n8n flow that takes the attachments from an email and saves them to a Drive folder: none of them uses AI to decide what to do in Google. They keep working as before.
+
+What is clearly in is an assistant you ask to "summarise this client's emails" that decides by itself what to search for in your inbox, or an agent that reads incoming requests and books the meeting in Calendar on its own.
+
+Between the two there is a grey area, and that is where many small-business automations live: a rule-based flow that reads a Gmail message and passes the text to an AI model to extract the data. It is the flow that calls Gmail, not the model, and rules make the decisions. Our reading is that this looks more like a normal integration than an agent, but Google does not spell it out and the line will be drawn by how it enforces the rule. If one of your flows sits in that area, the prudent thing is to have it identified before February and check the terms again when Google publishes more detail.
+
+## What the Gmail MCP can do today
+
+According to [Google's quota table](https://developers.google.com/workspace/gmail/api/guides/quotas), the Gmail MCP server can search threads, read them, list, create and update drafts, label messages and also send, reply and forward. In November it was widely reported that the Gmail MCP could not send emails; the official table says otherwise, so before ruling out a use case it is worth checking the current documentation rather than a third-party summary.
+
+That the agent can send does not mean it should do so on its own. In most customer-facing processes we recommend that the agent prepares the draft and a person sends it, at least at first. We explain how in [how to design human approval in an agent](/en/blog/agentes-de-ia-con-aprobacion-humana).
+
+## What it may cost
+
+There are two tiers, and most small businesses will never leave the first.
+
+**Basic tier.** It costs nothing. On the MCP servers the limit is 5,000 requests a day per project and per product (Gmail, Drive, Calendar…), plus per-minute limits. Not every action weighs the same: searching threads and listing drafts count as 10 requests each, so in Gmail that is about 500 searches a day. Going over the limit does not trigger a charge: Google throttles requests until the quota resets.
+
+**Scaled usage tier.** You have to turn it on, and Google [publishes the price](https://developers.google.com/workspace/guides/quota-pricing) per 1,000 operations, depending on how heavy each one is: $0.10, $0.20, $0.25 or $0.50. Creating a draft or sending an email is in the $0.20 band; searching threads or reading a whole thread, in the $0.50 band. Failed requests are not billed.
+
+To put it in scale: an agent that searches and reads threads 300 times a day fits in the free tier. Where the cap starts to bite is when one Google project serves many users or many clients at once, such as an agency that uses a single project for all its accounts.
+
+## What the agent may not keep
+
+The addendum for AI tools, which also applies from 1 February, limits what the agent does with the data:
+
+- It may only use the user's data for tasks the user has authorised and that are in progress.
+- It may not keep the data or anything derived from it after the user disconnects the tool or revokes its access.
+- Technical information the agent builds from the data (Google's examples include memory indexes, user profiles and *embeddings*, the numeric version of a text that models use for search) may not be kept for more than 30 days.
+- None of it may be used to train, fine-tune or evaluate models.
+
+For an agent that only reads and acts in the moment, little changes. For one that "remembers" everything it has seen in your inbox, a lot does: that memory has to expire. It fits with what GDPR already requires, which we cover in [GDPR and AI automation](/en/blog/rgpd-y-automatizacion-con-ia).
+
+## Checklist before February
+
+- List everything that touches Gmail, Drive or Calendar in your company: n8n, Make or Zapier flows, assistants, extensions, CRM integrations.
+- Mark which ones use AI to decide what to do in Google. Those are the ones that must go through MCP.
+- For each one, note how many searches or reads it makes a day. If any is close to 500 searches a day on the same project, you need to split it or consider the paid tier.
+- Check what each agent keeps from what it reads, and for how long. If the answer is "everything, forever", it has to change.
+- Check which actions it can take without anyone approving them, especially sending emails.
+- If a supplier built it for you, ask them what they plan to do and when.
+
+If you would rather we review it, it is one of the things our [AI agent system audit](/en/ofertas#auditoria-agentes-ia) looks at, and if you are thinking of automating something new on Google, our [process automation service](/en/servicios/automatizacion-procesos-ia) explains how we work. To compare tools, see [which tools to use in each case](/en/blog/herramientas-ia-para-automatizar-procesos).
+
+## Frequently asked questions
+
+### Does it affect Zapier, Make or n8n?
+
+It depends on the flow, not the tool. A flow that moves data with rules between Gmail and another app is not an AI agent and stays as it is. If the flow contains an agent that decides on its own what to search, read or send in Google, that agent will have to go through the official MCP servers from 1 February 2027.
+
+### Do I have to pay Google to use an agent in Gmail?
+
+No, as long as you stay on the basic tier, which is free and limited to 5,000 requests a day per project and product. You only pay if you turn on the scaled usage tier, and then the Gmail, Calendar and Drive MCP servers are billed from the first request from 1 April 2027.
+
+### What happens if my agent keeps using the normal API after 1 February?
+
+It is limited to the basic tier's quotas even if the project has the paid tier. The addendum also allows Google to restrict or remove access for a tool that breaches it.
+
+### Can the Gmail MCP send emails?
+
+According to Google's official quota table, yes: it includes send, reply and forward, as well as search, read and create drafts. Whether you should let an agent send without review is another matter; in customer-facing processes, the usual approach is for the agent to prepare the draft and a person to send it.
+
+### How much does the paid tier cost?
+
+Google charges per 1,000 operations according to their weight: $0.10, $0.20, $0.25 or $0.50. Creating a draft or sending an email is in the $0.20 band, and searching or reading threads in the $0.50 band. Failed requests are not billed.
+
+### Can the agent keep my emails to remember them?
+
+Only for authorised tasks in progress. It may not keep the data after you disconnect the tool, the information it builds from them may not be kept for more than 30 days, and none of it may be used to train models.
+
+If you are not sure which of your automations are affected, we can look at it with you in 30 minutes in the [free assessment](/en/diagnostico).

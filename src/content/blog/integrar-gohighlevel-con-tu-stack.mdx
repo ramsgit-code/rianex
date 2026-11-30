@@ -2,7 +2,7 @@
 title: "Integrar GoHighLevel con tu stack: qué se puede y qué no"
 description: "Webhooks, API y las conexiones que de verdad aguantan en producción. Qué integrar primero y qué errores rompen la sincronización a los tres meses."
 date: "2026-09-24"
-updated: "2026-11-25"
+updated: "2026-11-30"
 tags: ["gohighlevel", "integraciones", "api", "webhooks"]
 cluster: "crm"
 author: "Ramiro Pérez Rodero"
@@ -58,6 +58,8 @@ Hay **[límites de peticiones](https://marketplace.gohighlevel.com/docs/other/ra
 Los **campos personalizados se identifican por un id**, no por su nombre. Si alguien borra un campo y lo vuelve a crear con el mismo nombre, las integraciones que lo usaban dejan de encontrarlo. Es una fuente clásica de fallos silenciosos.
 
 Las **automatizaciones pueden entrar en bucle**. Un workflow que actualiza un contacto puede disparar otro workflow que lo actualice de vuelta. Conviene revisar las condiciones de entrada de cada uno antes de encadenarlos.
+
+Y si la integración incluye un **agente de IA que trabaja sobre Gmail, Drive o Calendar**, desde el 1 de febrero de 2027 Google le obliga a entrar por sus servidores MCP oficiales y le aplica cuotas propias. Las integraciones sin IA no cambian. Lo detallamos en [qué cambia para los agentes de IA en Gmail y Drive](/blog/agentes-ia-gmail-google-drive-febrero-2027).
 
 ## Cuándo integrar y cuándo migrar
 

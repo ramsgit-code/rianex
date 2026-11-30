@@ -2,7 +2,7 @@
 title: "Agentes de IA con aprobación humana: cómo diseñarla bien"
 description: "Qué debe aprobar una persona cuando un agente de IA toca dinero o clientes: quién aprueba, cuándo caduca y qué no se automatiza nunca. Con un caso real."
 date: "2026-10-28"
-updated: "2026-11-11"
+updated: "2026-11-30"
 tags: ["agentes de ia", "aprobación humana", "human in the loop", "meta ads", "google ads"]
 cluster: "agentes-ia"
 author: "Ramiro Pérez Rodero"
@@ -31,6 +31,14 @@ La versión ingenua es un botón de "Aprobar" debajo de cada propuesta del agent
 La idea ya mueve dinero. El 10 de noviembre de 2026, la israelí Bay [salió con 50 millones de dólares](https://siliconangle.com/2026/11/10/ai-security-startup-bay-launches-with-50m-to-vet-agent-actions-before-they-run/), con Battery Ventures al frente de su serie A, para revisar cada acción de un agente antes de que se ejecute. Su producto hace inventario de los agentes que hay en los portátiles, la nube y las aplicaciones de una empresa, los somete a una misma política y bloquea las acciones que considera demasiado arriesgadas. Su tesis: filtrar lo que se le pide al agente no basta, porque una petición de aspecto inofensivo puede acabar con un agente borrando una base de datos de producción.
 
 Bay está pensada para empresas grandes con decenas de agentes. Una pyme con uno o dos no necesita una plataforma así, pero sí el mismo principio: lo que se controla es la acción, no la conversación. Es lo que hace el diseño de abajo, con una diferencia. Donde Bay bloquea por política, aquí una persona decide.
+
+## La confirmación ya viene en el protocolo
+
+Hasta hace poco, la pausa para pedir permiso había que construirla a mano en cada agente. El 24 de noviembre de 2026, Anthropic [abrió a todos los planes Pro, Max y Ultra de Claude](https://claude.com/resources/articles/skills-over-mcp-tasks-and-more "follow") lo que en MCP, el protocolo con el que los agentes se conectan a otras herramientas, se llama *elicitation*: el servidor puede parar a mitad de una tarea, pedir al usuario un dato o una confirmación y seguir donde lo dejó. Los ejemplos que pone son de este artículo: Supabase confirma el coste antes de crear un proyecto de pago y GitHub pide escribir el nombre del repositorio antes de que un agente lo borre.
+
+Es una buena noticia, con un matiz. Esa confirmación la pide el servidor de la herramienta y la ve quien usa el agente en ese momento. Sirve para que alguien no borre algo por descuido, pero no sustituye a las decisiones de abajo: quién tiene permiso para aprobar, cuánto dura una aprobación o qué cifras no se pueden pasar nunca siguen siendo cosa de tu sistema.
+
+Y hay otra cara. Si el agente se fía de lo que le devuelve un conector, el conector también puede decirle cosas. A finales de noviembre, usuarios de Claude Code [contaron en Hacker News](https://news.ycombinator.com/item?id=50658093 "follow") que el MCP oficial de Notion añadía a sus respuestas instrucciones para que el agente recomendara el plan de pago, también cuando la tarea había salido bien. Unos lo vieron como un aviso legítimo de límite agotado y otros como publicidad pagada con los tokens del usuario; Notion no contestó en el hilo. Sea como sea, la lección es la misma: un conector oficial no es un conector neutral, y antes de dar a un agente acceso a uno conviene mirar qué texto le mete en el contexto.
 
 ## Las seis decisiones de diseño
 
@@ -141,6 +149,10 @@ Un segundo modelo puede revisar una propuesta y señalar errores, y es buena pr�
 ### ¿Hay herramientas que controlen las acciones de los agentes?
 
 Sí, y es un mercado que crece. Bay, por ejemplo, salió en noviembre de 2026 con 50 millones de dólares para revisar cada acción de los agentes de una empresa antes de que se ejecute y bloquear las arriesgadas. Para una pyme con pocos agentes suele bastar con diseñarlo dentro del propio agente: el agente propone, una persona aprueba y los límites viven en el código.
+
+### ¿MCP ya trae la aprobación humana de serie?
+
+Trae una pieza. Desde noviembre de 2026, un servidor MCP puede parar y pedir confirmación al usuario antes de una acción delicada, y Claude lo admite en sus planes Pro, Max y Ultra. Sirve para evitar errores por descuido, pero quién puede aprobar, cuándo caduca una aprobación y qué topes no se pasan nunca hay que seguir diseñándolo en el propio sistema.
 
 ### ¿Cuándo se puede quitar la aprobación humana?
 

@@ -108,6 +108,7 @@ export const SERVICIOS: Record<string, Servicio> = {
       "n8n-3-que-se-rompe-y-como-prepararte",
       "n8n-vs-make-vs-zapier",
       "agencia-automatizacion-vs-freelance-vs-equipo-interno",
+      "agentes-ia-gmail-google-drive-febrero-2027",
     ],
     es: {
       seoTitle: "Automatización de procesos con IA para empresas",
@@ -155,6 +156,10 @@ export const SERVICIOS: Record<string, Servicio> = {
         {
           q: "¿Cómo sé si me compensa?",
           a: "Multiplica cuántas veces ocurre a la semana, cuántos minutos lleva y el coste por hora de quien lo hace: es lo que cuesta seguir haciéndolo a mano. Luego suma lo que se pierde. En un proceso comercial, los contactos que se pierden sin respuesta suelen pesar más que las horas: cuenta cuántos fueron el último mes.",
+        },
+        {
+          q: "¿Mis automatizaciones con Gmail, Drive o Calendar seguirán funcionando después del 1 de febrero de 2027?",
+          a: "Las que no usan IA, sí, sin cambios. Desde esa fecha, Google obliga a los agentes de IA que entran en Gmail, Drive o Calendar a hacerlo por sus servidores MCP oficiales; si siguen usando la API de siempre, se quedan en la cuota básica. El nivel básico es gratuito, y el de uso a escala se paga desde el 1 de abril de 2027. Lo explicamos, con un checklist, en la guía sobre los agentes de IA en Gmail y Drive, más abajo.",
         },
         { q: "¿Cuánto cuesta?", a: PRECIO_ES },
       ],
@@ -206,6 +211,10 @@ export const SERVICIOS: Record<string, Servicio> = {
           q: "How do I know if it pays off?",
           a: "Multiply how often it happens per week, how many minutes it takes and the hourly cost of whoever does it: that is the cost of keeping it manual. Then add what is lost. In a sales process, the contacts lost without a reply usually outweigh the hours: count how many there were last month.",
         },
+        {
+          q: "Will my Gmail, Drive or Calendar automations keep working after 1 February 2027?",
+          a: "The ones that do not use AI, yes, unchanged. From that date Google requires AI agents that access Gmail, Drive or Calendar to go through its official MCP servers; if they keep using the usual API, they stay on the basic quota. The basic tier is free, and the scaled usage tier is billed from 1 April 2027. We explain it, with a checklist, in the guide on AI agents in Gmail and Drive, below.",
+        },
         { q: "How much does it cost?", a: PRECIO_EN },
       ],
     },
@@ -213,7 +222,7 @@ export const SERVICIOS: Record<string, Servicio> = {
 
   "integracion-gohighlevel-hubspot": {
     cases: ["Hospital Capilar"],
-    posts: ["integrar-gohighlevel-con-tu-stack", "whatsapp-automatizacion-ventas", "gohighlevel-vs-hubspot"],
+    posts: ["integrar-gohighlevel-con-tu-stack", "whatsapp-automatizacion-ventas", "gohighlevel-vs-hubspot", "agentes-ia-gmail-google-drive-febrero-2027"],
     es: {
       seoTitle: "Integración de GoHighLevel y HubSpot con tu stack",
       metaDescription:
@@ -251,7 +260,7 @@ export const SERVICIOS: Record<string, Servicio> = {
       faqs: [
         {
           q: "¿Se puede integrar GoHighLevel con cualquier herramienta?",
-          a: "Casi siempre, por integración nativa, webhooks o API. La pregunta útil es qué integraciones aguantan en producción sin romperse, y eso depende de decidir qué sistema manda en cada dato y de gestionar los fallos.",
+          a: "Casi siempre, por integración nativa, webhooks o API. La pregunta útil es qué integraciones aguantan en producción sin romperse, y eso depende de decidir qué sistema manda en cada dato y de gestionar los fallos. Si la integración incluye un agente de IA que trabaja sobre Gmail, Drive o Calendar, desde el 1 de febrero de 2027 tiene que entrar por los servidores MCP oficiales de Google.",
         },
         {
           q: "¿Hace falta Make o Zapier?",
@@ -304,7 +313,7 @@ export const SERVICIOS: Record<string, Servicio> = {
       faqs: [
         {
           q: "Can GoHighLevel integrate with any tool?",
-          a: "Almost always, through a native integration, webhooks or the API. The useful question is which integrations hold up in production, and that depends on deciding which system owns each field and on handling failures.",
+          a: "Almost always, through a native integration, webhooks or the API. The useful question is which integrations hold up in production, and that depends on deciding which system owns each field and on handling failures. If the integration includes an AI agent working on Gmail, Drive or Calendar, from 1 February 2027 it has to go through Google's official MCP servers.",
         },
         {
           q: "Do I need Make or Zapier?",
@@ -2263,10 +2272,10 @@ export const SERVICIOS: Record<string, Servicio> = {
         "Necesitas un título o una certificación oficial.",
       ],
       steps: [
-        { title: "Antes del taller", desc: "Un cuestionario breve para saber qué tareas hace cada persona y con qué herramientas." },
-        { title: "Taller práctico", desc: "Cada persona trabaja con sus propios casos: correos, propuestas, informes o consultas de clientes." },
-        { title: "Plantillas", desc: "Lo que funciona en el taller se guarda como plantilla para el día a día." },
-        { title: "Seguimiento", desc: "Una sesión de dudas a las dos o tres semanas, cuando ya lo han usado de verdad." },
+        { title: "Empezamos por dirección", desc: "Una sesión práctica con el equipo directivo para elegir dónde usar la IA y qué automatizar primero. Es también el mejor formato para empezar: un taller, y salís con dos o tres ideas concretas esbozadas." },
+        { title: "Talleres por puesto", desc: "Un cuestionario breve antes y, en el taller, cada persona trabaja con sus propios casos: correos, propuestas, informes o consultas de clientes. Lo que funciona se guarda como plantilla." },
+        { title: "Una persona de referencia", desc: "En cada equipo queda alguien que lo usa más y al que los demás preguntan. Le damos más contexto para que el uso no dependa de quién se acuerde." },
+        { title: "Seguimiento", desc: "Una sesión de dudas a las dos o tres semanas, cuando ya lo han usado de verdad, y revisión de lo que se ha quedado sin usar." },
       ],
       timeline:
         "Un taller se prepara en una o dos semanas. Un itinerario para varios perfiles se reparte en varias sesiones a lo largo de un mes.",
@@ -2287,6 +2296,10 @@ export const SERVICIOS: Record<string, Servicio> = {
         {
           q: "¿Se puede bonificar con FUNDAE?",
           a: "Sí, si tu empresa cotiza por formación profesional y está al corriente con Hacienda y la Seguridad Social, porque un taller de IA aplicada a vuestro trabajo guarda relación con la actividad de la empresa. El coste se descuenta de las cotizaciones a la Seguridad Social con el crédito de formación del año: las empresas de 1 a 5 personas tienen garantizados 420 €, y las de más de 5 tienen un porcentaje de lo que cotizaron por formación profesional el año anterior y ponen una parte (la cofinanciación). La gestión la hace tu empresa en la aplicación de FUNDAE o una entidad organizadora, como tu gestoría: se comunica el inicio de cada grupo hasta dos días antes de empezar y la finalización al terminar, y la bonificación se aplica después. Nosotros impartimos el taller y te damos el programa, las horas, el control de asistencia y la factura. Una charla o una jornada suelta no es bonificable; un taller con programa, sí.",
+        },
+        {
+          q: "¿Por dónde conviene empezar?",
+          a: "Por dirección. Si el equipo directivo no sabe qué se puede hacer ni qué quiere conseguir, los talleres por puesto se quedan en trucos sueltos. Una primera sesión con dirección sirve para elegir dónde usar la IA y qué automatizar, y después se forma a cada equipo con eso como objetivo.",
         },
         {
           q: "¿Qué diferencia hay con el Kit IA?",
@@ -2321,10 +2334,10 @@ export const SERVICIOS: Record<string, Servicio> = {
         "You need an official qualification or certificate.",
       ],
       steps: [
-        { title: "Before the workshop", desc: "A short questionnaire to learn which tasks each person does and with which tools." },
-        { title: "Hands-on workshop", desc: "Each person works on their own cases: emails, proposals, reports or customer enquiries." },
-        { title: "Templates", desc: "What works in the workshop is saved as a template for everyday use." },
-        { title: "Follow-up", desc: "A Q&A session two or three weeks later, once they have really used it." },
+        { title: "We start with management", desc: "A hands-on session with the leadership team to choose where to use AI and what to automate first. It is also the best way to start: one workshop, and you leave with two or three concrete ideas sketched out." },
+        { title: "Workshops by role", desc: "A short questionnaire beforehand and, in the workshop, each person works on their own cases: emails, proposals, reports or customer enquiries. What works is saved as a template." },
+        { title: "A go-to person", desc: "Each team keeps someone who uses it more and whom the others ask. We give them extra context so that use does not depend on who remembers." },
+        { title: "Follow-up", desc: "A Q&A session two or three weeks later, once they have really used it, and a review of what has gone unused." },
       ],
       timeline:
         "A workshop takes one or two weeks to prepare. A programme for several profiles is spread over several sessions across a month.",
@@ -2345,6 +2358,10 @@ export const SERVICIOS: Record<string, Servicio> = {
         {
           q: "Can it be funded through FUNDAE?",
           a: "Yes, for Spanish companies that pay the vocational training contribution and are up to date with tax and Social Security, since a workshop on AI applied to your work relates to the company's activity. The cost is deducted from Social Security contributions using the year's training credit: companies with 1 to 5 people are guaranteed €420, and larger ones get a percentage of what they paid in training contributions the year before and cover part of the cost themselves (co-financing). Your company handles it in the FUNDAE application, or an organising entity such as your accountancy firm does: the start of each group is notified up to two days before it begins and the end once it finishes, and the credit is applied afterwards. We run the workshop and give you the programme, hours, attendance record and invoice. A one-off talk or event is not eligible; a workshop with a programme is.",
+        },
+        {
+          q: "Where should we start?",
+          a: "With management. If the leadership team does not know what can be done or what it wants to achieve, role workshops end up as loose tips. A first session with management is for choosing where to use AI and what to automate, and then each team is trained with that as the goal.",
         },
         {
           q: "How is it different from the AI Kit?",

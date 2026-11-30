@@ -2,7 +2,7 @@
 title: "AI agents with human approval: how to design it well"
 description: "What a person must approve when an AI agent touches money or customers: who approves, when it expires and what is never automated. With a real case."
 date: "2026-10-28"
-updated: "2026-11-11"
+updated: "2026-11-30"
 tags: ["ai agents", "human approval", "human in the loop", "meta ads", "google ads"]
 cluster: "agentes-ia"
 author: "Ramiro Pérez Rodero"
@@ -31,6 +31,14 @@ The naive version is an "Approve" button under each proposal from the agent. It 
 The idea already moves money. On 10 November 2026, the Israeli company Bay [launched with 50 million dollars](https://siliconangle.com/2026/11/10/ai-security-startup-bay-launches-with-50m-to-vet-agent-actions-before-they-run/), with Battery Ventures leading its Series A, to review every action of an agent before it runs. Its product takes inventory of the agents on a company's laptops, cloud and applications, puts them under a single policy and blocks the actions it considers too risky. Its thesis: filtering what the agent is asked to do is not enough, because a harmless-looking request can end with an agent deleting a production database.
 
 Bay is designed for large companies with dozens of agents. An SME with one or two does not need a platform like that, but it does need the same principle: what is controlled is the action, not the conversation. That is what the design below does, with one difference. Where Bay blocks by policy, here a person decides.
+
+## Confirmation now comes with the protocol
+
+Until recently, the pause to ask for permission had to be built by hand into every agent. On 24 November 2026, Anthropic [made available on all Claude Pro, Max and Ultra plans](https://claude.com/resources/articles/skills-over-mcp-tasks-and-more "follow") what MCP, the protocol agents use to connect to other tools, calls *elicitation*: the server can stop halfway through a task, ask the user for a piece of information or a confirmation, and carry on where it left off. The examples it gives come straight from this article: Supabase confirms the cost before creating a paid project, and GitHub asks you to type the repository's name before an agent deletes it.
+
+That is good news, with a caveat. The confirmation is requested by the tool's server and seen by whoever is using the agent at that moment. It stops someone deleting something by accident, but it does not replace the decisions below: who is allowed to approve, how long an approval lasts and which figures can never be exceeded are still up to your system.
+
+And there is another side to it. If the agent trusts what a connector returns, the connector can also tell it things. At the end of November, Claude Code users [reported on Hacker News](https://news.ycombinator.com/item?id=50658093 "follow") that Notion's official MCP added instructions to its responses telling the agent to recommend the paid plan, even when the task had succeeded. Some saw it as a legitimate notice that a limit had been reached; others as advertising paid for with the user's tokens. Notion did not reply in the thread. Either way, the lesson is the same: an official connector is not a neutral connector, and before giving an agent access to one it is worth checking what text it puts into the agent's context.
 
 ## The six design decisions
 
@@ -141,6 +149,10 @@ A second model can review a proposal and point out errors, and it is good practi
 ### Are there tools that control agents' actions?
 
 Yes, and it is a growing market. Bay, for example, launched in November 2026 with 50 million dollars to review every action of a company's agents before it runs and block the risky ones. For an SME with few agents it is usually enough to design it inside the agent itself: the agent proposes, a person approves and the limits live in the code.
+
+### Does MCP now come with human approval built in?
+
+It comes with one piece of it. Since November 2026, an MCP server can stop and ask the user for confirmation before a sensitive action, and Claude supports this on its Pro, Max and Ultra plans. It prevents mistakes made by accident, but who can approve, when an approval expires and which caps are never exceeded still have to be designed into the system itself.
 
 ### When can human approval be removed?
 
