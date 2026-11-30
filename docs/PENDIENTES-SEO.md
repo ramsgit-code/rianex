@@ -270,6 +270,14 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
       /servicios/agente-ia-whatsapp usa el rango general de implementación
       (5.000-25.000 €) y explica los costes de uso de Meta y del modelo. Si
       tienes un precio de partida propio para este servicio, pásamelo.
+      El radar del 30-nov propone además una línea con el consumo por cada
+      100 conversaciones (Permut publica 310 €/mes por 400): no se ha puesto
+      porque necesita cifras validadas por ti.
+- [ ] **Validar la ficha de formación (30-nov)**: los pasos de
+      /servicios/formacion-ia-empresas empiezan ahora por una sesión con
+      dirección y dejan «una persona de referencia» en cada equipo (idea del
+      radar del 30-nov, a partir de cómo vende Every). Revisa que es como
+      quieres impartirla.
 - [ ] **Página de LinkedIn de Rianex**: pegar el eslogan y la descripción
       nuevos (en `linkedin/textos-linkedin-es.md` de tu carpeta local).
 
@@ -397,6 +405,19 @@ Por orden de impacto:
 
 ## Hecho
 
+- 2026-11-30 · Radar del 30-nov. Artículo nuevo «Agentes de IA en Gmail y
+  Drive: qué cambia el 1 de febrero de 2027» (ES y EN), con las cifras
+  comprobadas en las páginas de Google (cuotas, precios por 1.000
+  operaciones y anexo de herramientas de IA). El radar decía que el MCP de
+  Gmail no puede enviar correos; la tabla de cuotas de Google lista
+  `send_message`, `reply` y `forward`, así que el artículo dice lo que
+  dice Google. «Por dónde empezar» suma el estudio de Anthropic con 58
+  empresas (80 de 100 herramientas automatizaban trabajo manual) y una FAQ;
+  «aprobación humana» suma la *elicitation* de MCP y el caso del MCP de
+  Notion. FAQ de Google Workspace en /servicios/automatizacion-procesos-ia
+  y una línea en /servicios/integracion-gohighlevel-hubspot; pasos de
+  formación empezando por dirección. Enlaces internos desde integrar
+  GoHighLevel y herramientas. `LASTMOD.servicios` al 30-nov.
 - 2026-11-26 · Aviso de cookies otra vez pequeño y sin bloquear, a
   petición de Ramiro: tarjeta de 22rem abajo a la derecha en escritorio (a la izquierda tapaba el email del hero) y
   barra de ~136 px abajo en móvil, sin fondo oscuro, sin bloquear el scroll

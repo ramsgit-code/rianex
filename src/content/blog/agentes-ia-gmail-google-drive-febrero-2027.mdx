@@ -1,0 +1,103 @@
+---
+title: "Agentes de IA en Gmail y Drive: qué cambia el 1 de febrero de 2027"
+seoTitle: "Agentes de IA en Gmail y Drive: qué cambia en febrero"
+description: "Desde el 1 de febrero de 2027, los agentes de IA solo entran en Gmail, Drive y Calendar por los MCP de Google. Qué cambia, cuánto cuesta y qué revisar."
+date: "2026-11-30"
+tags: ["google workspace", "mcp", "agentes de ia", "gmail", "automatización"]
+cluster: "agentes-ia"
+author: "Ramiro Pérez Rodero"
+linkPolicy: "follow"
+draft: false
+---
+
+Muchas de las automatizaciones que montamos empiezan en un correo. Llega un pedido, una solicitud de presupuesto o una factura a una bandeja de Gmail, algo la lee, saca los datos y los mete donde toca. Durante años, cómo se conectaba ese "algo" a Google era un detalle técnico que solo le importaba a quien lo construía.
+
+Desde el 24 de noviembre de 2026 deja de serlo. Google ha cambiado las condiciones para los agentes de IA que trabajan sobre Gmail, Drive, Calendar y el resto de Workspace, con dos fechas que conviene tener apuntadas: el 1 de febrero y el 1 de abril de 2027.
+
+## La respuesta corta
+
+Desde el 1 de febrero de 2027, un agente de IA que lea o escriba en Gmail, Drive, Calendar u otra aplicación de Google Workspace tiene que hacerlo a través de los servidores MCP oficiales de Google o de su herramienta de línea de comandos. Si sigue llamando directamente a la API de siempre, se queda en la cuota básica aunque el proyecto pague por más. La cuota básica es gratuita y Google calcula que basta para más del 99 % de los desarrolladores. Desde el 1 de abril de 2027, quien necesite más volumen y se pase al plan de uso a escala paga el uso de los MCP de Gmail, Calendar y Drive desde la primera petición. Las integraciones que no usan IA quedan fuera de este cambio.
+
+## Las tres fechas
+
+**24 de noviembre de 2026.** Google [pone en marcha dos niveles de cuota](https://developers.google.com/workspace/guides/quota-usage-tiers) y declara disponibles para todos sus ocho servidores MCP de Workspace: Gmail, Calendar, Drive, Docs, Sheets, Slides, Chat y Tasks. Un servidor MCP es la puerta estándar por la que un agente de IA usa una herramienta: en lugar de programar cada llamada, el agente ve una lista de acciones (buscar correos, crear un borrador, leer un documento) y las usa cuando las necesita.
+
+**1 de febrero de 2027.** Entra en vigor la regla. En palabras de Google: *"AI agents or similar access tools accessing Google Workspace data must use Google Workspace MCP servers or the Google Workspace CLI"*. Ese mismo día empieza a aplicarse un [anexo de condiciones para herramientas de IA](https://workspace.google.com/terms/ai-tools) que regula qué puede guardar el agente (lo vemos más abajo). Los agentes que sigan llamando a la API directamente quedan limitados al nivel básico, elijan el nivel que elijan.
+
+**1 de abril de 2027.** Empieza a cobrarse el nivel de uso a escala. En la API de siempre se paga lo que pase de la cuota gratuita diaria; en los MCP de Gmail, Calendar y Drive de ese nivel, desde la primera petición.
+
+## ¿Mi automatización es un agente?
+
+Es la pregunta que más nos van a hacer hasta febrero, y la respuesta no siempre es obvia.
+
+Google habla de *"AI agents or similar access tools"*. Lo que está claro es lo que queda fuera: una copia de seguridad nocturna, una sincronización del CRM con el calendario o un flujo de n8n que coge los adjuntos de un correo y los guarda en una carpeta de Drive no usan IA para decidir qué hacer en Google. Siguen funcionando como hasta ahora.
+
+Lo que está claro también es lo que entra: un asistente al que le dices "resúmeme los correos de este cliente" y que decide él qué buscar en tu bandeja, o un agente que lee las solicitudes que llegan y agenda él mismo la reunión en Calendar.
+
+Entre los dos hay una zona gris que es donde viven muchas automatizaciones de pyme: un flujo de reglas que lee un correo de Gmail y pasa el texto a un modelo de IA para que extraiga los datos. Quien llama a Gmail es el flujo, no el modelo, y las decisiones las toman reglas. Nuestra lectura es que eso se parece más a una integración normal que a un agente, pero Google no lo detalla y la línea la va a marcar cómo aplique la regla. Si un flujo tuyo está en esa zona, lo prudente es tenerlo identificado antes de febrero y revisar las condiciones cuando Google publique más detalle.
+
+## Qué puede hacer hoy el MCP de Gmail
+
+Según la [tabla de cuotas de Google](https://developers.google.com/workspace/gmail/api/guides/quotas), el servidor MCP de Gmail incluye buscar hilos, leerlos, listar y crear borradores, modificarlos, etiquetar mensajes y también enviar, responder y reenviar. En noviembre circuló que el MCP de Gmail no podía enviar correos; la tabla oficial dice lo contrario, así que antes de descartar un caso de uso conviene mirar la documentación del momento y no un resumen de terceros.
+
+Que el agente pueda enviar no quiere decir que deba hacerlo solo. En la mayoría de procesos con clientes recomendamos que el agente prepare el borrador y una persona lo envíe, al menos al principio. Lo contamos en [cómo diseñar la aprobación humana en un agente](/blog/agentes-de-ia-con-aprobacion-humana).
+
+## Cuánto puede costar
+
+Hay dos niveles, y la mayoría de pymes no va a salir del primero.
+
+**Nivel básico.** No tiene coste. En los MCP, el límite es de 5.000 peticiones al día por proyecto y por producto (Gmail, Drive, Calendar…), además de límites por minuto. No todas las acciones pesan igual: buscar hilos y listar borradores cuentan como 10 peticiones cada una, así que en Gmail salen unas 500 búsquedas al día. Si se pasa del límite, Google no cobra: frena las peticiones hasta que se renueva la cuota.
+
+**Nivel de uso a escala.** Hay que activarlo, y Google [publica el precio](https://developers.google.com/workspace/guides/quota-pricing) por cada 1.000 operaciones, según lo pesada que sea cada una: 0,10 $, 0,20 $, 0,25 $ o 0,50 $. Crear un borrador o enviar un correo está en el tramo de 0,20 $; buscar hilos o leer un hilo entero, en el de 0,50 $. Las peticiones que fallan no se cobran.
+
+Para ponerlo en escala: un agente que busca y lee hilos 300 veces al día cabe en el nivel gratuito. Donde se nota el tope es cuando un mismo proyecto de Google da servicio a muchos usuarios o a muchos clientes a la vez, como el de una agencia que tiene un solo proyecto para todas sus cuentas.
+
+## Qué no puede guardar el agente
+
+El anexo de condiciones para herramientas de IA, que también se aplica desde el 1 de febrero, pone límites a lo que el agente hace con los datos:
+
+- Solo puede usar los datos del usuario para tareas que el usuario ha autorizado y están en curso.
+- No puede conservar los datos ni la información derivada después de que el usuario desconecte la herramienta o le retire el acceso.
+- La información técnica que el agente construye a partir de los datos (Google pone como ejemplo índices de memoria, perfiles de usuario o *embeddings*, la versión numérica de un texto que usan los modelos para buscar) no se puede guardar más de 30 días.
+- Nada de eso puede usarse para entrenar, ajustar o evaluar modelos.
+
+Para un agente que solo lee y actúa en el momento no cambia mucho. Para uno que "recuerda" todo lo que ha visto en tu bandeja, sí: esa memoria tiene que caducar. Encaja con lo que ya pide el RGPD, que repasamos en [RGPD y automatización con IA](/blog/rgpd-y-automatizacion-con-ia).
+
+## Checklist antes de febrero
+
+- Haz una lista de todo lo que toca Gmail, Drive o Calendar en tu empresa: flujos de n8n, Make o Zapier, asistentes, extensiones, integraciones del CRM.
+- Marca cuáles usan IA para decidir qué hacer en Google. Esos son los que tienen que pasar por MCP.
+- Para cada uno, apunta cuántas búsquedas o lecturas hace al día. Si alguno se acerca a las 500 búsquedas diarias en un mismo proyecto, hay que pensar en repartirlo o en el nivel de pago.
+- Revisa qué guarda cada agente de lo que lee y cuánto tiempo. Si la respuesta es "todo, para siempre", hay que cambiarlo.
+- Revisa qué acciones puede hacer sin que nadie lo apruebe, sobre todo enviar correos.
+- Si te lo montó un proveedor, pregúntale qué piensa hacer y cuándo.
+
+Si prefieres que lo revisemos nosotros, es una de las cosas que mira nuestra [auditoría de sistemas de agentes de IA](/ofertas#auditoria-agentes-ia), y si estás pensando en automatizar algo nuevo sobre Google, en el [servicio de automatización de procesos](/servicios/automatizacion-procesos-ia) contamos cómo trabajamos. Para comparar herramientas, tienes [qué herramientas usar en cada caso](/blog/herramientas-ia-para-automatizar-procesos).
+
+## Preguntas frecuentes
+
+### ¿Afecta a Zapier, Make o n8n?
+
+Depende del flujo, no de la herramienta. Un flujo que mueve datos con reglas entre Gmail y otra aplicación no es un agente de IA y sigue igual. Si dentro del flujo hay un agente que decide por su cuenta qué buscar, leer o enviar en Google, ese agente tendrá que entrar por los MCP oficiales desde el 1 de febrero de 2027.
+
+### ¿Tengo que pagar a Google por usar un agente en Gmail?
+
+No, mientras te quedes en el nivel básico, que es gratuito y tiene un límite de 5.000 peticiones al día por proyecto y producto. Solo se paga si activas el nivel de uso a escala, y en ese caso los MCP de Gmail, Calendar y Drive se cobran desde la primera petición a partir del 1 de abril de 2027.
+
+### ¿Qué pasa si mi agente sigue usando la API normal después del 1 de febrero?
+
+Que queda limitado a las cuotas del nivel básico aunque el proyecto tenga contratado el nivel de pago. Además, el anexo de condiciones permite a Google restringir o retirar el acceso de una herramienta que lo incumpla.
+
+### ¿El MCP de Gmail puede enviar correos?
+
+Según la tabla de cuotas oficial de Google, sí: incluye enviar, responder y reenviar, además de buscar, leer y crear borradores. Otra cosa es que convenga dejar que un agente envíe sin revisión; en procesos con clientes, lo normal es que prepare el borrador y lo envíe una persona.
+
+### ¿Cuánto cuesta el nivel de pago?
+
+Google cobra por cada 1.000 operaciones según su peso: 0,10 $, 0,20 $, 0,25 $ o 0,50 $. Crear un borrador o enviar un correo está en el tramo de 0,20 $, y buscar o leer hilos en el de 0,50 $. Las peticiones que fallan no se cobran.
+
+### ¿Puede el agente guardar mis correos para recordarlos?
+
+Solo para tareas autorizadas y en curso. No puede conservar los datos después de que desconectes la herramienta, la información que construye a partir de ellos no puede guardarse más de 30 días y nada de eso puede usarse para entrenar modelos.
+
+Si no sabes cuáles de tus automatizaciones están afectadas, en el [diagnóstico](/diagnostico) lo miramos contigo en 30 minutos.

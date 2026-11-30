@@ -3,7 +3,7 @@ title: "GoHighLevel integration with your stack: what works, what doesn't"
 seoTitle: "GoHighLevel integrations: what works and what doesn't"
 description: "Webhooks, API and the connections that really hold up in production. What to integrate first and which mistakes break the sync after three months."
 date: "2026-09-24"
-updated: "2026-11-25"
+updated: "2026-11-30"
 tags: ["gohighlevel", "integrations", "api", "webhooks"]
 cluster: "crm"
 author: "Ramiro Pérez Rodero"
@@ -59,6 +59,8 @@ There are **[request limits](https://marketplace.gohighlevel.com/docs/other/rate
 **Custom fields are identified by an id**, not by their name. If someone deletes a field and creates it again with the same name, the integrations that used it stop finding it. It is a classic source of silent failures.
 
 **Automations can get into a loop**. A workflow that updates a contact can trigger another workflow that updates it back. It is worth reviewing the entry conditions of each one before chaining them.
+
+And if the integration includes an **AI agent working on Gmail, Drive or Calendar**, from 1 February 2027 Google requires it to go through its official MCP servers and applies its own quotas. Integrations without AI do not change. We cover it in [what changes for AI agents in Gmail and Drive](/en/blog/agentes-ia-gmail-google-drive-febrero-2027).
 
 ## When to integrate and when to migrate
 
