@@ -17,7 +17,7 @@ export function Faq() {
         <div className="border-b-2 border-ink lg:col-span-8">
           {f.items.map((item) => (
             <details key={item.q} className="group border-t-2 border-ink [&_summary::-webkit-details-marker]:hidden">
-              <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 text-lg font-semibold text-foreground transition-colors hover:text-accent-text">
+              <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-4 text-base font-semibold sm:py-5 sm:text-lg text-foreground transition-colors hover:text-accent-text">
                 {item.q}
                 <Plus
                   size={22}

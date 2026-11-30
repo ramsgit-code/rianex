@@ -6,6 +6,7 @@ import { useLang } from "@/components/LanguageProvider";
 import { home } from "@/lib/home";
 import { sectoresDe, sectoresRotulo } from "@/lib/content";
 import { SERVICIO_VIDEO } from "@/lib/servicio-media";
+import { RAIL, RAIL_ITEM } from "@/components/rail";
 
 // "Servicios": las fichas de content.ts agrupadas como en /servicios, en
 // tarjetas kanban. El último grupo ("Auditoría y consultoría de IA": asesoramiento,
@@ -31,14 +32,14 @@ export function Services() {
           </p>
         </div>
 
-        <div className="mt-14 flex flex-col gap-16">
+        <div className="mt-10 flex flex-col gap-12 sm:mt-14 sm:gap-16">
           {s.groups.map((group, gi) => {
             const dark = gi === last;
             const sectors = sectoresDe(group);
             return (
               <div key={group.title}>
                 <div className="grid grid-cols-1 gap-3 border-b-[6px] border-accent pb-5 lg:grid-cols-12 lg:gap-10">
-                  <h3 className="font-display text-3xl font-extrabold uppercase leading-[0.95] text-foreground lg:col-span-5">
+                  <h3 className="font-display text-2xl font-extrabold uppercase leading-[0.95] text-foreground sm:text-3xl sm:leading-[0.95] lg:col-span-5">
                     {group.title}
                   </h3>
                   <p className="measure text-pretty text-[15px] leading-relaxed text-foreground-muted lg:col-span-7 lg:self-end">
@@ -46,7 +47,7 @@ export function Services() {
                   </p>
                 </div>
                 <ul
-                  className={`mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 ${
+                  className={`mt-6 ${RAIL} sm:grid-cols-2 sm:gap-4 ${
                     group.slugs.length === 3 || sectors.length > 0 ? "lg:grid-cols-3" : "lg:grid-cols-4"
                   }`}
                 >
@@ -55,7 +56,7 @@ export function Services() {
                     if (!item) return null;
                     const video = SERVICIO_VIDEO[slug];
                     return (
-                      <li key={slug}>
+                      <li key={slug} className={RAIL_ITEM}>
                         <Link
                           href={localize(`/servicios/${slug}`)}
                           className={`group flex h-full flex-col border p-6 transition-colors ${
@@ -102,7 +103,7 @@ export function Services() {
                     );
                   })}
                   {sectors.length > 0 && (
-                    <li className="flex flex-col justify-center border border-dashed border-ink/40 p-6 lg:col-span-2">
+                    <li className={`${RAIL_ITEM} flex flex-col justify-center border border-dashed border-ink/40 p-6 lg:col-span-2`}>
                       <span className="font-display text-[12px] font-bold uppercase tracking-[0.08em] text-accent-text">
                         {sectoresRotulo(group) ?? s.bySector}
                       </span>
@@ -143,9 +144,9 @@ export function Services() {
             </div>
             <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
               {s.complementary.items.map((it) => (
-                <li key={it.title} className="border-b border-border py-5 sm:pr-8">
+                <li key={it.title} className="border-b border-border py-3.5 sm:py-5 sm:pr-8">
                   <p className="font-semibold text-foreground">{it.title}</p>
-                  <p className="mt-1.5 text-sm leading-relaxed text-foreground-muted">{it.desc}</p>
+                  <p className="mt-1.5 hidden text-sm leading-relaxed text-foreground-muted sm:block">{it.desc}</p>
                   {"href" in it && it.href && (
                     <Link
                       href={localize(it.href)}

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { useLang } from "@/components/LanguageProvider";
 import { home } from "@/lib/home";
+import { RAIL, RAIL_ITEM } from "@/components/rail";
 
 // Casos propios en producción. Hospital Capilar es de Growth4U: fuera.
 export function Cases() {
@@ -27,9 +28,9 @@ export function Cases() {
           </Link>
         </div>
 
-        <ul className="mt-12 grid grid-cols-1 gap-px bg-background/15 lg:grid-cols-3">
+        <ul className={`mt-10 sm:mt-12 ${RAIL} sm:grid-cols-1 sm:gap-px sm:bg-background/15 lg:grid-cols-3`}>
           {items.map((item) => (
-            <li key={item.slug} className="bg-ink">
+            <li key={item.slug} className={`${RAIL_ITEM} border border-background/15 bg-ink sm:border-0`}>
               <Link
                 href={localize(`/casos-de-exito/${item.slug}`)}
                 className="group flex h-full flex-col p-6 transition-colors hover:bg-[#1F2226] sm:p-8"

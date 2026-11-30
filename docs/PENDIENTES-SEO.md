@@ -405,6 +405,13 @@ Por orden de impacto:
 
 ## Hecho
 
+- 2026-11-30 · Home más corta en móvil: de 24.775 px a unos 16.000 px a
+  390 px de ancho (−35 %). Por debajo de 640 px las tarjetas de qué hacemos,
+  servicios, sectores, perfiles, empresas y casos se deslizan de lado en vez
+  de apilarse (`src/components/rail.ts`); los servicios complementarios solo
+  enseñan título y enlace, y las preguntas frecuentes van algo más
+  compactas. Todo el texto sigue en el HTML. Tablet y escritorio miden lo
+  mismo que antes, sección por sección.
 - 2026-11-30 · Radar del 30-nov. Artículo nuevo «Agentes de IA en Gmail y
   Drive: qué cambia el 1 de febrero de 2027» (ES y EN), con las cifras
   comprobadas en las páginas de Google (cuotas, precios por 1.000
