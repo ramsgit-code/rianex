@@ -399,6 +399,19 @@ Por orden de impacto:
 
 ## Hecho
 
+- 2026-12-01 · Web más corta en móvil, segunda tanda. A 390 px de ancho la
+  home pasa de 15.215 a 11.756 px (−23 %), /servicios de 18.621 a 10.793
+  (−42 %) y /ofertas de 16.129 a 14.773. En móvil se quitan el tablero de
+  procesos del hero, la descripción de cada grupo de servicios, la tarjeta
+  de sectores dentro de servicios (sus enlaces ya están en «Y también»),
+  «Quién nos llama», el bloque de empresas (la banda de casos va justo
+  debajo con las mismas tres), las guías a partir de la cuarta y la lista
+  de 18 servicios del pie (queda «Ver los 18 servicios»); en /servicios
+  cada ficha deja solo el problema. Todo sigue en el HTML, solo se oculta
+  por debajo de 640 px. En /ofertas el precio va primero y plazo y cuota en
+  dos columnas. Escritorio queda igual al píxel (home, /servicios y
+  /ofertas medidas a 1.280 px contra main).
+
 - 2026-12-01 · Markdown para asistentes también en las fichas: los 18
   servicios, los 7 sectores, los 4 casos y /ofertas, en castellano y en
   inglés (60 URLs), con solo añadir `.md` (`/servicios/<slug>.md`,

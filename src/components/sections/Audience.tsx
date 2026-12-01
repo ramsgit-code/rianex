@@ -56,7 +56,7 @@ export function Audience() {
       <div className="section-wide">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-10">
           <h2 className="section-title lg:col-span-5">{a.title}</h2>
-          <p className="measure text-pretty text-lg leading-relaxed text-foreground-muted lg:col-span-7 lg:self-end">
+          <p className="measure text-pretty text-base leading-relaxed text-foreground-muted sm:text-lg lg:col-span-7 lg:self-end sm:leading-relaxed">
             {a.lead}
           </p>
         </div>
@@ -74,8 +74,8 @@ export function Audience() {
               key={sec.name}
               className={`${RAIL_ITEM} flex flex-col border-2 border-ink bg-white ${i < 2 || (a.sectors.length - 2) % 3 !== 0 ? "lg:col-span-3" : "lg:col-span-2"}`}
             >
-              <div className="flex flex-1 flex-col p-6">
-                <p className="font-display text-2xl font-extrabold uppercase leading-[0.95] text-foreground">{sec.name}</p>
+              <div className="flex flex-1 flex-col p-5 sm:p-6">
+                <p className="font-display text-xl font-extrabold uppercase leading-[0.95] text-foreground sm:text-2xl sm:leading-[0.95]">{sec.name}</p>
                 {sec.note && (
                   <span className="mt-2 w-fit bg-ink px-1.5 py-0.5 font-display text-[11px] font-bold uppercase tracking-[0.06em] text-background">
                     {sec.note}
@@ -92,7 +92,7 @@ export function Audience() {
               </div>
               <Link
                 href={localize(sec.href)}
-                className="group flex items-center justify-between gap-2 border-t-2 border-ink px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-accent"
+                className="group flex items-center justify-between gap-2 border-t-2 border-ink px-5 py-3 text-sm sm:px-6 font-semibold text-foreground transition-colors hover:bg-accent"
               >
                 {sec.link}
                 <ArrowUpRight
@@ -112,8 +112,8 @@ export function Audience() {
         </div>
 
         {/* Quién nos llama y encaje */}
-        <div className="mt-12 grid grid-cols-1 gap-8 sm:mt-14 sm:gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-7">
+        <div className="mt-10 grid grid-cols-1 gap-8 sm:mt-14 sm:gap-10 lg:grid-cols-12">
+          <div className="hidden sm:block lg:col-span-7">
             <h3 className="font-display text-[13px] font-bold uppercase tracking-[0.08em] text-foreground">
               {a.profilesTitle}
             </h3>
@@ -127,7 +127,7 @@ export function Audience() {
               ))}
             </ul>
           </div>
-          <div className="self-start border-2 border-ink bg-white p-6 sm:p-8 lg:col-span-5 lg:mt-[34px]">
+          <div className="self-start border-2 border-ink bg-white p-5 sm:p-8 lg:col-span-5 lg:mt-[34px]">
             <p className="font-display text-2xl font-extrabold uppercase leading-tight">{a.fitTitle}</p>
             <ul className="mt-5 flex flex-col gap-3">
               {a.fit.map((t) => (
@@ -141,10 +141,10 @@ export function Audience() {
         </div>
 
         {/* Empresas reales */}
-        <h3 className="mt-12 font-display text-[13px] font-bold uppercase tracking-[0.08em] text-foreground sm:mt-14">
+        <h3 className="mt-12 hidden font-display text-[13px] font-bold uppercase tracking-[0.08em] text-foreground sm:mt-14 sm:block">
           {a.clientsTitle}
         </h3>
-        <ul className={`mt-4 ${RAIL} sm:grid-cols-1 sm:gap-px sm:border sm:border-border sm:bg-border md:grid-cols-3`}>
+        <ul className={`mt-4 hidden ${RAIL} sm:grid-cols-1 sm:gap-px sm:border sm:border-border sm:bg-border md:grid-cols-3`}>
           {clients.map((cl) => {
             const size = LOGO_SIZE[cl.slug] ?? { w: 400, h: 120, cls: "h-8" };
             return (
@@ -179,10 +179,10 @@ export function Audience() {
         </ul>
 
         {/* Llamada a la consultoría */}
-        <div className="mt-12 flex flex-col gap-6 bg-accent p-7 text-ink sm:p-10 lg:flex-row lg:items-center lg:justify-between">
+        <div className="mt-10 flex flex-col gap-5 bg-accent p-6 text-ink sm:mt-12 sm:gap-6 sm:p-10 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <p className="font-display text-4xl font-extrabold uppercase leading-[0.95] sm:text-5xl">{a.cta.title}</p>
-            <p className="measure mt-3 text-pretty text-lg leading-relaxed text-ink/85">{a.cta.text}</p>
+            <p className="font-display text-3xl font-extrabold uppercase leading-[0.95] sm:text-5xl">{a.cta.title}</p>
+            <p className="measure mt-3 text-pretty text-base leading-relaxed text-ink/85 sm:text-lg sm:leading-relaxed">{a.cta.text}</p>
           </div>
           <div className="flex shrink-0 flex-col items-start gap-2">
             <Link href={localize("/diagnostico")} className="btn-primary">

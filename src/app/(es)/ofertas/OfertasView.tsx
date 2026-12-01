@@ -222,14 +222,14 @@ function OfertaCard({ o, lang }: { o: Oferta; lang: Lang }) {
       id={o.slug}
       className="grid scroll-mt-28 border-2 border-ink bg-white md:grid-cols-[1.5fr_1fr]"
     >
-      <div className="flex flex-col p-6 sm:p-8">
-        <h3 className="font-display text-3xl font-extrabold uppercase leading-[0.95] text-foreground">
+      <div className="flex flex-col p-5 sm:p-8">
+        <h3 className="font-display text-2xl sm:text-3xl font-extrabold uppercase leading-[0.95] text-foreground sm:leading-[0.95]">
           <a href={`#${o.slug}`} className="hover:text-accent-text">
             {copy.name}
           </a>
         </h3>
 
-        <div className="mt-6 grid gap-5 sm:grid-cols-2">
+        <div className="mt-5 grid gap-4 sm:mt-6 sm:grid-cols-2 sm:gap-5">
           <div>
             <SmallTitle>{t.forWho}</SmallTitle>
             <p className="mt-2 text-[15px] leading-relaxed text-foreground-muted">{copy.forWho}</p>
@@ -240,7 +240,7 @@ function OfertaCard({ o, lang }: { o: Oferta; lang: Lang }) {
           </div>
         </div>
 
-        <div className="mt-6">
+        <div className="mt-5 sm:mt-6">
           <SmallTitle>{t.deliverables}</SmallTitle>
           <ul className="mt-3 flex flex-col gap-2.5">
             {copy.deliverables.map((d) => (
@@ -255,15 +255,16 @@ function OfertaCard({ o, lang }: { o: Oferta; lang: Lang }) {
         </div>
       </div>
 
-      <aside className="flex flex-col border-t-2 border-ink bg-background p-6 sm:p-8 md:border-l-2 md:border-t-0">
-        <dl className="grid gap-5">
+      <aside className="flex flex-col border-t-2 border-ink bg-background p-5 sm:p-8 md:border-l-2 md:border-t-0">
+        <dl className="grid grid-cols-2 gap-4 sm:grid-cols-1 sm:gap-5">
           <div>
             <dt className="font-display text-[12px] font-bold uppercase tracking-[0.08em] text-foreground">
               {t.timeline}
             </dt>
             <dd className="mt-1 text-lg font-semibold text-foreground">{copy.timeline}</dd>
           </div>
-          <div>
+          {/* En móvil el precio va primero y a todo el ancho; plazo y cuota, debajo en dos columnas. */}
+          <div className="order-first col-span-2 sm:order-none sm:col-span-1">
             <dt className="font-display text-[12px] font-bold uppercase tracking-[0.08em] text-foreground">
               {o.monthly ? rotuloPrecio(o, lang) : t.price}
             </dt>
@@ -301,7 +302,7 @@ function OfertaCard({ o, lang }: { o: Oferta; lang: Lang }) {
           )}
         </div>
 
-        <div className="mt-8 md:mt-auto md:pt-8">
+        <div className="mt-6 sm:mt-8 md:mt-auto md:pt-8">
           <Link href={href("/diagnostico")} className="btn-tape w-full">
             {t.cta}
             <ArrowRight size={16} aria-hidden />
@@ -322,13 +323,13 @@ export function OfertasView({ lang }: { lang: Lang }) {
         <JsonLd key={i} data={data} />
       ))}
       <PageShell tag={t.tag} title={t.title} description={t.description} wide>
-        <div className="flex flex-col gap-16">
+        <div className="flex flex-col gap-12 sm:gap-16">
           {/* Respuesta directa: lo primero que extrae un buscador o un asistente. */}
           <section className="bg-accent p-6 text-ink sm:p-8">
             <p className="font-display text-[12px] font-bold uppercase tracking-[0.08em] text-foreground">
               {t.answer}
             </p>
-            <p className="measure mt-3 text-lg leading-relaxed text-foreground">{t.answerText}</p>
+            <p className="measure mt-3 text-base leading-relaxed text-foreground sm:text-lg sm:leading-relaxed">{t.answerText}</p>
           </section>
 
           {/* Indice: las cuatro lineas con sus ofertas */}
@@ -364,12 +365,12 @@ export function OfertasView({ lang }: { lang: Lang }) {
             <section key={linea.id} id={linea.id} className="scroll-mt-28">
               <Reveal>
                 <div className="tape" aria-hidden />
-                <h2 className="mt-6 text-balance font-display text-4xl font-extrabold uppercase leading-[0.95] text-foreground md:text-5xl">
+                <h2 className="mt-5 text-balance font-display text-3xl sm:mt-6 sm:text-4xl font-extrabold uppercase leading-[0.95] text-foreground md:text-5xl sm:leading-[0.95]">
                   {linea[lang].name}
                 </h2>
-                <p className="measure mt-3 text-lg leading-relaxed text-foreground-muted">{linea[lang].summary}</p>
+                <p className="measure mt-3 text-base leading-relaxed text-foreground-muted sm:text-lg sm:leading-relaxed">{linea[lang].summary}</p>
               </Reveal>
-              <div className="mt-8 flex flex-col gap-8">
+              <div className="mt-6 flex flex-col gap-6 sm:mt-8 sm:gap-8">
                 {ofertasDeLinea(linea.id).map((o) => (
                   <OfertaCard key={o.slug} o={o} lang={lang} />
                 ))}

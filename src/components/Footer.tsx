@@ -33,8 +33,8 @@ export function Footer() {
         </div>
       )}
 
-      <div className="mx-auto max-w-7xl px-5 pb-28 pt-14 sm:px-8 sm:pb-12 lg:px-12">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+      <div className="mx-auto max-w-7xl px-5 pb-28 pt-12 sm:px-8 sm:pt-14 sm:pb-12 lg:px-12">
+        <div className="grid grid-cols-1 gap-10 sm:gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Image
               src="/logos/rianex-mark.png"
@@ -71,7 +71,16 @@ export function Footer() {
               <p className="border-b-2 border-accent pb-2 font-display text-[13px] font-bold uppercase tracking-[0.08em] text-background">
                 {c.footer.servicesLabel}
               </p>
-              <ul className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              {/* En móvil la lista entera eran 19 líneas: se ve desde sm y en
+                  móvil queda un enlace a /servicios. */}
+              <Link
+                href={localize("/servicios")}
+                className="mt-4 inline-flex items-center gap-1.5 font-semibold text-background hover:text-accent sm:hidden"
+              >
+                {lang === "en" ? `See all ${c.servicios.items.length} services` : `Ver los ${c.servicios.items.length} servicios`}
+                <ArrowUpRight size={15} aria-hidden />
+              </Link>
+              <ul className="mt-4 hidden grid-cols-1 gap-2.5 sm:grid sm:grid-cols-2">
                 {c.servicios.items.map((s) => (
                   <li key={s.slug}>
                     <Link href={localize(`/servicios/${s.slug}`)} className="text-background/70 transition-colors hover:text-accent">
@@ -85,7 +94,7 @@ export function Footer() {
               <p className="border-b-2 border-accent pb-2 font-display text-[13px] font-bold uppercase tracking-[0.08em] text-background">
                 {c.footer.pagesLabel}
               </p>
-              <ul className="mt-4 flex flex-col gap-2.5">
+              <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 sm:flex sm:flex-col">
                 {c.footer.links.map((l) => (
                   <li key={l.href}>
                     <Link href={localize(l.href)} className="text-background/70 transition-colors hover:text-accent">
@@ -98,7 +107,7 @@ export function Footer() {
           </nav>
         </div>
 
-        <div className="mt-14 flex flex-col gap-3 border-t border-background/15 pt-6 text-xs text-background/60 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col gap-3 border-t sm:mt-14 border-background/15 pt-6 text-xs text-background/60 sm:flex-row sm:items-center sm:justify-between">
           <p>© {year} Rianex · {c.footer.rights}</p>
           <div className="flex items-center gap-5">
             <Link href={lang === "en" ? "/en/privacidad" : "/privacidad"} className="hover:text-accent">

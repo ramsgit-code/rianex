@@ -71,7 +71,7 @@ export function Guias() {
   return (
     <section className="relative">
       <div className="tape" />
-      <div className="section-wide grid grid-cols-1 gap-10 lg:grid-cols-12">
+      <div className="section-wide grid grid-cols-1 gap-8 sm:gap-10 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <h2 className="section-title">{home[lang].guides.title}</h2>
           {home[lang].guides.note && <p className="mt-3 text-sm text-muted">{home[lang].guides.note}</p>}
@@ -89,8 +89,9 @@ export function Guias() {
           </Link>
 
           <ul className="mt-6 border-b-2 border-ink">
-            {GUIAS.map((g) => (
-              <li key={g.href} className="border-t-2 border-ink">
+            {GUIAS.map((g, i) => (
+              // En móvil, las cuatro primeras: el resto está en el blog.
+              <li key={g.href} className={`border-t-2 border-ink ${i >= 4 ? "hidden sm:block" : ""}`}>
                 <Link
                   href={localize(g.href)}
                   className="group flex items-center justify-between gap-4 py-4 text-[17px] font-semibold text-foreground transition-colors hover:text-accent-text"
