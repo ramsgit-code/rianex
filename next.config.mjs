@@ -59,6 +59,13 @@ const nextConfig = {
       beforeFiles: [
         { source: "/blog/:slug.md", destination: "/md/es/:slug" },
         { source: "/en/blog/:slug.md", destination: "/md/en/:slug" },
+        // Fichas comerciales en Markdown (src/lib/fichas-md.ts).
+        ...["servicios", "soluciones", "casos-de-exito"].flatMap((s) => [
+          { source: `/${s}/:slug.md`, destination: `/md/es/fichas/${s}/:slug` },
+          { source: `/en/${s}/:slug.md`, destination: `/md/en/fichas/${s}/:slug` },
+        ]),
+        { source: "/ofertas.md", destination: "/md/es/fichas/ofertas/index" },
+        { source: "/en/ofertas.md", destination: "/md/en/fichas/ofertas/index" },
       ],
     };
   },

@@ -283,12 +283,6 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
 
 ## Código
 
-- [ ] **Markdown para asistentes también en las fichas** (26-nov-2026). Hoy
-      solo los artículos tienen versión `.md` (`/blog/<slug>.md`). Servicios,
-      sectores, casos y /ofertas podrían tenerla con la misma ruta, generada
-      de `servicios.ts`, `sectores.ts`, `casos.ts` y `ofertas.ts`. Poco
-      urgente: `llms.txt` ya las resume y el HTML está entero en el servidor.
-
 - [ ] **Pedir indexación en GSC el 26-nov** de `/servicios/outbound-linkedin`
       y `/servicios/cold-calling` (y sus versiones `/en/`): el 25-nov se
       agotó el cupo diario tras pedir creación de webs y email marketing.
@@ -404,6 +398,14 @@ Por orden de impacto:
 - [ ] **Textos legales con `noindex`** (prioridad baja).
 
 ## Hecho
+
+- 2026-12-01 · Markdown para asistentes también en las fichas: los 18
+  servicios, los 7 sectores, los 4 casos y /ofertas, en castellano y en
+  inglés (60 URLs), con solo añadir `.md` (`/servicios/<slug>.md`,
+  `/ofertas.md`, `/en/...`). Sale de los mismos datos que la página
+  (`src/lib/fichas-md.ts`, ruta `src/app/md/[lang]/fichas`), lleva la
+  canónica HTML en la cabecera `Link` y cada página lo anuncia con
+  `<link rel="alternate" type="text/markdown">`. `llms.txt` lo explica.
 
 - 2026-11-30 · Home más corta en móvil: de 24.775 px a unos 16.000 px a
   390 px de ancho (−35 %). Por debajo de 640 px las tarjetas de qué hacemos,
