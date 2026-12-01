@@ -66,7 +66,7 @@ export function WhatWeDo() {
           })}
         </ol>
 
-        <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-3 border-t-2 border-ink pt-6">
+        <ul className="mt-10 hidden flex-wrap gap-x-8 gap-y-3 border-t-2 border-ink pt-6 sm:flex">
           {o.links.map((l) => (
             <li key={l.href}>
               <Link

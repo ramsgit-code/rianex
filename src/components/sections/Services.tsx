@@ -27,27 +27,27 @@ export function Services() {
       <div className="section-wide">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-10">
           <h2 className="section-title lg:col-span-5">{k.title}</h2>
-          <p className="measure text-pretty text-lg leading-relaxed text-foreground-muted lg:col-span-7 lg:self-end">
+          <p className="measure text-pretty text-base leading-relaxed text-foreground-muted sm:text-lg lg:col-span-7 lg:self-end sm:leading-relaxed">
             {k.lead}
           </p>
         </div>
 
-        <div className="mt-10 flex flex-col gap-12 sm:mt-14 sm:gap-16">
+        <div className="mt-8 flex flex-col gap-10 sm:mt-14 sm:gap-16">
           {s.groups.map((group, gi) => {
             const dark = gi === last;
             const sectors = sectoresDe(group);
             return (
               <div key={group.title}>
-                <div className="grid grid-cols-1 gap-3 border-b-[6px] border-accent pb-5 lg:grid-cols-12 lg:gap-10">
+                <div className="grid grid-cols-1 gap-3 border-b-[6px] border-accent pb-3 sm:pb-5 lg:grid-cols-12 lg:gap-10">
                   <h3 className="font-display text-2xl font-extrabold uppercase leading-[0.95] text-foreground sm:text-3xl sm:leading-[0.95] lg:col-span-5">
                     {group.title}
                   </h3>
-                  <p className="measure text-pretty text-[15px] leading-relaxed text-foreground-muted lg:col-span-7 lg:self-end">
+                  <p className="measure hidden text-pretty text-[15px] leading-relaxed text-foreground-muted sm:block lg:col-span-7 lg:self-end">
                     {group.desc}
                   </p>
                 </div>
                 <ul
-                  className={`mt-6 ${RAIL} sm:grid-cols-2 sm:gap-4 ${
+                  className={`mt-4 sm:mt-6 ${RAIL} sm:grid-cols-2 sm:gap-4 ${
                     group.slugs.length === 3 || sectors.length > 0 ? "lg:grid-cols-3" : "lg:grid-cols-4"
                   }`}
                 >
@@ -59,7 +59,7 @@ export function Services() {
                       <li key={slug} className={RAIL_ITEM}>
                         <Link
                           href={localize(`/servicios/${slug}`)}
-                          className={`group flex h-full flex-col border p-6 transition-colors ${
+                          className={`group flex h-full flex-col border p-5 transition-colors sm:p-6 ${
                             dark
                               ? "border-ink bg-ink text-background hover:bg-[#1F2226]"
                               : "border-border bg-background hover:border-ink"
@@ -84,13 +84,13 @@ export function Services() {
                               </span>
                             )}
                           </span>
-                          <span className="mt-5 block font-display text-2xl font-extrabold uppercase leading-[0.95]">
+                          <span className="mt-4 block font-display text-xl sm:mt-5 sm:text-2xl font-extrabold uppercase leading-[0.95] sm:leading-[0.95]">
                             {item.title}
                           </span>
                           <span className={`mt-3 block text-[15px] leading-relaxed ${dark ? "text-background/75" : "text-foreground-muted"}`}>
                             {item.tagline}
                           </span>
-                          <span className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold underline decoration-accent decoration-[3px] underline-offset-4">
+                          <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm sm:pt-6 font-semibold underline decoration-accent decoration-[3px] underline-offset-4">
                             {s.short}
                             <ArrowUpRight
                               size={15}
@@ -103,7 +103,8 @@ export function Services() {
                     );
                   })}
                   {sectors.length > 0 && (
-                    <li className={`${RAIL_ITEM} flex flex-col justify-center border border-dashed border-ink/40 p-6 lg:col-span-2`}>
+                    // En móvil estiraba todo el carril y sus enlaces ya están en "Y también" (para quién).
+                    <li className={`${RAIL_ITEM} hidden flex-col justify-center border border-dashed border-ink/40 p-6 sm:flex lg:col-span-2`}>
                       <span className="font-display text-[12px] font-bold uppercase tracking-[0.08em] text-accent-text">
                         {sectoresRotulo(group) ?? s.bySector}
                       </span>
@@ -162,7 +163,7 @@ export function Services() {
           </div>
         </div>
 
-        <Link href={localize("/servicios")} className="btn-secondary mt-12">
+        <Link href={localize("/servicios")} className="btn-secondary mt-10 sm:mt-12">
           {k.all}
           <ArrowRight size={17} aria-hidden />
         </Link>

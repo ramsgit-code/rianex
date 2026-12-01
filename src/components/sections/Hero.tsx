@@ -21,14 +21,14 @@ export function Hero() {
 
   return (
     <section className="relative pt-[4.5rem] sm:pt-20">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-5 pb-12 pt-10 sm:px-8 sm:pt-14 lg:grid-cols-12 lg:gap-12 lg:px-12 lg:pb-14 lg:pt-14">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-5 pb-10 pt-8 sm:px-8 sm:pt-14 lg:grid-cols-12 lg:gap-12 lg:px-12 lg:pb-14 lg:pt-14">
         <div className="lg:col-span-6 xl:col-span-5 xl:pt-2">
           <h1 className="font-display text-[clamp(2.25rem,9.5vw,4.25rem)] lg:text-[clamp(2.75rem,4.6vw,4.25rem)] font-extrabold uppercase leading-[0.86] tracking-[-0.015em] text-foreground">
             <span className="block">{h.title[0]}</span>
             <span className="mt-2 inline-block bg-accent px-2 pb-1 sm:px-2.5">{h.title[1]}</span>
           </h1>
 
-          <p className="measure mt-7 text-pretty text-lg leading-relaxed text-foreground-muted">
+          <p className="measure mt-6 text-pretty text-base leading-relaxed sm:mt-7 sm:text-lg text-foreground-muted sm:leading-relaxed">
             {h.lead}
           </p>
 
@@ -49,7 +49,9 @@ export function Hero() {
           </p>
         </div>
 
-        <div className="lg:col-span-6 xl:col-span-7">
+        {/* En móvil el tablero ocupaba una pantalla entera y repite lo que ya
+            dice el texto: se ve desde sm. */}
+        <div className="hidden sm:block lg:col-span-6 xl:col-span-7">
           <ProcessBoard tasks={h.tasks} lanes={h.lanes} label={h.boardLabel} hoursLabel={h.hoursLabel} />
         </div>
       </div>
