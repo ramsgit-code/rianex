@@ -125,7 +125,7 @@ export async function GET() {
 
 La web está también en inglés bajo ${BASE_URL}/en, con los artículos del blog traducidos en ${BASE_URL}/en/blog.
 
-Cada artículo tiene una versión en Markdown: basta con añadir \`.md\` a su URL (por ejemplo ${BASE_URL}/blog/${posts[0]?.slug ?? ""}.md).`);
+Cada artículo, cada servicio, cada sector, cada caso y la página de ofertas tienen una versión en Markdown: basta con añadir \`.md\` a su URL (por ejemplo ${BASE_URL}/blog/${posts[0]?.slug ?? ""}.md, ${BASE_URL}/servicios/agente-ia-whatsapp.md o ${BASE_URL}/ofertas.md).`);
 
   // El blog agrupado por cluster: le da al modelo la estructura tematica, que
   // es justo lo que un indice plano de titulos no transmite.

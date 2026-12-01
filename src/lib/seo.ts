@@ -49,7 +49,7 @@ const ogImage = (lang: Lang) => ({ url: `/og/general/${lang}`, width: 1200, heig
 
 type PageCopy = { title: string; description: string };
 
-const PAGES: Record<string, Record<Lang, PageCopy>> = {
+export const PAGES: Record<string, Record<Lang, PageCopy>> = {
   "/": {
     es: {
       title: "Agencia de automatización con IA en Ávila",
@@ -166,6 +166,18 @@ export function pageMetadata(path: keyof typeof PAGES, lang: Lang): Metadata {
   return translatedMetadata(path, lang, title, description);
 }
 
+/**
+ * Fichas con version Markdown para asistentes de IA (src/lib/fichas-md.ts):
+ * servicios, sectores, casos y /ofertas. Se anuncia como los articulos, con
+ * <link rel="alternate" type="text/markdown">.
+ */
+const CON_MARKDOWN = /^\/(?:ofertas|(?:servicios|soluciones|casos-de-exito)\/[^/]+)$/;
+
+function markdownAlternate(alt: Metadata["alternates"], path: string, url: string): Metadata["alternates"] {
+  if (!CON_MARKDOWN.test(path)) return alt;
+  return { ...alt, types: { ...alt?.types, "text/markdown": `${url}.md` } };
+}
+
 /** Lo mismo para paginas con title propio, como las de cada servicio. */
 export function translatedMetadata(
   path: string,
@@ -184,7 +196,7 @@ export function translatedMetadata(
     // absolute: el title ya lleva la marca, que el template no la duplique.
     title: { absolute: fullTitle },
     description,
-    alternates: alternates(path, lang),
+    alternates: markdownAlternate(alternates(path, lang), path, url),
     openGraph: {
       type: "website",
       locale: lang === "es" ? "es_ES" : "en_US",
