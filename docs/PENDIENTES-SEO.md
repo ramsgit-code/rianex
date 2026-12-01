@@ -283,12 +283,6 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
 
 ## Código
 
-- [ ] **Pedir indexación en GSC el 26-nov** de `/servicios/outbound-linkedin`
-      y `/servicios/cold-calling` (y sus versiones `/en/`): el 25-nov se
-      agotó el cupo diario tras pedir creación de webs y email marketing.
-      El sitemap se reenvió el 25-nov (154 URLs leídas) e IndexNow aceptó
-      las 154.
-
 Pendiente de la auditoría del 25-nov (segunda tanda), por impacto:
 
 - [ ] **`Organization`**: faltan `legalName` y `foundingDate` (necesito la
@@ -329,12 +323,6 @@ Pendiente de la auditoría del 25-nov (segunda tanda), por impacto:
 - [ ] **Vídeo de prospección B2B**: es el único de los ocho servicios sin
       vídeo (`~/rianex-videos`, hace falta un visual nuevo). Tampoco tienen
       vídeo Kit IA, formación ni asesoramiento.
-- [ ] **Revisar las tres fichas nuevas hacia el 5 de diciembre**:
-      /servicios/kit-ia, /servicios/formacion-ia-empresas y
-      /servicios/asesoramiento-ia. En Search Console, que estén indexadas y
-      qué consultas traen ("formación ia empresas", "asesoramiento ia",
-      "kit ia"). Si no indexan, pedir la indexación a mano.
-
 - [ ] **Revisar las fichas de servicio reenfocadas hacia el 26 de noviembre**:
       el 29 de octubre cambiaron title y meta de /servicios/outbound-b2b
       (ahora prospección autónoma y Go to Market), agente-ia-whatsapp (suma
@@ -344,24 +332,16 @@ Pendiente de la auditoría del 25-nov (segunda tanda), por impacto:
       comparar impresiones y posición con las cuatro semanas anteriores. Si
       "outbound b2b" pierde mucho, valorar un artículo propio para esa consulta.
 
-- [ ] **Revisar la canibalización del pilar y de "a medida" hacia el 2 de diciembre**
-      (cambios del 18-nov). En Search Console, 28 días:
-      - "automatización de procesos con ia" (434 impr): el 18-nov se la
-        repartían el pilar (261, pos ~86), ejemplos (175) y herramientas (95).
-        Debería quedar casi toda en el pilar y su posición subir.
-      - "ejemplos de automatización de procesos" (pos 26-30) y
-        "generador de propuestas para licitaciones" (pos 16,7): ¿suben?
-      - "proyectos de ia a medida" (pos 11,6, más 42 del artículo ya
-        redirigido): ¿entra en primera página?
-      Si el pilar sigue en la posición 80 o más, el freno son los enlaces
-      externos, no el contenido (ver "Para Ramiro").
-
-- [ ] **Canibalización en GTM Engineering, revisar hacia el 1 de diciembre**:
-      `que-es-gtm-engineering` (definición) y `gtm-engineering-no-es-mandar-emails-con-clay`
-      (opinión, arquitectura comercial) comparten tema. El segundo enlaza al
-      primero como definición. Si en Search Console los dos salen para "gtm
-      engineering" y se reparten la posición, quitar "gtm engineering" del
-      title del segundo y orientarlo a "arquitectura comercial".
+- [ ] **«Proyectos de ia a medida», revisar hacia el 15 de diciembre**: el
+      1-dic estaba en la posición 22,9 (114 impresiones; 20,4 el artículo
+      principal) y el artículo redirigido `desarrollo-a-medida-con-ia-cuando-construir`
+      aún sacaba 24 impresiones. Ver si entra en primera página cuando Google
+      termine de pasar la redirección.
+- [ ] **Comprobar hacia el 8 de diciembre las 7 páginas en inglés** cuya
+      indexación se pidió el 1-dic: `/en/casos-de-exito/eventos-barcelona`,
+      `/en/servicios/kit-ia`, `/en/servicios/asesoramiento-ia`,
+      `/en/soluciones/inmobiliarias`, `/en/soluciones/negocios-con-cita`,
+      `/en/testimonios` y `/en/blog/vapi-vs-retell`.
 
 Por orden de impacto:
 
@@ -398,6 +378,23 @@ Por orden de impacto:
 - [ ] **Textos legales con `noindex`** (prioridad baja).
 
 ## Hecho
+
+- 2026-12-01 · Repaso de Search Console (28 días): 4.490 impresiones, 10
+  clics, posición 64,3; 154 páginas indexadas (88 el 25-nov, la subida es
+  la versión en inglés). Revisiones cerradas:
+  - Canibalización del pilar: «automatización de procesos con ia» (753
+    impresiones, posición 81,4) ya solo la sacan el pilar (posición 80 en 7
+    días) y la ficha del servicio; ejemplos y herramientas dejaron de
+    competir. La posición no sube: el freno son los enlaces externos.
+  - GTM Engineering: sin canibalización, solo sale el artículo de
+    definición (3 impresiones). No se toca el título del otro.
+  - Kit IA, formación y asesoramiento: indexadas, con 22, 47 y 38
+    impresiones (kit IA en posición 24,5).
+  - Outbound en LinkedIn y cold calling: en Google, también en inglés.
+  - Sin indexar (37): 21 rastreadas son imágenes `/og/...` y versiones
+    `.md` (esperado, subirá con las `.md` de las fichas), 3 `noindex` de
+    `/l/camaras-ia-*`, 3 redirecciones y 10 descubiertas, de las que 7
+    seguían fuera: indexación pedida y aceptada.
 
 - 2026-12-01 · Web más corta en móvil, segunda tanda. A 390 px de ancho la
   home pasa de 15.215 a 11.756 px (−23 %), /servicios de 18.621 a 10.793
