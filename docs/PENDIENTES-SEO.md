@@ -95,6 +95,30 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
       enlaces de Eventos Barcelona y Tribeca Media, que siguen pendientes.
       Cada perfil que se abra se añade al `sameAs` del JSON-LD de la home.
       Esto pesa más que cualquier cambio dentro de la web.
+- [ ] **Enlaces externos, estado a 3-dic.** Search Console sigue viendo 0
+      enlaces externos. Lo que hay y lo que falta:
+      - Publicadas: techreviewer.co/companies/rianex (verificada el 1-dic) y
+        aiagentsdirectory.com/agency/rianex (27-nov), las dos con enlace
+        `nofollow` a la web y ya en `sameAs`. The AI Agent Index sigue en
+        cola (gratis, semanas; 39 $ para salir en 3 días).
+      - **AI Superior** (1-dic) ofrece mencionar a Rianex en 2.º puesto de
+        su lista de agencias de IA en España, sin enlace, a cambio de un
+        enlace dofollow a aisuperior.com desde rianex.es. Decidir si se
+        acepta y contestar.
+      - **Cadena de Suministro**: tribuna entregada el 27-nov, sin publicar
+        todavía. Si no sale, preguntar a Ricardo Ochoa hacia el 10-dic.
+      - **El Referente**: artículo en estudio; ficha de Scoutyn enviada. Ha
+        ofrecido tarifas de pago.
+      - Sin respuesta desde el 26-nov: CIO España, Computing, Marketing4eCommerce,
+        Digital Biz (da enlace dofollow), InfoPLC, Benchmark Email, Upliora y
+        Ecosistema Startup. Seguimiento corto hacia el 10-17 de diciembre.
+      - **Altas que piden cuenta nueva** (necesitan tu OK expreso o hacerlas
+        tú): TechBehemoths, DesignRush, GoodFirms, G2, Clutch, F6S y
+        Europages. El 3-dic comprobé que con el Chrome de Rianex ya no
+        bloquean la entrada; la ficha para pegar está en
+        `directorios-y-medios-2026-11-26.md`.
+      - Los dos enlaces que más pesarían siguen siendo los de las webs de
+        Eventos Barcelona y Tribeca Media.
 - [ ] **Medir la visibilidad cada mes**: el único informe es del 4-nov y
       solo pregunta a Claude. Con las claves de Perplexity, Gemini y OpenAI,
       programar `npm run visibilidad-ia` en rianex-server el día 1 de cada mes.

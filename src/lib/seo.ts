@@ -31,7 +31,12 @@ export const RIANEX_LINKEDIN = "https://www.linkedin.com/company/rianex/";
  * permite a buscadores y asistentes unir la web con esos perfiles. Cada perfil
  * nuevo (Clutch, Google Business Profile, n8n…) se añade aquí.
  */
-export const RIANEX_PERFILES = [RIANEX_LINKEDIN, "https://www.sortlist.com/agency/rianex"];
+export const RIANEX_PERFILES = [
+  RIANEX_LINKEDIN,
+  "https://www.sortlist.com/agency/rianex",
+  "https://techreviewer.co/companies/rianex",
+  "https://aiagentsdirectory.com/agency/rianex",
+];
 const BRAND = "Rianex";
 /** Largo maximo de un title antes de que Google lo corte en la SERP. */
 export const TITLE_MAX = 60;
