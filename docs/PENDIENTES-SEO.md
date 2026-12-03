@@ -403,7 +403,10 @@ Por orden de impacto:
   - Las 7 páginas en inglés cuya indexación se pidió el 1-dic y los 3
     comparativos en castellano (agencia vs freelance, GoHighLevel vs
     HubSpot y Vapi vs Retell) ya están en Google (inspección en vivo).
-    Cierra el punto de comprobarlas hacia el 8-dic.
+    Cierra el punto de comprobarlas hacia el 8-dic. También lo están las 12
+    URLs publicadas desde el 24-nov (artículos de Gmail y Drive, IA
+    selectiva y cámaras, y las fichas de IA selectiva, cámaras y software a
+    medida, en los dos idiomas).
   - Por qué tardaban: en la home en inglés las tarjetas de eventos,
     inmobiliarias y negocios con cita llevaban al caso de Eventos
     Barcelona, al servicio de CRM y al agente de WhatsApp (se escribieron
