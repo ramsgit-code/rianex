@@ -1,7 +1,8 @@
 "use client";
 
 import { createContext, useContext, useEffect, type ReactNode } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
+import { usePath } from "@/components/use-path";
 import { content, type Content } from "@/lib/content";
 import { EN_PREFIX, langFromPathname, localizePath, type Lang } from "@/lib/i18n";
 
@@ -34,11 +35,7 @@ function otherLangHref(pathname: string, lang: Lang): string {
 const LangContext = createContext<LangContextValue | null>(null);
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  // Cuando Vercel regenera la portada (ISR), usePathname devuelve "/index" en
-  // vez de "/": el selector de idioma salia en el HTML como /en/index, que da
-  // 404, y React avisaba de un error de hidratacion al corregirlo.
-  const rawPathname = usePathname();
-  const pathname = rawPathname === "/index" ? "/" : rawPathname;
+  const pathname = usePath();
   const router = useRouter();
 
   // El idioma sale de la URL, no de localStorage. Antes el ingles era estado

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { usePathname } from "next/navigation";
+import { usePath } from "@/components/use-path";
 import { useConsent } from "@/lib/consent";
 import { aiSource, visitReferrer } from "@/lib/ai-sources";
 
@@ -21,7 +21,7 @@ function getSessionId() {
 }
 
 export function AnalyticsTracker() {
-  const pathname = usePathname();
+  const pathname = usePath();
   const consent = useConsent();
 
   useEffect(() => {

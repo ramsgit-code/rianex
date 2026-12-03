@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
+import { usePath } from "@/components/use-path";
 import { ArrowUpRight, Linkedin, Mail } from "lucide-react";
 import { useLang } from "@/components/LanguageProvider";
 import { RIANEX_LINKEDIN } from "@/lib/seo";
@@ -11,7 +11,7 @@ const EMAIL = "hola@rianex.es";
 
 export function Footer() {
   const { c, lang, localize } = useLang();
-  const pathname = usePathname();
+  const pathname = usePath();
   const year = new Date().getFullYear();
   // ni en /diagnostico ni en la home (que ya cierra con su propio bloque)
   // repetimos la llamada a la consultoría

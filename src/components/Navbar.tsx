@@ -3,14 +3,14 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
+import { usePath } from "@/components/use-path";
 import { Menu, X, ArrowRight, Languages } from "lucide-react";
 import { useLang } from "@/components/LanguageProvider";
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const pathname = usePathname();
+  const pathname = usePath();
   const { c, lang, otherLangHref, localize } = useLang();
   const otherLang = lang === "es" ? "en" : "es";
   const links = c.nav.links;

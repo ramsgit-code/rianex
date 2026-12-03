@@ -383,7 +383,10 @@ Por orden de impacto:
   Lighthouse móvil en 20 páginas, capturas en móvil y escritorio):
   - El selector de idioma de la home apuntaba a `/en/index` (404): al
     regenerar la portada, `usePathname` devuelve `/index`. Causaba además un
-    error de hidratación en la home. Normalizado en `LanguageProvider`.
+    error de hidratación en la home: por lo mismo el pie pintaba en el
+    servidor un bloque de consultoría que la home no lleva. Normalizado en
+    el hook `usePath` (`src/components/use-path.ts`), que usan todos los
+    componentes públicos en vez de `usePathname`.
   - El titular de todas las páginas con `PageShell` (servicios, sectores,
     casos, ofertas, diagnóstico, blog, sobre mí…, unas 80 URLs) se servía con
     `opacity:0` hasta hidratar. Ahora sale visible, igual que el bloque «En

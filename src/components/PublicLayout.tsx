@@ -1,6 +1,6 @@
 "use client";
 
-import { usePathname } from "next/navigation";
+import { usePath } from "@/components/use-path";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { AnalyticsTracker } from "@/components/AnalyticsTracker";
@@ -11,7 +11,7 @@ import { GHLChat } from "@/components/GHLChat";
 import { LanguageProvider } from "@/components/LanguageProvider";
 
 export function PublicLayout({ children }: { children: React.ReactNode }) {
-  const pathname = usePathname();
+  const pathname = usePath();
   const isAdmin = pathname.startsWith("/admin");
 
   if (isAdmin) {
