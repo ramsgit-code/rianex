@@ -222,7 +222,11 @@ export function ServicioView({ slug, lang }: { slug: string; lang: Lang }) {
       {jsonLd.map((data, i) => (
         <JsonLd key={i} data={data} />
       ))}
-      <PageShell tag={c.servicios.tag} title={base.title} description={base.tagline}>
+      <PageShell tag={c.servicios.tag} title={base.title} description={base.tagline}
+        // Sin este botón la ficha no tenía ninguna llamada a la consultoría
+        // hasta el pie, y en móvil el del menú va escondido.
+        cta={{ href: href("/diagnostico"), label: c.pageCta.button }}
+      >
         <div className="flex flex-col gap-14">
           <Link
             href={href("/servicios")}
@@ -233,7 +237,8 @@ export function ServicioView({ slug, lang }: { slug: string; lang: Lang }) {
           </Link>
 
           {/* Respuesta directa: lo primero que extrae un buscador o un asistente. */}
-          <Reveal>
+          {/* priority: en movil es lo mas grande del primer pantallazo (LCP). */}
+          <Reveal priority>
             <section className="bg-accent p-6 text-ink sm:p-8">
               <p className="font-display text-[12px] font-bold uppercase tracking-[0.08em] text-foreground">
                 {t.answer}
@@ -433,6 +438,10 @@ export function ServicioView({ slug, lang }: { slug: string; lang: Lang }) {
                 ) : (
                   <p className="mt-3 text-sm leading-relaxed text-foreground-muted">{d.priceNote}</p>
                 )}
+                <Link href={href("/diagnostico")} className="btn-primary mt-6">
+                  {c.pageCta.button}
+                  <ArrowRight size={16} aria-hidden />
+                </Link>
               </div>
             </section>
           </Reveal>

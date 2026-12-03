@@ -11,7 +11,7 @@ export function SolucionesView() {
   const s = c.soluciones;
 
   return (
-    <PageShell tag={s.tag} title={s.title} description={s.description} wide>
+    <PageShell tag={s.tag} title={s.title} description={s.description} wide cta={{ href: localize("/diagnostico"), label: c.pageCta.button }}>
       <div className="grid grid-cols-1 border-l-2 border-t-[6px] border-ink border-t-accent md:grid-cols-2">
         {s.items.map((item) => (
           <article key={item.title} className="flex flex-col border-b-2 border-r-2 border-ink bg-white p-7 sm:p-9">

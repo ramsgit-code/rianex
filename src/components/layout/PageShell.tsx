@@ -8,7 +8,8 @@ type PageShellProps = {
   description?: string;
   children: React.ReactNode;
   wide?: boolean;
-  showCta?: boolean;
+  /** Botón bajo el titular (fichas de servicio, sector y caso). */
+  cta?: { href: string; label: string };
 };
 
 export function PageShell({
@@ -16,14 +17,16 @@ export function PageShell({
   description,
   children,
   wide = false,
-  showCta = false,
+  cta,
 }: PageShellProps) {
   const widthClass = wide ? "section-wide" : "section";
 
   return (
     <div className="relative pt-16 sm:pt-24 md:pt-28">
       <header className={`${widthClass} relative !pb-0`}>
-        <Reveal>
+        {/* priority: el titular es lo primero que se ve y lo que Google mide
+            como LCP; sin ella se servia con opacity:0 hasta hidratar. */}
+        <Reveal priority>
           {/* el rótulo de sección (tag) ya no se pinta encima del titular: lo
               dice el propio H1 y el menú. Se conserva la prop por compatibilidad. */}
           <h1 className="max-w-4xl text-balance font-display text-5xl font-extrabold uppercase leading-[0.92] tracking-[-0.01em] text-foreground md:text-7xl">
@@ -34,10 +37,10 @@ export function PageShell({
               {description}
             </p>
           )}
-          {showCta && (
-            <Link href="/diagnostico" className="btn-primary mt-8">
-              Pide tu consultoría gratuita
-              <ArrowRight size={16} />
+          {cta && (
+            <Link href={cta.href} className="btn-primary mt-8">
+              {cta.label}
+              <ArrowRight size={16} aria-hidden />
             </Link>
           )}
         </Reveal>

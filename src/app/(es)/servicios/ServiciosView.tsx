@@ -13,7 +13,7 @@ export function ServiciosView() {
   const s = c.servicios;
 
   return (
-    <PageShell tag={s.tag} title={s.title} description={s.description} wide>
+    <PageShell tag={s.tag} title={s.title} description={s.description} wide cta={{ href: localize("/diagnostico"), label: c.pageCta.button }}>
       <div className="flex flex-col gap-14 sm:gap-20">
         {s.groups.map((group) => (
           <section key={group.title}>

@@ -21,6 +21,10 @@ import { LINK_POLICIES, type LinkPolicy } from "@/lib/blog-schema";
 
 const BASE_REL = "noopener noreferrer";
 
+// Enlaces del cuerpo de un articulo: ambar oscuro y subrayado. El amarillo de
+// la cinta (text-accent) sobre el fondo claro daba un contraste de 1,37:1.
+const LINK = "font-medium text-accent-text underline underline-offset-2 hover:text-foreground";
+
 export function relParaPolitica(politica: LinkPolicy): string {
   switch (politica) {
     case "follow":
@@ -72,7 +76,7 @@ function renderInline(text: string, porDefecto: LinkPolicy): ReactNode[] {
       if (url.startsWith("/")) {
         // Enlace interno: no lleva rel y no le afecta la politica.
         nodes.push(
-          <Link key={key++} href={url} className="text-accent hover:underline">
+          <Link key={key++} href={url} className={LINK}>
             {label}
           </Link>
         );
@@ -84,7 +88,7 @@ function renderInline(text: string, porDefecto: LinkPolicy): ReactNode[] {
             href={url}
             target="_blank"
             rel={relParaPolitica(politica)}
-            className="text-accent hover:underline"
+            className={LINK}
           >
             {label}
           </a>
@@ -127,7 +131,7 @@ export function renderMarkdown(
       out.push(
         <ol
           key={`ol-${key++}`}
-          className="my-3 flex list-decimal flex-col gap-2 pl-5 text-sm leading-relaxed text-foreground-muted marker:font-semibold marker:text-accent"
+          className="my-3 flex list-decimal flex-col gap-2 pl-5 text-sm leading-relaxed text-foreground-muted marker:font-semibold marker:text-accent-text"
         >
           {ordered}
         </ol>
@@ -142,21 +146,34 @@ export function renderMarkdown(
           <table className="w-full min-w-[32rem] border-collapse text-left text-sm">
             <thead className="bg-white">
               <tr>
-                {head.map((cell, i) => (
-                  <th key={i} className="px-3 py-2 font-semibold text-foreground">
-                    {renderInline(cell, porDefecto)}
-                  </th>
-                ))}
+                {head.map((cell, i) =>
+                  // Una esquina vacia no es una cabecera: como <td> no deja
+                  // celdas sin titulo para un lector de pantalla.
+                  cell.trim() ? (
+                    <th key={i} scope="col" className="px-3 py-2 font-semibold text-foreground">
+                      {renderInline(cell, porDefecto)}
+                    </th>
+                  ) : (
+                    <td key={i} className="px-3 py-2" />
+                  )
+                )}
               </tr>
             </thead>
             <tbody>
               {rows.map((row, r) => (
                 <tr key={r} className="border-t border-border">
-                  {row.map((cell, i) => (
-                    <td key={i} className="px-3 py-2 align-top leading-relaxed text-foreground-muted">
-                      {renderInline(cell, porDefecto)}
-                    </td>
-                  ))}
+                  {row.map((cell, i) =>
+                    // Con la esquina vacia, la primera columna titula cada fila.
+                    i === 0 && !head[0]?.trim() ? (
+                      <th key={i} scope="row" className="px-3 py-2 text-left align-top font-semibold leading-relaxed text-foreground">
+                        {renderInline(cell, porDefecto)}
+                      </th>
+                    ) : (
+                      <td key={i} className="px-3 py-2 align-top leading-relaxed text-foreground-muted">
+                        {renderInline(cell, porDefecto)}
+                      </td>
+                    )
+                  )}
                 </tr>
               ))}
             </tbody>
