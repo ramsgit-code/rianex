@@ -18,7 +18,7 @@ export type TestimonialItem = {
 };
 
 export function Testimonials({ items }: { items: TestimonialItem[] }) {
-  const { c, lang } = useLang();
+  const { c, lang, localize } = useLang();
   const t = c.testimonials;
   const scrollerRef = useRef<HTMLDivElement>(null);
 
@@ -129,7 +129,7 @@ export function Testimonials({ items }: { items: TestimonialItem[] }) {
 
                   <div className="mt-8 text-center">
             <Link
-              href="/testimonios"
+              href={localize("/testimonios")}
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-foreground underline underline-offset-4 hover:text-accent-text"
             >
               {t.addCta}
