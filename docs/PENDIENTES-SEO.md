@@ -337,11 +337,6 @@ Pendiente de la auditoría del 25-nov (segunda tanda), por impacto:
       principal) y el artículo redirigido `desarrollo-a-medida-con-ia-cuando-construir`
       aún sacaba 24 impresiones. Ver si entra en primera página cuando Google
       termine de pasar la redirección.
-- [ ] **Comprobar hacia el 8 de diciembre las 7 páginas en inglés** cuya
-      indexación se pidió el 1-dic: `/en/casos-de-exito/eventos-barcelona`,
-      `/en/servicios/kit-ia`, `/en/servicios/asesoramiento-ia`,
-      `/en/soluciones/inmobiliarias`, `/en/soluciones/negocios-con-cita`,
-      `/en/testimonios` y `/en/blog/vapi-vs-retell`.
 
 Por orden de impacto:
 
@@ -378,6 +373,27 @@ Por orden de impacto:
 - [ ] **Textos legales con `noindex`** (prioridad baja).
 
 ## Hecho
+
+- 2026-12-03 · Páginas pendientes del informe de indexación (datos del
+  27-nov):
+  - Las 7 páginas en inglés cuya indexación se pidió el 1-dic y los 3
+    comparativos en castellano (agencia vs freelance, GoHighLevel vs
+    HubSpot y Vapi vs Retell) ya están en Google (inspección en vivo).
+    Cierra el punto de comprobarlas hacia el 8-dic.
+  - Por qué tardaban: en la home en inglés las tarjetas de eventos,
+    inmobiliarias y negocios con cita llevaban al caso de Eventos
+    Barcelona, al servicio de CRM y al agente de WhatsApp (se escribieron
+    antes que las fichas de sector en inglés), y «ver testimonios» llevaba
+    a `/testimonios` en castellano. Ahora van a `/en/soluciones/eventos`,
+    `/en/soluciones/inmobiliarias`, `/en/soluciones/negocios-con-cita` y
+    `/en/testimonios`. Antes `/en/testimonios` solo la enlazaba el selector
+    de idioma, y las dos fichas de sector solo `/en/soluciones`.
+  - Testimonios en el pie, en castellano e inglés: `/testimonios` tenía 3
+    enlaces internos y `/en/testimonios` 1; ahora salen en todas las páginas.
+  - `LASTMOD.home` al 3-dic.
+  - Lo demás sin indexar es lo esperado: imágenes `/og` y versiones `.md`
+    (llevan la canónica en la cabecera `Link`), las 3 landings
+    `/l/camaras-ia-*` con noindex a propósito y las redirecciones.
 
 - 2026-12-03 · Revisión completa de la web (rastreo de las 162 URLs,
   Lighthouse móvil en 20 páginas, capturas en móvil y escritorio):
