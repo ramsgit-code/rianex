@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { usePathname } from "next/navigation";
+import { usePath } from "@/components/use-path";
 import { COOKIE_CONSENT_EVENT, getConsent } from "@/lib/consent";
 
 // Embed del chat widget de GoHighLevel.
@@ -26,7 +26,7 @@ function loadWidget() {
 }
 
 export function GHLChat() {
-  const pathname = usePathname();
+  const pathname = usePath();
   // en /diagnostico el chat solo estorba: es la única página que existe para
   // que el visitante rellene el formulario, no para que hable con el bot.
   const blockedRoute = pathname === "/diagnostico";
