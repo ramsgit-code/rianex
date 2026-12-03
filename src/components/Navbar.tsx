@@ -69,7 +69,7 @@ export function Navbar() {
             href={otherLangHref}
             hrefLang={otherLang}
             lang={otherLang}
-            aria-label={c.nav.switchLabel}
+            aria-label={`${c.nav.switchTo}: ${c.nav.switchLabel}`}
             className="ml-2 inline-flex h-9 items-center gap-1.5 border-2 border-ink px-2.5 text-xs font-bold text-foreground transition-colors hover:bg-ink hover:text-background"
           >
             <Languages size={14} aria-hidden />
@@ -86,7 +86,7 @@ export function Navbar() {
             href={otherLangHref}
             hrefLang={otherLang}
             lang={otherLang}
-            aria-label={c.nav.switchLabel}
+            aria-label={`${c.nav.switchTo}: ${c.nav.switchLabel}`}
             className="inline-flex h-9 items-center gap-1 border-2 border-ink px-2 text-xs font-bold text-foreground"
           >
             <Languages size={13} aria-hidden />
@@ -95,7 +95,7 @@ export function Navbar() {
           <button
             className="inline-flex h-9 w-9 items-center justify-center bg-ink text-background"
             onClick={() => setOpen(!open)}
-            aria-label={open ? "Cerrar menú" : "Abrir menú"}
+            aria-label={lang === "en" ? (open ? "Close menu" : "Open menu") : open ? "Cerrar menú" : "Abrir menú"}
             aria-expanded={open}
           >
             {open ? <X size={20} /> : <Menu size={20} />}

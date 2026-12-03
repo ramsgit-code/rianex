@@ -379,6 +379,31 @@ Por orden de impacto:
 
 ## Hecho
 
+- 2026-12-03 · Revisión completa de la web (rastreo de las 162 URLs,
+  Lighthouse móvil en 20 páginas, capturas en móvil y escritorio):
+  - El selector de idioma de la home apuntaba a `/en/index` (404): al
+    regenerar la portada, `usePathname` devuelve `/index`. Causaba además un
+    error de hidratación en la home. Normalizado en `LanguageProvider`.
+  - El titular de todas las páginas con `PageShell` (servicios, sectores,
+    casos, ofertas, diagnóstico, blog, sobre mí…, unas 80 URLs) se servía con
+    `opacity:0` hasta hidratar. Ahora sale visible, igual que el bloque «En
+    resumen» de las fichas y las dos primeras tarjetas del blog. En local,
+    el LCP de /diagnostico, /servicios, /blog y las fichas baja de 4,4–4,9 s
+    a 0,8–0,9 s.
+  - Enlaces y numeración de los artículos en amarillo sobre fondo claro
+    (contraste 1,37:1): ahora ámbar oscuro y subrayados.
+  - Botón «Pide tu consultoría gratuita» bajo el titular de las fichas de
+    servicio, sector y caso y de /servicios y /soluciones, y junto al
+    precio en las de servicio: antes no había ninguno hasta el pie.
+  - Accesibilidad: tablas con primera columna como cabecera de fila, campo
+    de foto de /testimonios con nombre, etiqueta del selector de idioma que
+    incluye el texto visible y «Abrir menú» traducido en inglés.
+  - Sin tocar porque estaba bien: enlaces internos (ninguno roto más),
+    títulos, descripciones, canónicas, H1, datos estructurados, imágenes
+    (los pósters de vídeo ya están optimizados) y cabeceras de seguridad.
+    Los 18 enlaces externos con error son bloqueos a robots, no enlaces
+    rotos.
+
 - 2026-12-01 · Repaso de Search Console (28 días): 4.490 impresiones, 10
   clics, posición 64,3; 154 páginas indexadas (88 el 25-nov, la subida es
   la versión en inglés). Revisiones cerradas:

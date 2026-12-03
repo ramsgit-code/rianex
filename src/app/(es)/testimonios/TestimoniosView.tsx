@@ -142,6 +142,7 @@ export function TestimoniosView({ items }: { items: TestimonialItem[] }) {
                   <input
                     ref={fileRef}
                     type="file"
+                    aria-label={lang === "en" ? "Your photo (optional)" : "Tu foto (opcional)"}
                     accept="image/*"
                     onChange={(e) => onFile(e.target.files?.[0])}
                     className="text-xs text-muted file:mr-2 file:rounded file:border-0 file:bg-border file:px-2 file:py-1 file:text-foreground"

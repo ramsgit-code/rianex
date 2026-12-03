@@ -29,7 +29,9 @@ export function BlogView({ posts }: { posts: Post[] }) {
           <ul className="grid grid-cols-1 gap-5 md:grid-cols-2">
             {posts.map((post, i) => (
               <li key={post.slug}>
-                <Reveal delay={i * 0.05} className="h-full">
+                {/* Las dos primeras tarjetas se ven al cargar: sin animacion. El
+                    retraso se acota, que con 60 articulos llegaba a 3 segundos. */}
+                <Reveal priority={i < 2} delay={(i % 4) * 0.05} className="h-full">
                   <Link
                     href={localize(`/blog/${post.slug}`)}
                     className="card group flex h-full flex-col"

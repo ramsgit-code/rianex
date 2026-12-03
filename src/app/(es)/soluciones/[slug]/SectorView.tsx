@@ -126,7 +126,11 @@ export function SectorView({ slug, lang }: { slug: string; lang: Lang }) {
       {jsonLd.map((data, i) => (
         <JsonLd key={i} data={data} />
       ))}
-      <PageShell tag={base.sector} title={d.h1} description={base.pain}>
+      <PageShell tag={base.sector} title={d.h1} description={base.pain}
+        // Sin este botón la ficha no tenía ninguna llamada a la consultoría
+        // hasta el pie, y en móvil el del menú va escondido.
+        cta={{ href: href("/diagnostico"), label: c.pageCta.button }}
+      >
         <div className="flex flex-col gap-14">
           <Link
             href={href("/soluciones")}
@@ -136,7 +140,8 @@ export function SectorView({ slug, lang }: { slug: string; lang: Lang }) {
             {t.back}
           </Link>
 
-          <Reveal>
+          {/* priority: en movil es lo mas grande del primer pantallazo (LCP). */}
+          <Reveal priority>
             <section className="bg-accent p-6 text-ink sm:p-8">
               <p className="font-display text-[12px] font-bold uppercase tracking-[0.08em] text-foreground">
                 {t.answer}
