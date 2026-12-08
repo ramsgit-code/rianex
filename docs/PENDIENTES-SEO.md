@@ -107,14 +107,25 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
         (techbehemoths.com/company/rianex) y **DesignRush**
         (designrush.com/agency/profile/rianex) publicadas, las dos con
         enlace `nofollow` a la web y ya en `sameAs`. **GoodFirms**: ficha
-        enviada el 3-dic, sin aviso de publicación; el 8-dic el acceso con
-        la clave guardada dio «Invalid email or password», así que no se
-        pudo ver el estado: comprobarlo (o restablecer la clave) y, cuando
-        salga, añadir su URL a `RIANEX_PERFILES` en `src/lib/seo.ts`.
+        enviada el 3-dic y **rechazada** («REJECTED» en el panel) sin
+        motivo en avisos ni en el correo; la URL pública redirige a la
+        portada. El 8-dic restablecí la clave (la del llavero es la
+        buena) y pregunté el motivo por el formulario de contacto del
+        panel (responden en 24 h laborables a hola@rianex.es). Cuando la
+        aprueben, añadir su URL a `RIANEX_PERFILES` en `src/lib/seo.ts`.
         **Europages**: cuenta creada, ficha de empresa sin publicar: faltan
         el NIF-IVA y el número de la calle. **F6S**: el alta se para en un
         «No soy un robot»; la tiene que hacer Ramiro. Clutch y G2 siguen
         para Ramiro (verifican reseñas llamando a clientes).
+      - **Artículos en estos directorios** (mirado el 8-dic): solo
+        TechBehemoths da un artículo con enlace `dofollow`, y va dentro
+        de los planes de pago CORE (1 artículo) y PRO (2 y una
+        entrevista), con tema pactado con su equipo; su formulario
+        abierto `/contribute` es para autores a título personal y enlaza
+        a la página personal, no a la empresa. GoodFirms tiene parados
+        los artículos de invitados. DesignRush los vende (columnas de
+        colaborador y patrocinios desde 2.000 $/mes). Europages y F6S no
+        tienen artículos. Nada de esto se hace sin decisión de Ramiro.
       - **AI Superior** (1-dic) ofrece mencionar a Rianex en 2.º puesto de
         su lista de agencias de IA en España, sin enlace, a cambio de un
         enlace dofollow a aisuperior.com desde rianex.es. Decidir si se
