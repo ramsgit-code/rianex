@@ -1,0 +1,105 @@
+---
+title: "ChatGPT dots in Spain: what they can and cannot do in your company"
+seoTitle: "ChatGPT dots: what they can and cannot do in your company"
+description: "ChatGPT dots arrive in Europe: assistants with their own computer that work between conversations. What they are for in a company and where they fall short."
+date: "2026-12-08"
+tags: ["chatgpt", "dots", "ai agents", "openai", "ai usage policy"]
+cluster: "agentes-ia"
+author: "Ramiro Pérez Rodero"
+linkPolicy: "follow"
+draft: false
+---
+
+On 2 December OpenAI announced that it is bringing dots to all ChatGPT Plus users and extending their availability to the European Economic Area, the United Kingdom and Switzerland. A dot is an assistant that keeps working when you close the conversation: it has its own computer in the cloud, connects to the apps you authorise and lets you know when something needs your attention.
+
+This month we are going to be asked about it in almost every meeting: if ChatGPT already comes with agents for $20, why build one? The answer depends on whether the task belongs to one person or to the company, and on what data it touches.
+
+## The short answer
+
+A dot is useful for one person's work: checking their calendar, watching a page or a price, keeping track of what they have promised or preparing email drafts that they approve before sending. It is included in ChatGPT Plus, Pro and Business, and on Enterprise it has been enabled by default since 18 November unless the administrator turns it off. For a company process (every request that arrives in the shared inbox, a clinic's appointment book, customer data in the CRM) it falls short by design: it lives in one person's account, it cannot have its own email address, approvals depend on how each user configures it and OpenAI's pages about dots do not say where the data is stored. There you still need a system with rules, logging and approvals decided by the company.
+
+## What a dot is, specifically
+
+OpenAI describes it as "a proactive assistant in ChatGPT that can keep working between conversations". It has its own computer in the cloud, works with the apps you connect and can take on ongoing responsibilities. The examples in the [release note](https://help.openai.com/en/articles/6825453-chatgpt-release-notes) will be familiar to any manager: alerting you to a price increase and helping you negotiate a reduction, spotting a calendar conflict you had not noticed or taking charge of keeping your sales tracking up to date.
+
+It connects to more than 10,000 ChatGPT connectors. Among those OpenAI names are email and calendar from Google, Microsoft and iCloud, Google Drive, Slack, HubSpot, Dropbox, SharePoint, Figma and Atlassian. With permission, it can also sign in to some websites.
+
+## Who has it and since when
+
+| Plan | Situation in December 2026 |
+|---|---|
+| Plus | Included, for users aged 18 and over. It is being rolled out gradually and OpenAI has temporarily raised the dot's daily work limit |
+| Pro | Included; since 2 December also in the EEA, the UK and Switzerland |
+| Business Standard and Premium | Available; a Standard seat can create a personal dot |
+| Enterprise | Enabled by default since 18 November unless the administrator turns it off. Free of charge until 13 January 2027; billed from 14 January |
+
+There is a nuance for Spain. [OpenAI's announcement](https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/) says it is bringing dots to Plus "worldwide" and extending availability to the EEA on all plans, and its help article includes the EEA for Plus and Pro. The release notes from the same day only name the EEA for Pro. As the Plus rollout is gradual, a Spanish account that is eligible may not see it yet.
+
+Purchases with ChatGPT Wallet, the part that lets the dot pay for you, are only for the United States: they require you to live there and to have a card with a US billing address.
+
+## What it is useful for in a company
+
+It fits well with the day-to-day work of a person who has a lot of things on the go:
+
+- **What needs you today.** Asking it every morning what requires your attention across your email, calendar and shared documents.
+- **Watching something that changes.** A supplier's price, a tender that is published on a website or a competitor that changes its site.
+- **What you have promised.** Keeping track of what you said you would send and reminding you before it slips your mind.
+- **Drafts.** Preparing email replies with the context of your documents and leaving them for you to review.
+
+This is personal assistant work, and for that, Plus at $20 is hard to beat.
+
+## Where it falls short
+
+The limits appear when the task stops belonging to one person and starts belonging to the company.
+
+**It lives in someone's account.** A dot is personal: it works with what its user connects and with that user's permissions. A process such as answering every quote request that arrives in the shared inbox has to work just the same when that person is on holiday or leaves the company. Also, according to OpenAI's help pages, for now a dot cannot have its own email address.
+
+**We do not know where the data is.** OpenAI's pages about dots say that the dot remembers what it picks up from your conversations and apps for as long as you keep it, and that deleting it starts the deletion of that memory. They do not say where it is stored or where it is processed: they refer to ChatGPT's general data residency article. On personal plans, in addition, what you do with the dot may be used to improve the models unless you turn off "Improve the model for everyone" in Settings > Data Controls. With customer data, that weighs on GDPR compliance.
+
+**Each user sets the approvals.** OpenAI says that at sensitive steps, such as changing a password or transferring money, the dot hands control back to the person, and that asking it for a draft does not authorise it to send it. Whether it waits for your go-ahead before each send is something you decide in its instructions and in each app's permissions. On Enterprise, the administrator controls which capabilities it has (cloud browser, computer use, access to the local computer) and the audit log records administrative actions. For Business Standard and Premium, the documentation does not describe those controls.
+
+**It does not leave the trail a process needs.** When an agent touches a CRM opportunity or a patient's appointment, the company needs to know what it decided, with what data and who approved it, linked to the record it changed. In the dots documentation we have not seen a log like that, designed to audit each action.
+
+## What to put in your AI usage policy
+
+The most immediate risk is personal Plus accounts that someone on the team connects to the company's email or Drive, and that situation arises as soon as the dot reaches their account. This is what we would put in writing:
+
+- **Which accounts.** Dots with company information only on company accounts (Business or Enterprise), never on a personal Plus account.
+- **What can be connected.** The person's email and calendar, yes; the CRM, the shared inbox or folders with customer data, no, unless there is an explicit decision.
+- **Training turned off.** On any account that touches work information.
+- **Nothing goes out without review.** A standing instruction in the dot: prepare drafts and wait for approval before sending.
+- **If you have Enterprise**, decide whether you want dots enabled for everyone, because that is how they come by default, and which capabilities you leave switched on.
+
+It is one of the pieces of the [AI Kit](/en/servicios/kit-ia): company accounts set up, a guide to which data can be used with each tool and training for the team.
+
+## When your own agent makes sense
+
+When the task is a company process with volume and with customer data: classifying every email that arrives in the shared inbox and creating the opportunity in the CRM, replying to patients on WhatsApp and booking their appointments, preparing proposals with the company's prices. There the agent has to work without depending on one person, with rules that do not change depending on who configures it, with a log of every decision and with human approval at the steps that matter. The data goes where you decide, including your own server if it must not leave the company.
+
+We cover this in [AI agents with human approval](/en/blog/agentes-de-ia-con-aprobacion-humana) and in [AI agents for business: when they pay off](/en/blog/agentes-de-ia-para-empresas-cuando-compensan). And if the agent is going to work on Gmail or Drive, Google's rules change from February: we explain it in [AI agents in Gmail and Drive](/en/blog/agentes-ia-gmail-google-drive-febrero-2027).
+
+## Frequently asked questions
+
+### Are ChatGPT dots available in Spain?
+
+According to OpenAI's announcement of 2 December 2026, yes: dots are coming to ChatGPT Plus worldwide and to all plans in the European Economic Area, which Spain is part of. The Plus rollout is gradual and only for users aged 18 and over, so your account may take a while to see it. Purchases with ChatGPT Wallet are still only for the United States.
+
+### How much do they cost?
+
+They are included in ChatGPT Plus, Pro and Business, with a daily work limit that OpenAI has temporarily raised and that may come down. On Plus, the tasks the dot launches in ChatGPT Work or in Codex count towards those tools' limits. On Enterprise they are free of charge until 13 January 2027 and billed from the 14th.
+
+### Can a dot send emails by itself?
+
+It can prepare drafts and, with the right permissions, act in the apps you connect. OpenAI says that asking it for a draft does not authorise it to send it and that at sensitive steps it hands control back to the person. For it to always wait for your approval before sending, you have to say so in its instructions.
+
+### Where does a dot store data?
+
+OpenAI's pages about dots do not say: they refer to ChatGPT's general data residency article. They do say that the dot remembers information from your conversations and apps for as long as you keep it, and that on personal plans it may be used to improve the models if you do not turn that option off.
+
+### Can I use dots with customer data?
+
+With care and on a company account, with training turned off and a clear policy on what can be connected. For processes that handle customer data on an ongoing basis, your own system with logging and approval lets you control where the data is and answer if someone asks. This is not legal advice.
+
+### What is the difference between a dot and a custom agent?
+
+A dot is one person's assistant, configured by that person and inside ChatGPT. A custom agent runs a company process with fixed rules, connects to your tools, keeps a record of every decision and works even when the person who asked for it is not around. If you want to see what fits your case, in the [free assessment](/en/diagnostico) we review it in 30 minutes.

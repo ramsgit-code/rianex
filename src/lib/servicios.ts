@@ -2122,6 +2122,7 @@ export const SERVICIOS: Record<string, Servicio> = {
     price: "quote",
     posts: [
       "como-implementar-ia-en-tu-empresa",
+      "dots-chatgpt-agentes-empresa",
       "herramientas-ia-para-automatizar-procesos",
       "rgpd-y-automatizacion-con-ia",
       "automatizar-procesos-con-ia-por-donde-empezar",
