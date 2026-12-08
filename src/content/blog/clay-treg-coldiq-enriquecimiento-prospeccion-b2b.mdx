@@ -1,13 +1,16 @@
 ---
 title: "Clay vs Treg vs ColdIQ: cuál elegir para enriquecer datos B2B"
 seoTitle: "Clay vs Treg vs ColdIQ: qué elegir para enriquecer datos B2B"
-description: "Comparativa de Clay, Treg y ColdIQ para prospección B2B: qué hace cada uno, cuánto cuesta Clay, qué aporta Treg con agentes de IA y cuándo compensa una agencia."
+description: "Clay, Treg y ColdIQ para prospección B2B: qué hace cada uno, cuánto cuestan y qué cambia ahora que ColdIQ vende datos con servidor MCP desde 99 $ al mes."
 date: "2026-10-28"
 tags: ["clay", "treg", "coldiq", "enriquecimiento de datos", "prospección b2b", "outbound"]
 cluster: "outbound"
 author: "Ramiro Pérez Rodero"
+updated: "2026-12-08"
 draft: false
 ---
+
+**Actualizado el 8 de diciembre de 2026:** ColdIQ ha dejado de ser solo una agencia. Su producto principal es ahora una plataforma de datos B2B con base propia, API y servidor MCP desde 99 $ al mes, y el servicio gestionado queda como opción. He reescrito su sección, la tabla para elegir y las preguntas frecuentes.
 
 Cualquier outbound B2B depende de una lista: a qué empresas escribir, a qué persona dentro de cada una, con qué email y con qué motivo para escribir ahora. Construir esa lista es lo que se llama **enriquecimiento de datos**, y es donde más ha cambiado la prospección en los dos últimos años.
 
@@ -15,7 +18,7 @@ Hoy hay tres formas de hacerlo, y elegir mal sale caro en dinero o en tiempo. Es
 
 ## La respuesta corta
 
-Enriquecer datos es completar una lista de empresas con lo que falta para escribirles bien: la persona que decide, su email verificado, el tamaño de la empresa, si está contratando o ha levantado dinero. Se puede hacer de tres formas. **Clay** es una plataforma de tablas que llama a muchos proveedores de datos en cascada; es el estándar del sector y cobra por créditos. **Treg** es una pasarela que deja a un agente de IA, como Claude Code, llamar directamente a esos mismos proveedores pagando solo por llamada. **ColdIQ** es una agencia que monta y opera todo el sistema por ti, con Clay en el centro. Para una pyme española que empieza, lo sensato suele ser montar el proceso con una herramienta y tenerlo a su nombre, no externalizarlo entero.
+Enriquecer datos es completar una lista de empresas con lo que falta para escribirles bien: la persona que decide, su email verificado, el tamaño de la empresa, si está contratando o ha levantado dinero. Se puede hacer de tres formas. **Clay** es una plataforma de tablas que llama a muchos proveedores de datos en cascada; es el estándar del sector y cobra por créditos. **Treg** es una pasarela que deja a un agente de IA, como Claude Code, llamar directamente a esos mismos proveedores pagando solo por llamada. **ColdIQ** empezó como agencia y hoy vende sobre todo una plataforma de datos con base propia de más de 700 millones de contactos, que un agente consulta por API o por MCP con una cuota mensual desde 99 $; si lo prefieres, su equipo te lleva el outbound. Para una pyme española que empieza, lo sensato suele ser montar el proceso con una herramienta y tenerlo a su nombre, en lugar de externalizarlo entero.
 
 ## Qué es enriquecer datos, en concreto
 
@@ -65,20 +68,31 @@ Funciona como una pasarela: con una sola clave, el agente accede a un catálogo 
 - **Protección de datos.** No hemos encontrado información pública clara sobre retención de datos y RGPD. Con datos de personas en Europa, es lo primero que hay que preguntar.
 - **Necesita a alguien que sepa dirigir al agente.** Revisar qué ha hecho, fijar un tope de gasto y comprobar los resultados sigue siendo trabajo de una persona.
 
-## ColdIQ: la agencia que lo hace por ti
+## ColdIQ: de agencia a plataforma de datos
 
-[ColdIQ](https://coldiq.com) no es una herramienta, sino una agencia de outbound B2B fundada en 2023 que se presenta como agencia de GTM Engineering y trabaja con Clay como pieza central (figura como partner en su directorio de expertos). Monta el sistema completo: cliente ideal, listas, enriquecimiento, secuencias por email y LinkedIn y, en algunos casos, anuncios en LinkedIn. También vende formación para equipos que quieren hacerlo por su cuenta.
+Cuando escribimos la primera versión de este artículo, en octubre, [ColdIQ](https://coldiq.com) era sobre todo una agencia de outbound B2B fundada en 2023 que montaba el sistema completo para sus clientes con Clay en el centro. En diciembre su portada vende otra cosa: "Build GTM Systems with Unlimited Data", acceso a una base de datos propia de más de 700 millones de contactos B2B y créditos para más de 40 proveedores externos. En su página de presentación se define como una API de datos de GTM unificada: una clave de API, un servidor MCP y un chat sobre su base de datos. La agencia sigue, como servicio gestionado y sin precio publicado, para quien quiere que le lleven el outbound.
 
-**Cuándo encaja una agencia así:**
+**Cómo cobra, según su web en diciembre de 2026:**
 
-- Vendes software B2B, sobre todo a mercados anglosajones, y quieres volumen rápido.
-- Tienes presupuesto para un servicio mensual y no quieres montar nada dentro.
+| Plan | Precio | Qué es ilimitado | Créditos al mes |
+|---|---|---|---|
+| Pro | Desde 99 $ al mes (89 $ con pago anual) | Datos de personas y empresas de su base | 7.000 |
+| Scale | Desde 547 $ al mes (492 $ con pago anual) | Lo anterior y los emails de trabajo | 44.000 |
+| Enterprise | Desde 1.999 $ al mes (1.799 $ con pago anual) | Lo anterior y los teléfonos | 175.000 |
+
+Los créditos pagan las consultas a los proveedores externos y la verificación de los emails. Las cuentas nuevas reciben hasta 1.450 créditos gratis, sin tarjeta.
+
+**Lo que ha cambiado de verdad:**
+
+- **Un servidor MCP para agentes.** Claude Code, Cursor o ChatGPT (a través de Codex) se conectan con OAuth, sin pegar claves, y pueden buscar empresas y personas, sacar emails verificados y teléfonos y seguir señales de contratación. Según su documentación, las consultas grandes o de pago devuelven antes una estimación de coste y esperan a que la apruebes, y el conector de directorio no envía mensajes ni toca el CRM.
+- **Cascada incluida.** Mira primero en su base y, si un campo vuelve vacío, prueba el siguiente proveedor (Apollo, People Data Labs, Prospeo, Findymail, FullEnrich y una treintena más), con verificación de cada email. Es justo lo que Treg no hace solo.
 
 **Lo que hay que valorar:**
 
-- **El sistema queda en su casa.** Si dejas de pagar, ¿qué te llevas? Las listas, las tablas de Clay, los dominios y los aprendizajes deberían quedar a tu nombre. Pregúntalo antes de firmar.
-- **Coste.** Las agencias de este tipo cobran cuotas mensuales que, para una pyme española, suelen ser altas en relación con el volumen de reuniones que necesita.
-- **Mercado.** Su experiencia está sobre todo en empresas de software y en mercados internacionales; los resultados publicados son suyos y no verificados de forma independiente.
+- **"Ilimitado" depende del plan.** En el de 99 $ lo ilimitado son los datos de personas y empresas. Los emails ilimitados empiezan en 547 $ al mes y los teléfonos en 1.999 $, y por debajo se pagan con créditos.
+- **Cuota fija frente a pago por uso.** Si tu volumen es irregular, Treg (sin suscripción) o el plan gratuito de Clay pueden salir más baratos. Si enriqueces miles de contactos al mes desde un agente, la cuota de ColdIQ empieza a tener sentido.
+- **Cobertura en España.** La base es suya y las cifras de calidad también. Como con los demás, prueba con unas decenas de empresas españolas tuyas antes de comprometerte con un plan.
+- **Protección de datos.** Pregunta de dónde salen los datos de personas, cuánto tiempo se guardan y cómo cumplen el RGPD antes de cargarlos en tu CRM.
 
 ## Cómo elegir
 
@@ -87,7 +101,8 @@ Funciona como una pasarela: con una sola clave, el agente accede a un catálogo 
 | Empiezas, y quieres ver si el outbound funciona en tu mercado | Clay en plan gratuito o Treg con una lista pequeña, y medir |
 | Tienes un proceso estable y volumen todas las semanas | Clay, con las tablas a tu nombre |
 | Ya trabajas con Claude Code u otros agentes y quieres el coste mínimo | Treg, con tope de gasto y revisión humana |
-| No quieres montar nada dentro y vendes a mercados anglosajones | Una agencia como ColdIQ |
+| Trabajas desde un agente y enriqueces miles de contactos al mes | ColdIQ, empezando por el plan de 99 $ y midiendo cuántos emails te faltan |
+| No quieres montar nada dentro y vendes a mercados anglosajones | Un servicio gestionado, como el que mantiene ColdIQ |
 
 En los proyectos que montamos en Rianex combinamos según el caso: Clay para listas que se repiten cada semana, llamadas directas a proveedores desde un agente cuando la lista es puntual, y en todos los casos **verificación separada del email antes de enviar**. Todo queda a nombre del cliente: las cuentas, las tablas y los dominios. Y cuando el contacto ya está dentro y toca el siguiente paso, la venta sigue con una oferta a medida: así se montan las [propuestas comerciales automáticas](/blog/propuestas-comerciales-automaticas).
 
@@ -113,9 +128,13 @@ En octubre de 2026 tiene un plan gratuito con 100 créditos de datos al mes y pl
 
 Una pasarela que permite a un agente de IA, como Claude Code, llamar directamente a proveedores de datos de empresas y personas con una sola clave, pagando por llamada. Es una alternativa a Clay para quien trabaja con agentes; es muy reciente y conviene probarla con listas pequeñas.
 
-### ¿ColdIQ es una herramienta?
+### ¿ColdIQ es una herramienta o una agencia?
 
-No. Es una agencia de outbound B2B que monta y opera el sistema para sus clientes, con Clay como herramienta principal. También ofrece formación.
+Las dos cosas. Desde finales de 2026 su producto principal es una plataforma de datos B2B (base propia de más de 700 millones de contactos, API, servidor MCP y chat) con planes desde 99 $ al mes, y mantiene el servicio gestionado para quien quiere que le lleven el outbound.
+
+### ¿Qué diferencia hay entre ColdIQ y Clay?
+
+Clay es una plataforma de tablas: montas tú el enriquecimiento columna a columna, con más de cien proveedores detrás, y pagas por créditos. ColdIQ vende acceso a su propia base de datos con una cuota mensual (los datos de personas y empresas no gastan créditos en ningún plan) y créditos para más de 40 proveedores externos, pensado para usarse desde un agente por API o MCP. Clay da más control fila a fila; ColdIQ encaja mejor si trabajas con agentes y tu volumen es sobre todo de personas y empresas.
 
 ### ¿Es legal enriquecer datos de contactos en España?
 

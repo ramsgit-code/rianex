@@ -386,10 +386,12 @@ Por orden de impacto:
       de contenido cuando Content tenga algo construido; y traspasos entre
       agentes cuando el runner los tenga. Revisar antes el estado en
       `~/Documents/tribeca/KEYWORKERS_Estado_Agentes_*.md`.
-- [ ] **Actualizar el artículo de n8n 3.0 cuando salga la estable**
-      (principios de diciembre): fecha exacta, cambios de última hora en
-      la lista oficial y campo `updated`. Es contenido con fecha: si se
-      queda viejo, pierde la consulta.
+- [ ] **Indexar lo del radar del 7-dic**: pedir en Search Console la
+      indexación de `/blog/dots-chatgpt-agentes-empresa` y
+      `/en/blog/dots-chatgpt-agentes-empresa` (nuevos) y volver a pedir la
+      de n8n 3 y Clay/Treg/ColdIQ en los dos idiomas (actualizados). Medir
+      hacia el 22-dic si n8n 3 baja de la posición 6,9 y «coldiq vs clay»
+      de la 6.
 
 - [ ] **Cifras sin fuente en artículos antiguos**: el de propuestas dice
       "en 8 minutos: cómo lo hago" con ese tono de primera persona de antes.
@@ -411,6 +413,25 @@ Por orden de impacto:
 - [ ] **Textos legales con `noindex`** (prioridad baja).
 
 ## Hecho
+
+- 2026-12-08 · Radar del 7-dic (cifras comprobadas en fuente primaria:
+  blog de n8n, lista oficial de cambios de la 3.0, docs de self-healing,
+  anuncio y ayuda de OpenAI, coldiq.com). n8n 3 reescrito como «ya es
+  estable» (3.4.1 publicada el 26-nov, por defecto desde el 1-dic; cómo
+  fijar la 2.x con Docker y Watchtower; tabla «¿me afecta?»; nodos
+  retirados que añadió la estable, AI Transform incluido; qué hacer si se
+  actualizó sola; self-healing). Errores del radar corregidos: el fin de
+  soporte de la 1.x es el 31-ene-2027 (n8n lo retrasó un mes), el
+  self-healing llegó con la 2.49.5 (no con la 3) y está también en
+  Registered Community. Clay/Treg/ColdIQ: ColdIQ pasa de agencia a
+  plataforma de datos (Pro 99 $, Scale 547 $, Enterprise 1.999 $; MCP con
+  OAuth; agencia como opción) y FAQ nueva «¿qué diferencia hay entre
+  ColdIQ y Clay?». Artículo nuevo `dots-chatgpt-agentes-empresa` (Plus en
+  el EEE según el anuncio; la nota de versiones solo nombra el EEE para
+  Pro; OpenAI no dice dónde guarda los datos de los dots), enlazado desde
+  el Kit IA. Menciones de n8n 3 y ColdIQ al día en n8n vs Make vs Zapier y
+  prospección B2B. Cierra «actualizar el artículo de n8n 3.0 cuando salga
+  la estable».
 
 - 2026-12-03 · Páginas pendientes del informe de indexación (datos del
   27-nov):

@@ -1,38 +1,68 @@
 ---
-title: "n8n 3.0 en diciembre: qué se rompe y checklist para actualizar"
-seoTitle: "n8n 3.0: qué se rompe y checklist para actualizar"
-description: "Qué cambia en n8n 3.0, qué flujos dejan de funcionar y el checklist para revisar tu instancia antes de actualizar: nodos retirados, Docker, Slack y tiempos."
+title: "n8n 3 ya es estable: qué se rompe y cómo actualizar sin sustos"
+seoTitle: "n8n 3 ya es estable: qué se rompe y cómo actualizar"
+description: "n8n 3 ya es estable y desde el 1 de diciembre Docker la instala por defecto. Qué flujos se rompen, cómo fijar la 2.x y en qué orden actualizar."
 date: "2026-10-26"
 tags: ["n8n", "automatización", "migración", "self-hosted", "checklist"]
 cluster: "automatizacion-ia"
 author: "Ramiro Pérez Rodero"
 linkPolicy: "follow"
-updated: "2026-11-23"
+updated: "2026-12-08"
 draft: false
 ---
 
-**Estado a 23 de noviembre de 2026:** la beta está disponible desde el 27 de octubre y la versión estable sigue prevista para principios de diciembre, sin día cerrado. Actualizaremos este artículo cuando salga.
+**Actualizado el 8 de diciembre de 2026:** n8n 3 ya es la versión estable. La primera es la 3.4.1, publicada el 26 de noviembre, y desde el 1 de diciembre es la versión por defecto en n8n Cloud, Docker Hub y GitHub. He reescrito el artículo con lo que eso cambia para quien tiene n8n en un servidor propio.
 
-n8n anunció el 23 de octubre su versión 3.0. La beta sale el 27 de octubre y la versión estable está prevista para principios de diciembre. Es una actualización mayor de las de verdad: retira nodos que siguen dentro de muchos flujos en producción, cambia valores por defecto y no tiene vuelta atrás.
+Si tu n8n corre en un servidor propio y se actualiza solo, puede que ya esté en la versión 3 sin que nadie lo haya decidido. Las etiquetas latest y stable de la imagen de Docker apuntan a la 3 desde el 1 de diciembre, y el salto no tiene vuelta atrás: para volver a la 2 hay que restaurar una copia de seguridad hecha antes de actualizar.
 
-Si tu empresa tiene flujos de n8n que mueven contactos, facturas o avisos, esto es lo que conviene revisar antes de pulsar "actualizar".
+Si tu empresa tiene flujos de n8n que mueven contactos, facturas o avisos, esto es lo que conviene revisar esta semana.
 
 ## La respuesta corta
 
-n8n 3.0 rompe los flujos que usan nodos antiguos (Function, Cron, Interval, Item Lists, el OpenAI antiguo y los agentes de IA de la versión 1, entre otros), deja de admitir instalaciones con npm o npx (solo Docker), exige un signing secret en las credenciales de Slack y baja de 5 minutos a 1 el tiempo máximo de un nodo Code. La actualización no se puede deshacer: haz copia de seguridad, abre el **Migration Report** de tu instancia y prueba en una copia antes de tocar producción.
+n8n 3 ya es estable (la 3.4.1 salió el 26 de noviembre) y desde el 1 de diciembre de 2026 Docker la instala por defecto a quien usa la etiqueta latest o stable. Rompe los flujos que usan nodos antiguos (Function, Cron, Interval, Item Lists, AI Transform, el OpenAI antiguo y los agentes de IA de la versión 1, entre otros), deja de admitir instalaciones con npm o npx, exige un signing secret en las credenciales de Slack y baja de 5 minutos a 1 el tiempo máximo de un nodo Code. Si tu servidor se actualiza solo, fija hoy una versión 2.x concreta, abre el **Migration Report** (en Settings, desde la 2.39) y pasa a la 3 cuando salga limpio. La 2.x recibe parches de seguridad hasta al menos el 1 de diciembre de 2027, así que hay tiempo para hacerlo bien.
+
+## ¿Me afecta?
+
+Depende de cómo tengas instalado n8n:
+
+| Cómo lo tienes | Qué pasa |
+|---|---|
+| n8n Cloud | Nada automático. Cloud se actualiza dentro de tu versión mayor y pasas a la 3 cuando la eliges al cambiar de versión |
+| Servidor propio con la imagen latest o stable y actualización automática (Watchtower, un cron con docker pull) | Te afecta ya: la próxima actualización te deja en la 3 |
+| Servidor propio con la imagen latest y actualización a mano | Pasas a la 3 la próxima vez que descargues la imagen y reinicies |
+| Servidor propio con una versión fijada (n8nio/n8n:2.x.y) | No cambia nada hasta que tú cambies el número |
+| Instalado con npm o npx | La 3 ya no se publica para ese tipo de instalación: hay que pasar a Docker antes |
+
+Para saber cuál es tu caso, abre el docker-compose.yml (o el comando con el que arrancas el contenedor) y mira la línea de la imagen. Si pone **n8nio/n8n** a secas, **n8nio/n8n:latest** o **n8nio/n8n:stable**, estás en el segundo o en el tercero.
+
+## Cómo fijar una versión 2.x hoy mismo
+
+Es un cambio de una línea. En el docker-compose.yml, sustituye la imagen por un número concreto de la 2, con el formato **n8nio/n8n:2.49.5** (busca la última 2.x en las notas de versión de n8n), y vuelve a levantar el contenedor con docker compose pull y docker compose up -d. Es lo que recomienda la propia n8n: si actualizas de forma automática, fija una 2.x hasta que tu Migration Report salga limpio.
+
+Con el número fijado, Watchtower deja de saltar de versión mayor, porque solo actualiza cuando cambia la imagen de esa misma etiqueta, y la de una versión concreta no cambia. Si prefieres que no toque n8n en absoluto, la etiqueta **com.centurylinklabs.watchtower.enable=false** en el contenedor lo deja fuera. Los parches de la 2.x los subes tú, cambiando el número cuando salga uno.
+
+Nuestro propio n8n lo fijamos así a finales de octubre, cuando salió la beta: tenía Watchtower actualizando cada madrugada y la 3 habría entrado sin copia ni pruebas.
 
 ## Las fechas
 
 | Qué | Cuándo |
 |---|---|
-| Beta de n8n 3.0 | 27 de octubre de 2026 (en la nube, eligiendo "3.0.0 Beta") |
-| Versión estable 3.x | Principios de diciembre de 2026 |
-| Fin del soporte de n8n 1.x | 31 de diciembre de 2026 |
-| Soporte de n8n 2.x | Parches de seguridad y errores críticos durante 12 meses desde la estable de la 3 |
+| Beta de n8n 3.0 | 27 de octubre de 2026 |
+| Primera versión estable (3.4.1) | 26 de noviembre de 2026 |
+| La 3 pasa a ser la versión por defecto en Cloud, Docker Hub y GitHub | 1 de diciembre de 2026 |
+| Fin del soporte de n8n 1.x | 31 de enero de 2027 (n8n la retrasó un mes desde el 31 de diciembre) |
+| Parches de seguridad y errores críticos de la 2.x | Hasta al menos el 1 de diciembre de 2027 |
 
-Las fechas salen del [anuncio oficial en el foro de n8n](https://community.n8n.io/t/announcing-n8n-version-3-0-coming-soon/324016). Si sigues en la 1.x, tienes que pasar primero a la 2 y después a la 3, y la 1 se queda sin soporte a final de año.
+Las fechas salen del [anuncio de la versión estable en el blog de n8n](https://blog.n8n.io/n8n-v3-is-here/) y de la [lista oficial de cambios de la 3.0](https://docs.n8n.io/changelog/v30-breaking-changes). Si sigues en la 1.x, no hay camino directo: primero a la 2 y después a la 3.
 
-No hay prisa por estrenar la 3.0 el primer día. Sí la hay por saber qué se te va a romper, porque la 2.x dejará de recibir funciones nuevas y antes o después tendrás que dar el salto.
+## El Migration Report: qué marca y cómo leerlo
+
+Está en **Settings > Migration Report** desde la versión 2.39. Un administrador ve todos los flujos de la instancia; el resto de usuarios ve los flujos que puede editar. Lista los flujos y los ajustes que van a fallar con la 3, como los nodos que desaparecen o las variables de configuración que dejan de valer.
+
+Dos cosas que conviene saber antes de abrirlo:
+
+- **Es una herramienta de la 2.x.** Desde la 3.5.0, las instancias de la 3 ya no lo muestran. Si actualizas sin haberlo mirado, pierdes la lista.
+- **Es el punto de partida.** Los cambios de comportamiento (el límite del nodo Code, el Gmail Trigger, los nodos con varias salidas) no siempre dan error, así que los flujos que mueven dinero hay que probarlos igualmente de punta a punta.
 
 ## Qué se rompe
 
@@ -48,7 +78,7 @@ Un flujo que use cualquiera de estos nodos dejará de funcionar. La mayoría tie
 | Cron e Interval | Schedule Trigger |
 | Item Lists | Split Out, Aggregate, Sort, Limit, Remove Duplicates o Summarize |
 | HTML Extract | HTML, operación Extract HTML Content |
-| Read Binary File(s) y Write Binary File | Read/Write Files from Disk |
+| Read Binary File, Read Binary Files y Write Binary File | Read/Write Files from Disk |
 | Read PDF | Extract from File, Extract From PDF |
 | Workflow Trigger | n8n Trigger |
 | OpenAI (antiguo) y OpenAI Assistant | El nodo OpenAI actual, de la sección de IA |
@@ -59,13 +89,15 @@ Un flujo que use cualquiera de estos nodos dejará de funcionar. La mayoría tie
 | Memoria Motorhead y Zep | Otro nodo de memoria compatible |
 | SerpApi | HTTP Request llamando a SerpApi |
 
-Ojo con dos casos sin sustituto: **LangChain Code** y **Orbit** desaparecen sin reemplazo. Si un flujo depende de ellos, hay que rehacer esa parte.
+Tres casos piden más trabajo. **LangChain Code** y **Orbit** desaparecen sin reemplazo. Y el nodo **AI Transform** deja de poder añadirse y ejecutarse, y la actualización no lo convierte: esa parte del flujo hay que rehacerla, normalmente con un nodo Code.
+
+En la versión estable la lista creció. También desaparecen iCalendar, Convert to/from binary data, Manual Chat Trigger, Chat Messages Retriever, los cargadores de documentos Binary Input Loader, JSON Input Loader y GitHub Document Loader, y las versiones 1 y 1.1 de Edit Image. Si usas alguno, mira su sustituto en la lista oficial.
 
 Las versiones recientes de la 2.x ya no dejan añadir estos nodos a un flujo nuevo, pero los flujos antiguos que los usan siguen funcionando hasta que actualizas. Por eso pasan desapercibidos: llevan dos años en marcha y nadie los ha vuelto a abrir.
 
-### Solo Docker para instalaciones propias
+### Instalaciones propias: solo con Docker
 
-n8n 3.0 ya no se instala con npm ni con npx, y deja de publicar un paquete ejecutable en npm. Si montaste n8n en un servidor con un "npm install -g n8n" y un gestor de procesos, tienes que pasar a Docker antes de actualizar. Kubernetes y Helm no se ven afectados.
+n8n 3 ya no se instala con npm ni con npx, y deja de publicar un paquete ejecutable en npm. Si montaste n8n en un servidor con un "npm install -g n8n" y un gestor de procesos, tienes que pasar a Docker antes de actualizar. Si ya usas tu propio Docker Compose, no hace falta cambiar nada, y las instalaciones con Kubernetes y Helm tampoco se ven afectadas.
 
 Para producción, n8n recomienda Docker Compose con **Postgres** en lugar de la base de datos SQLite que viene por defecto. Si vas a migrar de todas formas, es buen momento para hacer los dos cambios a la vez.
 
@@ -74,61 +106,82 @@ Para producción, n8n recomienda Docker Compose con **Postgres** en lugar de la 
 Estos no dan error al actualizar. Cambian el comportamiento y lo descubres cuando algo deja de llegar:
 
 - **El nodo Code corta a los 60 segundos.** El tiempo máximo por defecto baja de 300 a 60. Un Code que procesa un lote grande o espera a una API lenta empezará a fallar. Se puede volver al valor anterior con la variable **N8N_RUNNERS_TASK_TIMEOUT**.
-- **Slack exige un signing secret.** Sin él, los flujos con Slack Trigger no se pueden publicar y el disparador responde con un 401. Si avisas de leads o de errores por Slack, revísalo.
+- **Slack exige un signing secret.** Los flujos ya publicados con Slack Trigger que no lo tengan no se activan tras la actualización y dejan de recibir eventos. Si avisas de leads o de errores por Slack, revísalo antes.
 - **El Gmail Trigger antiguo pasa a comportarse como la versión 1.4:** como mucho 10 correos por consulta por defecto (máximo 50), ignora los borradores y no salta con los correos enviados. Un flujo que leía facturas de la bandeja puede quedarse corto en un día con mucho volumen.
 - **Los nodos de comunidad no verificados dejan de cargarse.** El valor por defecto de **N8N_UNVERIFIED_PACKAGES_ENABLED** pasa a "false". Si instalaste un nodo de comunidad que no está verificado, el flujo que lo use falla.
 - **If, Switch y otros nodos con varias salidas** con "Always Output Data" solo añaden un elemento vacío cuando todas las salidas están vacías. Si algún flujo contaba con ese elemento vacío para seguir, cambia el camino que toma.
+- **Bajan los límites de compresión**, de 2 GiB a 256 MiB y de 5.000 a 1.000 entradas. Un flujo que descomprime archivos grandes puede empezar a fallar.
 - **La carpeta de ficheros cambia de nombre**, de binaryData a storage. n8n no arranca si existen las dos.
-- **La rotación de claves de cifrado se activa por defecto.** Los datos existentes se siguen leyendo; no requiere acción, pero conviene saber que está ahí si algo de credenciales se comporta raro.
+- **La rotación de claves de cifrado se activa por defecto.** Los datos existentes se siguen leyendo y se puede desactivar desde la 2.40.3; conviene saber que está ahí si algo de credenciales se comporta raro.
+- **Se aplica por defecto una política de seguridad de contenidos** (Content Security Policy). Si sirves páginas o formularios propios desde n8n, pruébalos después de actualizar.
 
 ### Otras retiradas
 
 - La función **$getPairedItem** desaparece de las expresiones. Se sustituye por $('nodo').item, itemMatching() o pairedItem().
 - **Chat Hub** viene desactivado (se puede reactivar en la 3.x y desaparece en la 4.0).
-- Desaparece **Import from URL** del editor, la pestaña **Ask AI** del nodo Code y las fuentes Local File y URL del nodo Execute Sub-workflow en sus versiones antiguas.
+- Desaparece **Import from URL** del editor, la pestaña **Ask AI** del nodo Code y las fuentes Local File y URL del nodo Execute Sub-workflow.
 
-## Checklist antes de actualizar
+## El orden para actualizar
 
-En este orden:
+1. **Fija la versión** si tu servidor se actualiza solo (lo de arriba). Es lo único urgente.
+2. **Actualiza a la última 2.x** y haz copia de seguridad completa: base de datos, la carpeta de datos de n8n y la clave de cifrado. La 3 no se puede devolver a la 2: si algo sale mal, la copia es tu única vuelta atrás.
+3. **Abre el Migration Report** y apunta cada punto.
+4. **Haz inventario de lo que mueve dinero.** Antes de arreglar nada, apunta qué flujos tocan contactos, ventas, facturas o avisos a clientes. Esos se prueban primero y se vigilan después.
+5. **Arregla en la 2.x.** Cambia Function por Code, Cron por Schedule Trigger y el resto de la tabla, añade el signing secret a Slack, revisa los nodos Code que pasan del minuto y los nodos de comunidad. Hacerlo antes de actualizar te deja probar con calma y con la red de la versión que ya funciona.
+6. **Si instalaste con npm, pasa a Docker** (y, si puedes, a Postgres) mientras sigues en la 2.x.
+7. **Prueba la 3 en una copia.** Restaura la copia de seguridad en otra instancia, actualiza esa y ejecuta los flujos críticos de punta a punta.
+8. **Actualiza producción cuando el informe salga limpio**, en un momento tranquilo y con alguien mirando las ejecuciones las primeras 48 horas. Los fallos de esta actualización son silenciosos: un aviso que no llega, un lead que no entra en el CRM.
 
-1. **Copia de seguridad completa.** Base de datos, la carpeta de datos de n8n y la clave de cifrado. La 3.0 no se puede devolver a la 2.x: si algo sale mal, la copia es tu única vuelta atrás.
-2. **Abre el Migration Report.** En Settings → Migration Report (solo lo ve un administrador global) n8n lista los flujos y ajustes de tu instancia que van a fallar. Es el punto de partida; no lo sustituye mirar cada flujo crítico.
-3. **Haz inventario de lo que mueve dinero.** Antes de arreglar nada, apunta qué flujos tocan contactos, ventas, facturas o avisos a clientes. Esos se prueban primero y se vigilan después.
-4. **Sustituye los nodos retirados en la 2.x.** Cambia Function por Code, Cron por Schedule Trigger y el resto de la tabla, y comprueba que el flujo da el mismo resultado con datos reales. Hacerlo antes de actualizar te permite probar con calma y con la red de la versión que ya funciona.
-5. **Revisa los nodos Code que tardan.** Mira en el historial de ejecuciones cuáles pasan del minuto. O los partes, o fijas N8N_RUNNERS_TASK_TIMEOUT.
-6. **Añade el signing secret a Slack** y revisa los nodos de comunidad que tengas instalados.
-7. **Si instalaste con npm, pasa a Docker** (y, si puedes, a Postgres) mientras sigues en la 2.x.
-8. **Prueba la 3.0 en una copia**, no en producción. Restaura la copia de seguridad en otra instancia, actualiza esa y ejecuta los flujos críticos de punta a punta.
-9. **Actualiza en un momento tranquilo** y con alguien mirando las ejecuciones las primeras 48 horas. Los fallos de esta actualización son silenciosos: un aviso que no llega, un lead que no entra en el CRM.
+## Si ya se ha actualizado sola
+
+Si tu n8n saltó a la 3 sin que lo decidieras, lo primero es mirar el historial de ejecuciones desde el día del salto y los flujos que deberían haberse disparado. Un flujo con un nodo retirado falla al ejecutarse y deja rastro; uno con Slack Trigger sin signing secret simplemente deja de activarse, y ese no avisa.
+
+Si los flujos críticos funcionan, fija la imagen en la versión de la 3 que tengas para que no vuelva a cambiar sola y repasa la lista de arriba con calma. Si algo importante se ha roto y no se puede arreglar rápido, la única vuelta a la 2 es restaurar una copia de seguridad hecha antes del salto, en una imagen fijada a la 2.x. Lo que haya pasado entre medias (ejecuciones, cambios en los flujos) se pierde, así que conviene anotarlo antes de restaurar.
+
+## Lo nuevo: un asistente que investiga los flujos que fallan
+
+n8n prueba una función llamada [self-healing](https://docs.n8n.io/build/manage-workflows/self-healing-workflows/): cuando un flujo en producción falla, su asistente lee la ejecución fallida, busca la causa y deja una propuesta de arreglo en una bandeja (Inbox) para que una persona la revise y la publique o la descarte. Empezó a llegar a n8n Cloud con la 2.49.5.
+
+Lo que hay que saber antes de contar con ella:
+
+- **Está en preview.** La propia n8n pide no fiarse de ella para recuperar producción, y que el arreglo esté listo no garantiza que la siguiente ejecución vaya bien.
+- **Planes:** Cloud Starter y Pro, y en servidor propio las ediciones Community, Registered Community y Business (activando la variable N8N_INSTANCE_AI_WORKFLOW_SUGGESTIONS_ENABLED). No está en Enterprise.
+- **Cuesta aunque no arregle nada.** Cada investigación gasta créditos del asistente en Cloud o tokens de tu proveedor de IA en servidor propio, encuentre arreglo o no.
+
+Nos gusta cómo está planteada: el asistente propone y una persona publica. Para un servicio de mantenimiento puede acortar el tiempo de diagnóstico de una incidencia, que suele ser lo que más se va. La probaremos en un entorno de pruebas antes de recomendarla para nada que esté en producción.
 
 ## Qué hacemos nosotros
 
-Si tus flujos de n8n los montó alguien que ya no está, o nadie sabe exactamente qué hace cada uno, la actualización es la excusa para saberlo. En el [diagnóstico](/diagnostico) revisamos tu instancia: qué flujos se rompen con la 3.0, cuáles mueven dinero y en qué orden conviene arreglarlos. Son 30 minutos y sales con la lista.
+Si tus flujos de n8n los montó alguien que ya no está, o nadie sabe exactamente qué hace cada uno, la actualización es la excusa para saberlo. En el [diagnóstico](/diagnostico) revisamos tu instancia: qué flujos se rompen con la 3, cuáles mueven dinero y en qué orden conviene arreglarlos. Son 30 minutos y sales con la lista.
 
-Si estás decidiendo si seguir con n8n o pasarte a otra herramienta, lo comparamos con Zapier y Make en [IA para automatizar procesos: qué herramientas usar](/blog/herramientas-ia-para-automatizar-procesos). Y si tus flujos tratan datos personales, la migración a Docker en un servidor propio es buen momento para repasar [qué exige el RGPD](/blog/rgpd-y-automatizacion-con-ia).
+Si estás decidiendo si seguir con n8n o pasarte a otra herramienta, lo comparamos con Zapier y Make en [n8n vs Make vs Zapier](/blog/n8n-vs-make-vs-zapier). Y si tus flujos tratan datos personales, la migración a Docker en un servidor propio es buen momento para repasar [qué exige el RGPD](/blog/rgpd-y-automatizacion-con-ia).
 
 ## Preguntas frecuentes
 
-### ¿Cuándo sale n8n 3.0?
+### ¿Cuándo salió n8n 3?
 
-La beta sale el 27 de octubre de 2026 y la versión estable está prevista para principios de diciembre de 2026. n8n no ha dado un día exacto para la estable.
+La beta salió el 27 de octubre de 2026. La primera versión estable, la 3.4.1, se publicó el 26 de noviembre, y desde el 1 de diciembre de 2026 la 3 es la versión por defecto en n8n Cloud, Docker Hub y GitHub.
 
-### ¿Tengo que actualizar a n8n 3.0 ya?
+### ¿Tengo que actualizar a n8n 3 ya?
 
-No. La 2.x sigue recibiendo parches de seguridad y de errores críticos durante 12 meses desde que salga la 3 estable, pero ya no recibirá funciones nuevas. Lo urgente es saber qué se te rompe y empezar a sustituir los nodos retirados mientras sigues en la 2. Si estás en la 1.x, sí corre prisa: su soporte termina el 31 de diciembre de 2026.
+No. La 2.x sigue recibiendo parches de seguridad y de errores críticos hasta al menos el 1 de diciembre de 2027, pero ya no recibe funciones nuevas. Lo urgente es fijar la versión si tu servidor se actualiza solo y empezar a sustituir los nodos retirados mientras sigues en la 2. Si estás en la 1.x, sí corre prisa: su soporte termina el 31 de enero de 2027 y antes tienes que pasar por la 2.
+
+### Mi n8n se actualiza solo con Docker, ¿qué hago?
+
+Cambia la imagen de latest o stable por un número concreto de la 2.x (por ejemplo n8nio/n8n:2.49.5) y vuelve a levantar el contenedor. Con el número fijado, ni Watchtower ni un docker pull te llevan a la 3. Después, revisa el Migration Report y actualiza cuando salga limpio.
 
 ### ¿Puedo volver a la 2.x si algo falla?
 
-No. La actualización a la 3.x es de un solo sentido. La única vuelta atrás es restaurar una copia de seguridad hecha antes de actualizar, por eso conviene probar primero en una copia de la instancia.
+No. La actualización a la 3 es de un solo sentido. La única vuelta atrás es restaurar una copia de seguridad hecha antes de actualizar, por eso conviene probar primero en una copia de la instancia.
 
 ### ¿Me afecta si uso n8n Cloud?
 
-Sí en los nodos retirados y en los cambios de comportamiento: un flujo con Function o Cron falla igual en la nube. No te afecta el paso a Docker ni la carpeta de ficheros, que son de instalaciones propias. En la nube puedes probar la beta eligiendo "3.0.0 Beta (early access)" al cambiar de versión.
+Sí en los nodos retirados y en los cambios de comportamiento: un flujo con Function o Cron falla igual en la nube. Lo que cambia es el momento: Cloud no te pasa a la 3 de forma automática, eliges tú cuándo al cambiar de versión. No te afectan el paso a Docker ni la carpeta de ficheros, que son de instalaciones propias.
 
 ### ¿Cómo sé qué flujos se van a romper?
 
-Abre Settings → Migration Report en tu instancia: lista los flujos y ajustes afectados. Después revisa a mano los flujos que mueven dinero, porque los cambios de comportamiento (el límite del nodo Code, el Gmail Trigger, los nodos con varias salidas) no siempre dan error.
+Abre Settings > Migration Report en tu instancia de la 2.x (desde la 2.39): lista los flujos y ajustes afectados. Después revisa a mano los flujos que mueven dinero, porque los cambios de comportamiento (el límite del nodo Code, el Gmail Trigger, los nodos con varias salidas) no siempre dan error.
 
 ### ¿Cuánto cuesta migrar los flujos?
 
-Depende de cuántos flujos tengas y de cuántos usen nodos retirados. Sustituir un Cron por un Schedule Trigger es cuestión de minutos; rehacer un agente de IA de la versión 1 o un flujo con LangChain Code lleva más. Si quieres saberlo para tu caso, en el [diagnóstico](/diagnostico) lo revisamos con tu instancia delante.
+Depende de cuántos flujos tengas y de cuántos usen nodos retirados. Sustituir un Cron por un Schedule Trigger es cuestión de minutos; rehacer un agente de IA de la versión 1, un AI Transform o un flujo con LangChain Code lleva más. Si quieres saberlo para tu caso, en el [diagnóstico](/diagnostico) lo revisamos con tu instancia delante.
