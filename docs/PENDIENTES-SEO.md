@@ -294,11 +294,13 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
       estrella en `generate_lead` (y en `diagnostico_agendar` si quieres
       medir también las reservas). GA4 no deja marcarlo antes de recibirlo.
 
-- [ ] **Bing, revisar hacia el 1 de diciembre**: a 11 de noviembre tiene
-      22 URLs indexadas (10 el 9-nov), 2 impresiones, 0 citas en Copilot y 0
-      backlinks. No reenviar en bloque por URL Submission: ya conoce las URLs.
-      Las nuevas se avisan con `npm run indexnow`. Lo que más lo movería son
-      los enlaces externos (ver la tarea de enlaces).
+- [ ] **Bing, revisar hacia el 8 de enero**: a 8 de diciembre tiene 62
+      URLs indexadas de las 162 del sitemap (leído el 3-dic sin errores).
+      No reenviar en bloque por URL Submission ni por IndexNow: ya conoce
+      todas las URLs. IndexNow lleva 2.700 envíos desde octubre, varias
+      veces la web entera (806 el 25-nov). A partir de ahora, solo las URLs
+      que cambian, con `node scripts/indexnow.mjs <urls>`. Lo que más lo
+      movería son los enlaces externos (ver la tarea de enlaces).
 - [ ] **Forks públicos**: el original ya es privado, pero
       `ramirogrowth4u/rianex` (tuyo) y `philippe-G4U/rianex` siguen públicos y
       salen buscando "Rianex". Borrar el tuyo (Settings → Danger Zone → Delete)
@@ -424,6 +426,12 @@ Por orden de impacto:
 - [ ] **Textos legales con `noindex`** (prioridad baja).
 
 ## Hecho
+
+- 2026-12-08 · Repaso de Bing Webmaster (pendiente desde el 1-dic por la
+  sesión caducada): 62 URLs indexadas (22 el 11-nov), 1 excluida y 0
+  errores; 20 impresiones y 0 clics del 7-oct al 6-dic (sobre todo «qué es un
+  GTM engineer», en posición 3-8, y «rianex», en la 4); 0 citas en Copilot;
+  1 enlace externo (elreferente.es).
 
 - 2026-12-08 · Radar del 7-dic (cifras comprobadas en fuente primaria:
   blog de n8n, lista oficial de cambios de la 3.0, docs de self-healing,
