@@ -36,6 +36,8 @@ export const RIANEX_PERFILES = [
   "https://www.sortlist.com/agency/rianex",
   "https://techreviewer.co/companies/rianex",
   "https://aiagentsdirectory.com/agency/rianex",
+  "https://techbehemoths.com/company/rianex",
+  "https://www.designrush.com/agency/profile/rianex",
 ];
 const BRAND = "Rianex";
 /** Largo maximo de un title antes de que Google lo corte en la SERP. */
