@@ -113,11 +113,12 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
         buena) y pregunté el motivo por el formulario de contacto del
         panel (responden en 24 h laborables a hola@rianex.es). Cuando la
         aprueben, añadir su URL a `RIANEX_PERFILES` en `src/lib/seo.ts`.
-        **Europages**: empresa dada de alta el 8-dic (plan gratuito,
-        con el NIF-IVA y el número de calle que dio Ramiro). El editor
-        del perfil daba 404 recién creada: falta entrar de nuevo para
-        poner descripción y logo, añadir algún servicio (cada uno pide
-        una imagen de 800x600) y apuntar la URL pública cuando exista.
+        **Europages**: publicada el 8-dic en
+        europages.es/es/company/rianex-22440279 (plan gratuito, enlace
+        `nofollow`, ya en `sameAs`), con descripción, logo y los 18
+        servicios de la web como productos, cada uno con su texto, la
+        imagen social de su página y el enlace a /servicios/<slug>, sin
+        precios. Al añadir un servicio a la web, subirlo también allí.
         **F6S**: el alta se para en un
         «No soy un robot»; la tiene que hacer Ramiro. Clutch y G2 siguen
         para Ramiro (verifican reseñas llamando a clientes).

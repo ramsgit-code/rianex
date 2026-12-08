@@ -38,6 +38,7 @@ export const RIANEX_PERFILES = [
   "https://aiagentsdirectory.com/agency/rianex",
   "https://techbehemoths.com/company/rianex",
   "https://www.designrush.com/agency/profile/rianex",
+  "https://www.europages.es/es/company/rianex-22440279",
 ];
 const BRAND = "Rianex";
 /** Largo maximo de un title antes de que Google lo corte en la SERP. */
