@@ -103,14 +103,18 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
         cola (gratis, semanas; 39 $ para salir en 3 días).
       - **Altas del 3-dic** (cuenta hola@rianex.es, claves en el llavero
         del Mac como «Rianex directorio: <nombre>», teléfono de empresa
-        +34 614 694 802): **TechBehemoths**, **GoodFirms** y **DesignRush**
-        enviadas y en revisión (plan gratuito; TechBehemoths dice menos de
-        24 h). Cuando salgan publicadas, añadir sus URL a `RIANEX_PERFILES`
-        en `src/lib/seo.ts`. **Europages**: cuenta creada y formulario de
-        empresa relleno, sin publicar: faltan el NIF-IVA y el número de la
-        calle. **F6S**: el alta se para en un «No soy un robot»; la tiene
-        que hacer Ramiro. Clutch y G2 siguen para Ramiro (verifican reseñas
-        llamando a clientes).
+        +34 614 694 802). Estado a 8-dic: **TechBehemoths**
+        (techbehemoths.com/company/rianex) y **DesignRush**
+        (designrush.com/agency/profile/rianex) publicadas, las dos con
+        enlace `nofollow` a la web y ya en `sameAs`. **GoodFirms**: ficha
+        enviada el 3-dic, sin aviso de publicación; el 8-dic el acceso con
+        la clave guardada dio «Invalid email or password», así que no se
+        pudo ver el estado: comprobarlo (o restablecer la clave) y, cuando
+        salga, añadir su URL a `RIANEX_PERFILES` en `src/lib/seo.ts`.
+        **Europages**: cuenta creada, ficha de empresa sin publicar: faltan
+        el NIF-IVA y el número de la calle. **F6S**: el alta se para en un
+        «No soy un robot»; la tiene que hacer Ramiro. Clutch y G2 siguen
+        para Ramiro (verifican reseñas llamando a clientes).
       - **AI Superior** (1-dic) ofrece mencionar a Rianex en 2.º puesto de
         su lista de agencias de IA en España, sin enlace, a cambio de un
         enlace dofollow a aisuperior.com desde rianex.es. Decidir si se
