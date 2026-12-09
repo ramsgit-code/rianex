@@ -13,10 +13,23 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
 
 ## Para Ramiro (requieren login o una decisión)
 
+- [ ] **Validar las dos ofertas nuevas de clínicas e inmobiliarias (9-dic)**
+      en `/ofertas` (`src/lib/ofertas.ts`): «Recepción por WhatsApp para
+      clínicas» y «Respuesta en minutos a los leads de portales
+      inmobiliarios». Precio y plazo salen del radar del 8-dic como
+      orientativos: 3 semanas, desde 2.500 € de puesta en marcha y 150 €/mes.
+      Revisar el precio, si la cuota de 150 € cubre el uso de WhatsApp y del
+      modelo, y la prueba: las dos se apoyan en el caso de Hospital Capilar
+      «con Growth4U» (sin cifras), porque no hay caso propio de clínica ni de
+      inmobiliaria. El piloto de Navidad para clínicas (900 €, 1 semana) no
+      está en la web a propósito: caduca el 6-ene y va en los mensajes.
+      Mismo precio añadido a la FAQ de coste de `/soluciones/inmobiliarias` y
+      de `/servicios/agente-ia-whatsapp`.
+
 - [ ] **Validar el reposicionamiento del 25-nov** (lo pediste: «actualiza la
       web con el enfoque que estoy haciendo ahora»). Lo que más conviene
       revisar:
-      - **Precios de las ocho ofertas cerradas** (`src/lib/ofertas.ts`), que
+      - **Precios de las ocho ofertas cerradas del 25-nov** (`src/lib/ofertas.ts`), que
         son recomendación mía salvo el radar (3.100 € + 190 €/mes) y la app
         interna (6.000 € + 200 €/mes), que salen de propuestas tuyas. Falta
         el plazo del outbound en LinkedIn y qué cubre cada cuota mensual.
@@ -431,6 +444,15 @@ Por orden de impacto:
 - [ ] **Textos legales con `noindex`** (prioridad baja).
 
 ## Hecho
+
+- 2026-12-09 · Dos ofertas cerradas nuevas en `/ofertas` para los sectores
+  que está contactando la prospección (radar del 8-dic): «Recepción por
+  WhatsApp para clínicas» (línea de automatización) y «Respuesta en minutos a
+  los leads de portales inmobiliarios» (captación), las dos primeras de su
+  línea, con versión en inglés, `.md`, JSON-LD y su pregunta de precio. De
+  ocho a diez en la página, la portada, la meta description y `llms.txt`;
+  FAQ de coste de inmobiliarias y del agente de WhatsApp con el precio
+  cerrado. LASTMOD de home, ofertas, servicios y soluciones al 9-dic.
 
 - 2026-12-08 · Repaso de Bing Webmaster (pendiente desde el 1-dic por la
   sesión caducada): 62 URLs indexadas (22 el 11-nov), 1 excluida y 0

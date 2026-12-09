@@ -110,12 +110,12 @@ export const PAGES: Record<string, Record<Lang, PageCopy>> = {
     es: {
       title: "Ofertas de automatización e IA a precio cerrado",
       description:
-        "Ocho ofertas de IA con alcance, plazo y precio publicados: auditoría de agentes y de gasto en IA, clasificador de correo, outbound en LinkedIn y apps internas.",
+        "Diez ofertas de IA con alcance, plazo y precio publicados: WhatsApp para clínicas e inmobiliarias, auditorías de IA, clasificador de correo y outbound.",
     },
     en: {
       title: "Fixed-price AI automation and audit offers",
       description:
-        "Eight AI offers with published scope, timeline and price: agent and AI spend audits, an email classifier, LinkedIn outbound, buying signals and internal apps.",
+        "Ten AI offers with published scope, timeline and price: WhatsApp for clinics and estate agencies, AI audits, an email classifier and LinkedIn outbound.",
     },
   },
   "/blog": {

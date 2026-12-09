@@ -11,6 +11,11 @@ import type { Lang } from "@/lib/i18n";
 //
 // Las lineas van en el mismo orden que en la web, LinkedIn y el bot. El slug
 // de cada oferta es su ancla: /ofertas#auditoria-agentes-ia.
+//
+// Clinicas e inmobiliarias (9-dic-2026, radar del 8-dic): son los sectores que
+// esta contactando la prospeccion. Ninguna de las dos tiene caso propio de
+// Rianex; la prueba es el caso de Hospital Capilar, siempre «con Growth4U» y
+// sin cifras. Precios orientativos del radar, pendientes de validar.
 
 export type LineaId = "automatizacion" | "captacion" | "software" | "auditoria";
 
@@ -103,9 +108,60 @@ export type Oferta = {
 
 const CASO_TRIBECA = "/casos-de-exito/tribeca-media";
 const CASO_EB = "/casos-de-exito/eventos-barcelona";
+const CASO_HC = "/casos-de-exito/hospital-capilar";
 
 export const OFERTAS: Oferta[] = [
   // ── Automatizacion de procesos con IA ──────────────────────────────────
+  {
+    slug: "recepcion-whatsapp-clinicas",
+    linea: "automatizacion",
+    price: { amount: 2500, from: true },
+    setup: true,
+    monthly: { amount: 150, from: false },
+    proofKind: "caso",
+    es: {
+      name: "Recepción por WhatsApp para clínicas",
+      forWho:
+        "Clínicas dentales, de fisioterapia y de estética de una a tres sedes, donde la misma recepción atiende el teléfono, el mostrador y el WhatsApp.",
+      problem:
+        "Los pacientes nuevos escriben por la tarde, por la noche o en fin de semana, y en puentes y vacaciones la respuesta tarda días. Mientras tanto piden cita en otra clínica.",
+      deliverables: [
+        "Respuesta por WhatsApp en el momento, a cualquier hora, a las dudas de siempre: tratamientos, precios, horarios y cómo llegar.",
+        "Recogida del nombre, el tratamiento que busca y cuándo puede venir, con la cita propuesta en vuestra agenda o la petición lista para que recepción la confirme.",
+        "Paso a una persona de todo lo que no sea una duda habitual. El asistente no interpreta síntomas ni orienta sobre tratamientos.",
+        "Lista diaria para recepción con las conversaciones y las peticiones de cita pendientes.",
+        "Consentimiento registrado y la historia clínica fuera de la conversación: el asistente no la consulta ni la guarda.",
+      ],
+      timeline: "3 semanas",
+      proof:
+        "Hospital Capilar, una clínica de Madrid, en un proyecto con Growth4U: un bot de WhatsApp que contesta a cualquier hora y da la cita directamente en Koibox, su software de citas. Antes de ponerlo en marcha lo probamos con seis tipos de paciente simulados.",
+      links: [
+        { label: "Leer el caso de Hospital Capilar", href: CASO_HC },
+        { label: "Automatización para clínicas", href: "/soluciones/clinicas" },
+      ],
+    },
+    en: {
+      name: "WhatsApp reception for clinics",
+      forWho:
+        "Dental, physiotherapy and aesthetic clinics with one to three sites, where the same front desk handles the phone, walk-ins and WhatsApp.",
+      problem:
+        "New patients write in the afternoon, at night or at the weekend, and over bank holidays and vacations the reply takes days. Meanwhile they book with another clinic.",
+      deliverables: [
+        "Instant WhatsApp replies, at any hour, to the usual questions: treatments, prices, opening hours and how to get there.",
+        "The patient's name, the treatment they want and when they can come, with an appointment offered in your calendar or a request ready for the front desk to confirm.",
+        "Anything beyond the usual questions goes to a person. The assistant does not interpret symptoms or advise on treatments.",
+        "A daily list for the front desk with the conversations and pending appointment requests.",
+        "Recorded consent, and the medical record kept out of the conversation: the assistant neither reads nor stores it.",
+      ],
+      timeline: "3 weeks",
+      proof:
+        "Hospital Capilar, a clinic in Madrid, in a project with Growth4U: a WhatsApp bot that answers at any hour and books appointments straight into Koibox, the clinic's booking software. Before it went live we tested it with six simulated kinds of patient.",
+      links: [
+        { label: "Read the Hospital Capilar case", href: CASO_HC },
+        { label: "Automation for clinics", href: "/soluciones/clinicas" },
+      ],
+    },
+  },
   {
     slug: "clasificador-correo-ia",
     linea: "automatizacion",
@@ -151,6 +207,56 @@ export const OFERTAS: Oferta[] = [
   },
 
   // ── Captacion y go-to-market ───────────────────────────────────────────
+  {
+    slug: "leads-portales-inmobiliarias",
+    linea: "captacion",
+    price: { amount: 2500, from: true },
+    setup: true,
+    monthly: { amount: 150, from: false },
+    proofKind: "caso",
+    es: {
+      name: "Respuesta en minutos a los leads de portales inmobiliarios",
+      forWho:
+        "Inmobiliarias de 3 a 20 agentes que reciben consultas de Idealista, Fotocasa o su web y las contestan cuando un comercial queda libre.",
+      problem:
+        "Quien pregunta por un piso escribe a varias agencias a la vez y queda con la que contesta primero. Si la respuesta llega al día siguiente, la visita ya es de otra.",
+      deliverables: [
+        "Lectura de cada aviso de Idealista, Fotocasa o del formulario de la web, y respuesta por WhatsApp en minutos, también de noche y en fin de semana.",
+        "Preguntas antes de proponer la visita: presupuesto, zona, si tiene la hipoteca aprobada y si tiene que vender otra vivienda antes.",
+        "Dos huecos de visita propuestos en la agenda del comercial, con recordatorio.",
+        "Contacto y conversación dados de alta en vuestro CRM (GoHighLevel, HubSpot o el que uséis) y aviso al agente que lleva el inmueble.",
+        "Paso a una persona cuando la conversación se sale de lo previsto: negociar el precio, valorar un inmueble o una queja.",
+      ],
+      timeline: "3 semanas",
+      proof:
+        "Es el sistema que montamos con Growth4U para Hospital Capilar, una clínica de Madrid: cualifica a cada contacto, le contesta por WhatsApp a cualquier hora y le da cita sin pasar por recepción. En una inmobiliaria cambian las preguntas y la cita es una visita.",
+      links: [
+        { label: "Leer el caso de Hospital Capilar", href: CASO_HC },
+        { label: "Automatización para inmobiliarias", href: "/soluciones/inmobiliarias" },
+      ],
+    },
+    en: {
+      name: "Property portal leads answered in minutes",
+      forWho:
+        "Estate agencies with 3 to 20 agents that get enquiries from Idealista, Fotocasa or their website and answer them whenever an agent is free.",
+      problem:
+        "Someone asking about a flat writes to several agencies at once and books with whoever answers first. If the reply comes the next day, the viewing has gone to someone else.",
+      deliverables: [
+        "Every alert from Idealista, Fotocasa or your website form is read and answered on WhatsApp within minutes, nights and weekends included.",
+        "Questions before a viewing is offered: budget, area, whether the mortgage is approved and whether they need to sell another home first.",
+        "Two viewing slots offered from the agent's calendar, with a reminder.",
+        "The contact and the conversation logged in your CRM (GoHighLevel, HubSpot or whichever you use) and an alert to the agent handling the property.",
+        "Handover to a person when the conversation goes off script: price negotiation, a valuation or a complaint.",
+      ],
+      timeline: "3 weeks",
+      proof:
+        "It is the system we built with Growth4U for Hospital Capilar, a clinic in Madrid: it qualifies every contact, answers them on WhatsApp at any hour and books the appointment without going through the front desk. In an estate agency the questions change and the appointment is a viewing.",
+      links: [
+        { label: "Read the Hospital Capilar case", href: CASO_HC },
+        { label: "Automation for estate agencies", href: "/soluciones/inmobiliarias" },
+      ],
+    },
+  },
   {
     slug: "outbound-linkedin-listas",
     linea: "captacion",
