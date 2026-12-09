@@ -452,7 +452,8 @@ Por orden de impacto:
   línea, con versión en inglés, `.md`, JSON-LD y su pregunta de precio. De
   ocho a diez en la página, la portada, la meta description y `llms.txt`;
   FAQ de coste de inmobiliarias y del agente de WhatsApp con el precio
-  cerrado. LASTMOD de home, ofertas, servicios y soluciones al 9-dic.
+  cerrado. LASTMOD de home, ofertas, servicios y soluciones al 9-dic
+  (PR #118).
 
 - 2026-12-08 · Repaso de Bing Webmaster (pendiente desde el 1-dic por la
   sesión caducada): 62 URLs indexadas (22 el 11-nov), 1 excluida y 0
