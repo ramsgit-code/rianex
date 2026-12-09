@@ -29,10 +29,10 @@ const LABELS = {
     tag: "Ofertas",
     title: "Ofertas cerradas",
     description:
-      "Ocho trabajos con lo que entregamos, cuánto tardamos y desde cuánto cuesta, cada uno con la prueba que lo respalda.",
+      "Diez trabajos con lo que entregamos, cuánto tardamos y desde cuánto cuesta, cada uno con la prueba que lo respalda.",
     answer: "En resumen",
     answerText:
-      "Ocho ofertas con alcance, plazo y precio de partida publicados, agrupadas en nuestras cuatro líneas de trabajo. Todos los precios son sin IVA. El precio exacto lo cerramos por escrito tras la consultoría gratuita de 30 minutos, antes de empezar.",
+      "Diez ofertas con alcance, plazo y precio de partida publicados, agrupadas en nuestras cuatro líneas de trabajo. Todos los precios son sin IVA. El precio exacto lo cerramos por escrito tras la consultoría gratuita de 30 minutos, antes de empezar.",
     index: "Ir a una oferta",
     forWho: "Para quién",
     problem: "El problema",
@@ -44,7 +44,7 @@ const LABELS = {
     cta: "Pedir esta oferta",
     closingTitle: "Si tu caso no encaja en ninguna",
     closingText:
-      "Estas ocho tienen alcance y precio publicados; lo demás lo presupuestamos a medida. En la consultoría gratuita vemos tu proceso y te decimos qué haríamos, en cuánto tiempo y por cuánto.",
+      "Estas diez tienen alcance y precio publicados; lo demás lo presupuestamos a medida. En la consultoría gratuita vemos tu proceso y te decimos qué haríamos, en cuánto tiempo y por cuánto.",
     closingCta: "Pide tu consultoría gratuita",
     services: "Ver todos los servicios",
     catalog: "Ofertas cerradas de Rianex",
@@ -58,10 +58,10 @@ const LABELS = {
     tag: "Offers",
     title: "Fixed-price offers",
     description:
-      "Eight pieces of work with what we deliver, how long it takes and the starting price, each with the proof behind it.",
+      "Ten pieces of work with what we deliver, how long it takes and the starting price, each with the proof behind it.",
     answer: "In short",
     answerText:
-      "Eight offers with published scope, timeline and starting price, grouped under our four lines of work. All prices exclude VAT. We confirm the exact price in writing after the free 30-minute consultation, before any work starts.",
+      "Ten offers with published scope, timeline and starting price, grouped under our four lines of work. All prices exclude VAT. We confirm the exact price in writing after the free 30-minute consultation, before any work starts.",
     index: "Jump to an offer",
     forWho: "Who it is for",
     problem: "The problem",
@@ -73,7 +73,7 @@ const LABELS = {
     cta: "Ask for this offer",
     closingTitle: "If your case fits none of them",
     closingText:
-      "These eight have published scope and prices; anything else we quote case by case. In the free consultation we look at your process and tell you what we would do, how long it would take and what it would cost.",
+      "These ten have published scope and prices; anything else we quote case by case. In the free consultation we look at your process and tell you what we would do, how long it would take and what it would cost.",
     closingCta: "Book your free consultation",
     services: "See all services",
     catalog: "Rianex fixed-price offers",

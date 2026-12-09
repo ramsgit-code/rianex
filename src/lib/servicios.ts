@@ -1138,7 +1138,7 @@ export const SERVICIOS: Record<string, Servicio> = {
       faqs: [
         {
           q: "¿Cuánto cuesta un agente de IA para WhatsApp?",
-          a: "La construcción entra en el rango de implementación, de 5.000 € a 25.000 €. Lo que más mueve el precio es cuántos sistemas tiene que consultar el agente y cuántas excepciones tiene tu proceso. Aparte están los costes de uso, que pagas directamente: Meta cobra por los mensajes de plantilla que inicia tu empresa (contestar a quien te escribe dentro de las 24 horas no tiene coste de Meta), Vapi cobra por minuto de llamada si hay agente de voz y el modelo de IA cobra por uso, o tiene coste fijo si va en servidor propio.",
+          a: "Para clínicas e inmobiliarias hay una versión con precio cerrado que contesta, cualifica y propone cita o visita por WhatsApp: desde 2.500 € + IVA de puesta en marcha y 150 € al mes, en 3 semanas. Un agente con más canales o integraciones entra en el rango de implementación, de 5.000 € a 25.000 €. Lo que más mueve el precio es cuántos sistemas tiene que consultar el agente y cuántas excepciones tiene tu proceso. Aparte están los costes de uso, que pagas directamente: Meta cobra por los mensajes de plantilla que inicia tu empresa (contestar a quien te escribe dentro de las 24 horas no tiene coste de Meta), Vapi cobra por minuto de llamada si hay agente de voz y el modelo de IA cobra por uso, o tiene coste fijo si va en servidor propio.",
         },
         {
           q: "¿Puede atender llamadas de teléfono?",
@@ -1208,7 +1208,7 @@ export const SERVICIOS: Record<string, Servicio> = {
       faqs: [
         {
           q: "How much does an AI agent for WhatsApp cost?",
-          a: "The build falls within the implementation range, €5,000 to €25,000. What moves the price most is how many systems the agent has to check and how many exceptions your process has. Usage costs are separate and you pay them directly: Meta charges for template messages your business initiates (replying to someone who writes to you within 24 hours has no Meta fee), Vapi charges per call minute if there is a voice agent, and the AI model charges per use, or has a fixed cost on your own server.",
+          a: "For clinics and estate agencies there is a fixed-price version that answers, qualifies and offers an appointment or viewing on WhatsApp: from €2,500 + VAT to set up and €150 a month, in 3 weeks. An agent with more channels or integrations falls within the implementation range, €5,000 to €25,000. What moves the price most is how many systems the agent has to check and how many exceptions your process has. Usage costs are separate and you pay them directly: Meta charges for template messages your business initiates (replying to someone who writes to you within 24 hours has no Meta fee), Vapi charges per call minute if there is a voice agent, and the AI model charges per use, or has a fixed cost on your own server.",
         },
         {
           q: "Can it answer phone calls?",

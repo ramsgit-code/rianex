@@ -204,8 +204,8 @@ export async function HomeView({ lang }: { lang: Lang }) {
           <h2 className="section-title">{lang === "es" ? "Ofertas cerradas" : "Fixed-price offers"}</h2>
           <p className="measure mt-4 text-lg leading-relaxed text-foreground-muted">
             {lang === "es"
-              ? "Ocho trabajos con alcance, plazo y precio de partida publicados: auditorías de agentes y del gasto en IA, un clasificador de correo con IA, outbound en LinkedIn, radar de contenido, señales de compra y aplicaciones internas. Desde 1.500 € + IVA."
-              : "Eight pieces of work with published scope, timeline and starting price: agent and AI spend audits, an AI email classifier, LinkedIn outbound, a content radar, buying signals and internal apps. From €1,500 + VAT."}
+              ? "Diez trabajos con alcance, plazo y precio de partida publicados: WhatsApp para clínicas e inmobiliarias, auditorías de agentes y del gasto en IA, un clasificador de correo con IA, outbound en LinkedIn, radar de contenido, señales de compra y aplicaciones internas. Desde 1.500 € + IVA."
+              : "Ten pieces of work with published scope, timeline and starting price: WhatsApp for clinics and estate agencies, agent and AI spend audits, an AI email classifier, LinkedIn outbound, a content radar, buying signals and internal apps. From €1,500 + VAT."}
           </p>
           <Link href={localizePath("/ofertas", lang)} className="btn-tape mt-8">
             {lang === "es" ? "Ver las ofertas" : "See the offers"}

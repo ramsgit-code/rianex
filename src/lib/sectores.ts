@@ -573,7 +573,7 @@ export const SECTORES: Record<string, Sector> = {
         },
         {
           q: "¿Cuánto cuesta?",
-          a: "Depende del alcance: el discovery arranca en 1.500 €, la implementación completa va de 5.000 € a 25.000 € y hay un retainer mensual opcional de mantenimiento. El precio exacto se confirma tras la consultoría gratuita, no antes.",
+          a: "Contestar y cualificar los leads de los portales tiene precio cerrado: desde 2.500 € + IVA de puesta en marcha y 150 € al mes, en 3 semanas. Si además hay que montar el CRM de la agencia y el resto del proceso, el discovery arranca en 1.500 €, la implementación completa va de 5.000 € a 25.000 € y hay un retainer mensual opcional de mantenimiento. El precio exacto se confirma tras la consultoría gratuita, no antes.",
         },
       ],
     },
@@ -623,7 +623,7 @@ export const SECTORES: Record<string, Sector> = {
         },
         {
           q: "How much does it cost?",
-          a: "It depends on scope: discovery starts at €1,500, a full build runs from €5,000 to €25,000, and there is an optional monthly maintenance retainer. The exact price is confirmed after the free consultation, not before.",
+          a: "Answering and qualifying portal leads has a fixed price: from €2,500 + VAT to set up and €150 a month, in 3 weeks. If the agency's CRM and the rest of the process also need building, discovery starts at €1,500, a full build runs from €5,000 to €25,000, and there is an optional monthly maintenance retainer. The exact price is confirmed after the free consultation, not before.",
         },
       ],
     },

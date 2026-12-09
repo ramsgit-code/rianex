@@ -115,7 +115,7 @@ export async function GET() {
   secciones.push(`## Páginas principales
 - [Inicio](${BASE_URL}/): qué automatizamos y cómo
 - [Servicios](${BASE_URL}/servicios): todos los servicios en detalle
-- [Ofertas cerradas](${BASE_URL}/ofertas): ocho trabajos con alcance, plazo y precio publicados
+- [Ofertas cerradas](${BASE_URL}/ofertas): diez trabajos con alcance, plazo y precio publicados
 - [Soluciones por sector](${BASE_URL}/soluciones): agencias de marketing, eventos, clínicas, inmobiliarias, negocios con cita previa y formación
 - [Casos de éxito](${BASE_URL}/casos-de-exito): implantaciones reales con su resultado
 - [Testimonios](${BASE_URL}/testimonios): opiniones de clientes
