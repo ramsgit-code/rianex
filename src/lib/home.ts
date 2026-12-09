@@ -85,7 +85,7 @@ const es: HomeCopy = {
   hero: {
     title: ["Agencia de automatización con IA:", "más clientes, sin más horas."],
     lead: "Somos una agencia de automatización con IA (AI Workflow & Business Automation) con sede en Ávila: automatizamos los flujos de trabajo y los procesos de tu empresa. Montamos agentes y automatizaciones que contestan a cada cliente, llenan la agenda, hacen el seguimiento comercial y se encargan del papeleo, y formamos a tu equipo para usar la IA en su día a día.",
-    ctaPrimary: "Pide tu consultoría gratuita",
+    ctaPrimary: "Pide el mapa de tu proceso",
     ctaSecondary: "Ver servicios",
     note: "30 minutos · Sin coste ni compromiso",
     lanes: ["Llega", "La IA lo gestiona", "Hecho"],
@@ -118,7 +118,7 @@ const es: HomeCopy = {
         kicker: "Paso 1",
         name: "Consultoría gratuita",
         chip: "Gratis · 30 min",
-        desc: "Revisamos tus procesos y te decimos qué automatizar primero, qué ganarías y cuánto costaría. Si no compensa, te lo decimos.",
+        desc: "Dibujamos contigo un proceso y te decimos qué automatizar primero, qué ganarías y cuánto costaría. Te quedas el mapa, y si no compensa, te lo decimos.",
         points: [
           "Dónde se te escapan clientes, citas u horas",
           "Qué resultado conseguir primero y cuánto vale",
@@ -242,8 +242,8 @@ const es: HomeCopy = {
     clientCta: "Ver el caso",
     cta: {
       title: "¿Tu empresa encaja?",
-      text: "En 30 minutos lo vemos juntos y te llevas un plan concreto, aunque no trabajemos juntos.",
-      button: "Agenda tu consultoría gratuita",
+      text: "En 30 minutos dibujamos contigo un proceso y te llevas el mapa, aunque no trabajemos juntos.",
+      button: "Pide el mapa de tu proceso",
       note: "Gratis · Sin compromiso",
     },
   },
@@ -260,8 +260,8 @@ const es: HomeCopy = {
   close: {
     title: "¿Más citas, más ventas",
     highlight: "o más horas libres?",
-    lead: "En 30 minutos te decimos qué puedes conseguir con IA, cuánto tardaría y qué haría falta. Gratis, sin compromiso y con un plan concreto aunque no trabajemos juntos.",
-    button: "Pide tu consultoría gratuita",
+    lead: "En 30 minutos te decimos qué puedes conseguir con IA, cuánto tardaría y qué haría falta. Gratis, sin compromiso y con el mapa de tu proceso aunque no trabajemos juntos.",
+    button: "Pide el mapa de tu proceso",
     mail: "o escríbenos a hola@rianex.es",
     emailPlaceholder: "Tu email de trabajo",
     emailLabel: "Tu email",
@@ -272,7 +272,7 @@ const en: HomeCopy = {
   hero: {
     title: ["AI automation agency:", "more clients, no extra hours."],
     lead: "We are an AI Workflow & Business Automation agency: we use AI to automate your company's workflows and business processes. We build agents and automations that answer every customer, fill your calendar, run sales follow-up and handle the paperwork, and we train your team to use AI day to day.",
-    ctaPrimary: "Book your free consultation",
+    ctaPrimary: "Get your process map",
     ctaSecondary: "See services",
     note: "30 minutes · Free, no commitment",
     lanes: ["Comes in", "AI handles it", "Done"],
@@ -305,7 +305,7 @@ const en: HomeCopy = {
         kicker: "Step 1",
         name: "Free consultation",
         chip: "Free · 30 min",
-        desc: "We review your processes and tell you what to automate first, what you would gain and what it would cost. If it doesn't pay off, we tell you.",
+        desc: "We map one of your processes with you and tell you what to automate first, what you would gain and what it would cost. You keep the map, and if it doesn't pay off, we tell you.",
         points: [
           "Where you are losing clients, appointments or hours",
           "Which result to go for first and what it is worth",
@@ -428,8 +428,8 @@ const en: HomeCopy = {
     clientCta: "See the case",
     cta: {
       title: "Is your company a fit?",
-      text: "In 30 minutes we look at it together and you leave with a concrete plan, even if we don't work together.",
-      button: "Book your free consultation",
+      text: "In 30 minutes we map one of your processes with you and you keep the map, even if we don't work together.",
+      button: "Get your process map",
       note: "Free · No commitment",
     },
   },
@@ -446,8 +446,8 @@ const en: HomeCopy = {
   close: {
     title: "More appointments, more sales",
     highlight: "or more free hours?",
-    lead: "In 30 minutes we tell you what AI can get you, how long it would take and what it would need. Free, no commitment, and with a concrete plan even if we don't work together.",
-    button: "Book your free consultation",
+    lead: "In 30 minutes we tell you what AI can get you, how long it would take and what it would need. Free, no commitment, and you keep the map of your process even if we don't work together.",
+    button: "Get your process map",
     mail: "or email us at hola@rianex.es",
     emailPlaceholder: "Your work email",
     emailLabel: "Your email",

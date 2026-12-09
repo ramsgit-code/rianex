@@ -20,7 +20,7 @@ export const LASTMOD = {
   soluciones: "2026-12-09",
   ofertas: "2026-12-09",
   casos: "2026-11-26",
-  diagnostico: "2026-11-25",
+  diagnostico: "2026-12-09",
   testimonios: "2026-11-25",
   sobreMi: "2026-11-25",
   calculadora: "2026-11-24",

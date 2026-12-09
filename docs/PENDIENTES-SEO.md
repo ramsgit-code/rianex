@@ -13,6 +13,14 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
 
 ## Para Ramiro (requieren login o una decisión)
 
+- [ ] **Mandar el mapa después de cada consultoría (9-dic)**. Desde el
+      PR #119, /diagnostico promete «el mapa de un proceso en 30 minutos»:
+      elegimos un proceso, lo dibujamos con el cliente, le decimos qué
+      automatizaríamos primero y cuánto costaría, y **le mandamos el mapa por
+      escrito, trabaje o no con nosotros**. Hay que cumplirlo en cada llamada
+      (pasos, quién los hace, con qué herramienta, cuánto tardan y qué
+      haríamos primero). Fuera del repo, revisar si la base del bot de GHL y
+      los mensajes de Harvey describen la consultoría sin el mapa.
 - [ ] **Validar las dos ofertas nuevas de clínicas e inmobiliarias (9-dic)**
       en `/ofertas` (`src/lib/ofertas.ts`): «Recepción por WhatsApp para
       clínicas» y «Respuesta en minutos a los leads de portales
@@ -444,6 +452,16 @@ Por orden de impacto:
 - [ ] **Textos legales con `noindex`** (prioridad baja).
 
 ## Hecho
+
+- 2026-12-09 · La consultoría gratuita promete un entregable (idea de
+  LeftClick, radar del 8-dic): /diagnostico pasa a «El mapa de un proceso
+  en 30 minutos», con un paso nuevo «El mapa» y la FAQ «¿Qué me llevo si no
+  trabajamos juntos?». Botones «Pide el mapa de tu proceso» / «Get your
+  process map» y, en menú, pie y cabecera de las landings, «Mapa gratis de
+  tu proceso» / «Free process map». Title y description de /diagnostico,
+  llms.txt y el prompt del chat de precualificación al día. Las menciones a
+  «la consultoría gratuita» dentro de fichas, FAQ y artículos se quedan:
+  la etiqueta de /diagnostico sigue siendo «Consultoría gratuita» (PR #119).
 
 - 2026-12-09 · Dos ofertas cerradas nuevas en `/ofertas` para los sectores
   que está contactando la prospección (radar del 8-dic): «Recepción por

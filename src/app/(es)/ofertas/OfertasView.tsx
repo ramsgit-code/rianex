@@ -44,8 +44,8 @@ const LABELS = {
     cta: "Pedir esta oferta",
     closingTitle: "Si tu caso no encaja en ninguna",
     closingText:
-      "Estas diez tienen alcance y precio publicados; lo demás lo presupuestamos a medida. En la consultoría gratuita vemos tu proceso y te decimos qué haríamos, en cuánto tiempo y por cuánto.",
-    closingCta: "Pide tu consultoría gratuita",
+      "Estas diez tienen alcance y precio publicados; lo demás lo presupuestamos a medida. En la consultoría gratuita dibujamos contigo el proceso y te decimos qué haríamos, en cuánto tiempo y por cuánto. Te quedas el mapa.",
+    closingCta: "Pide el mapa de tu proceso",
     services: "Ver todos los servicios",
     catalog: "Ofertas cerradas de Rianex",
     faqTitle: "¿Cuánto cuesta y cuánto tarda cada oferta?",
@@ -73,8 +73,8 @@ const LABELS = {
     cta: "Ask for this offer",
     closingTitle: "If your case fits none of them",
     closingText:
-      "These ten have published scope and prices; anything else we quote case by case. In the free consultation we look at your process and tell you what we would do, how long it would take and what it would cost.",
-    closingCta: "Book your free consultation",
+      "These ten have published scope and prices; anything else we quote case by case. In the free consultation we map the process with you and tell you what we would do, how long it would take and what it would cost. You keep the map.",
+    closingCta: "Get your process map",
     services: "See all services",
     catalog: "Rianex fixed-price offers",
     faqTitle: "How much does each offer cost and how long does it take?",
