@@ -156,14 +156,14 @@ export const PAGES: Record<string, Record<Lang, PageCopy>> = {
   },
   "/diagnostico": {
     es: {
-      title: "Consultoría gratuita de automatización con IA",
+      title: "Consultoría gratuita: el mapa de un proceso en 30 min",
       description:
-        "Consultoría gratuita de 30 minutos. Analizamos tus procesos y te decimos qué automatizar con IA, integrar o migrar primero.",
+        "Consultoría gratuita de 30 minutos: dibujamos contigo un proceso y te decimos qué automatizar con IA primero y cuánto costaría. Te quedas el mapa.",
     },
     en: {
       title: "Free Process Automation Assessment: 30-Minute Expert Review",
       description:
-        "Book a free 30-minute process automation assessment: we map how your team works and tell you what to automate first, with a rough estimate of time and cost.",
+        "A free 30-minute assessment: we map one of your processes with you and tell you what to automate first and what it would cost. You keep the map.",
     },
   },
 };

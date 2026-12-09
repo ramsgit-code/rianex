@@ -44,7 +44,7 @@ export function H2({ children, className = "" }: { children: React.ReactNode; cl
 export function CtaButton({ className = "" }: { className?: string }) {
   return (
     <a href="#formulario" className={`btn-primary ${className}`}>
-      Pide tu consultoría gratuita
+      Pide el mapa de tu proceso
       <ArrowDown size={17} aria-hidden />
     </a>
   );
@@ -67,7 +67,7 @@ export function LandingHeader() {
           />
         </Link>
         <a href="#formulario" className="btn-tape min-h-[2.5rem] px-4 py-2 text-sm">
-          Consultoría gratuita
+          Mapa gratis de tu proceso
           <ArrowRight size={15} aria-hidden />
         </a>
       </div>
@@ -299,7 +299,7 @@ export function CasesSection({ casos }: { casos: CasoLanding[] }) {
 /** "Cómo empezamos": consultoría, propuesta por escrito y el plazo propio. */
 export function StartSteps({ timeline }: { timeline: string }) {
   const steps = [
-    { t: "Consultoría gratuita", d: "30 minutos: vemos tu proceso y te decimos qué conseguirías, cuánto vale y si compensa." },
+    { t: "Consultoría gratuita", d: "30 minutos: dibujamos contigo tu proceso y te decimos qué conseguirías, cuánto vale y si compensa. Te quedas el mapa." },
     { t: "Propuesta por escrito", d: "El objetivo, cómo lo vamos a conseguir, el plazo y el precio, antes de empezar." },
     { t: "Puesta en marcha", d: timeline },
   ];
@@ -324,9 +324,9 @@ export function FormSection({ landing }: { landing: string }) {
       <div className="tape" />
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-12 lg:px-12">
         <div className="lg:col-span-5">
-          <H2>Pide tu consultoría gratuita</H2>
+          <H2>Pide el mapa de tu proceso</H2>
           <p className="measure mt-5 text-pretty text-lg leading-relaxed text-foreground-muted">
-            30 minutos para revisar tu proceso. Te llevas un plan concreto aunque no trabajemos juntos.
+            30 minutos para dibujar contigo un proceso y ver qué automatizar primero. Te quedas el mapa aunque no trabajemos juntos.
           </p>
           <ul className="mt-7 flex flex-col gap-3">
             {CONSULTORIA.map((x) => (

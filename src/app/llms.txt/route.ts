@@ -120,7 +120,7 @@ export async function GET() {
 - [Casos de éxito](${BASE_URL}/casos-de-exito): implantaciones reales con su resultado
 - [Testimonios](${BASE_URL}/testimonios): opiniones de clientes
 - [Sobre mí](${BASE_URL}/sobre-mi): Ramiro Pérez Rodero, quién está detrás
-- [Consultoría gratuita](${BASE_URL}/diagnostico): formulario de 30 minutos
+- [Consultoría gratuita](${BASE_URL}/diagnostico): 30 minutos para dibujar contigo un proceso; te quedas el mapa aunque no trabajemos juntos
 - [Blog](${BASE_URL}/blog): ${posts.length} artículos sobre automatización con IA
 
 La web está también en inglés bajo ${BASE_URL}/en, con los artículos del blog traducidos en ${BASE_URL}/en/blog.

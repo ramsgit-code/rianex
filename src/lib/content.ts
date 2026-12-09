@@ -23,7 +23,7 @@ export const content = {
         { href: "/sobre-mi", label: "Nosotros" },
         { href: "/blog", label: "Blog" },
       ],
-      cta: "Consultoría gratuita",
+      cta: "Mapa gratis de tu proceso",
       switchTo: "EN",
       switchLabel: "Ver en inglés",
     },
@@ -38,7 +38,7 @@ export const content = {
         "el seguimiento a tus clientes",
       ],
       titlePost: " y gana horas cada semana.",
-      ctaPrimary: "Pide tu consultoría gratuita",
+      ctaPrimary: "Pide el mapa de tu proceso",
       ctaSecondary: "Ver los servicios",
       note: "Primeros resultados en 4 semanas · Sin compromiso",
       proofMetric: "8 min",
@@ -327,18 +327,18 @@ export const content = {
       titleHighlight: "sistema necesitas?",
       subtitle:
         "Consultoría gratuita de 30 minutos. Te decimos si tiene sentido trabajar juntos, sin compromiso.",
-      button: "Pide tu consultoría gratuita",
+      button: "Pide el mapa de tu proceso",
     },
 
     pageCta: {
       title: "¿Qué resultado quieres conseguir con IA?",
       subtitle: "Consultoría gratuita de 30 minutos: vemos dónde se te escapan clientes, citas u horas y qué puedes conseguir.",
-      button: "Pide tu consultoría gratuita",
+      button: "Pide el mapa de tu proceso",
     },
 
     footer: {
       tagline: "AI Workflow & Business Automation: automatizamos con IA los flujos de trabajo de tu empresa. Más citas, más ventas y horas devueltas al equipo, con agentes de IA que trabajan con las herramientas que ya usas.",
-      cta: "Pide tu consultoría gratuita",
+      cta: "Pide el mapa de tu proceso",
       links: [
         { href: "/servicios", label: "Servicios" },
         { href: "/ofertas", label: "Ofertas cerradas" },
@@ -348,7 +348,7 @@ export const content = {
         { href: "/soluciones", label: "Soluciones" },
         { href: "/sobre-mi", label: "Nosotros" },
         { href: "/blog", label: "Blog" },
-        { href: "/diagnostico", label: "Consultoría gratuita" },
+        { href: "/diagnostico", label: "Mapa gratis de tu proceso" },
         { href: "/herramientas/calculadora-fuga-de-leads", label: "Calculadora de fuga de leads" },
       ],
       rights: "AI Workflow & Business Automation",
@@ -363,7 +363,7 @@ export const content = {
         "Cuatro líneas de trabajo: automatizamos los procesos con IA, montamos la captación y el go-to-market, desarrollamos el software y los agentes que hagan falta, y auditamos la IA que ya usas antes de que escale. Dieciocho servicios que se contratan por separado o juntos en un mismo proyecto.",
       problemLabel: "Problema:",
       forWhoLabel: "Para quién:",
-      cta: "Pide tu consultoría gratuita",
+      cta: "Pide el mapa de tu proceso",
       more: "Ver el servicio en detalle",
       short: "Ver servicio",
       video: "Con vídeo",
@@ -905,43 +905,49 @@ export const content = {
       ],
       ctaTitle: "¿Hablamos de tu proceso?",
       ctaSubtitle: "30 minutos para ver si tiene sentido trabajar juntos.",
-      ctaButton: "Pide tu consultoría gratuita",
+      ctaButton: "Pide el mapa de tu proceso",
     },
 
     diagnostico: {
       tag: "Consultoría gratuita",
-      title: "30 minutos para saber qué necesitas",
-      description: "Rellena el formulario. Lo revisamos antes de la llamada.",
+      title: "El mapa de un proceso en 30 minutos",
+      description:
+        "Elegimos un proceso, lo dibujamos contigo y te decimos qué automatizaríamos primero y cuánto costaría. Te quedas el mapa aunque no trabajemos juntos.",
       bullets: [
+        "Elegimos un proceso: las propuestas, los leads, las facturas o el que más horas os quite",
+        "Lo dibujamos contigo paso a paso y apuntamos cuánto tarda hoy",
+        "Te decimos qué automatizaríamos primero y cuánto costaría",
+        "Te mandamos el mapa por escrito y es tuyo, trabajemos juntos o no",
         "Sin compromiso ni venta agresiva",
-        "Análisis de tu proceso actual",
-        "Recomendación concreta de sistema",
-        "Para empresas con procesos manuales que se repiten cada semana",
       ],
       howTitle: "Cómo es la consultoría gratuita de automatización",
       how: [
         {
           title: "El formulario",
-          desc: "Cinco pasos cortos: contacto, tu negocio, tu mercado, cómo trabajáis hoy (CRM, WhatsApp, cuánto tarda una propuesta) y qué quieres conseguir. Lo leemos antes de la llamada.",
+          desc: "Cinco pasos cortos: contacto, tu negocio, tu mercado, cómo trabajáis hoy (CRM, WhatsApp, cuánto tarda una propuesta) y qué quieres conseguir. Lo leemos antes de la llamada. Si quieres, puedes contarle además tu caso por chat a nuestro asistente de IA, en unos 3 minutos.",
         },
         {
           title: "La llamada",
-          desc: "30 minutos. Al terminar el formulario puedes elegir hora en el calendario. Vemos cómo se hace hoy el proceso y qué sistema encaja: automatización, agente de IA, CRM o una combinación.",
+          desc: "30 minutos. Al terminar el formulario eliges hora en el calendario. Elegimos un proceso y lo dibujamos contigo: quién hace cada paso, con qué herramienta y cuánto tarda. Al final te decimos qué automatizaríamos primero y cuánto costaría.",
         },
         {
-          title: "Si quieres adelantar",
-          desc: "Puedes contarle tu caso por chat a nuestro asistente de IA, unos 3 minutos, y llegamos a la llamada con él entendido. Es opcional.",
+          title: "El mapa",
+          desc: "Después de la llamada te mandamos el mapa por escrito: los pasos del proceso, dónde se va el tiempo y qué haríamos primero. Es tuyo aunque no trabajemos juntos, y te sirve igual con tu equipo o con otro proveedor.",
         },
       ],
       faqTitle: "Preguntas frecuentes",
       faq: [
         {
-          q: "¿Cuánto cuesta la consultoría?",
-          a: "Nada, y no compromete a nada. Si después seguimos, el discovery (diagnóstico, arquitectura y diseño del sistema) va de 1.500 € a 15.000 € y la implementación de 5.000 € a 25.000 €. El precio exacto depende del alcance y se confirma en la consultoría, no antes.",
+          q: "¿Cuánto cuesta el mapa?",
+          a: "Nada, y no compromete a nada. Si después seguimos, el discovery (diagnóstico, arquitectura y diseño del sistema) va de 1.500 € a 15.000 € y la implementación de 5.000 € a 25.000 €; algunos trabajos tienen precio cerrado en la página de ofertas. El precio exacto depende del alcance y se confirma en la consultoría, no antes.",
+        },
+        {
+          q: "¿Qué me llevo si no trabajamos juntos?",
+          a: "El mapa del proceso: cada paso, quién lo hace, con qué herramienta y cuánto tarda, y lo que automatizaríamos primero. Puedes usarlo con tu equipo o enseñárselo a otro proveedor.",
         },
         {
           q: "¿Qué tengo que preparar?",
-          a: "Nada especial. Ayuda tener claro qué proceso os quita más tiempo, cuántas veces se repite a la semana y qué herramientas usáis: CRM, correo, hojas de cálculo o WhatsApp.",
+          a: "Nada especial. Ayuda tener pensado qué proceso os quita más tiempo, cuántas veces se repite a la semana y qué herramientas usáis: CRM, correo, hojas de cálculo o WhatsApp.",
         },
         {
           q: "¿Para qué empresas tiene sentido?",
@@ -972,7 +978,7 @@ export const content = {
         { href: "/sobre-mi", label: "About us" },
         { href: "/blog", label: "Blog" },
       ],
-      cta: "Free consultation",
+      cta: "Free process map",
       switchTo: "ES",
       switchLabel: "View in Spanish",
     },
@@ -987,7 +993,7 @@ export const content = {
         "your customer follow-up",
       ],
       titlePost: " and win back hours every week.",
-      ctaPrimary: "Book your free consultation",
+      ctaPrimary: "Get your process map",
       ctaSecondary: "See the services",
       note: "First results in 4 weeks · No commitment",
       proofMetric: "8 min",
@@ -1271,18 +1277,18 @@ export const content = {
       titleHighlight: "system you need?",
       subtitle:
         "A free 30-minute consultation. I tell you whether it makes sense to work together — no commitment.",
-      button: "Book your free consultation",
+      button: "Get your process map",
     },
 
     pageCta: {
       title: "What result do you want from AI?",
       subtitle: "A free 30-minute consultation: where you are losing clients, appointments or hours, and what you can achieve.",
-      button: "Book your free consultation",
+      button: "Get your process map",
     },
 
     footer: {
       tagline: "AI Workflow & Business Automation: we automate your company's workflows with AI. More appointments, more sales and hours back for your team, with AI agents that work with the tools you already use.",
-      cta: "Book your free consultation",
+      cta: "Get your process map",
       links: [
         { href: "/servicios", label: "Services" },
         { href: "/ofertas", label: "Fixed-price offers" },
@@ -1292,7 +1298,7 @@ export const content = {
         { href: "/soluciones", label: "Solutions" },
         { href: "/sobre-mi", label: "About" },
         { href: "/blog", label: "Blog" },
-        { href: "/diagnostico", label: "Free consultation" },
+        { href: "/diagnostico", label: "Free process map" },
         { href: "/herramientas/calculadora-fuga-de-leads", label: "Lead leakage calculator" },
       ],
       rights: "AI Workflow & Business Automation",
@@ -1307,7 +1313,7 @@ export const content = {
         "Four lines of work: we automate processes with AI, set up lead generation and go-to-market, build whatever software and agents are needed, and audit the AI you already use before it scales. Eighteen services, hired on their own or together in one project.",
       problemLabel: "Problem:",
       forWhoLabel: "For whom:",
-      cta: "Book your free consultation",
+      cta: "Get your process map",
       more: "See the service in detail",
       short: "See service",
       video: "With video",
@@ -1845,43 +1851,49 @@ export const content = {
       ],
       ctaTitle: "Want to talk about your process?",
       ctaSubtitle: "30 minutes to see if it's worth working together.",
-      ctaButton: "Book your free consultation",
+      ctaButton: "Get your process map",
     },
 
     diagnostico: {
       tag: "Free consultation",
-      title: "30 minutes to know what you need",
-      description: "Fill in the form. We review it before the call.",
+      title: "A map of one process in 30 minutes",
+      description:
+        "We pick a process, map it with you and tell you what we would automate first and what it would cost. You keep the map even if we don't work together.",
       bullets: [
+        "We pick one process: proposals, leads, invoices or whichever takes up most of your hours",
+        "We map it with you step by step and note how long it takes today",
+        "We tell you what we would automate first and what it would cost",
+        "We send you the map in writing and it is yours, whether or not we work together",
         "No commitment, no hard selling",
-        "Analysis of your current process",
-        "A concrete system recommendation",
-        "For companies with manual processes that repeat every week",
       ],
       howTitle: "How the free process automation assessment works",
       how: [
         {
           title: "The form",
-          desc: "Five short steps: contact details, your business, your market, how you work today (CRM, WhatsApp, how long a proposal takes) and what you want to achieve. We read it before the call.",
+          desc: "Five short steps: contact details, your business, your market, how you work today (CRM, WhatsApp, how long a proposal takes) and what you want to achieve. We read it before the call. If you like, you can also tell our AI assistant about your case by chat, in about 3 minutes.",
         },
         {
           title: "The call",
-          desc: "30 minutes. When you finish the form you can pick a time in the calendar. We look at how the process runs today and which system fits: automation, an AI agent, a CRM or a mix.",
+          desc: "30 minutes. When you finish the form you pick a time in the calendar. We choose one process and map it with you: who does each step, with which tool and how long it takes. At the end we tell you what we would automate first and what it would cost.",
         },
         {
-          title: "If you want to get ahead",
-          desc: "You can tell our AI assistant about your case by chat, about 3 minutes, and we arrive at the call with it understood. It is optional.",
+          title: "The map",
+          desc: "After the call we send you the map in writing: the steps of the process, where the time goes and what we would do first. It is yours even if we don't work together, and it works just as well with your own team or another provider.",
         },
       ],
       faqTitle: "Frequently asked questions",
       faq: [
         {
-          q: "How much does the assessment cost?",
-          a: "Nothing, and it commits you to nothing. If we carry on afterwards, discovery (diagnosis, architecture and system design) ranges from €1,500 to €15,000 and implementation from €5,000 to €25,000. The exact price depends on the scope and is confirmed in the assessment, not before.",
+          q: "How much does the map cost?",
+          a: "Nothing, and it commits you to nothing. If we carry on afterwards, discovery (diagnosis, architecture and system design) ranges from €1,500 to €15,000 and implementation from €5,000 to €25,000; some pieces of work have a fixed price on the offers page. The exact price depends on the scope and is confirmed in the consultation, not before.",
+        },
+        {
+          q: "What do I keep if we don't work together?",
+          a: "The map of the process: every step, who does it, with which tool and how long it takes, plus what we would automate first. You can use it with your team or show it to another provider.",
         },
         {
           q: "What do I need to prepare?",
-          a: "Nothing special. It helps to know which process takes up most of your time, how many times a week it repeats and which tools you use: CRM, email, spreadsheets or WhatsApp.",
+          a: "Nothing special. It helps to have in mind which process takes up most of your time, how many times a week it repeats and which tools you use: CRM, email, spreadsheets or WhatsApp.",
         },
         {
           q: "Which companies is it for?",
