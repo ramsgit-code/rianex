@@ -57,6 +57,7 @@ export const SECTORES: Record<string, Sector> = {
       "agentes-de-ia-con-aprobacion-humana",
       "como-cualificar-leads-automaticamente",
       "coste-agente-de-ia-en-produccion",
+      "como-crear-una-agencia-de-ia",
     ],
     es: {
       seoTitle: "Automatización con IA para agencias de marketing",
