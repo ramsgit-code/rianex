@@ -13,6 +13,21 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
 
 ## Para Ramiro (requieren login o una decisión)
 
+- [ ] **Revisar el artículo nuevo «Cómo crear una agencia de IA» (10-dic)**
+      (`/blog/como-crear-una-agencia-de-ia`, con versión inglesa). Sale del
+      informe de Sigma: es la única búsqueda que trae tráfico según Semrush
+      y Google la estaba resolviendo con el artículo de implementación. Lo
+      que conviene mirar: que se cuente el trabajo con Growth4U como
+      «llevamos el outbound de varios de sus clientes» y que la respuesta a
+      «¿una agencia de marketing puede ofrecer IA sin contratar a nadie?»
+      describa un socio técnico, que es lo que estás hablando con Súmate,
+      sin ofrecerlo como servicio con precio; los rangos publicados
+      (desde 1.500 €, 5.000-25.000 €, 1.000-5.000 €/mes); y la frase de
+      que industria y logística se apoya en tu trayectoria. El lector de esta
+      búsqueda no es siempre cliente (mucha gente que quiere montar su
+      propia agencia); el que nos interesa es la agencia de marketing que
+      quiere vender IA.
+
 - [ ] **Mandar el mapa después de cada consultoría (9-dic)**. Desde el
       PR #119, /diagnostico promete «el mapa de un proceso en 30 minutos»:
       elegimos un proceso, lo dibujamos con el cliente, le decimos qué
@@ -360,6 +375,19 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
 
 ## Código
 
+- [ ] **Medir las keywords del informe de Sigma hacia el 7 y el 21 de
+      enero (cambios del 10-dic).** Posiciones de partida en Search Console
+      (90 días): «ejemplos de automatización de procesos» 15,9; «generador de
+      propuestas para licitaciones» 24,3; «gohighlevel en español» 22,7, «que
+      es gohighlevel» 18, «gohighlevel» 48,7; «implantar ia en empresa» 84,8,
+      «implementación ia empresas» 83,2; «como crear una agencia de ia» 6 con
+      el artículo equivocado; «automatización de procesos con ia» 80,9 y
+      «automatización procesos ia pyme» 88,4. Las que pueden llegar al top 5
+      solo con la web son las cuatro primeras; implementación, pyme y la
+      genérica no se moverán sin enlaces externos (ver la tarea de enlaces).
+      El título de licitaciones cambió otra vez, así que su medición del
+      16-dic queda mezclada.
+
 Pendiente de la auditoría del 25-nov (segunda tanda), por impacto:
 
 - [ ] **`Organization`**: faltan `legalName` y `foundingDate` (necesito la
@@ -452,6 +480,22 @@ Por orden de impacto:
 - [ ] **Textos legales con `noindex`** (prioridad baja).
 
 ## Hecho
+
+- 2026-12-10 · Keywords del informe de Sigma (Semrush) cruzadas con Search
+  Console. «Ejemplos de automatización de procesos»: el artículo pasa de 15
+  a 20 ejemplos (recursos humanos, compras y logística), definición en la
+  respuesta corta, FAQ «¿Qué ejemplos de automatización de procesos hay en
+  una empresa?» y enlaces internos con la keyword desde el pilar,
+  herramientas, medir e implementación (antes decían «quince ejemplos»).
+  Implementación: `seoTitle` «Implantar IA en empresas: guía de
+  implementación en 5 pasos» (la consulta con más impresiones es «implantar
+  ia en empresa»). Licitaciones: `seoTitle` «Generador de propuestas para
+  licitaciones con IA». GoHighLevel: `seoTitle` «Qué es GoHighLevel: guía en
+  español y cuándo compensa», secciones «GoHighLevel en español» y «Cuánto
+  cuesta» con dos FAQ, y nota de nombres (HighLevel, Go HighLevel, GHL).
+  Artículo nuevo «Cómo crear una agencia de IA», enlazado desde la
+  comparativa de agencia/freelance y la página de agencias de marketing.
+  Todo con versión inglesa.
 
 - 2026-12-09 · La consultoría gratuita promete un entregable (idea de
   LeftClick, radar del 8-dic): /diagnostico pasa a «El mapa de un proceso
