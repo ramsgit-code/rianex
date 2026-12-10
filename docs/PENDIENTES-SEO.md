@@ -495,7 +495,7 @@ Por orden de impacto:
   cuesta» con dos FAQ, y nota de nombres (HighLevel, Go HighLevel, GHL).
   Artículo nuevo «Cómo crear una agencia de IA», enlazado desde la
   comparativa de agencia/freelance y la página de agencias de marketing.
-  Todo con versión inglesa.
+  Todo con versión inglesa (PR #120).
 
 - 2026-12-09 · La consultoría gratuita promete un entregable (idea de
   LeftClick, radar del 8-dic): /diagnostico pasa a «El mapa de un proceso
