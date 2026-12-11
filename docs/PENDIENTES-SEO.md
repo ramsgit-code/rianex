@@ -13,6 +13,14 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
 
 ## Para Ramiro (requieren login o una decisión)
 
+- [ ] **Hermetic fuera del artículo de WhatsApp (11-dic)**. El artículo
+      `/blog/whatsapp-automatizacion-ventas` (y su versión inglesa) decía que
+      «Hermetic implementó este sistema» y que pasó a «0 leads sin respuesta
+      en las primeras 24 horas». No hay ningún otro rastro de Hermetic en la
+      web ni en los casos, así que lo he quitado y en su lugar va qué medir.
+      Si es un cliente real (tuyo o de Growth4U) y puede citarse, se vuelve a
+      poner con lo que esté medido.
+
 - [ ] **Revisar el artículo nuevo «Cómo crear una agencia de IA» (10-dic)**
       (`/blog/como-crear-una-agencia-de-ia`, con versión inglesa). Sale del
       informe de Sigma: es la única búsqueda que trae tráfico según Semrush
@@ -387,6 +395,13 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
       genérica no se moverán sin enlaces externos (ver la tarea de enlaces).
       El título de licitaciones cambió otra vez, así que su medición del
       16-dic queda mezclada.
+- [ ] **Medir las tres páginas cerca del top 10 hacia el 7 y el 21 de
+      enero (cambios del 11-dic).** Partida en Search Console (90 días):
+      «proyectos de ia a medida» 17,5 con 176 impresiones y «proyectos de ia
+      en produccion» 13 (`/blog/proyectos-de-ia-a-medida-ejemplos-plazos-precio`);
+      «whatsapp sales automation» 18,1 con 17 impresiones y «whatsapp sales
+      machine» 8 (`/en/blog/whatsapp-automatizacion-ventas`); «propuestas
+      comerciales» 14,2 (`/blog/propuestas-comerciales-automaticas`).
 
 Pendiente de la auditoría del 25-nov (segunda tanda), por impacto:
 
@@ -481,6 +496,20 @@ Por orden de impacto:
 
 ## Hecho
 
+- 2026-12-11 · Páginas cerca del top 10 según Search Console. **WhatsApp
+  para ventas** (ES y EN): reescrito con respuesta corta, los seis flujos que
+  se automatizan, API o aplicación, normas de Meta (ventana de 24 horas,
+  plantillas, consentimiento, IA de propósito general prohibida desde el
+  15-ene-2026, AI Act), qué medir, cuánto cuesta (el precio cerrado de
+  clínicas e inmobiliarias ya publicado) y dos FAQ nuevas; seoTitle «WhatsApp
+  sales automation: a practical guide». **Proyectos de IA a medida** (ES y
+  EN): de cinco a siete ejemplos (asistente sobre documentos internos y
+  control con cámaras), sinónimos «desarrollo / solución de IA a medida» en
+  la respuesta corta, description nueva y fuera dos contrastes. **Propuestas
+  comerciales** (ES): sección «Qué es una propuesta comercial», ejemplo de
+  estructura, dos FAQ nuevas y seoTitle «Propuestas comerciales: qué incluir
+  y cómo automatizarlas»; la versión inglesa, que se había quedado atrás el
+  25-nov, ya está al día.
 - 2026-12-10 · Keywords del informe de Sigma (Semrush) cruzadas con Search
   Console. «Ejemplos de automatización de procesos»: el artículo pasa de 15
   a 20 ejemplos (recursos humanos, compras y logística), definición en la
