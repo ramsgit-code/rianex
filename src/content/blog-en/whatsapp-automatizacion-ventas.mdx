@@ -1,84 +1,126 @@
 ---
-title: "WhatsApp sales automation: how to build a real system"
-description: "Not a generic chatbot. A flow that qualifies, books and notifies your team automatically. What works with GoHighLevel and the WhatsApp Business API."
+title: "WhatsApp sales automation: how to build a system that sells"
+seoTitle: "WhatsApp sales automation: a practical guide"
+description: "WhatsApp sales automation: which flows to build, API or app, Meta's rules, tools, what to measure and what it costs. With GoHighLevel or n8n."
 date: "2026-04-15"
-updated: "2026-11-25"
-tags: ["whatsapp", "automation", "crm"]
+updated: "2026-12-11"
+tags: ["whatsapp", "automation", "crm", "sales"]
 cluster: "captacion"
 author: "Ramiro Pérez Rodero"
 draft: false
 ---
 
-WhatsApp is the most used sales channel in Spain and Latin America. It is also the most chaotic one in most companies. Messages with no reply, conversations with no history, leads lost because nobody saw them in time.
+WhatsApp is the channel that sells the most in Spain and Latin America, and in most companies it is also the messiest. Messages nobody answers, conversations that only live on one sales rep's phone, leads lost because nobody saw them in time. When a company sells little through WhatsApp, it is rarely because few people write. Almost always, there is no system behind it.
 
-The difference between using it well and using it badly is not in the volume. It is in the system.
+## The short answer
+
+WhatsApp sales automation means connecting a WhatsApp Business API number to a CRM and building a few flows on top. The first one replies in seconds and asks the qualifying questions. Another books the call or visit for those who qualify, another follows up with whoever stops replying, and the last one alerts the sales rep with the full conversation. A system like this takes three or four weeks to build, and the part that needs the most care is staying within Meta's rules on templates, consent and the use of AI.
 
 ## The real problem
 
-When WhatsApp works as a sales channel with no structure, three things happen:
+When WhatsApp works as a sales channel with no structure, three things happen.
 
-Leads arrive and there is no immediate reply. On WhatsApp, a fast reply is not optional. The longer the reply takes, the harder it is to talk to that lead again: by then they have written to someone else or lost interest. Without automation, that depends on someone looking at the phone.
+**Leads arrive and nobody replies in time.** On WhatsApp the customer expects an answer within minutes. The longer it takes, the harder it is to pick the conversation up again, because by then they have written to someone else or lost interest. Without automation, speed depends on someone looking at the phone.
 
-There is no central history. Each sales rep has conversations in their own WhatsApp. When someone leaves the company, the history disappears. When the customer gets in touch through another channel, the team does not know what was said before.
+**There is no shared history.** Each sales rep has the conversations on their own WhatsApp. When someone leaves the company, the history leaves with them. When the customer gets in touch through another channel, the team does not know what was said before.
 
-There is no structured follow-up. A lead that does not reply stays in the chat with no action. There is no automatic reminder, no follow-up sequence, no pipeline. Just a sent message that nobody chases.
+**Nobody follows up.** A lead that does not reply stays in the chat. Nobody sends a reminder or moves them to another pipeline stage, and the last message sent just sits there with nobody picking it up again.
 
-## The practical solution
+## What you can automate on WhatsApp to sell
+
+These are the six flows I build most often. You do not need to start with all of them; the first two already make a difference.
+
+**1. Reply and qualification.** When someone writes, they get a welcome and the first question within seconds. With three to five questions (what they need, by when, with what budget) the system knows whether they are a possible customer and tags them in the CRM.
+
+**2. Booking inside the chat.** Whoever qualifies gets the sales rep's free slots in the same conversation, or a link to book. The appointment lands in the CRM and in the calendar without anyone copying it.
+
+**3. Follow-up for leads who stop replying.** If the lead does not answer within 24 hours, they get a message to pick the conversation up; if they still do not answer, another one a few days later, and then they move to email follow-up. No lead is left forgotten in a chat.
+
+**4. Alert to the sales rep, with context.** The team is only alerted when there is a qualified lead, and the alert comes with a summary of what the lead said. The rep joins the conversation already knowing what the customer needs.
+
+**5. Appointment and quote reminders.** A reminder the day before the appointment cuts no-shows, and another one when a quote has gone days without an answer wins back sales that looked lost.
+
+**6. Selling to existing customers.** When the system knows the purchase history, it can offer the refill or the complementary product at the right moment. I explain it in [cross-selling on WhatsApp without wearing the customer out](/en/blog/cross-selling-por-whatsapp).
+
+## The practical solution: WhatsApp connected to the CRM
 
 A WhatsApp system connected to GoHighLevel solves all three problems at once.
 
-**Immediate reply 24/7**
+**Immediate reply at any hour.** The first contact is automatic. When a lead writes to the WhatsApp Business number, they get a reply within seconds: a welcome with their name, the first qualifying question and, where it applies, the booking link. The flow uses the contact's details and replies according to what the lead writes, so the conversation moves forward the way someone on the team would take it.
 
-The first contact is automatic. When a lead writes to the WhatsApp Business number, they get a reply in seconds: a personalised welcome, a first qualification question and, where it applies, a link to book or a form for their details.
+**Qualification inside the chat.** The key questions are asked inside the WhatsApp conversation. Depending on the answers, the lead is tagged in GHL and enters the right pipeline. Qualified leads get the booking link and those who are not ready yet enter a follow-up sequence.
 
-The tone does not sound like a robot because it is not one. The flow uses variables from the contact's profile and replies differently depending on what the lead writes. It is not a rigid decision tree. It is a conversational flow.
+**Full history in the CRM.** The whole conversation is stored in the contact's record in GHL. Anyone on the team can see what was said, when and what was promised, and if the lead emails or calls, the team has the whole context.
 
-**Qualification inside the chat**
+If the company already works with another CRM, the same system is built with n8n ([how it compares with Make and Zapier](/en/blog/n8n-vs-make-vs-zapier)) and the WhatsApp API connected to that CRM. The tool changes and the flows stay the same.
 
-The system asks the key questions inside the WhatsApp conversation. Type of need, available budget, urgency. Depending on the answers, the lead is classified in GHL with the matching tag and enters the right pipeline.
+## WhatsApp Business API or the app?
 
-Qualified leads receive a Calendly link directly in the chat. Leads that need nurturing enter a follow-up sequence. The sales team only gets a notification when there is a qualified lead to book.
+To automate sales you need the API. The WhatsApp Business app works for a small business that replies by hand: it has quick replies, an away message and a catalogue, but it runs on few devices and does not connect to a CRM or allow flows with conditions.
 
-**Central history in the CRM**
+The API needs three things: a dedicated phone number (which cannot be on the app at the same time), the company's verification in Meta Business and a provider. The provider can be [Meta directly](https://developers.facebook.com/docs/whatsapp/cloud-api/overview "follow"), one such as [Twilio](https://www.twilio.com/docs/whatsapp "follow") or the CRM itself: GoHighLevel has a [native integration](https://help.gohighlevel.com/support/solutions/articles/155000008043-redesigned-whatsapp-onboarding-experience-in-highlevel "follow").
 
-The whole WhatsApp conversation is recorded in the contact's profile in GHL. Any member of the team can see what was said, when, and what was promised. If the lead gets in touch by email or phone, the team has the full context.
+## WhatsApp's rules to know before you build it
+
+This is where most projects go wrong, because Meta watches closely how the channel is used.
+
+**The 24-hour window.** When the customer writes to you, for the next 24 hours you can reply with free-form messages. Outside that window you can only write to them with templates that Meta approves beforehand, and those templates are paid per message according to their category (marketing, utility or authentication). Follow-up flows have to be designed with that in mind.
+
+**Consent.** To message someone who has not written to you, they need to have agreed to receive messages from your company on WhatsApp. Bulk messages to bought lists are the quickest way to get Meta to lower your number's quality rating or block it.
+
+**AI on WhatsApp.** Since 15 January 2026, Meta does not allow general-purpose AI assistants on the API, the ones that answer any question like ChatGPT. An agent that serves your business's customers, qualifies and books is allowed. On top of that, since 2 August 2026 the EU AI Act requires telling people they are talking to an AI; I explain it in [when a chatbot has to say it is an AI](/en/blog/ai-act-chatbot-decir-que-es-ia).
+
+**Personal data.** Conversations are personal data. The API provider and the CRM provider are data processors, and that should be covered in the contract and in the privacy policy.
 
 ## How to implement it step by step
 
-- Set up the WhatsApp Business API. Not the normal WhatsApp Business, but the API. You need a dedicated phone number and access through a provider ([Meta directly](https://developers.facebook.com/docs/whatsapp/cloud-api/overview "follow") or a provider such as [Twilio](https://www.twilio.com/docs/whatsapp "follow")). GHL has a [native integration](https://help.gohighlevel.com/support/solutions/articles/155000008043-redesigned-whatsapp-onboarding-experience-in-highlevel "follow").
-- Connect the number to GoHighLevel. Once the API is set up, GHL receives and sends messages from its platform. All conversations in one place.
-- Design the welcome and qualification flow. The first 3-5 questions you need to know whether the lead is worth your time. In GHL this is set up as a workflow with conditions.
-- Create the follow-up automations. If the lead does not reply within 24h, a reactivation message. If they qualify, a notification to the sales rep and a booking link. If they do not qualify, they enter email nurturing.
-- Integrate with the sales pipeline. Each WhatsApp lead has its opportunity in the GHL pipeline with an initial stage, an assigned owner and automated follow-up.
+1. **Set up the WhatsApp Business API.** Dedicated number, company verification in Meta and sign-up with the provider.
+2. **Connect the number to the CRM.** Once the API is set up, GoHighLevel (or your CRM, through n8n) receives and sends the messages, and every conversation lives in one place.
+3. **Design the welcome and the qualification.** The three to five questions you need to know whether the lead is worth your time. In GHL this is set up as a workflow with conditions.
+4. **Prepare the templates.** Follow-up and reminder templates must be approved by Meta before you use them outside the 24-hour window.
+5. **Build the follow-up automations.** If the lead does not reply within 24 hours, a message to pick the conversation up. If they qualify, an alert to the sales rep and a booking link. If they do not, email follow-up.
+6. **Plug it into the pipeline.** Each WhatsApp lead has its opportunity in the pipeline, with an initial stage, an assigned owner and automatic follow-up.
 
-## The result you can expect
+## What to measure to know it works
 
-Hermetic implemented this system and went from replying to WhatsApp leads in hours to having an automatic reply in seconds. The response rate of its leads went up because the first contact was immediate and personalised.
+Before building anything, write down where you are today. Then measure the same things every week:
 
-The team stopped wasting time on leads that were going nowhere. The system filtered them out first. And the good leads reached the team with context, already qualified, ready for a closing conversation.
+- **Time to first reply.** With the system running it should drop to seconds, also at night and at weekends.
+- **Leads with no reply.** How many wrote and got no answer in the first 24 hours. The goal is zero.
+- **Qualified leads and appointments.** How many answer the questions, how many qualify and how many end up with an appointment in the calendar.
+- **Recovered leads.** How many of those who stopped replying come back to the conversation thanks to the follow-up.
+- **Sales through WhatsApp.** In the end it is what matters, and you can only measure it if each lead has its opportunity in the CRM.
 
-0 leads without a reply in the first 24 hours. Not because the team worked more. Because the system worked when the team could not.
+## What WhatsApp sales automation costs
+
+There are three parts: the setup (designing and building the flows), the CRM or tools subscription, and what Meta charges for the templates you send. For clinics and estate agencies we have a fixed-price version that answers, qualifies and offers an appointment or a viewing: from €2,500 + VAT to set up and €150 a month, in three weeks. A [WhatsApp AI agent](/en/servicios/agente-ia-whatsapp) with more channels or integrations takes four to eight weeks and is quoted after the assessment.
 
 ## Frequently asked questions
 
 ### How do you automate WhatsApp for sales?
 
-By connecting the WhatsApp Business API number to a CRM such as GoHighLevel. When a lead writes, they get a reply in seconds with a welcome and a qualification question, and depending on what they answer they are classified and enter the right pipeline. The whole conversation is stored in the contact's profile, and the sales team only gets a notification when there is a qualified lead to book.
+By connecting a WhatsApp Business API number to a CRM such as GoHighLevel. When a lead writes, they get a reply within seconds with a welcome and a qualifying question, and depending on their answers they are tagged and enter the right pipeline. The whole conversation is stored in the contact's record, and the sales team is only alerted when there is a qualified lead to book.
 
 ### Do I need the WhatsApp Business API or is the WhatsApp Business app enough?
 
-You need the API, not the normal WhatsApp Business. It takes a dedicated phone number and access through a provider, which can be Meta directly or one such as Twilio. GoHighLevel has a native integration, so once the API is set up the messages are received and sent from the CRM.
+To automate you need the API. The app works for replying by hand, but it does not connect to a CRM or allow flows with conditions. The API needs a dedicated number, the company's verification in Meta and a provider, which can be Meta directly, one such as Twilio or GoHighLevel itself, which has a native integration.
 
 ### How do you qualify a lead inside WhatsApp?
 
-With the 3 to 5 questions you need to know whether the lead is worth your time, asked inside the conversation itself: type of need, available budget and urgency. Depending on the answers, the contact is tagged in the CRM. Those who qualify receive the booking link in the same chat, and those who do not enter a follow-up sequence.
+With the three to five questions you need to know whether the lead is worth your time, asked inside the conversation: what they need, by when and with what budget. Depending on the answers, the contact is tagged in the CRM. Those who qualify get the booking link in the same chat, and those who do not enter a follow-up sequence.
 
 ### What happens to leads who write on WhatsApp and then stop replying?
 
-If the lead does not reply within 24 hours, the system sends them a reactivation message. Each WhatsApp lead also has its opportunity in the pipeline, with an initial stage and an assigned owner, so it is not left forgotten in a chat. Without a system like this, the usual outcome is a sent message that nobody chases.
+If the lead does not reply within 24 hours, the system sends a message to pick the conversation up. Because the 24-hour service window has passed, that message has to be a template approved by Meta. Each lead also has its opportunity in the pipeline, with a stage and an owner, so it is not left forgotten in a chat.
+
+### Can you use AI on WhatsApp Business?
+
+Yes, to serve your own business's customers: answering questions, qualifying, booking or following up. What Meta does not allow since 15 January 2026 are general-purpose assistants that answer anything. And the EU AI Act requires telling people that the one replying is an AI.
+
+### How much does WhatsApp sales automation cost?
+
+It depends on how many flows and integrations need building. For clinics and estate agencies there is a fixed-price version from €2,500 + VAT and €150 a month, in three weeks. On top of that comes what Meta charges for each template sent outside the 24-hour window.
 
 ---
 
-Do you want to build a WhatsApp system connected to your CRM? Start with the [free assessment](/en/diagnostico). In 30 minutes I analyse your current process and tell you exactly what you need.
-
-Once the system is working to win new customers, the next step is usually to sell more to those who have already bought. We cover it in [cross-selling on WhatsApp without wearing the customer out](/en/blog/cross-selling-por-whatsapp).
+Do you want to build a WhatsApp system connected to your CRM? Start with the [free assessment](/en/diagnostico): in 30 minutes we map your current process and I tell you what I would automate first.
