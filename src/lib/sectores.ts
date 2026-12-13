@@ -53,6 +53,7 @@ export const SECTORES: Record<string, Sector> = {
     caseClient: "Tribeca Media",
     services: ["automatizacion-procesos-ia", "embudo-de-captacion", "agente-ia-whatsapp", "generador-de-propuestas"],
     posts: [
+      "automatizar-reporting-agencia-marketing-ia",
       "agente-ia-meta-ads-google-ads",
       "agentes-de-ia-con-aprobacion-humana",
       "como-cualificar-leads-automaticamente",

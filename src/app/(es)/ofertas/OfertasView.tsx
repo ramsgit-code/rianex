@@ -430,6 +430,17 @@ export function OfertasView({ lang }: { lang: Lang }) {
               </span>
               <span className="mt-1 block text-sm text-foreground-muted">{t.ausenciasText}</span>
             </Link>
+            {lang === "es" && (
+              <Link href="/herramientas/plantilla-presupuesto-eventos" className="card group mt-4 block">
+                <span className="font-semibold text-foreground group-hover:text-accent-text">
+                  Plantilla de presupuesto para empresas de eventos <ArrowRight size={15} className="inline" />
+                </span>
+                <span className="mt-1 block text-sm text-foreground-muted">
+                  Partidas a coste, margen sobre venta e IVA por partida, con el presupuesto del cliente listo para
+                  copiar o imprimir. Gratis, sin registro.
+                </span>
+              </Link>
+            )}
           </section>
 
           {LINEAS.map((linea) => (
