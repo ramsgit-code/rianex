@@ -62,6 +62,8 @@ const LABELS = {
     tableNote: "Precios sin IVA, actualizados el 13 de diciembre de 2026. El precio exacto se confirma por escrito tras la consultoría gratuita.",
     roiLink: "Calculadora de ROI y ahorro de automatización",
     roiText: "Estima horas liberadas, neto el primer año y meses de payback antes de pedir presupuesto.",
+    ausenciasLink: "Calculadora de coste de ausencias en tu clínica",
+    ausenciasText: "Cuánto ingreso se pierde en huecos vacíos y cuánto recuperarían recordatorios con confirmación y lista de espera.",
   },
   en: {
     home: "Home",
@@ -100,6 +102,8 @@ const LABELS = {
     tableNote: "Prices exclude VAT, updated 13 December 2026. The exact price is confirmed in writing after the free consultation.",
     roiLink: "AI automation ROI and savings calculator",
     roiText: "Estimate hours freed, first-year net and payback months before asking for a quote.",
+    ausenciasLink: "Clinic no-show cost calculator",
+    ausenciasText: "How much revenue empty slots lose and how much reminders with confirmation and a waitlist would recover.",
   },
 } as const;
 
@@ -419,6 +423,12 @@ export function OfertasView({ lang }: { lang: Lang }) {
                 {t.roiLink} <ArrowRight size={15} className="inline" />
               </span>
               <span className="mt-1 block text-sm text-foreground-muted">{t.roiText}</span>
+            </Link>
+            <Link href={href("/herramientas/calculadora-ausencias-clinica")} className="card group mt-4 block">
+              <span className="font-semibold text-foreground group-hover:text-accent-text">
+                {t.ausenciasLink} <ArrowRight size={15} className="inline" />
+              </span>
+              <span className="mt-1 block text-sm text-foreground-muted">{t.ausenciasText}</span>
             </Link>
           </section>
 

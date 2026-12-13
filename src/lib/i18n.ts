@@ -24,6 +24,7 @@ export const TRANSLATED_ROUTES = [
   "/diagnostico",
   "/herramientas/calculadora-fuga-de-leads",
   "/herramientas/calculadora-roi-automatizacion",
+  "/herramientas/calculadora-ausencias-clinica",
 ] as const;
 
 /** Textos legales: el castellano es el que vincula; el ingles es su traduccion. */

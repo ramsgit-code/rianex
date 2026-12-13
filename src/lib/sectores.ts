@@ -184,6 +184,7 @@ export const SECTORES: Record<string, Sector> = {
     caseClient: "Hospital Capilar",
     services: ["embudo-de-captacion", "agente-ia-whatsapp", "integracion-gohighlevel-hubspot"],
     posts: [
+      "reducir-no-shows-clinica",
       "automatizacion-para-clinicas-captacion-y-agenda",
       "como-cualificar-leads-automaticamente",
       "rgpd-y-automatizacion-con-ia",
@@ -523,10 +524,10 @@ export const SECTORES: Record<string, Sector> = {
     index: 4,
     services: ["agente-ia-whatsapp", "implementacion-crm-gohighlevel", "embudo-de-captacion"],
     posts: [
+      "automatizar-respuesta-leads-idealista-inmobiliaria",
       "como-cualificar-leads-automaticamente",
       "whatsapp-automatizacion-ventas",
       "agentes-de-ia-para-empresas-cuando-compensan",
-      "que-es-gohighlevel",
     ],
     es: {
       seoTitle: "Automatización con IA para inmobiliarias",

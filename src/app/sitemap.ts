@@ -96,6 +96,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const toolPages = [
     ...bilingual("/herramientas/calculadora-fuga-de-leads", day(LASTMOD.calculadora), 0.8),
     ...bilingual("/herramientas/calculadora-roi-automatizacion", day(LASTMOD.calculadora), 0.8),
+    ...bilingual("/herramientas/calculadora-ausencias-clinica", day(LASTMOD.calculadora), 0.8),
   ];
 
   // Articulos: el original en castellano y, si existe, su traduccion, cada

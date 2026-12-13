@@ -63,6 +63,8 @@ export const ROI_COPY = {
     servicesText: "El servicio operativo: correo, documentos, CRM y ERP conectados, con precio publicado.",
     offersLink: "Ofertas con precio publicado",
     offersText: "Diez trabajos con alcance, plazo y precio de partida, desde 1.500 € + IVA.",
+    ausenciasLink: "¿Tienes una clínica? Calculadora de coste de ausencias",
+    ausenciasText: "Ingreso en riesgo por huecos vacíos y recuperación con recordatorios por WhatsApp y lista de espera.",
     home: "Inicio",
   },
   en: {
@@ -111,6 +113,8 @@ export const ROI_COPY = {
     servicesText: "The operational service: email, documents, CRM and ERP connected, with published prices.",
     offersLink: "Offers with published prices",
     offersText: "Ten jobs with scope, timeline and starting price, from €1,500 + VAT.",
+    ausenciasLink: "Run a clinic? No-show cost calculator",
+    ausenciasText: "Revenue at risk from empty slots and recovery with WhatsApp reminders and a waitlist.",
     home: "Home",
   },
 } as const;
@@ -202,6 +206,12 @@ export function RoiView({ lang }: { lang: Lang }) {
                     {t.offersLink} <ArrowRight size={15} className="inline" />
                   </span>
                   <span className="mt-1 block text-sm text-foreground-muted">{t.offersText}</span>
+                </Link>
+                <Link href={href("/herramientas/calculadora-ausencias-clinica")} className="card group mt-4 block">
+                  <span className="font-semibold text-foreground group-hover:text-accent-text">
+                    {t.ausenciasLink} <ArrowRight size={15} className="inline" />
+                  </span>
+                  <span className="mt-1 block text-sm text-foreground-muted">{t.ausenciasText}</span>
                 </Link>
               </div>
             </section>
