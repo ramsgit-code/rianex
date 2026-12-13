@@ -696,7 +696,7 @@ export const SECTORES: Record<string, Sector> = {
         },
         {
           q: "¿Cuánto cuesta un agente de IA para WhatsApp?",
-          a: "La construcción entra en el rango de implementación, de 5.000 € a 25.000 €. Lo que más mueve el precio es cuántos sistemas tiene que consultar el agente y cuántas excepciones tiene tu proceso. Aparte están los costes de uso, que pagas directamente: Meta cobra por los mensajes de plantilla que inicia tu empresa (contestar a quien te escribe dentro de las 24 horas no tiene coste de Meta), Vapi cobra por minuto de llamada si hay agente de voz y el modelo de IA cobra por uso, o tiene coste fijo si va en servidor propio.",
+          a: "La construcción entra en el rango de implementación, de 5.000 € a 25.000 €. Lo que más mueve el precio es cuántos sistemas tiene que consultar el agente y cuántas excepciones tiene tu proceso. Aparte están los costes de uso, que pagas directamente: Meta cobra por mensaje entregado según categoría y país: las plantillas que inicia tu empresa siempre, y contestar dentro de la ventana de 24 horas solo a partir de las primeras 1.000 respuestas gratis al mes por número, a céntimos por mensaje, Vapi cobra por minuto de llamada si hay agente de voz y el modelo de IA cobra por uso, o tiene coste fijo si va en servidor propio.",
         },
       ],
     },
@@ -756,7 +756,7 @@ export const SECTORES: Record<string, Sector> = {
         },
         {
           q: "How much does an AI agent for WhatsApp cost?",
-          a: "The build falls within the implementation range, €5,000 to €25,000. What moves the price most is how many systems the agent has to check and how many exceptions your process has. Usage costs are separate and you pay them directly: Meta charges for template messages your business initiates (replying to someone who writes to you within 24 hours has no Meta fee), Vapi charges per call minute if there is a voice agent, and the AI model charges per use, or has a fixed cost on your own server.",
+          a: "The build falls within the implementation range, €5,000 to €25,000. What moves the price most is how many systems the agent has to check and how many exceptions your process has. Usage costs are separate and you pay them directly: Meta charges per delivered message by category and country: templates your business initiates always, and replies inside the 24-hour window only after the first 1,000 free replies a month per number, at cents per message, Vapi charges per call minute if there is a voice agent, and the AI model charges per use, or has a fixed cost on your own server.",
         },
       ],
     },

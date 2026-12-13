@@ -34,8 +34,11 @@ const CABECERA = `# Rianex
 > de IA antes de que escalen y formamos al equipo. El código y las cuentas
 > son del cliente.
 
-Estudio de ingeniería con base en Ávila, España. Trabaja en español para el
-mercado español y latinoamericano, y en inglés cuando el proyecto lo pide.
+Estudio de ingeniería con base en Ávila, España: consultoría de IA
+presencial en Ávila y Castilla y León, y remota para el resto. Trabaja en
+español para el mercado español y latinoamericano, y en inglés cuando el
+proyecto lo pide (GoHighLevel implementation in Spain, con RGPD/LSSI y
+WhatsApp con número español).
 Actualizado: 13 de diciembre de 2026.
 
 ## Para quién

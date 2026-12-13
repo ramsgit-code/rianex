@@ -78,6 +78,27 @@ type HomeCopy = {
   offers: { title: string; lead: string; all: string; see: string; operative: string; commercial: string };
   /** Bloque de confianza: la persona detrás de Rianex, con datos de /sobre-mi. */
   founder: { kicker: string; name: string; role: string; text: string; cta: string };
+  /**
+   * Sección local ES «Consultoría de IA en Ávila» (keyword local, 13-dic-2026):
+   * solo existe en español; la home EN no la renderiza. Precios de
+   * content.ts (pricing) y ofertas.ts, siempre + IVA.
+   */
+  localConsulting?: {
+    kicker: string;
+    title: string;
+    lead: string[];
+    processTitle: string;
+    steps: { name: string; desc: string }[];
+    includesTitle: string;
+    includes: string[];
+    excludesTitle: string;
+    excludes: string[];
+    priceTitle: string;
+    priceText: string;
+    faq: { q: string; a: string }[];
+    cta: { button: string; note: string };
+    links: { href: string; label: string }[];
+  };
   tools: string;
   testimonialsTitle: string;
   guides: { title: string; note?: string };
@@ -271,6 +292,70 @@ const es: HomeCopy = {
     role: "Ingeniero industrial · Fundador de Rianex, Ávila",
     text: "Vengo de trabajar en plantas industriales y hoy aplico ese rigor de procesos a la automatización con IA de negocios. En Rianex trabajamos con empresas de España y Latinoamérica, de la operativa del día a día al proceso comercial, y acompañamos cada proyecto del diagnóstico al sistema en producción.",
     cta: "Conocer a Ramiro",
+  },
+  localConsulting: {
+    kicker: "Consultoría de IA en Ávila",
+    title: "Consultoría de IA en Ávila, con implantación incluida",
+    lead: [
+      "Rianex tiene su sede en Ávila y la consultoría de IA es el primer paso de cada proyecto: antes de venderte una herramienta, miramos cómo trabaja tu empresa —qué entra por correo, teléfono y WhatsApp, qué se copia a mano entre programas, dónde se pierden citas, presupuestos u horas— y te decimos qué proceso conviene automatizar primero, qué ganarías y cuánto costaría. Es el mismo trabajo que hacemos para empresas de toda España y Latinoamérica, pero si estás en Ávila o en Castilla y León podemos vernos en persona y ver el proceso donde ocurre, en tu oficina o tu planta.",
+      "Detrás está Ramiro Pérez Rodero, ingeniero industrial de Ávila con experiencia en plantas industriales: la consultoría parte del proceso de negocio, no de la herramienta de moda. Si lo que necesitas es que el equipo empiece a usar la IA en su día a día, también montamos el Kit IA (Claude o ChatGPT con cuentas de empresa y un asistente con vuestros documentos) y formamos por perfiles.",
+    ],
+    processTitle: "Cómo es el proceso",
+    steps: [
+      {
+        name: "1 · Consultoría gratuita (30 min)",
+        desc: "Dibujamos contigo un proceso y señalamos dónde se escapan clientes, citas u horas. Te quedas el mapa por escrito, aunque no trabajemos juntos; y si no compensa automatizar, te lo decimos.",
+      },
+      {
+        name: "2 · Diseño",
+        desc: "Si seguimos, el discovery deja por escrito la arquitectura, las integraciones con tu CRM, correo y calendario, el objetivo medible y el precio cerrado antes de construir nada.",
+      },
+      {
+        name: "3 · Implantación",
+        desc: "Construimos los agentes y las automatizaciones sobre las herramientas que ya usas. El primer sistema suele estar en producción en unas 4 semanas; el código y las cuentas son de tu empresa.",
+      },
+      {
+        name: "4 · Formación y soporte",
+        desc: "Formamos a tu equipo para usar el sistema y la IA en su día a día, comparamos el resultado con el punto de partida y ajustamos lo que haga falta. Incluye 30 días de soporte.",
+      },
+    ],
+    includesTitle: "Qué incluye la consultoría",
+    includes: [
+      "Revisión de un proceso real de tu empresa, presencial en Ávila o por videollamada",
+      "Mapa por escrito: qué automatizar primero, qué ganarías y qué haría falta",
+      "Estimación de coste y plazo antes de comprometerte a nada",
+      "Si hay proyecto: diseño, implantación, formación del equipo y 30 días de soporte",
+    ],
+    excludesTitle: "Qué no incluye",
+    excludes: [
+      "No es una charla comercial de una herramienta concreta: trabajamos con lo que ya usas",
+      "No vendemos licencias ni desarrollo de software o apps como fin en sí mismo",
+      "Sin promesas de resultados sin medir antes tu punto de partida",
+    ],
+    priceTitle: "Cuánto cuesta",
+    priceText:
+      "La primera consultoría es gratuita y sin compromiso. Si después hay proyecto, el discovery (diagnóstico, arquitectura y diseño) va de 1.500 € a 15.000 € + IVA según el alcance, y la implantación completa de 5.000 € a 25.000 € + IVA; algunos trabajos cerrados —auditorías de IA, respuesta a leads, recepción por WhatsApp— tienen precio de partida publicado desde 1.500 € + IVA en la página de ofertas. El precio exacto se confirma por escrito tras la consultoría, no antes.",
+    faq: [
+      {
+        q: "¿Hacéis consultoría de IA presencial en Ávila?",
+        a: "Sí. Rianex tiene su sede en Ávila, así que la consultoría gratuita de 30 minutos y las sesiones de diseño y formación pueden ser presenciales en tu empresa, en Ávila y alrededores. Para el resto de Castilla y León y de España trabajamos en remoto, como con nuestros clientes de Latinoamérica.",
+      },
+      {
+        q: "¿Cuánto cuesta una consultoría de IA?",
+        a: "La primera sesión de 30 minutos es gratuita: revisamos un proceso y te quedas el mapa por escrito. Si después quieres el diseño completo, el discovery va de 1.500 € a 15.000 € + IVA y la implantación de 5.000 € a 25.000 € + IVA, con el precio exacto confirmado por escrito antes de empezar. Hay trabajos cerrados con precio publicado desde 1.500 € + IVA en /ofertas.",
+      },
+      {
+        q: "¿Trabajáis solo en Ávila?",
+        a: "No. Ávila es nuestra sede y donde podemos trabajar en persona, pero la mayoría de los proyectos son en remoto para empresas de toda España y Latinoamérica: el sistema se construye sobre tu CRM, tu correo y tu WhatsApp, estés donde estés.",
+      },
+    ],
+    cta: { button: "Pide la consultoría gratuita", note: "30 minutos · Presencial en Ávila o por videollamada · Sin compromiso" },
+    links: [
+      { href: "/ofertas", label: "Ofertas cerradas con precio publicado" },
+      { href: "/servicios/kit-ia", label: "Kit IA para tu equipo" },
+      { href: "/servicios/formacion-ia-empresas", label: "Formación en IA para empresas" },
+      { href: "/sobre-mi", label: "Quién está detrás: Ramiro Pérez Rodero" },
+    ],
   },
   tools: "Funciona con las herramientas que ya usas",
   testimonialsTitle: "Lo que dicen los clientes",

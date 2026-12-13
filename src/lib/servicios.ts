@@ -1138,7 +1138,7 @@ export const SERVICIOS: Record<string, Servicio> = {
       faqs: [
         {
           q: "¿Cuánto cuesta un agente de IA para WhatsApp?",
-          a: "Para clínicas e inmobiliarias hay una versión con precio cerrado que contesta, cualifica y propone cita o visita por WhatsApp: desde 2.500 € + IVA de puesta en marcha y 150 € al mes, en 3 semanas. Un agente con más canales o integraciones entra en el rango de implementación, de 5.000 € a 25.000 €. Lo que más mueve el precio es cuántos sistemas tiene que consultar el agente y cuántas excepciones tiene tu proceso. Aparte están los costes de uso, que pagas directamente: Meta cobra por los mensajes de plantilla que inicia tu empresa (contestar a quien te escribe dentro de las 24 horas no tiene coste de Meta), Vapi cobra por minuto de llamada si hay agente de voz y el modelo de IA cobra por uso, o tiene coste fijo si va en servidor propio.",
+          a: "Para clínicas e inmobiliarias hay una versión con precio cerrado que contesta, cualifica y propone cita o visita por WhatsApp: desde 2.500 € + IVA de puesta en marcha y 150 € al mes, en 3 semanas. Un agente con más canales o integraciones entra en el rango de implementación, de 5.000 € a 25.000 €. Lo que más mueve el precio es cuántos sistemas tiene que consultar el agente y cuántas excepciones tiene tu proceso. Aparte están los costes de uso, que pagas directamente: Meta cobra por mensaje entregado según categoría y país: las plantillas que inicia tu empresa siempre, y contestar dentro de la ventana de 24 horas solo a partir de las primeras 1.000 respuestas gratis al mes por número, a céntimos por mensaje, Vapi cobra por minuto de llamada si hay agente de voz y el modelo de IA cobra por uso, o tiene coste fijo si va en servidor propio.",
         },
         {
           q: "¿Puede atender llamadas de teléfono?",
@@ -1208,7 +1208,7 @@ export const SERVICIOS: Record<string, Servicio> = {
       faqs: [
         {
           q: "How much does an AI agent for WhatsApp cost?",
-          a: "For clinics and estate agencies there is a fixed-price version that answers, qualifies and offers an appointment or viewing on WhatsApp: from €2,500 + VAT to set up and €150 a month, in 3 weeks. An agent with more channels or integrations falls within the implementation range, €5,000 to €25,000. What moves the price most is how many systems the agent has to check and how many exceptions your process has. Usage costs are separate and you pay them directly: Meta charges for template messages your business initiates (replying to someone who writes to you within 24 hours has no Meta fee), Vapi charges per call minute if there is a voice agent, and the AI model charges per use, or has a fixed cost on your own server.",
+          a: "For clinics and estate agencies there is a fixed-price version that answers, qualifies and offers an appointment or viewing on WhatsApp: from €2,500 + VAT to set up and €150 a month, in 3 weeks. An agent with more channels or integrations falls within the implementation range, €5,000 to €25,000. What moves the price most is how many systems the agent has to check and how many exceptions your process has. Usage costs are separate and you pay them directly: Meta charges per delivered message by category and country: templates your business initiates always, and replies inside the 24-hour window only after the first 1,000 free replies a month per number, at cents per message, Vapi charges per call minute if there is a voice agent, and the AI model charges per use, or has a fixed cost on your own server.",
         },
         {
           q: "Can it answer phone calls?",
@@ -1305,15 +1305,16 @@ export const SERVICIOS: Record<string, Servicio> = {
       ],
     },
     en: {
-      seoTitle: "CRM implementation: GoHighLevel and HubSpot",
+      seoTitle: "GoHighLevel implementation in Spain (HubSpot too)",
       metaDescription:
-        "We set up GoHighLevel or HubSpot around your sales process: pipelines, stages, automations, WhatsApp, email and social in a single CRM, with training included.",
+        "GoHighLevel implementation in Spain (HubSpot too): pipelines, automations and WhatsApp on a Spanish number, set up for GDPR and LSSI, with training included.",
       answer:
-        "Implementing a CRM, GoHighLevel or HubSpot, means leaving it configured around your real process: pipelines and stages, automations, forms and the channels —WhatsApp, email and social— all landing in one place, with the pipeline in view to see how every deal progresses. We start from how you sell today, not from a template, and hand it over with training and 30 days of support.",
+        "We do GoHighLevel implementation in Spain —HubSpot too when it fits better— for companies selling here: pipelines and stages, automations, forms and WhatsApp, email and social landing in one CRM, configured around your real process, not a template. From Ávila, we set it up for GDPR and LSSI, with a Spanish WhatsApp number, and hand it over with training in Spanish or English and 30 days of support.",
       fit: [
         "You have no CRM and everything lives in someone's head, in spreadsheets and in WhatsApp.",
         "You pay for GoHighLevel or HubSpot but it is half set up and your team does not use it.",
         "You want messaging, funnels and pipeline in a single tool.",
+        "You operate in Spain and need Spanish customers, WhatsApp and GDPR/LSSI consent handled from day one.",
       ],
       notFit: [
         "You already have a CRM that works and only lacks pieces: integrate, do not switch.",
@@ -1321,8 +1322,8 @@ export const SERVICIOS: Record<string, Servicio> = {
       steps: [
         { title: "Process", desc: "Every step from first contact to sale, who does what and what repeats every day." },
         { title: "Structure", desc: "Fields, tags, pipelines and stages created before a single contact goes in." },
-        { title: "Channels and automations", desc: "Contact intake, WhatsApp, email and calendar, plus the automations nobody argues about: assign, acknowledge, remind." },
-        { title: "Training and support", desc: "Your team working in the CRM from day one, with 30 days of support for whatever comes up." },
+        { title: "Channels and automations", desc: "Contact intake with consent recorded, WhatsApp on a Spanish number, email and calendar, plus the automations nobody argues about: assign, acknowledge, remind." },
+        { title: "Training and support", desc: "Your team working in the CRM from day one, trained in Spanish or English, with 30 days of support on European hours for whatever comes up." },
       ],
       timeline: "Between 4 and 8 weeks depending on how many channels and integrations are needed.",
       outcomes: [
@@ -1347,7 +1348,23 @@ export const SERVICIOS: Record<string, Servicio> = {
         },
         {
           q: "Can I bring my current contacts?",
-          a: "Yes. From spreadsheets, they are imported onto the structure already in place, with deduplication by email or phone so you do not start with a database full of duplicates. From another CRM with history, it is a migration and follows its own method.",
+          a: "Yes. From spreadsheets, they are imported onto the structure already in place, with deduplication by email or phone so you do not start with a database full of duplicates. From HubSpot or another CRM, it is a migration with its own method: contacts, companies and history are mapped to the new structure before anything moves, keeping the history attached to each contact.",
+        },
+        {
+          q: "How does GDPR work with a US platform like GoHighLevel?",
+          a: "It has to be set up before any contact goes in, not after. The data processing agreement (DPA) GoHighLevel offers is signed with you as controller, the mechanism covering international transfers is reviewed, and each contact's consent is recorded in the CRM itself. Forms and campaigns are configured for GDPR (RGPD in Spanish) and Spain's LSSI: consent captured at intake, an unsubscribe in every commercial email, and no list imported without a lawful basis.",
+        },
+        {
+          q: "Can WhatsApp run on a Spanish number inside GoHighLevel?",
+          a: "Yes. We connect the WhatsApp Business API with a Spanish (+34) number through Meta: the number is verified, the templates for messages you initiate are approved in Spanish or English, and every conversation lands in the CRM next to the contact. Your team answers from one inbox instead of personal mobiles, and you avoid the blocks that come from bulk sending from the app.",
+        },
+        {
+          q: "Is training and support in Spanish or English?",
+          a: "Both. We are based in Ávila and work in Spanish and English on European hours: training, documentation and the 30 days of support in the language your team uses, and customer-facing messages in whichever language your customers speak. GoHighLevel's own documentation and support are mostly in English; covering that gap is part of the service.",
+        },
+        {
+          q: "What about Spanish invoicing and VAT?",
+          a: "GoHighLevel is not Spanish accounting software, and we do not treat it as such. We connect it to the invoicing tool you already use, so a won opportunity generates the invoice with Spanish VAT (IVA) applied and no re-typing, while your invoicing tool stays the system of record.",
         },
         {
           q: "How long until it is live?",
