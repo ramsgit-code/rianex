@@ -7,6 +7,7 @@ import { Close } from "@/components/sections/Close";
 import { Faq } from "@/components/sections/Faq";
 import { Guias } from "@/components/sections/Guias";
 import { Testimonials } from "@/components/sections/Testimonials";
+import { Founder } from "@/components/sections/Founder";
 import { Marquee } from "@/components/Marquee";
 import { JsonLd } from "@/components/JsonLd";
 import Link from "next/link";
@@ -15,6 +16,8 @@ import { localizePath } from "@/lib/i18n";
 import { prisma } from "@/lib/prisma";
 import { testimoniosPublicos } from "@/lib/testimonios";
 import { content } from "@/lib/content";
+import { home } from "@/lib/home";
+import { OFERTAS, precioTexto } from "@/lib/ofertas";
 import { ORGANIZATION_ID, PERSON_ID, RAMIRO, RIANEX_PERFILES } from "@/lib/seo";
 import type { Lang } from "@/lib/i18n";
 
@@ -184,6 +187,14 @@ async function getTestimonials() {
   }
 }
 
+/** Ofertas destacadas en la home: dos operativas y dos comerciales. */
+const OFERTAS_DESTACADAS = [
+  "recepcion-whatsapp-clinicas",
+  "clasificador-correo-ia",
+  "leads-portales-inmobiliarias",
+  "outbound-linkedin-listas",
+];
+
 /** La home en un idioma: la usan / y /en, cada una con su JSON-LD. */
 export async function HomeView({ lang }: { lang: Lang }) {
   const testimonials = await getTestimonials();
@@ -197,18 +208,57 @@ export async function HomeView({ lang }: { lang: Lang }) {
       <Hero />
       <WhatWeDo />
       <Services />
-      {/* Ofertas cerradas: trabajos con alcance, plazo y precio publicados. */}
+      {/* Ofertas cerradas: cuatro tarjetas con los datos ya publicados en
+          /ofertas (dos del proceso operativo y dos del comercial). */}
       <section className="relative">
         <div className="tape" />
         <div className="section-wide">
-          <h2 className="section-title">{lang === "es" ? "Ofertas cerradas" : "Fixed-price offers"}</h2>
-          <p className="measure mt-4 text-lg leading-relaxed text-foreground-muted">
-            {lang === "es"
-              ? "Diez trabajos con alcance, plazo y precio de partida publicados: WhatsApp para clínicas e inmobiliarias, auditorías de agentes y del gasto en IA, un clasificador de correo con IA, outbound en LinkedIn, radar de contenido, señales de compra y aplicaciones internas. Desde 1.500 € + IVA."
-              : "Ten pieces of work with published scope, timeline and starting price: WhatsApp for clinics and estate agencies, agent and AI spend audits, an AI email classifier, LinkedIn outbound, a content radar, buying signals and internal apps. From €1,500 + VAT."}
-          </p>
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-10">
+            <h2 className="section-title lg:col-span-5">{home[lang].offers.title}</h2>
+            <p className="measure text-pretty text-base leading-relaxed text-foreground-muted sm:text-lg lg:col-span-7 lg:self-end sm:leading-relaxed">
+              {home[lang].offers.lead}
+            </p>
+          </div>
+          <ul className="mt-8 grid grid-cols-1 gap-4 sm:mt-12 sm:grid-cols-2 lg:grid-cols-4">
+            {OFERTAS_DESTACADAS.map((slug) => {
+              const oferta = OFERTAS.find((o) => o.slug === slug);
+              if (!oferta) return null;
+              const copy = oferta[lang];
+              return (
+                <li key={slug}>
+                  <Link
+                    href={`${localizePath("/ofertas", lang)}#${slug}`}
+                    className="group flex h-full flex-col border-2 border-ink bg-white p-5 transition-colors hover:bg-background sm:p-6"
+                  >
+                    <span className="font-display text-[12px] font-bold uppercase tracking-[0.08em] text-accent-text">
+                      {oferta.linea === "captacion"
+                        ? home[lang].offers.commercial
+                        : home[lang].offers.operative}
+                    </span>
+                    <span className="mt-3 block font-display text-xl font-extrabold uppercase leading-[0.95] text-foreground">
+                      {copy.name}
+                    </span>
+                    <span className="mt-4 block text-sm font-semibold text-foreground">
+                      {precioTexto(oferta, lang)}
+                    </span>
+                    <span className="mt-1 block text-sm text-foreground-muted">
+                      {copy.timeline}
+                    </span>
+                    <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold underline decoration-accent decoration-[3px] underline-offset-4">
+                      {home[lang].offers.see}
+                      <ArrowRight
+                        size={15}
+                        aria-hidden
+                        className="transition-transform group-hover:translate-x-0.5"
+                      />
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
           <Link href={localizePath("/ofertas", lang)} className="btn-tape mt-8">
-            {lang === "es" ? "Ver las ofertas" : "See the offers"}
+            {home[lang].offers.all}
             <ArrowRight size={16} aria-hidden />
           </Link>
         </div>
@@ -217,6 +267,7 @@ export async function HomeView({ lang }: { lang: Lang }) {
       <Marquee />
       <Cases />
       <Testimonials items={testimonials} />
+      <Founder />
       <Guias />
       <Faq />
       <Close />

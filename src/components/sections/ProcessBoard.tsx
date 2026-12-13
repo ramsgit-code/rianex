@@ -74,12 +74,20 @@ export function ProcessBoard({
   return (
     <div
       className="relative"
+      tabIndex={0}
+      aria-label={label}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+      onTouchStart={() => setPaused(true)}
+      onTouchEnd={() => setPaused(false)}
     >
       <div className="flex items-center justify-between border-b-[6px] border-accent pb-2 font-display text-[13px] font-bold uppercase tracking-[0.08em] text-foreground">
         <span>{label}</span>
-        <span aria-live="polite" className="flex items-baseline gap-2">
+        {/* Sin aria-live: es un ejemplo ilustrativo y el contador cambia
+            cada pocos segundos; anunciarlo en bucle satura al lector. */}
+        <span className="flex items-baseline gap-2">
           <span className="text-2xl tabular-nums">{hours}</span>
           <span className="font-sans text-xs normal-case tracking-normal text-foreground-muted" style={{ fontStretch: "100%" }}>
             {hoursLabel}

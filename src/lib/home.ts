@@ -74,6 +74,10 @@ type HomeCopy = {
     cta: { title: string; text: string; button: string; note: string };
   };
   cases: { title: string; lead: string; cta: string; read: string };
+  /** Ofertas cerradas en la home: tarjetas con los datos de /ofertas. */
+  offers: { title: string; lead: string; all: string; see: string; operative: string; commercial: string };
+  /** Bloque de confianza: la persona detrás de Rianex, con datos de /sobre-mi. */
+  founder: { kicker: string; name: string; role: string; text: string; cta: string };
   tools: string;
   testimonialsTitle: string;
   guides: { title: string; note?: string };
@@ -158,7 +162,7 @@ const es: HomeCopy = {
   },
   services: {
     title: "Servicios de automatización con IA",
-    lead: "Ocho servicios para automatizar lo que más se repite, cuatro para captar clientes por un canal concreto (web, email, LinkedIn y teléfono), uno para que la IA que ya usas cueste menos y falle menos, otro para controlar la operación con las cámaras que ya tienes y tres para que tu equipo aprenda a usar la IA. Se contratan por separado o juntos en un mismo proyecto.",
+    lead: "Automatización con IA en dos frentes: el proceso operativo —atender, agendar, propuestas y papeleo— y el proceso comercial —captar clientes y hacer el seguimiento hasta la reunión—. El CRM, la auditoría y la formación son el apoyo para que el sistema funcione y se mantenga.",
     all: "Ver todos los servicios en detalle",
   },
   audience: {
@@ -253,6 +257,21 @@ const es: HomeCopy = {
     cta: "Ver todos los casos",
     read: "Leer el caso",
   },
+  offers: {
+    title: "Ofertas cerradas",
+    lead: "Diez trabajos con alcance, plazo y precio de partida publicados, de la operativa diaria a la captación. Estos cuatro son los que más se piden; el resto, en la página de ofertas.",
+    all: "Ver las diez ofertas",
+    see: "Ver la oferta",
+    operative: "Proceso operativo",
+    commercial: "Proceso comercial",
+  },
+  founder: {
+    kicker: "Quién está detrás",
+    name: "Ramiro Pérez Rodero",
+    role: "Ingeniero industrial · Fundador de Rianex, Ávila",
+    text: "Vengo de trabajar en plantas industriales y hoy aplico ese rigor de procesos a la automatización con IA de negocios. En Rianex trabajamos con empresas de España y Latinoamérica, de la operativa del día a día al proceso comercial, y acompañamos cada proyecto del diagnóstico al sistema en producción.",
+    cta: "Conocer a Ramiro",
+  },
   tools: "Funciona con las herramientas que ya usas",
   testimonialsTitle: "Lo que dicen los clientes",
   guides: { title: "Antes de automatizar nada" },
@@ -344,7 +363,7 @@ const en: HomeCopy = {
   },
   services: {
     title: "AI automation services",
-    lead: "Eight services to automate what repeats most, four to win clients through a specific channel (website, email, LinkedIn and phone), one to make the AI you already use cost less and fail less, another to monitor operations with the cameras you already have and three to help your team learn to use AI. Hire them on their own or together in one project.",
+    lead: "AI automation on two fronts: your operations process —answering customers, booking, proposals and paperwork— and your sales process —winning clients and following up until the meeting—. The CRM, audits and training are the support that keeps the system running.",
     all: "See every service in detail",
   },
   audience: {
@@ -438,6 +457,21 @@ const en: HomeCopy = {
     lead: "Companies that already see it in their numbers.",
     cta: "See all cases",
     read: "Read the case",
+  },
+  offers: {
+    title: "Fixed-price offers",
+    lead: "Ten pieces of work with published scope, timeline and starting price, from day-to-day operations to lead generation. These four are the most requested; the rest are on the offers page.",
+    all: "See all ten offers",
+    see: "See the offer",
+    operative: "Operations process",
+    commercial: "Sales process",
+  },
+  founder: {
+    kicker: "Who is behind Rianex",
+    name: "Ramiro Pérez Rodero",
+    role: "Industrial engineer · Founder of Rianex, Ávila (Spain)",
+    text: "I come from working in industrial plants, and today I apply that process rigour to AI automation for businesses. At Rianex we work with companies in Spain and Latin America, from day-to-day operations to the sales process, and we stay with every project from diagnosis to a system in production.",
+    cta: "Meet Ramiro",
   },
   tools: "Works with the tools you already use",
   testimonialsTitle: "What clients say",

@@ -47,6 +47,33 @@ export function Hero() {
               {h.ctaSecondary}
             </Link>
           </p>
+
+          {/* Franja compacta del tablero solo en móvil: la misma idea
+              (llega → la IA lo gestiona → hecho) sin animación ni altura. */}
+          <div className="mt-8 sm:hidden">
+            <p className="font-display text-[12px] font-bold uppercase tracking-[0.08em] text-foreground">
+              {h.boardLabel}
+            </p>
+            <ol className="mt-2 grid grid-cols-3 border-l-[6px] border-ink">
+              {h.lanes.map((lane, li) => {
+                const task = h.tasks.find((t) => t.start === li);
+                const band = li === 0 ? "bg-stop" : li === 1 ? "bg-accent" : "bg-go";
+                return (
+                  <li key={lane} className="border-r-2 border-dashed border-border bg-white px-2.5 pb-3">
+                    <span aria-hidden className={`-mx-2.5 block h-2 ${band}`} />
+                    <span className="mt-2 block font-display text-[11px] font-bold uppercase leading-tight tracking-[0.06em] text-foreground">
+                      {lane}
+                    </span>
+                    {task && (
+                      <span className="mt-1.5 block text-[12.5px] font-semibold leading-snug text-foreground-muted">
+                        {task.title}
+                      </span>
+                    )}
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
         </div>
 
         {/* En móvil el tablero ocupaba una pantalla entera y repite lo que ya

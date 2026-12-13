@@ -43,16 +43,16 @@ export function Testimonials({ items }: { items: TestimonialItem[] }) {
               <button
                 type="button"
                 onClick={() => scroll(-1)}
-                aria-label="Anterior"
-                className="flex h-10 w-10 items-center justify-center border-2 border-ink text-foreground transition-colors hover:bg-ink hover:text-background"
+                aria-label={lang === "en" ? "Previous" : "Anterior"}
+                className="flex h-11 w-11 items-center justify-center border-2 border-ink text-foreground transition-colors hover:bg-ink hover:text-background"
               >
                 <ArrowLeft size={18} />
               </button>
               <button
                 type="button"
                 onClick={() => scroll(1)}
-                aria-label="Siguiente"
-                className="flex h-10 w-10 items-center justify-center border-2 border-ink bg-ink text-background transition-colors hover:bg-accent hover:text-ink"
+                aria-label={lang === "en" ? "Next" : "Siguiente"}
+                className="flex h-11 w-11 items-center justify-center border-2 border-ink bg-ink text-background transition-colors hover:bg-accent hover:text-ink"
               >
                 <ArrowRight size={18} />
               </button>
@@ -80,7 +80,9 @@ export function Testimonials({ items }: { items: TestimonialItem[] }) {
                       /* eslint-disable-next-line @next/next/no-img-element */
                       <img
                         src={item.imageUrl}
-                        alt={item.name}
+                        alt=""
+                        width={36}
+                        height={36}
                         className="h-full w-full object-cover"
                       />
                     ) : (
@@ -111,16 +113,16 @@ export function Testimonials({ items }: { items: TestimonialItem[] }) {
             <button
               type="button"
               onClick={() => scroll(-1)}
-              aria-label="Anterior"
-              className="flex h-10 w-10 items-center justify-center border-2 border-ink text-foreground transition-colors hover:bg-ink hover:text-background"
+              aria-label={lang === "en" ? "Previous" : "Anterior"}
+              className="flex h-11 w-11 items-center justify-center border-2 border-ink text-foreground transition-colors hover:bg-ink hover:text-background"
             >
               <ArrowLeft size={18} />
             </button>
             <button
               type="button"
               onClick={() => scroll(1)}
-              aria-label="Siguiente"
-              className="flex h-10 w-10 items-center justify-center border-2 border-ink bg-ink text-background transition-colors hover:bg-accent hover:text-ink"
+              aria-label={lang === "en" ? "Next" : "Siguiente"}
+              className="flex h-11 w-11 items-center justify-center border-2 border-ink bg-ink text-background transition-colors hover:bg-accent hover:text-ink"
             >
               <ArrowRight size={18} />
             </button>
