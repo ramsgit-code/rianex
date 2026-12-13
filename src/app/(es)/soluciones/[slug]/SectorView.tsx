@@ -7,7 +7,9 @@ import { content } from "@/lib/content";
 import { localizePath, type Lang } from "@/lib/i18n";
 import { getSector } from "@/lib/sectores";
 import { getPost } from "@/lib/blog";
-import { RAMIRO, SITE_URL } from "@/lib/seo";
+import { ORGANIZATION_ID, RAMIRO, SITE_URL } from "@/lib/seo";
+import { OFERTAS_POR_SECTOR, ofertasDe } from "@/lib/oferta-enlaces";
+import { OfertaPrecio, faqCoste } from "@/components/OfertaPrecio";
 import { LASTMOD } from "@/lib/lastmod";
 import { fuentesSector } from "@/lib/fuentes";
 import { PageSources } from "@/components/PageSources";
@@ -69,6 +71,11 @@ export function SectorView({ slug, lang }: { slug: string; lang: Lang }) {
   const posts = d.posts.map((s) => getPost(s, lang) ?? getPost(s)).filter((p) => p !== null);
 
   const fuentes = fuentesSector(slug, lang);
+  const ofertas = ofertasDe(OFERTAS_POR_SECTOR[slug]);
+  // FAQ de coste solo si el sector no la trae ya: el precio tiene que estar
+  // en la pagina del sector, no solo en /ofertas.
+  const tieneFaqCoste = d.faqs.some((f) => /cuesta|coste|precio|cost|price/i.test(f.q));
+  const faqs = tieneFaqCoste ? d.faqs : [...d.faqs, faqCoste(ofertas, lang)];
   const jsonLd: Record<string, unknown>[] = [
     {
       "@context": "https://schema.org",
@@ -96,15 +103,30 @@ export function SectorView({ slug, lang }: { slug: string; lang: Lang }) {
       inLanguage: lang === "es" ? "es-ES" : "en",
       provider: {
         "@type": "ProfessionalService",
+        "@id": ORGANIZATION_ID,
         name: "Rianex",
         url: SITE_URL,
         founder: { "@type": "Person", name: RAMIRO.name, sameAs: [RAMIRO.linkedin] },
       },
+      ...(ofertas.length > 0 && {
+        offers: ofertas.map((o) => ({
+          "@type": "Offer",
+          name: o[lang].name,
+          url: `${SITE_URL}${href("/ofertas")}#${o.slug}`,
+          priceCurrency: "EUR",
+          priceSpecification: {
+            "@type": "PriceSpecification",
+            ...(o.price.from ? { minPrice: o.price.amount } : { price: o.price.amount }),
+            priceCurrency: "EUR",
+            valueAddedTaxIncluded: false,
+          },
+        })),
+      }),
     },
     {
       "@context": "https://schema.org",
       "@type": "FAQPage",
-      mainEntity: d.faqs.map((f) => ({
+      mainEntity: faqs.map((f) => ({
         "@type": "Question",
         name: f.q,
         acceptedAnswer: { "@type": "Answer", text: f.a },
@@ -252,10 +274,14 @@ export function SectorView({ slug, lang }: { slug: string; lang: Lang }) {
           )}
 
           <Reveal>
+            <OfertaPrecio ofertas={ofertas} lang={lang} />
+          </Reveal>
+
+          <Reveal>
             <section>
               <SectionTitle>{t.faq}</SectionTitle>
               <div className="mt-6 flex flex-col divide-y divide-ink border-y-2 border-ink">
-                {d.faqs.map((f) => (
+                {faqs.map((f) => (
                   <div key={f.q} className="py-5">
                     <h3 className="text-lg font-semibold text-foreground">{f.q}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-foreground-muted">{f.a}</p>

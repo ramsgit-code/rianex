@@ -93,7 +93,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     bilingual(`/casos-de-exito/${slug}`, day(LASTMOD.casos), 0.8)
   );
 
-  const toolPages = bilingual("/herramientas/calculadora-fuga-de-leads", day(LASTMOD.calculadora), 0.8);
+  const toolPages = [
+    ...bilingual("/herramientas/calculadora-fuga-de-leads", day(LASTMOD.calculadora), 0.8),
+    ...bilingual("/herramientas/calculadora-roi-automatizacion", day(LASTMOD.calculadora), 0.8),
+  ];
 
   // Articulos: el original en castellano y, si existe, su traduccion, cada
   // uno con su <loc> y el hreflang hacia los dos.

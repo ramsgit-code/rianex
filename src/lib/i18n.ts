@@ -22,6 +22,8 @@ export const TRANSLATED_ROUTES = [
   "/blog",
   "/sobre-mi",
   "/diagnostico",
+  "/herramientas/calculadora-fuga-de-leads",
+  "/herramientas/calculadora-roi-automatizacion",
 ] as const;
 
 /** Textos legales: el castellano es el que vincula; el ingles es su traduccion. */

@@ -383,6 +383,21 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
 
 ## Código
 
+- [ ] **Fase 2 de posicionamiento (13-dic, rama `seo/fase2-segmentos-llm`,
+      sin merge hasta OK de Ramiro sobre la preview).** Precio publicado y
+      FAQ de coste en cada página de sector; oferta cerrada equivalente en
+      las fichas de servicio que la tienen; tablas citables de ofertas y
+      casos; calculadora de ROI/ahorro ES/EN; `llms.txt` reenfocado a los
+      pilares operativo y comercial; Clutch en `sameAs`; enlaces internos
+      desde ejemplos (15,9), propuestas comerciales (14,2), proyectos de IA
+      a medida (17,5/176 impresiones), GoHighLevel (18/22,7) y WhatsApp
+      ventas (18,1 EN) sin tocar títulos. Medir en Search Console hacia el
+      7 y el 21 de enero de 2027 junto a los cambios del 10/11-dic, y Bing
+      hacia el 8 de enero. Tras desplegar, IndexNow solo con las URLs
+      cambiadas. Fuera del PR: corregir Sortlist/Clutch, decidir Google
+      Business Profile, pedir enlaces a Eventos Barcelona/Tribeca Media y
+      preparar inclusiones en comparativas (sin enviar nada sin OK).
+
 - [ ] **Medir las keywords del informe de Sigma hacia el 7 y el 21 de
       enero (cambios del 10-dic).** Posiciones de partida en Search Console
       (90 días): «ejemplos de automatización de procesos» 15,9; «generador de
