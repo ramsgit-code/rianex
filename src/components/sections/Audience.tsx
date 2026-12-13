@@ -113,7 +113,7 @@ export function Audience() {
 
         {/* Quién nos llama y encaje */}
         <div className="mt-10 grid grid-cols-1 gap-8 sm:mt-14 sm:gap-10 lg:grid-cols-12">
-          <div className="hidden sm:block lg:col-span-7">
+          <div className="lg:col-span-7">
             <h3 className="font-display text-[13px] font-bold uppercase tracking-[0.08em] text-foreground">
               {a.profilesTitle}
             </h3>
@@ -141,10 +141,10 @@ export function Audience() {
         </div>
 
         {/* Empresas reales */}
-        <h3 className="mt-12 hidden font-display text-[13px] font-bold uppercase tracking-[0.08em] text-foreground sm:mt-14 sm:block">
+        <h3 className="mt-12 font-display text-[13px] font-bold uppercase tracking-[0.08em] text-foreground sm:mt-14">
           {a.clientsTitle}
         </h3>
-        <ul className={`mt-4 hidden ${RAIL} sm:grid-cols-1 sm:gap-px sm:border sm:border-border sm:bg-border md:grid-cols-3`}>
+        <ul className={`mt-4 ${RAIL} sm:grid-cols-1 sm:gap-px sm:border sm:border-border sm:bg-border md:grid-cols-3`}>
           {clients.map((cl) => {
             const size = LOGO_SIZE[cl.slug] ?? { w: 400, h: 120, cls: "h-8" };
             return (
