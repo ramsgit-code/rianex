@@ -34,6 +34,7 @@ export const RIANEX_LINKEDIN = "https://www.linkedin.com/company/rianex/";
 export const RIANEX_PERFILES = [
   RIANEX_LINKEDIN,
   "https://www.sortlist.com/agency/rianex",
+  "https://clutch.co/profile/rianex",
   "https://techreviewer.co/companies/rianex",
   "https://aiagentsdirectory.com/agency/rianex",
   "https://techbehemoths.com/company/rianex",

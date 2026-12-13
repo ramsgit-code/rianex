@@ -23,6 +23,14 @@ export function CasosView() {
     reto: en ? "Challenge" : "Reto",
     solucion: en ? "Solution" : "Solución",
     leer: en ? "Read the full case study" : "Leer el caso completo",
+    tableTitle: en ? "The cases in one table" : "Los casos en una tabla",
+    tableClient: en ? "Client" : "Cliente",
+    tableSector: en ? "Sector" : "Sector",
+    tableProcess: en ? "Process automated" : "Proceso automatizado",
+    tableResult: en ? "Published result" : "Resultado publicado",
+    tableNote: en
+      ? "Only figures with a document behind them, updated 13 December 2026. Hospital Capilar is a project with Growth4U, not a Rianex case of its own."
+      : "Solo cifras con documento detrás, actualizado el 13 de diciembre de 2026. Hospital Capilar es un proyecto con Growth4U, no un caso propio de Rianex.",
   };
 
   return (
@@ -96,6 +104,38 @@ export function CasosView() {
           );
         })}
       </div>
+
+      {/* Tabla citable de casos: cliente, proceso y resultado en una fila. */}
+      <section className="mt-16">
+        <h2 className="font-display text-4xl font-extrabold uppercase leading-[0.95] text-foreground">{L.tableTitle}</h2>
+        <div className="mt-6 overflow-x-auto border-2 border-ink bg-white">
+          <table className="w-full min-w-[680px] text-left text-sm">
+            <thead>
+              <tr className="border-b-2 border-ink">
+                <th scope="col" className="p-3 font-display text-[12px] font-bold uppercase tracking-[0.08em]">{L.tableClient}</th>
+                <th scope="col" className="p-3 font-display text-[12px] font-bold uppercase tracking-[0.08em]">{L.tableSector}</th>
+                <th scope="col" className="p-3 font-display text-[12px] font-bold uppercase tracking-[0.08em]">{L.tableProcess}</th>
+                <th scope="col" className="p-3 font-display text-[12px] font-bold uppercase tracking-[0.08em]">{L.tableResult}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {c.cases.items.map((item) => (
+                <tr key={item.client} className="border-b border-border last:border-b-0">
+                  <th scope="row" className="p-3 font-semibold text-foreground">
+                    <Link href={localize(`/casos-de-exito/${item.slug}`)} className="underline decoration-accent decoration-[3px] underline-offset-4 hover:text-accent-text">
+                      {item.client}
+                    </Link>
+                  </th>
+                  <td className="p-3 text-foreground-muted">{item.sector}</td>
+                  <td className="p-3 text-foreground-muted">{item.tag}</td>
+                  <td className="p-3 font-semibold text-foreground">{item.metric} {item.metricLabel}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-3 text-xs text-foreground-muted">{L.tableNote}</p>
+      </section>
 
       {/* Control: lo que diferencia un caso de una demo. Sale de los casos publicados. */}
       <section className="mt-16">

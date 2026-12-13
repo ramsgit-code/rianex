@@ -15,15 +15,15 @@ import type { Lang } from "@/lib/i18n";
  * pero no miente.
  */
 export const LASTMOD = {
-  home: "2026-12-09",
-  servicios: "2026-12-09",
-  soluciones: "2026-12-10",
-  ofertas: "2026-12-09",
-  casos: "2026-11-26",
+  home: "2026-12-13",
+  servicios: "2026-12-13",
+  soluciones: "2026-12-13",
+  ofertas: "2026-12-13",
+  casos: "2026-12-13",
   diagnostico: "2026-12-09",
   testimonios: "2026-11-25",
   sobreMi: "2026-11-25",
-  calculadora: "2026-11-24",
+  calculadora: "2026-12-13",
   legal: "2026-11-25",
 } as const;
 

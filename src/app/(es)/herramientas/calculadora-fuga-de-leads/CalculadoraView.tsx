@@ -6,7 +6,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { CalculadoraFuga } from "@/components/CalculadoraFuga";
 import { localizePath, type Lang } from "@/lib/i18n";
 import { getPost } from "@/lib/blog";
-import { RAMIRO, SITE_URL } from "@/lib/seo";
+import { ORGANIZATION_ID, RAMIRO, SITE_URL } from "@/lib/seo";
 
 // Pagina de la calculadora. La herramienta es interactiva, pero la formula,
 // los supuestos y las preguntas van en el HTML del servidor: es lo que leen
@@ -53,6 +53,8 @@ export const CALCULADORA_COPY = {
     guides: "Para profundizar",
     servicesLink: "Embudos de captación y cualificación",
     servicesText: "El servicio que ataca la fuga: respuesta inmediata, scoring y seguimiento.",
+    roiLink: "Calculadora de ROI y ahorro de automatización",
+    roiText: "La otra cuenta: horas liberadas, neto el primer año y meses de payback de un proceso concreto.",
     home: "Inicio",
   },
   en: {
@@ -93,6 +95,8 @@ export const CALCULADORA_COPY = {
     guides: "Go deeper",
     servicesLink: "Lead capture and qualification funnels",
     servicesText: "The service that tackles leakage: instant response, scoring and follow-up.",
+    roiLink: "AI automation ROI and savings calculator",
+    roiText: "The other calculation: hours freed, first-year net and payback months for a specific process.",
     home: "Home",
   },
 } as const;
@@ -123,7 +127,7 @@ export function CalculadoraView({ lang }: { lang: Lang }) {
       isAccessibleForFree: true,
       offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
       creator: { "@type": "Person", name: RAMIRO.name, sameAs: [RAMIRO.linkedin] },
-      provider: { "@type": "ProfessionalService", name: "Rianex", url: SITE_URL },
+      provider: { "@type": "ProfessionalService", "@id": ORGANIZATION_ID, name: "Rianex", url: SITE_URL },
     },
     {
       "@context": "https://schema.org",
@@ -176,6 +180,15 @@ export function CalculadoraView({ lang }: { lang: Lang }) {
                     {t.servicesLink} <ArrowRight size={15} className="inline" />
                   </span>
                   <span className="mt-1 block text-sm text-foreground-muted">{t.servicesText}</span>
+                </Link>
+                <Link
+                  href={href("/herramientas/calculadora-roi-automatizacion")}
+                  className="card group mt-4 block"
+                >
+                  <span className="font-semibold text-foreground group-hover:text-accent-text">
+                    {t.roiLink} <ArrowRight size={15} className="inline" />
+                  </span>
+                  <span className="mt-1 block text-sm text-foreground-muted">{t.roiText}</span>
                 </Link>
               </div>
             </section>

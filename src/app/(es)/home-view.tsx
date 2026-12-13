@@ -73,6 +73,8 @@ const businessJsonLd = (lang: Lang) => ({
     geographicArea: [...LD[lang].geographicArea],
   },
   email: "hola@rianex.es",
+  // Rango publicado: ofertas cerradas desde 1.500 € y proyectos hasta 25.000 € (+ IVA).
+  priceRange: "€€",
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "sales",

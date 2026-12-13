@@ -12,11 +12,13 @@ import { LINEAS, ofertasDeLinea, precioTexto } from "@/lib/ofertas";
 // fuentes que generan la web (los .mdx del blog y el contenido de los
 // servicios), asi que no puede divergir de lo que hay publicado.
 //
-// Expectativas realistas: Anthropic y Perplexity han confirmado que lo respetan
-// al recuperar; Google dice que no le hace falta para AI Overviews y OpenAI no
-// se ha comprometido. Cuesta poco y no sustituye a nada: lo que decide la
-// visibilidad sigue siendo que el contenido este en el HTML y que robots.txt
-// deje pasar a los rastreadores.
+// Expectativas realistas: Google dice que su Busqueda (incluidos AI
+// Overviews) no usa llms.txt, y OpenAI, Anthropic y Perplexity no han
+// documentado que lo lean en webs ajenas para elegir fuentes; lo que si
+// documentan es robots.txt. Cuesta poco y no sustituye a nada: lo que decide
+// la visibilidad sigue siendo que el contenido este en el HTML, que
+// robots.txt deje pasar a los rastreadores y que las comparativas y
+// directorios que citan los asistentes describan bien a Rianex.
 
 const BASE_URL = "https://www.rianex.es";
 
@@ -25,43 +27,50 @@ export const dynamic = "force-static";
 const CABECERA = `# Rianex
 
 > Agencia de automatización con IA para empresas B2B (AI Workflow & Business
-> Automation). Automatizamos los procesos y el proceso comercial, construimos
-> el software que haga falta y auditamos los sistemas de IA antes de que
-> escalen. Cuatro líneas: automatización de procesos con IA; captación y
-> go-to-market (outbound en LinkedIn, listas enriquecidas, cold calling,
-> email marketing, webs y señales de compra); software e IA a medida
-> (aplicaciones internas, portales, agentes, integraciones con ERP y MES);
-> auditoría y consultoría de IA (auditoría técnica de agentes, gasto en IA,
-> revisión independiente, formación).
+> Automation). Automatizamos con IA dos frentes: el proceso operativo
+> (atender, agendar, propuestas, correo y documentos, CRM y ERP) y el
+> proceso comercial (captación, cualificación, seguimiento y outbound).
+> Como apoyo, implantamos el CRM (GoHighLevel o HubSpot), auditamos sistemas
+> de IA antes de que escalen y formamos al equipo. El código y las cuentas
+> son del cliente.
 
 Estudio de ingeniería con base en Ávila, España. Trabaja en español para el
 mercado español y latinoamericano, y en inglés cuando el proyecto lo pide.
+Actualizado: 13 de diciembre de 2026.
 
 ## Para quién
-Empresas B2B que quieren automatizar con IA procesos que hoy se hacen a mano,
-captar clientes de forma sistemática o comprobar que sus sistemas de IA
-aguantan antes de crecer. Sectores: agencias de marketing, empresas de
-eventos, clínicas, inmobiliarias, negocios con cita previa, e industria y
-logística.
+Pymes y empresas medianas B2B que quieren automatizar con IA procesos que hoy
+se hacen a mano y captar clientes de forma sistemática. Sectores con página
+propia: agencias de marketing, empresas de eventos, clínicas, academias,
+inmobiliarias, negocios con cita previa, e industria y logística.
 
 ## Qué hacemos
-- **Automatización de procesos con IA**: Claude, n8n, Make, Zapier y tareas programadas conectados al CRM (GoHighLevel o HubSpot) y al ERP; clasificación de correo y documentos con IA, también en servidor propio; agentes de WhatsApp, Telegram y voz.
-- **Captación y go-to-market**: outbound en LinkedIn, listas B2B enriquecidas con coste por acierto, cold calling, email marketing, webs que captan y señales de compra de empresas.
-- **Software e IA a medida**: aplicaciones internas que sustituyen hojas de cálculo, portales y bibliotecas privadas de documentos, agentes construidos a medida e integraciones con ERP y MES.
-- **Auditoría y consultoría de IA**: auditoría técnica de sistemas de agentes, auditoría del gasto en IA, revisión independiente del trabajo de otro proveedor, asesoramiento, formación y Kit IA.
+- **Automatización operativa con IA**: agentes de WhatsApp, Telegram y voz que atienden y agendan; generador de propuestas comerciales; clasificación de correo y documentos, también en servidor propio; procesos conectados al CRM (GoHighLevel o HubSpot) y al ERP con Claude, n8n, Make o Zapier.
+- **Automatización comercial con IA**: captación y cualificación de leads, respuesta en minutos a leads de portales, seguimiento automático, outbound en LinkedIn y B2B con listas enriquecidas, señales de compra y embudos en GoHighLevel.
+- **Apoyo**: implantación, integración y migración de CRM (GoHighLevel/HubSpot); auditoría técnica de agentes y del gasto en IA; IA selectiva para bajar coste y errores; formación y Kit IA; software e IA a medida solo cuando la herramienta que hace falta no existe; control con cámaras e IA sin reconocimiento facial.
 
 ## Cómo trabajamos
-Cuatro pasos: consultoría gratuita de 30 minutos, diseño del sistema, implementación y
-entrega con formación y 30 días de soporte.
+Consultoría gratuita de 30 minutos (el mapa de un proceso, te lo quedas
+aunque no trabajemos juntos), diseño, implantación con el primer sistema en
+producción en unas 4 semanas, y entrega con formación y 30 días de soporte.
 
-Precio a medida según el alcance: el discovery arranca en 1.500 €, la
-implementación completa va de 5.000 € a 25.000 €, y hay un retainer mensual
-opcional de mantenimiento.
+Precio publicado: ofertas cerradas desde 1.500 € + IVA con alcance y plazo;
+discovery desde 1.500 €, implementación completa de 5.000 € a 25.000 € según
+el alcance, y retainer mensual opcional de mantenimiento. El precio exacto
+se confirma por escrito antes de empezar.
 
 ## Quién está detrás
 Ramiro Pérez Rodero, ingeniero industrial. Coordina la migración del ERP en la
 cadena de suministro de Nissan, es profesor de Industria 4.0 en el máster de la
-UCAV y trabajó en simulación de procesos en Michelin.`;
+UCAV y trabajó en simulación de procesos en Michelin. Nissan y Michelin son
+trayectoria del fundador, no clientes de Rianex.
+
+## Casos con nombre
+Eventos Barcelona (propuestas de 1-3 días a 8 minutos; 17 de 50
+oportunidades nuevas en 7 semanas), Tribeca Media (agente que revisa Meta y
+Google Ads con aprobación humana: 0 cambios sin visto bueno) y Growth4U
+(captación con scoring en GoHighLevel; contactos con móvil del 9% al 26%).
+Hospital Capilar es un proyecto con Growth4U, no un caso propio.`;
 
 export async function GET() {
   const posts = getAllPosts();
@@ -94,7 +103,8 @@ export async function GET() {
   );
 
   secciones.push(`## Herramientas
-- [Calculadora de fuga de leads](${BASE_URL}/herramientas/calculadora-fuga-de-leads): calcula cuánto dinero se pierde al año por los leads que no llegan a una conversación y por el trabajo comercial manual. Gratis, sin registro.`);
+- [Calculadora de fuga de leads](${BASE_URL}/herramientas/calculadora-fuga-de-leads): calcula cuánto dinero se pierde al año por los leads que no llegan a una conversación y por el trabajo comercial manual. Gratis, sin registro.
+- [Calculadora de ROI y ahorro de automatización con IA](${BASE_URL}/herramientas/calculadora-roi-automatizacion): horas liberadas, valor del tiempo, neto el primer año y meses de payback de automatizar un proceso operativo o comercial, con supuestos prudentes. Gratis, sin registro.`);
 
   secciones.push(
     "## Casos de éxito\n" +
@@ -116,7 +126,7 @@ export async function GET() {
 - [Inicio](${BASE_URL}/): qué automatizamos y cómo
 - [Servicios](${BASE_URL}/servicios): todos los servicios en detalle
 - [Ofertas cerradas](${BASE_URL}/ofertas): diez trabajos con alcance, plazo y precio publicados
-- [Soluciones por sector](${BASE_URL}/soluciones): agencias de marketing, eventos, clínicas, inmobiliarias, negocios con cita previa y formación
+- [Soluciones por sector](${BASE_URL}/soluciones): agencias de marketing, eventos, clínicas, academias, inmobiliarias, negocios con cita previa e industria y logística
 - [Casos de éxito](${BASE_URL}/casos-de-exito): implantaciones reales con su resultado
 - [Testimonios](${BASE_URL}/testimonios): opiniones de clientes
 - [Sobre mí](${BASE_URL}/sobre-mi): Ramiro Pérez Rodero, quién está detrás

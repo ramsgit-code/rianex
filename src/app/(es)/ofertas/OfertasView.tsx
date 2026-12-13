@@ -9,6 +9,7 @@ import { LASTMOD } from "@/lib/lastmod";
 import { PageSources } from "@/components/PageSources";
 import {
   LINEAS,
+  OFERTAS,
   ofertasDeLinea,
   precioCuota,
   precioProyecto,
@@ -52,6 +53,15 @@ const LABELS = {
     faqQ: "{name}: ¿cuánto cuesta y cuánto tarda?",
     faqPlazo: "Plazo",
     faqFor: "Pensado para",
+    tableTitle: "Las diez ofertas en una tabla",
+    tableOffer: "Oferta",
+    tableFor: "Para quién",
+    tablePrice: "Precio de partida",
+    tableMonthly: "Cuota",
+    tableTimeline: "Plazo",
+    tableNote: "Precios sin IVA, actualizados el 13 de diciembre de 2026. El precio exacto se confirma por escrito tras la consultoría gratuita.",
+    roiLink: "Calculadora de ROI y ahorro de automatización",
+    roiText: "Estima horas liberadas, neto el primer año y meses de payback antes de pedir presupuesto.",
   },
   en: {
     home: "Home",
@@ -81,6 +91,15 @@ const LABELS = {
     faqQ: "{name}: how much does it cost and how long does it take?",
     faqPlazo: "Timeline",
     faqFor: "Built for",
+    tableTitle: "The ten offers in one table",
+    tableOffer: "Offer",
+    tableFor: "Who it is for",
+    tablePrice: "Starting price",
+    tableMonthly: "Monthly fee",
+    tableTimeline: "Timeline",
+    tableNote: "Prices exclude VAT, updated 13 December 2026. The exact price is confirmed in writing after the free consultation.",
+    roiLink: "AI automation ROI and savings calculator",
+    roiText: "Estimate hours freed, first-year net and payback months before asking for a quote.",
   },
 } as const;
 
@@ -360,6 +379,48 @@ export function OfertasView({ lang }: { lang: Lang }) {
               ))}
             </div>
           </nav>
+
+          {/* Tabla citable: lo que leen las comparativas y los asistentes. */}
+          <section>
+            <h2 className="font-display text-3xl font-extrabold uppercase leading-[0.95] text-foreground md:text-4xl">
+              {t.tableTitle}
+            </h2>
+            <div className="mt-6 overflow-x-auto border-2 border-ink bg-white">
+              <table className="w-full min-w-[720px] text-left text-sm">
+                <thead>
+                  <tr className="border-b-2 border-ink">
+                    <th scope="col" className="p-3 font-display text-[12px] font-bold uppercase tracking-[0.08em]">{t.tableOffer}</th>
+                    <th scope="col" className="p-3 font-display text-[12px] font-bold uppercase tracking-[0.08em]">{t.tableFor}</th>
+                    <th scope="col" className="p-3 font-display text-[12px] font-bold uppercase tracking-[0.08em]">{t.tablePrice}</th>
+                    <th scope="col" className="p-3 font-display text-[12px] font-bold uppercase tracking-[0.08em]">{t.tableMonthly}</th>
+                    <th scope="col" className="p-3 font-display text-[12px] font-bold uppercase tracking-[0.08em]">{t.tableTimeline}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {OFERTAS.map((o) => (
+                    <tr key={o.slug} className="border-b border-border last:border-b-0">
+                      <th scope="row" className="p-3 font-semibold text-foreground">
+                        <a href={`#${o.slug}`} className="underline decoration-accent decoration-[3px] underline-offset-4 hover:text-accent-text">
+                          {o[lang].name}
+                        </a>
+                      </th>
+                      <td className="p-3 text-foreground-muted">{o[lang].forWho}</td>
+                      <td className="p-3 font-semibold text-foreground">{precioProyecto(o, lang)}</td>
+                      <td className="p-3 text-foreground-muted">{precioCuota(o, lang) ?? "—"}</td>
+                      <td className="p-3 text-foreground-muted">{o[lang].timeline}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-3 text-xs text-foreground-muted">{t.tableNote}</p>
+            <Link href={href("/herramientas/calculadora-roi-automatizacion")} className="card group mt-6 block">
+              <span className="font-semibold text-foreground group-hover:text-accent-text">
+                {t.roiLink} <ArrowRight size={15} className="inline" />
+              </span>
+              <span className="mt-1 block text-sm text-foreground-muted">{t.roiText}</span>
+            </Link>
+          </section>
 
           {LINEAS.map((linea) => (
             <section key={linea.id} id={linea.id} className="scroll-mt-28">

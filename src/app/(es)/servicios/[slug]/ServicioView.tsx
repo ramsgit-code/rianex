@@ -10,7 +10,9 @@ import { SERVICIO_VIDEO } from "@/lib/servicio-media";
 import { CASOS, casoSlug } from "@/lib/casos";
 import { MANTENIMIENTO } from "@/lib/mantenimiento";
 import { getPost } from "@/lib/blog";
-import { SITE_URL } from "@/lib/seo";
+import { ORGANIZATION_ID, SITE_URL } from "@/lib/seo";
+import { OFERTAS_POR_SERVICIO, ofertasDe } from "@/lib/oferta-enlaces";
+import { OfertaPrecio } from "@/components/OfertaPrecio";
 import { LASTMOD } from "@/lib/lastmod";
 import { fuentesServicio } from "@/lib/fuentes";
 import { PageSources } from "@/components/PageSources";
@@ -139,6 +141,7 @@ export function ServicioView({ slug, lang }: { slug: string; lang: Lang }) {
         : [];
 
   const fuentes = fuentesServicio(slug, lang);
+  const ofertas = ofertasDe(OFERTAS_POR_SERVICIO[slug]);
   const jsonLd: Record<string, unknown>[] = [
     {
       "@context": "https://schema.org",
@@ -166,10 +169,25 @@ export function ServicioView({ slug, lang }: { slug: string; lang: Lang }) {
       inLanguage: lang === "es" ? "es-ES" : "en",
       provider: {
         "@type": "ProfessionalService",
+        "@id": ORGANIZATION_ID,
         name: "Rianex",
         url: SITE_URL,
         founder: { "@type": "Person", name: "Ramiro Pérez Rodero" },
       },
+      ...(ofertas.length > 0 && {
+        offers: ofertas.map((o) => ({
+          "@type": "Offer",
+          name: o[lang].name,
+          url: `${SITE_URL}${href("/ofertas")}#${o.slug}`,
+          priceCurrency: "EUR",
+          priceSpecification: {
+            "@type": "PriceSpecification",
+            ...(o.price.from ? { minPrice: o.price.amount } : { price: o.price.amount }),
+            priceCurrency: "EUR",
+            valueAddedTaxIncluded: false,
+          },
+        })),
+      }),
     },
     {
       "@context": "https://schema.org",
@@ -445,6 +463,12 @@ export function ServicioView({ slug, lang }: { slug: string; lang: Lang }) {
               </div>
             </section>
           </Reveal>
+
+          {ofertas.length > 0 && (
+            <Reveal>
+              <OfertaPrecio ofertas={ofertas} lang={lang} />
+            </Reveal>
+          )}
 
           {/* Mantenimiento mensual: lo que incluye el retainer, en las fichas de agentes y automatizaciones. */}
           {mant && (
