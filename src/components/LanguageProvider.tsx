@@ -29,7 +29,14 @@ type LangContextValue = {
 function otherLangHref(pathname: string, lang: Lang): string {
   if (lang === "en") return localizePath(pathname, "es");
   // Un articulo sin traducir redirige solo al original (next.config.mjs).
-  return pathname.startsWith("/l/") ? EN_PREFIX : localizePath(pathname, "en");
+  return soloEnCastellano(pathname) ? EN_PREFIX : localizePath(pathname, "en");
+}
+
+/** Paginas sin version inglesa: landings y las sueltas que solo existen en castellano. */
+const SOLO_ES = ["/herramientas/plantilla-presupuesto-eventos", "/ayuda-digitalizacion-castilla-y-leon"];
+
+function soloEnCastellano(pathname: string): boolean {
+  return pathname.startsWith("/l/") || SOLO_ES.includes(pathname);
 }
 
 const LangContext = createContext<LangContextValue | null>(null);
@@ -45,7 +52,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   const setLang = (l: Lang) => {
     if (l === lang) return;
-    router.push(localizePath(pathname, l));
+    router.push(otherLangHref(pathname, lang));
   };
 
   // El <html lang> se sirve como "es" porque el layout raiz es comun a los dos

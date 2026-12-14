@@ -112,6 +112,7 @@ export async function GET() {
 - [Calculadora de fuga de leads](${BASE_URL}/herramientas/calculadora-fuga-de-leads): calcula cuánto dinero se pierde al año por los leads que no llegan a una conversación y por el trabajo comercial manual. Gratis, sin registro.
 - [Calculadora de ROI y ahorro de automatización con IA](${BASE_URL}/herramientas/calculadora-roi-automatizacion): horas liberadas, valor del tiempo, neto el primer año y meses de payback de automatizar un proceso operativo o comercial, con supuestos prudentes. Gratis, sin registro.
 - [Calculadora de coste de ausencias (no-shows) en una clínica](${BASE_URL}/herramientas/calculadora-ausencias-clinica): ingreso en riesgo por huecos vacíos, recuperación estimada con recordatorios por WhatsApp con confirmación y lista de espera, y payback sobre margen, con supuestos prudentes. Gratis, sin registro.
+- [Ayuda de digitalización del ICE en Castilla y León](${BASE_URL}/ayuda-digitalizacion-castilla-y-leon): cuánto paga (1.200 €, 1.500 € o 1.800 € según el coste del proyecto), plazos (pagado en 2026, solicitud hasta el 15 de febrero de 2027), quién puede pedirla y qué cubre.
 - [Plantilla de presupuesto para empresas organizadoras de eventos](${BASE_URL}/herramientas/plantilla-presupuesto-eventos): partidas a coste, margen sobre venta o sobre coste, IVA 21 %/10 % por partida, condiciones editables y presupuesto del cliente copiable e imprimible sin mostrar coste ni margen. Gratis, sin registro.`);
 
   secciones.push(

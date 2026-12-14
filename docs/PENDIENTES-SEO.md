@@ -57,7 +57,10 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
       `primer-crm-ayuda-ice-castilla-y-leon` en `src/lib/ofertas.ts` solo vale
       para proyectos pagados en 2026 (convocatoria del BOCYL de 28-10-2026,
       BDNS 937837). El 1-ene se quita y el recuento vuelve a «diez»
-      (OfertasView, OfertaPrecio y llms.txt). Si el ICE saca otra convocatoria,
+      (OfertasView, OfertaPrecio y llms.txt). Ese día también hay que
+      reescribir /ayuda-digitalizacion-castilla-y-leon (tramos, fechas y el
+      bloque de la oferta) para la siguiente convocatoria o dejar solo lo que
+      siga valiendo, y quitar su línea de llms.txt si ya no aplica. Si el ICE saca otra convocatoria,
       se adapta en vez de quitarla. Precio de 2.500 € del radar, por validar.
 
 - [ ] **Testimonio de Xavi en el caso de EB (14-dic)**. Dice «el sistema que
@@ -563,6 +566,13 @@ Por orden de impacto:
 - [ ] **Textos legales con `noindex`** (prioridad baja).
 
 ## Hecho
+
+- **Página /ayuda-digitalizacion-castilla-y-leon (14-dic, PR #NUM)**. Idea 1
+  del radar del 14-dic (estilo XRAY.Tech). Solo en español, indexable, sin
+  hreflang a /en. Tramos, las tres fechas, quién puede pedirla, qué cubre,
+  la oferta de 2 semanas y FAQ con JSON-LD. Datos del extracto del BOCYL
+  (28-10-2026, BDNS 937837) y la Orden EYH/575/2026. Enlazada desde la
+  oferta en /ofertas, el sitemap y llms.txt.
 
 - **Artículo de ejemplos reordenado por sector (14-dic, PR #135)**. Brief
   del radar del 14-dic. /blog/ejemplos-automatizacion-procesos-con-ia (ES y
