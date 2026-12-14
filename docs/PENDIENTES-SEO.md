@@ -13,6 +13,13 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
 
 ## Para Ramiro (requieren login o una decisión)
 
+- [ ] **Quitar la oferta del ICE el 1 de enero de 2027 (14-dic)**.
+      `primer-crm-ayuda-ice-castilla-y-leon` en `src/lib/ofertas.ts` solo vale
+      para proyectos pagados en 2026 (convocatoria del BOCYL de 28-10-2026,
+      BDNS 937837). El 1-ene se quita y el recuento vuelve a «diez»
+      (OfertasView, OfertaPrecio y llms.txt). Si el ICE saca otra convocatoria,
+      se adapta en vez de quitarla. Precio de 2.500 € del radar, por validar.
+
 - [ ] **Testimonio de Xavi en el caso de EB (14-dic)**. Dice «el sistema que
       montó Ramiro en GoHighLevel» y «hemos cerrado eventos que antes se nos
       escapaban». La app de propuestas la hizo sobre todo Phil, y lo de los
@@ -522,6 +529,12 @@ Por orden de impacto:
 - [ ] **Textos legales con `noindex`** (prioridad baja).
 
 ## Hecho
+
+- **Oferta temporal «Primer CRM con la ayuda del ICE» en /ofertas (14-dic,
+  PR #130)**. Radar del 14-dic. Datos comprobados en el extracto y las bases
+  del BOCYL: primeras herramientas digitales, microempresas de Castilla y
+  León, 1.800 € desde 2.500 € de gasto, pagado en 2026, orden de llegada y
+  actividades excluidas.
 
 - 2026-12-14 · Casos al día con lo que se hace en EB y Growth4U. **EB**:
   211 casos de prueba en el clasificador (antes 155, también en /ofertas), la
