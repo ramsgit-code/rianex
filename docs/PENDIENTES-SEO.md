@@ -567,7 +567,7 @@ Por orden de impacto:
 
 ## Hecho
 
-- **Página /ayuda-digitalizacion-castilla-y-leon (14-dic, PR #NUM)**. Idea 1
+- **Página /ayuda-digitalizacion-castilla-y-leon (14-dic, PR #136)**. Idea 1
   del radar del 14-dic (estilo XRAY.Tech). Solo en español, indexable, sin
   hreflang a /en. Tramos, las tres fechas, quién puede pedirla, qué cubre,
   la oferta de 2 semanas y FAQ con JSON-LD. Datos del extracto del BOCYL
