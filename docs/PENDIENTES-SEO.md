@@ -530,7 +530,7 @@ Por orden de impacto:
 
 ## Hecho
 
-- **Ejemplo en /soluciones/inmobiliarias (14-dic, PR #NUM)**. Un aviso de
+- **Ejemplo en /soluciones/inmobiliarias (14-dic, PR #132)**. Un aviso de
   Idealista un sábado a las 21:37, las tres preguntas (presupuesto, hipoteca
   y si tiene que vender), la visita elegida y lo que encuentra el comercial
   el lunes. Marcado como ejemplo, igual que agencias y clínicas.
