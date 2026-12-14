@@ -13,29 +13,17 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
 
 ## Para Ramiro (requieren login o una decisión)
 
-- [ ] **Corregir Sortlist y Clutch (13-dic, bloqueado por el acceso)**.
-      Sustituye a la tarea anterior de Sortlist. Lo que dicen hoy las fichas
-      y lo que citan los asistentes no cuadra con la web: en Sortlist
-      (sortlist.es/agency/rianex) el rango «€1000 – €1000000 / project», las
-      categorías de telemarketing, email marketing y diseño web, textos en
-      inglés en la ficha española y una dirección postal que la web no da;
-      en Clutch (clutch.co/profile/rianex) solo GoHighLevel y proceso
-      comercial, sin áreas, sectores ni clientes, 0 reseñas y un mínimo de
-      $5,000+ que contradice el discovery desde 1.500 € y las ofertas de
-      2.500 €. El 13-dic Sortlist rechazó la contraseña de hola@rianex.es y
-      sugirió que la cuenta se abrió con Google o Microsoft; no se cambió
-      nada. Antes de decidir: la ficha se editó el 25-nov desde el
-      navegador automatizado (perfil `~/.playwright-profile`, con 1Password),
-      así que puede que la sesión siga abierta allí o que 1Password tenga
-      guardado cómo se entra. Las categorías de canal se pusieron a
-      propósito ese día, cuando se vendían los cuatro servicios de canal;
-      quitarlas es coherente con el foco en los dos pilares, pero lo decides
-      tú. Falta también confirmar dirección postal, teléfono (el de empresa
-      es el +34 614 694 802), año de fundación y tarifa por hora. El paquete
-      con los textos campo a campo lo preparó otro asistente el 13-dic y no
-      está en el repo ni en el Mac: hay que pasarlo. Después, pedir a
-      Eventos Barcelona la primera reseña verificada en Clutch. Sin planes de
-      pago en ninguna de las dos.
+- [ ] **Reseñas en Clutch (14-dic)**. Clutch tiene 0 reseñas: las de
+      Eventos Barcelona, Tribeca Media y Growth4U están en Sortlist y no se
+      pueden pasar. En Clutch cada reseña sale de un proyecto. El de EB está
+      creado como borrador (extraído de /en/casos-de-exito/eventos-barcelona)
+      y se queda en la comprobación de datos; Tribeca y Growth4U, sin crear.
+      Para cada cliente faltan web, número de empleados, mes de inicio, mes
+      de fin o «en curso» y rango de coste. Con eso se terminan los tres
+      borradores; enviar cada solicitud al cliente lo decide Ramiro. En el
+      plan gratuito el cliente escribe la reseña y Clutch puede llamarle.
+      Pendiente también de decisión: la tarifa por hora ($25-49, sin fuente)
+      y si el enlace de reserva sigue siendo el calendario de GoHighLevel.
 - [ ] **Piloto de reporting para agencias (13-dic)**.
       `/blog/automatizar-reporting-agencia-marketing-ia` dice que todavía no
       hay oferta cerrada ni caso de reporting. Decidir si se crea un piloto
@@ -566,6 +554,29 @@ Por orden de impacto:
 - [ ] **Textos legales con `noindex`** (prioridad baja).
 
 ## Hecho
+
+- **Sortlist y Clutch al día con la web (14-dic)**. Cierra la tarea del
+  13-dic. Se entró con el navegador automatizado (perfil por defecto del MCP
+  de Playwright, no `~/.playwright-profile`); Ramiro escribió las
+  contraseñas. **Sortlist**: eslogan y descripción nuevos en español (sin la
+  IA de Sortlist) y su traducción en la pestaña inglesa; quedan tres
+  servicios, Inteligencia Artificial 1.500 €, Growth Marketing 2.500 € y
+  Desarrollo de Software 5.000 €, sin Email Marketing ni Creación de Sitios
+  Web; teléfono de empresa; sede Calle Doctor Jesús Galán, 69, Ávila (Sortlist
+  no admite solo la ciudad). El trabajo de EB queda en «proposals in 8
+  minutes», sin el −85 % ni la frase de la conversión, que no tenía fuente.
+  **Clutch**: web www.rianex.es (antes Rianex.vercel.app), correo de ventas
+  hola@, teléfono de empresa, sede con número, tagline y descripción en
+  inglés, mínimo $1,000+ (antes $5,000+), servicios AI Development 40, AI
+  Agents 20, CRM 20, Custom Software 10 y AI Consulting 10 (fuera SEO, diseño
+  y desarrollo web, IT Strategy, Business Consulting y Generative AI),
+  sectores publicidad 50, eventos 25, salud 15 e inmobiliario 10, y clientes
+  Small Business 100. Los idiomas no se pueden elegir en el plan gratuito.
+  Comprobado en las fichas públicas.
+
+- **Nombre del cliente en el título de cifras de los casos (14-dic, PR
+  #137)**. El bloque de cifras mostraba «¿Qué cambió en {c}?» en todos los
+  casos, en español y en inglés. Lo vio Clutch al leer el caso de EB.
 
 - **Página /ayuda-digitalizacion-castilla-y-leon (14-dic, PR #136)**. Idea 1
   del radar del 14-dic (estilo XRAY.Tech). Solo en español, indexable, sin
