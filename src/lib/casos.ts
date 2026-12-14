@@ -127,9 +127,9 @@ export const CASOS: Record<string, Caso> = {
       built: [
         { title: "Propuestas en minutos", desc: "Al colgar la llamada, el comercial rellena un formulario y sale la propuesta en web con la marca de la empresa y en PDF, se envía y queda registrada en el CRM con su estado." },
         { title: "Clasificador de correo con IA", desc: "Un modelo de IA en servidor propio lee cada correo, decide si es un cliente, un artista, un proveedor o un descarte, y abre la oportunidad en GoHighLevel. Sin coste por uso del modelo y con avisos por Telegram si algo falla." },
-        { title: "Medido y corregido", desc: "155 casos de prueba sacados de correos reales. Una revisión encontró clientes clasificados como proveedores; las reglas de código que lo arreglaron cambiaron 19 decisiones de 122 correos reales, todas a mejor." },
-        { title: "Outbound en LinkedIn", desc: "Campañas a contactos del director, agencias internacionales y expositores de ferias del sector, con las respuestas entrando solas en un pipeline del CRM y las métricas en el panel cada día." },
-        { title: "Panel comercial", desc: "Seguimiento de lectura de cada propuesta, estados, origen de cada lead, la pestaña de outbound y una de indicadores con lo que hacen distinto los clientes que acaban comprando." },
+        { title: "Medido y corregido", desc: "211 casos de prueba sacados de correos reales. Una revisión encontró clientes clasificados como proveedores; las reglas de código que lo arreglaron cambiaron 19 decisiones de 122 correos reales, todas a mejor. En diciembre entró otra regla, que deja la venta en frío fuera de Clientes, y se probó contra 51 correos reales sin romper ninguna decisión." },
+        { title: "Outbound en LinkedIn", desc: "Campañas a contactos del director, agencias internacionales y expositores de ferias del sector, con las respuestas entrando solas en un pipeline del CRM y las métricas en el panel cada día. Quien pide presupuesto pasa solo al pipeline de ventas y el equipo recibe un aviso." },
+        { title: "Panel comercial", desc: "Seguimiento de lectura de cada propuesta, estados, origen de cada lead (también cuando llega sin etiquetas de campaña, deducido de la página de la que viene), la pestaña de outbound y una de indicadores con lo que hacen distinto los clientes que acaban comprando." },
         { title: "CRM y correo", desc: "Pipelines nuevos en GoHighLevel, correos de bienvenida en castellano e inglés, newsletter con informe de resultados y limpieza de datos." },
       ],
       results: [
@@ -159,9 +159,9 @@ export const CASOS: Record<string, Caso> = {
       built: [
         { title: "Proposals in minutes", desc: "After the call, the salesperson fills in a form and the proposal goes out as a branded web page and PDF, is sent and is recorded in the CRM with its status." },
         { title: "AI email classifier", desc: "An AI model on its own server reads every email, decides whether it is a client, an artist, a supplier or noise, and opens the opportunity in GoHighLevel. No per-use model cost, with Telegram alerts if anything fails." },
-        { title: "Measured and fixed", desc: "155 test cases built from real emails. A review found clients filed as suppliers; the code rules that fixed it changed 19 decisions out of 122 real emails, all for the better." },
-        { title: "LinkedIn outbound", desc: "Campaigns to the director's contacts, international agencies and exhibitors at industry fairs, with replies flowing into a CRM pipeline and the metrics on the dashboard every day." },
-        { title: "Sales dashboard", desc: "Read tracking for each proposal, statuses, the source of each lead, an outbound tab and an indicators tab showing what clients who end up buying do differently." },
+        { title: "Measured and fixed", desc: "211 test cases built from real emails. A review found clients filed as suppliers; the code rules that fixed it changed 19 decisions out of 122 real emails, all for the better. In December another rule went in, keeping cold sales pitches out of Clients, and it was tested against 51 real emails without breaking a single decision." },
+        { title: "LinkedIn outbound", desc: "Campaigns to the director's contacts, international agencies and exhibitors at industry fairs, with replies flowing into a CRM pipeline and the metrics on the dashboard every day. Anyone who asks for a quote moves to the sales pipeline on their own and the team gets an alert." },
+        { title: "Sales dashboard", desc: "Read tracking for each proposal, statuses, the source of each lead (also when it arrives without campaign tags, worked out from the page it came from), an outbound tab and an indicators tab showing what clients who end up buying do differently." },
         { title: "CRM and email", desc: "New pipelines in GoHighLevel, welcome emails in Spanish and English, a newsletter with a results report and data clean-up." },
       ],
       results: [
@@ -258,32 +258,36 @@ export const CASOS: Record<string, Caso> = {
 
   growth4u: {
     client: "Growth4U",
-    services: ["outbound-b2b", "outbound-linkedin", "implementacion-crm-gohighlevel", "cold-calling"],
-    posts: ["clay-treg-coldiq-enriquecimiento-prospeccion-b2b", "prospeccion-b2b-outbound-con-ia", "como-cualificar-leads-automaticamente"],
+    sector: "agencias-de-marketing",
+    services: ["desarrollo-software-a-medida", "outbound-b2b", "outbound-linkedin", "implementacion-crm-gohighlevel"],
+    posts: ["agentes-de-ia-con-aprobacion-humana", "revisar-sistema-de-agentes-ia-antes-de-escalar", "clay-treg-coldiq-enriquecimiento-prospeccion-b2b", "prospeccion-b2b-outbound-con-ia"],
     es: {
-      seoTitle: "Caso Growth4U: outbound, enriquecimiento y GoHighLevel",
+      seoTitle: "Caso Growth4U: plataforma de agentes de IA y outbound",
       metaDescription:
-        "Para Growth4U y sus clientes: funnel en GoHighLevel, listas B2B enriquecidas con coste por acierto, LinkedIn, llamadas en caliente y auditoría de atribución.",
-      h1: "Growth4U: el proceso comercial de la agencia y el outbound de sus clientes",
+        "Para Growth4U: piezas de su plataforma de agentes de IA, funnel en GoHighLevel, listas B2B con coste por acierto y outbound en LinkedIn para sus clientes.",
+      h1: "Growth4U: piezas de su plataforma de agentes de IA, su proceso comercial y el outbound de sus clientes",
       answer:
-        "Growth4U es una agencia de growth de Madrid. Montamos su funnel de captación en GoHighLevel y llevamos el outbound de varios de sus clientes B2B: listas enriquecidas con decisores, emails y móviles verificados, campañas en LinkedIn, llamadas en caliente cuando alguien acepta la invitación y la medición de dónde viene cada lead.",
+        "Growth4U es una agencia de growth de Madrid que trabaja con una plataforma propia de agentes de IA. Con su equipo técnico construimos piezas de esa plataforma: la conexión de los agentes con el CRM y las reuniones, el cobro de APIs de terceros con el saldo de cada marca, la biblioteca de documentos y la producción de vídeo que encarga un agente. Además montamos su funnel en GoHighLevel y llevamos el outbound de varios de sus clientes B2B, con listas enriquecidas y el coste de cada contacto medido.",
       context: [
-        "La captación de la agencia era manual, sin cualificación ni seguimiento sistemático, y en el CRM no se sabía de dónde venía cada contacto.",
+        "La agencia trabaja con una plataforma propia de agentes de IA que hace el onboarding de clientes, el contenido y las métricas. Cada pieza nueva tiene que poder usarla un agente sin ver más datos de los necesarios ni gastar sin control.",
+        "La captación de la propia agencia era manual, sin cualificación ni seguimiento sistemático, y en el CRM no se sabía de dónde venía cada contacto.",
         "Sus clientes B2B necesitaban listas de empresas con el decisor, su email y su teléfono comprobados, y no había una forma estable de conseguirlos ni de saber cuánto costaba cada acierto.",
       ],
       built: [
+        { title: "Agentes conectados al CRM", desc: "Integraciones por MCP para que los agentes lean el CRM y las reuniones de cada cliente con permisos ajustados a lo que necesitan, y no a todo." },
+        { title: "Cobro de APIs con saldo", desc: "Un registro de APIs de terceros que se cobran del saldo prepagado de cada marca, con recibo y conciliación, apagado por defecto y activable marca a marca. Pasa 94 pruebas automáticas y está en preproducción." },
+        { title: "Biblioteca de documentos", desc: "La biblioteca de entregables pasó a base de datos en menos de la mitad del plazo previsto, con visor de presentaciones y subida de archivos grandes que no pasan por el modelo y se reanudan si se corta la conexión." },
+        { title: "Vídeo que encarga un agente", desc: "Un servicio que convierte piezas HTML animadas en vídeo y las herramientas para que el agente de vídeo lo encargue sin nadie en medio. El navegador que renderiza no tiene salida a internet." },
         { title: "Funnel en GoHighLevel", desc: "14 workflows, 15 plantillas de WhatsApp y 10 correos, con scoring y seguimiento automático." },
         { title: "Auditoría de atribución", desc: "En 622 contactos no había ningún campo de origen y el 37% tenía el origen vacío. Propuesta de siete campos y atribución automática con un control diario." },
         { title: "Enriquecimiento de listas B2B", desc: "Decisores, emails y móviles cruzando varias fuentes (Clay, Treg, ColdIQ, ContactOut, el BORME y verificación de teléfonos), con el coste por acierto medido en cada paso." },
         { title: "LinkedIn y llamadas en caliente", desc: "Campañas en LinkedIn con Valley y, cuando alguien acepta la invitación, una tarea de llamada para el comercial en HubSpot." },
-        { title: "Resumen antes de cada reunión", desc: "El comercial recibe antes de cada cita un resumen del contacto con lo que hay en el CRM y en LinkedIn, sin datos personales de más." },
-        { title: "QA de bots de WhatsApp", desc: "Pruebas de los bots de los clientes con seis tipos de cliente simulados antes de ponerlos en marcha." },
       ],
       results: [
+        "El primer vídeo que encargó el agente, sin nadie en medio, se renderizó en 86 segundos y lo aprobó el agente revisor.",
+        "La migración de la biblioteca se hizo en algo más de una semana, con tres previstas.",
         "En una lista de 584 empresas, los contactos con móvil pasaron del 9% al 26% en un día, a unos 0,17 $ por contacto.",
         "En otra, email de trabajo para el 63% de los contactos y 144 emails válidos de 167 verificados.",
-        "1.252 mensajes de campaña etiquetados con su origen y comprobados uno a uno.",
-        "La agencia sabe de dónde viene cada lead y sus clientes, cuánto les cuesta cada contacto.",
       ],
       quote: {
         text: "Necesitábamos un funnel de captación serio, con cualificación e IA, no un formulario más. Ramiro montó todo el proceso comercial en automático: captar, puntuar y hacer seguimiento. Ahora el equipo solo habla con leads que valen la pena.",
@@ -292,29 +296,32 @@ export const CASOS: Record<string, Caso> = {
       },
     },
     en: {
-      seoTitle: "Growth4U case: outbound, data enrichment and GoHighLevel",
+      seoTitle: "Growth4U case: AI agent platform and outbound",
       metaDescription:
-        "For Growth4U and its clients: a GoHighLevel funnel, B2B list enrichment with cost per hit, LinkedIn, warm calls and an attribution audit.",
-      h1: "Growth4U: the agency's sales process and its clients' outbound",
+        "For Growth4U: parts of its AI agent platform, a GoHighLevel funnel, B2B lists with cost per hit and LinkedIn outbound for its clients.",
+      h1: "Growth4U: parts of its AI agent platform, its sales process and its clients' outbound",
       answer:
-        "Growth4U is a growth agency in Madrid. We built its lead capture funnel in GoHighLevel and run the outbound for several of its B2B clients: lists enriched with decision-makers and verified emails and mobiles, LinkedIn campaigns, warm calls when someone accepts the invitation, and measuring where each lead comes from.",
+        "Growth4U is a growth agency in Madrid that works with its own AI agent platform. Together with its tech team we built parts of that platform: connecting the agents to the CRM and meetings, charging third-party APIs to each brand's balance, the document library and video production ordered by an agent. We also built its GoHighLevel funnel and run the outbound for several of its B2B clients, with enriched lists and the cost of each contact measured.",
       context: [
-        "The agency's lead capture was manual, with no qualification or systematic follow-up, and the CRM did not show where each contact came from.",
+        "The agency works with its own AI agent platform that handles client onboarding, content and metrics. Every new part has to be usable by an agent without seeing more data than it needs or spending without control.",
+        "The agency's own lead capture was manual, with no qualification or systematic follow-up, and the CRM did not show where each contact came from.",
         "Its B2B clients needed lists of companies with the decision-maker, their email and phone checked, and there was no reliable way to get them or to know what each hit cost.",
       ],
       built: [
+        { title: "Agents connected to the CRM", desc: "MCP integrations so agents can read each client's CRM and meetings with permissions scoped to what they need, not to everything." },
+        { title: "API charging from a balance", desc: "A registry of third-party APIs charged to each brand's prepaid balance, with receipts and reconciliation, off by default and switched on brand by brand. It passes 94 automated tests and is in staging." },
+        { title: "Document library", desc: "The deliverables library moved to a database in less than half the planned time, with a deck viewer and large file uploads that never pass through the model and resume if the connection drops." },
+        { title: "Video ordered by an agent", desc: "A service that turns animated HTML pieces into video, and the tools for the video agent to order it with nobody in between. The rendering browser has no internet access." },
         { title: "GoHighLevel funnel", desc: "14 workflows, 15 WhatsApp templates and 10 emails, with scoring and automatic follow-up." },
         { title: "Attribution audit", desc: "Across 622 contacts there was no source field at all and 37% had an empty source. A proposal of seven fields and automatic attribution with a daily check." },
         { title: "B2B list enrichment", desc: "Decision-makers, emails and mobiles by crossing several sources (Clay, Treg, ColdIQ, ContactOut, the Spanish company register and phone verification), with the cost per hit measured at each step." },
         { title: "LinkedIn and warm calls", desc: "LinkedIn campaigns with Valley and, when someone accepts the invitation, a call task for the salesperson in HubSpot." },
-        { title: "Brief before each meeting", desc: "Before each meeting the salesperson gets a summary of the contact from the CRM and LinkedIn, with no more personal data than needed." },
-        { title: "WhatsApp bot QA", desc: "Testing clients' bots with six simulated kinds of customer before they go live." },
       ],
       results: [
+        "The first video the agent ordered, with nobody in between, rendered in 86 seconds and was approved by the reviewer agent.",
+        "The library migration took just over a week, against three planned.",
         "On a list of 584 companies, contacts with a mobile went from 9% to 26% in one day, at about $0.17 per contact.",
         "On another, a work email for 63% of contacts and 144 valid emails out of 167 verified.",
-        "1,252 campaign messages tagged with their source and checked one by one.",
-        "The agency knows where each lead comes from, and its clients what each contact costs.",
       ],
       quote: {
         text: "We needed a serious lead generation funnel, with qualification and AI, not just another form. Ramiro automated the entire sales process: capturing, scoring and following up. Now the team only talks to leads worth their time.",

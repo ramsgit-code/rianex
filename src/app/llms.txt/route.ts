@@ -72,7 +72,10 @@ trayectoria del fundador, no clientes de Rianex.
 Eventos Barcelona (propuestas de 1-3 días a 8 minutos; 17 de 50
 oportunidades nuevas en 7 semanas), Tribeca Media (agente que revisa Meta y
 Google Ads con aprobación humana: 0 cambios sin visto bueno) y Growth4U
-(captación con scoring en GoHighLevel; contactos con móvil del 9% al 26%).
+(piezas de su plataforma de agentes de IA: agentes conectados al CRM por MCP,
+cobro de APIs con saldo, biblioteca de documentos y vídeo que encarga un
+agente; captación con scoring en GoHighLevel; contactos con móvil del 9% al
+26%).
 Hospital Capilar es un proyecto con Growth4U, no un caso propio.`;
 
 export async function GET() {

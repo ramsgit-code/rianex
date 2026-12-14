@@ -1984,7 +1984,7 @@ export const SERVICIOS: Record<string, Servicio> = {
   // ── Otros servicios: que el equipo use la IA (nov-2026) ─────────────────
 
   "desarrollo-software-a-medida": {
-    cases: ["Tribeca Media", "Eventos Barcelona"],
+    cases: ["Tribeca Media", "Growth4U", "Eventos Barcelona"],
     price: "quote",
     posts: [
       "proyectos-de-ia-a-medida-ejemplos-plazos-precio",
@@ -2033,6 +2033,8 @@ export const SERVICIOS: Record<string, Servicio> = {
       caseFocus: {
         "Tribeca Media":
           "Código en producción sobre el sistema de agentes de la agencia: el bloque de observabilidad (chequeos de salud con avisos, logs sin secretos y el coste de cada llamada a la IA por cliente), con 135 tests, el procesamiento de varios clientes en paralelo y un agente de Meta y Google Ads que propone cambios que una persona aprueba, en validación con un cliente piloto.",
+        Growth4U:
+          "Piezas de la plataforma de agentes de IA de la agencia, construidas con su equipo técnico: integraciones por MCP para que los agentes lean el CRM con permisos ajustados, un registro de APIs que se cobran del saldo de cada marca (94 pruebas, en preproducción), la biblioteca de documentos con subida de archivos grandes y un servicio de vídeo que encarga el propio agente.",
         "Eventos Barcelona":
           "Un clasificador de correo con IA en un servidor propio, que lee el buzón y crea o actualiza las oportunidades en el CRM: en siete semanas creó 17 de las 50 oportunidades nuevas. Y trabajo sobre la aplicación de propuestas y el panel comercial: estados de cada propuesta, seguimiento de lectura, indicadores de venta y acceso del equipo con login.",
       },
@@ -2103,6 +2105,8 @@ export const SERVICIOS: Record<string, Servicio> = {
       caseFocus: {
         "Tribeca Media":
           "Code in production on the agency's agent system: the observability block (health checks with alerts, logs without secrets and the cost of every AI call per client), with 135 tests, processing several clients in parallel, and a Meta and Google Ads agent that proposes changes a person approves, being validated with a pilot client.",
+        Growth4U:
+          "Parts of the agency's AI agent platform, built with its tech team: MCP integrations so agents read the CRM with scoped permissions, a registry of APIs charged to each brand's balance (94 tests, in staging), the document library with large file uploads, and a video service the agent orders itself.",
         "Eventos Barcelona":
           "An AI email classifier on its own server that reads the inbox and creates or updates opportunities in the CRM: in seven weeks it created 17 of the 50 new opportunities. Plus work on the proposal app and the sales dashboard: the status of each proposal, read tracking, sales indicators and team login.",
       },
