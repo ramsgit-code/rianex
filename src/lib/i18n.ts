@@ -28,7 +28,7 @@ export const TRANSLATED_ROUTES = [
 ] as const;
 
 /** Textos legales: el castellano es el que vincula; el ingles es su traduccion. */
-export const LEGAL_ROUTES = ["/privacidad", "/cookies"] as const;
+export const LEGAL_ROUTES = ["/aviso-legal", "/privacidad", "/cookies"] as const;
 
 export function langFromPathname(pathname: string): Lang {
   return pathname === EN_PREFIX || pathname.startsWith(`${EN_PREFIX}/`)
