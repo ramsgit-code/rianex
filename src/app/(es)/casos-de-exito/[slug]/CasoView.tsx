@@ -225,7 +225,7 @@ export function CasoView({ slug, lang }: { slug: string; lang: Lang }) {
                 </div>
               </div>
               <div className="flex flex-col items-center justify-center border border-ink bg-white p-8 text-center">
-                <p className="font-display text-[12px] font-bold uppercase tracking-[0.08em] text-foreground">{t.results}</p>
+                <p className="font-display text-[12px] font-bold uppercase tracking-[0.08em] text-foreground">{t.results.replace("{c}", d.client)}</p>
                 <p className="mt-2 font-display text-6xl font-semibold tracking-tight text-accent-text">
                   {ficha.metric}
                 </p>
