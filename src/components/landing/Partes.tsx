@@ -395,7 +395,10 @@ export function LandingFooter() {
     <footer className="bg-ink text-background/60">
       <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-6 text-xs sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12">
         <p>© {new Date().getFullYear()} Rianex · AI Workflow & Business Automation · hola@rianex.es</p>
-        <div className="flex gap-5">
+        <div className="flex flex-wrap gap-x-5 gap-y-2">
+          <Link href="/aviso-legal" className="hover:text-accent">
+            Aviso legal
+          </Link>
           <Link href="/privacidad" className="hover:text-accent">
             Política de privacidad
           </Link>

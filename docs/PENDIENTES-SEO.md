@@ -206,6 +206,12 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
         servicios de la web como productos, cada uno con su texto, la
         imagen social de su página y el enlace a /servicios/<slug>, sin
         precios. Al añadir un servicio a la web, subirlo también allí.
+        **El 14-dic Europages la rechazó** («no hemos podido verificar la
+        información», perfil desactivado; motivo «Non-verifiable» de su
+        ayuda). Se añadió /aviso-legal con NIF y domicilio, y la dirección
+        de /privacidad pasó a ser la misma de la ficha (Doctor Jesús Galán
+        69). Falta pedir la revisión por el formulario de soporte de
+        Europages; si no la recuperan, quitar su URL de `RIANEX_PERFILES`.
         **F6S**: el alta se para en un
         «No soy un robot»; la tiene que hacer Ramiro. Clutch y G2 siguen
         para Ramiro (verifican reseñas llamando a clientes).
@@ -554,6 +560,14 @@ Por orden de impacto:
 - [ ] **Textos legales con `noindex`** (prioridad baja).
 
 ## Hecho
+
+- **Página /aviso-legal (14-dic)**. Datos del titular según el art. 10 de
+  la LSSI (nombre, NIF, domicilio, correo, teléfono de empresa, actividad,
+  sin registro mercantil por ser autónomo), en ES y EN, enlazada en el pie
+  y en el de las landings, y en el sitemap. La dirección de /privacidad
+  pasa a Calle Doctor Jesús Galán, 69, 05003 Ávila (la de Europages y
+  Sortlist); versión de la política 2026-12. Motivo: Europages rechazó la
+  ficha por no poder verificar los datos de la empresa.
 
 - **Sortlist y Clutch al día con la web (14-dic)**. Cierra la tarea del
   13-dic. Se entró con el navegador automatizado (perfil por defecto del MCP

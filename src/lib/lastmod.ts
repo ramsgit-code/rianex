@@ -24,7 +24,7 @@ export const LASTMOD = {
   testimonios: "2026-11-25",
   sobreMi: "2026-11-25",
   calculadora: "2026-12-13",
-  legal: "2026-11-25",
+  legal: "2026-12-14",
 } as const;
 
 /** «25 de noviembre de 2026» / «25 November 2026». */

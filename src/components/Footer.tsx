@@ -109,7 +109,10 @@ export function Footer() {
 
         <div className="mt-10 flex flex-col gap-3 border-t sm:mt-14 border-background/15 pt-6 text-xs text-background/60 sm:flex-row sm:items-center sm:justify-between">
           <p>© {year} Rianex · {c.footer.rights}</p>
-          <div className="flex items-center gap-5">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <Link href={lang === "en" ? "/en/aviso-legal" : "/aviso-legal"} className="hover:text-accent">
+              {lang === "en" ? "Legal notice" : "Aviso legal"}
+            </Link>
             <Link href={lang === "en" ? "/en/privacidad" : "/privacidad"} className="hover:text-accent">
               {lang === "en" ? "Privacy policy" : "Política de privacidad"}
             </Link>

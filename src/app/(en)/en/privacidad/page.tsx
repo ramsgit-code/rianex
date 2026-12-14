@@ -32,7 +32,7 @@ export default function PrivacyPage() {
     <PageShell tag="Legal" title="Privacy policy">
       <div className="max-w-2xl">
         <p className="mb-6 text-sm text-muted">
-          Last updated: November 2026. This is a translation of the{" "}
+          Last updated: December 2026. This is a translation of the{" "}
           <a href="/privacidad" hrefLang="es" className={link}>
             Spanish policy
           </a>
@@ -42,7 +42,7 @@ export default function PrivacyPage() {
         <H>1. Data controller</H>
         <P>
           The controller of your data is Ramiro Pérez Rodero (&ldquo;Rianex&rdquo;), tax ID (NIF)
-          70818243R, with address at Paseo Estación 14, Ávila, Spain. You can get in touch at any
+          70818243R, with address at Calle Doctor Jesús Galán, 69, 05003 Ávila, Spain. You can get in touch at any
           time at{" "}
           <a href={`mailto:${EMAIL}`} className={link}>
             {EMAIL}
