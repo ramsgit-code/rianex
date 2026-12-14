@@ -139,6 +139,7 @@ export const OFERTAS: Oferta[] = [
       proof:
         "Eventos Barcelona: todo su proceso comercial en GoHighLevel, con los correos de clientes que entran solos como oportunidad y las propuestas que salen en minutos.",
       links: [
+        { label: "Cómo funciona la ayuda del ICE", href: "/ayuda-digitalizacion-castilla-y-leon" },
         { label: "Leer el caso de Eventos Barcelona", href: CASO_EB },
         { label: "Implantación de CRM", href: "/servicios/implementacion-crm-gohighlevel" },
       ],
