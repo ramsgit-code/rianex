@@ -21,6 +21,25 @@ import type { CaseClient } from "@/lib/servicios";
 type Item = { title: string; desc: string };
 type Faq = { q: string; a: string };
 
+/**
+ * Ejemplo resuelto con datos inventados (radar del 14-dic-2026, idea de
+ * Javadex): el lector se reconoce en una tabla o en una conversación antes de
+ * leer qué es un agente. Siempre marcado como ejemplo: no es de ningún cliente.
+ */
+export type SectorEjemplo = {
+  title: string;
+  /** Rótulo del ejemplo, p. ej. «Informe de noviembre · cliente de ejemplo». */
+  label: string;
+  /** Tabla: cabecera y filas. */
+  head?: string[];
+  rows?: string[][];
+  /** Conversación o secuencia: hora y qué pasa. */
+  steps?: { when: string; text: string }[];
+  /** Lo que sale al final (el comentario redactado, la petición lista…). */
+  outcome: { label: string; text: string };
+  note: string;
+};
+
 export type SectorDetalle = {
   seoTitle: string;
   metaDescription: string;
@@ -31,6 +50,7 @@ export type SectorDetalle = {
   automationsTitle: string;
   automations: Item[];
   care?: { title: string; items: string[] };
+  example?: SectorEjemplo;
   metricsTitle: string;
   metrics: string[];
   timeline: string;
@@ -67,6 +87,20 @@ export const SECTORES: Record<string, Sector> = {
       h1: "Automatización con IA para agencias de marketing",
       answer:
         "Una agencia pierde margen en lo que se repite con cada cliente: revisar campañas, montar informes, seguir los leads y preparar propuestas. Automatizamos esas tareas con agentes de IA que revisan Meta y Google Ads y proponen cambios que una persona aprueba, captación con puntuación en GoHighLevel e informes y propuestas que se generan solos. Lo hemos hecho en Tribeca Media y en Growth4U.",
+      example: {
+        title: "Así queda un informe",
+        label: "Informe de noviembre · cliente de ejemplo",
+        head: ["Canal", "Invertido", "Contactos", "Coste por contacto"],
+        rows: [
+          ["Meta Ads", "1.200 €", "48", "25 €"],
+          ["Google Ads", "800 €", "20", "40 €"],
+        ],
+        outcome: {
+          label: "Comentario que redacta la IA",
+          text: "«El coste por contacto de Google subió por la campaña de marca. Proponemos pasar 200 € a Meta en diciembre.» Las cifras salen de cada cuenta con reglas fijas; la IA solo escribe el comentario, y el responsable de la cuenta lo aprueba antes de enviarlo.",
+        },
+        note: "Datos de ejemplo, no de un cliente.",
+      },
       painsTitle: "Dónde se le va el margen a una agencia",
       pains: [
         { title: "Campañas revisadas tarde", desc: "Un anuncio fatigado o un presupuesto mal repartido se ve en la reunión semanal, cuando ya ha gastado." },
@@ -126,6 +160,20 @@ export const SECTORES: Record<string, Sector> = {
       h1: "AI automation for marketing agencies",
       answer:
         "An agency loses margin on what repeats with every client: reviewing campaigns, building reports, following up leads and preparing proposals. We automate those tasks with AI agents that review Meta and Google Ads and propose changes a person approves, lead capture with scoring in GoHighLevel, and reports and proposals that build themselves. We have done it at Tribeca Media and Growth4U.",
+      example: {
+        title: "What a report looks like",
+        label: "November report · sample client",
+        head: ["Channel", "Spent", "Contacts", "Cost per contact"],
+        rows: [
+          ["Meta Ads", "€1,200", "48", "€25"],
+          ["Google Ads", "€800", "20", "€40"],
+        ],
+        outcome: {
+          label: "Comment written by the AI",
+          text: "“Google's cost per contact rose because of the brand campaign. We suggest moving €200 to Meta in December.” The figures come from each account with fixed rules; the AI only writes the comment, and the account manager approves it before it is sent.",
+        },
+        note: "Sample data, not from a client.",
+      },
       painsTitle: "Where an agency loses its margin",
       pains: [
         { title: "Campaigns reviewed late", desc: "A fatigued ad or a badly split budget shows up in the weekly meeting, once it has already spent." },
@@ -197,6 +245,20 @@ export const SECTORES: Record<string, Sector> = {
       h1: "Automatización para clínicas y hospitales",
       answer:
         "En una clínica el dinero se pierde en tres sitios: la llamada que nadie cogió, el hueco que queda vacío y el paciente que no vuelve. Automatizamos la respuesta inmediata, los recordatorios con confirmación, la lista de espera y la precualificación sobre GoHighLevel, conectados a tu software clínico y sin sacar la historia clínica del sitio donde tiene que estar.",
+      example: {
+        title: "Así entra un paciente nuevo",
+        label: "WhatsApp de la clínica · paciente de ejemplo",
+        steps: [
+          { when: "Martes, 22:14", text: "«¿Cuánto cuesta una ortodoncia invisible?»" },
+          { when: "22:14", text: "Respuesta al momento con el rango de precio de la clínica y dos preguntas: si es para un adulto o para un niño, y si ya tiene un estudio hecho." },
+          { when: "22:16", text: "El paciente contesta y deja la franja en la que puede venir." },
+        ],
+        outcome: {
+          label: "Miércoles, 9:00",
+          text: "La petición de primera visita está en la lista de recepción, con lo que ha contestado. Recepción solo confirma la hora.",
+        },
+        note: "Conversación de ejemplo, no de un paciente real.",
+      },
       painsTitle: "Dónde se pierde el dinero",
       pains: [
         { title: "La llamada que nadie cogió", desc: "Quien busca una clínica llama a varias y se queda con la primera que le atiende. Ese paciente no aparece en ningún informe porque nunca llegó a existir." },
@@ -257,6 +319,20 @@ export const SECTORES: Record<string, Sector> = {
       h1: "Automation for clinics and hospitals",
       answer:
         "A clinic loses money in three places: the call nobody picked up, the slot left empty and the patient who never comes back. We automate instant response, reminders with confirmation, waiting lists and pre-qualification on GoHighLevel, connected to your clinical software and without moving medical records out of where they belong.",
+      example: {
+        title: "How a new patient comes in",
+        label: "The clinic's WhatsApp · sample patient",
+        steps: [
+          { when: "Tuesday, 22:14", text: "“How much does clear aligner treatment cost?”" },
+          { when: "22:14", text: "An instant reply with the clinic's price range and two questions: is it for an adult or a child, and do they already have a dental assessment." },
+          { when: "22:16", text: "The patient replies and gives the times they can come in." },
+        ],
+        outcome: {
+          label: "Wednesday, 9:00",
+          text: "The first-visit request is on the front desk's list, with the patient's answers. The front desk only confirms the time.",
+        },
+        note: "Sample conversation, not a real patient.",
+      },
       painsTitle: "Where the money is lost",
       pains: [
         { title: "The call nobody picked up", desc: "People looking for a clinic call several and stay with the first one that answers. That patient never shows up in any report because they never existed." },

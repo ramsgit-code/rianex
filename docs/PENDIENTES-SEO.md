@@ -530,6 +530,15 @@ Por orden de impacto:
 
 ## Hecho
 
+- **Ejemplo con números en las soluciones y cierres por sector en el blog
+  (14-dic, PR #NUM)**. Ideas 2 y 3 del radar del 14-dic. Agencias muestra un
+  informe de noviembre de ejemplo (tabla Meta/Google y el comentario que
+  redacta la IA); clínicas, la conversación de un paciente nuevo de 22:14 a
+  las 9:00 del día siguiente. Los dos dicen que son datos de ejemplo. Los
+  cuatro artículos de sector (recepción y no-shows de clínica, reporting de
+  agencia y leads de Idealista) cierran con «¿Lo adaptamos a tu…?» y lo que
+  dibujamos en la consultoría para ese sector.
+
 - **Oferta temporal «Primer CRM con la ayuda del ICE» en /ofertas (14-dic,
   PR #130)**. Radar del 14-dic. Datos comprobados en el extracto y las bases
   del BOCYL: primeras herramientas digitales, microempresas de Castilla y
