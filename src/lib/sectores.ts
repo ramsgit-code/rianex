@@ -613,6 +613,20 @@ export const SECTORES: Record<string, Sector> = {
       h1: "Automatización con IA para inmobiliarias",
       answer:
         "La automatización con IA para inmobiliarias hace que cada contacto de los portales o de la web reciba respuesta en minutos, también el fin de semana, sin depender de que un comercial esté libre. Un agente de IA contesta por WhatsApp o correo, pregunta presupuesto, zona, plazo y financiación, y agenda la visita con quien encaja. Inmuebles, compradores, propietarios y operaciones quedan en un solo CRM, GoHighLevel o HubSpot.",
+      example: {
+        title: "Así llega un comprador a la visita",
+        label: "Aviso de Idealista · comprador de ejemplo",
+        steps: [
+          { when: "Sábado, 21:37", text: "Llega el aviso del portal: «Me interesa el piso de tres habitaciones. ¿Sigue disponible?»" },
+          { when: "21:39", text: "Respuesta por WhatsApp: el piso sigue publicado, y tres preguntas antes de hablar de visita: presupuesto, si tiene la hipoteca aprobada y si tiene que vender otra vivienda antes." },
+          { when: "21:46", text: "Contesta que llega a 250.000 €, que el banco ya le ha dado la preaprobación y que no tiene que vender nada. Se le proponen dos huecos en la agenda del comercial y elige el martes a las 18:00." },
+        ],
+        outcome: {
+          label: "Lunes, 9:00",
+          text: "El comprador y la conversación están en el CRM, la visita está en la agenda del comercial que lleva el piso y a él le ha llegado el aviso. El martes por la mañana el comprador recibe el recordatorio.",
+        },
+        note: "Conversación de ejemplo, no de un comprador real.",
+      },
       painsTitle: "Dónde se pierden operaciones",
       pains: [
         { title: "El lead que se enfría", desc: "Quien pregunta por un piso escribe a varias agencias. Si contestas al día siguiente, ya ha quedado con otra." },
@@ -663,6 +677,20 @@ export const SECTORES: Record<string, Sector> = {
       h1: "AI automation for real estate agencies",
       answer:
         "AI automation for real estate agencies means every enquiry from the property portals or your website gets a reply within minutes, weekends included, without waiting for an agent to be free. An AI agent answers on WhatsApp or email, asks about budget, area, timing and financing, and books the viewing with the buyers who fit. Properties, buyers, owners and deals sit in a single CRM, GoHighLevel or HubSpot.",
+      example: {
+        title: "How a buyer gets to the viewing",
+        label: "Idealista alert · sample buyer",
+        steps: [
+          { when: "Saturday, 21:37", text: "The portal alert comes in: “I'm interested in the three-bedroom flat. Is it still available?”" },
+          { when: "21:39", text: "A WhatsApp reply: the flat is still listed, and three questions before any talk of a viewing: budget, whether the mortgage is approved and whether they need to sell another home first." },
+          { when: "21:46", text: "They reply that they can go up to €250,000, that the bank has already pre-approved them and that they have nothing to sell. They are offered two slots in the agent's calendar and pick Tuesday at 18:00." },
+        ],
+        outcome: {
+          label: "Monday, 9:00",
+          text: "The buyer and the conversation are in the CRM, the viewing is in the calendar of the agent handling the flat and the agent has been notified. On Tuesday morning the buyer gets a reminder.",
+        },
+        note: "Sample conversation, not a real buyer.",
+      },
       painsTitle: "Where deals are lost",
       pains: [
         { title: "The lead that goes cold", desc: "Someone asking about a flat writes to several agencies. If you reply the next day, they have already arranged a viewing with another." },
