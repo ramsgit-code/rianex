@@ -564,6 +564,16 @@ Por orden de impacto:
 
 ## Hecho
 
+- **Artículo de ejemplos reordenado por sector (14-dic, PR #135)**. Brief
+  del radar del 14-dic. /blog/ejemplos-automatizacion-procesos-con-ia (ES y
+  EN) pasa de departamentos a sectores: agencias, clínicas, inmobiliarias,
+  gestorías, talleres, industria y dos comunes. Cada ejemplo enlaza a su
+  oferta (/ofertas#slug) o a su página de sector, con tabla de precios y
+  plazos sacada de las fichas y sin cifras de ahorro (remite a la
+  calculadora de ROI). Quitado «pyme» del título. Medir en enero
+  «ejemplos de automatización de procesos» (45 impresiones, posición 15,8
+  antes del cambio).
+
 - **Versión inglesa de seis artículos del 13-dic (14-dic)**. Instantly vs
   Smartlead, leads de Idealista, WhatsApp con n8n, precio de auditoría IA,
   reporting para agencias y cuánto cuesta automatizar en una pyme ya tienen
