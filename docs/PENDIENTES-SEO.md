@@ -435,15 +435,6 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
 
 ## Código
 
-- [ ] **Versión inglesa de los artículos del 13-dic**. Seis de los siete
-      artículos nuevos de los PR #126–#128 no tienen traducción en
-      `src/content/blog-en`, así que su `/en/blog/<slug>` redirige al
-      original: `instantly-vs-smartlead`,
-      `automatizar-respuesta-leads-idealista-inmobiliaria`,
-      `automatizar-whatsapp-con-n8n`, `precio-auditoria-ia-pymes`,
-      `automatizar-reporting-agencia-marketing-ia` y
-      `cuanto-cuesta-automatizar-procesos-ia-pyme`. Solo
-      `reducir-no-shows-clinica` la tiene. Ver `docs/BLOG.md`.
 - [ ] **Medir el trabajo del 12 y 13-dic hacia el 7 y el 21 de enero de
       2027** (PR #124–#128), junto a las mediciones de los cambios del 10 y
       el 11-dic. Posiciones en Search Console de las diez oportunidades de
@@ -572,6 +563,14 @@ Por orden de impacto:
 - [ ] **Textos legales con `noindex`** (prioridad baja).
 
 ## Hecho
+
+- **Versión inglesa de seis artículos del 13-dic (14-dic)**. Instantly vs
+  Smartlead, leads de Idealista, WhatsApp con n8n, precio de auditoría IA,
+  reporting para agencias y cuánto cuesta automatizar en una pyme ya tienen
+  su fichero en `src/content/blog-en`, con enlaces internos a `/en`, las
+  mismas fuentes y la sección `## Frequently asked questions`; su
+  `/en/blog/<slug>` deja de redirigir al original. Traducción fiel, sin
+  cifras ni afirmaciones nuevas.
 
 - **Ejemplo en /soluciones/inmobiliarias (14-dic, PR #132)**. Un aviso de
   Idealista un sábado a las 21:37, las tres preguntas (presupuesto, hipoteca

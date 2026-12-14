@@ -22,8 +22,8 @@ decía que el blog estaba vacío. La tabla `BlogPost` y el editor del panel
 siguen existiendo, pero **ya no alimentan la web pública**; `npm run
 blog:import` solo sincroniza la tabla.
 
-Los artículos solo existen en castellano: `/en/blog/<slug>` redirige al
-original y no se declara hreflang en ellos. Los slugs de la versión anterior
+La versión inglesa de cada artículo vive en `src/content/blog-en` (ver
+«Traducción al inglés» más abajo). Los slugs de la versión anterior
 del blog redirigen con 301 al artículo actual del mismo tema
 (`SLUGS_ANTIGUOS` en `next.config.mjs`). Si se renombra un `.mdx`, el slug
 viejo se añade ahí.
@@ -72,12 +72,13 @@ El renderizador ([`src/lib/markdown.tsx`](../src/lib/markdown.tsx)) soporta un
 subconjunto a propósito:
 
 - `## ` y `### ` para encabezados
-- `- ` para listas
+- `- ` para listas y `1. ` para listas numeradas
+- tablas GFM (fila de cabecera y separador `|---|`)
 - `**negrita**`
 - `[texto](/ruta)` para enlaces
 
-No hay tablas, listas numeradas ni bloques de código. Lo que no esté en esa
-lista se renderiza como texto plano.
+No hay bloques de código. Lo que no esté en esa lista se renderiza como texto
+plano.
 
 ## Enlaces salientes y colaboraciones
 

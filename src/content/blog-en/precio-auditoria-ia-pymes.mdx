@@ -1,0 +1,133 @@
+---
+title: "AI audit price for SMEs: from €1,500"
+seoTitle: "AI audit price for businesses: from €1,500 + VAT"
+description: "What an AI audit or an automation diagnostic costs an SME: from €1,500 + VAT, deliverables, timelines and when it is not worth paying for one."
+date: "2026-12-13"
+tags: ["ai audit", "automation diagnostic", "pricing", "smes", "discovery"]
+cluster: "automatizacion-ia"
+author: "Ramiro Pérez Rodero"
+linkPolicy: "follow"
+draft: false
+---
+
+A serious AI audit for an SME — or an automation diagnostic before building anything — costs **from €1,500 + VAT** at Rianex. That is the starting price of the AI spend audit, the independent review of someone else's build and the automation discovery. The technical audit of an agent system already in production starts at **€2,000 + VAT**, because it requires reviewing code, database and server, not just processes. The typical timeline is **1 to 2 weeks** for the productised audits. Before paying for any of them, there is a [free 30-minute consultation](/en/diagnostico) in which we look at a process with you and tell you whether an audit makes sense or whether you are about to pay for a report you do not need.
+
+That is the short answer. The rest of the article explains which type of audit you need depending on your situation, what deliverables it should leave you in writing, which signs give away a smoke-and-mirrors audit, and how to compare two quotes without being sold hours dressed up as a diagnostic. If what you are after is the full project budget — diagnostic, implementation, fees and usage — that is in the guide to [how much it costs to automate processes with AI in an SME](/en/blog/cuanto-cuesta-automatizar-procesos-ia-pyme): here we stay with the first phase, the one that decides whether the rest is worth it.
+
+## First: "AI audit" is not a single product
+
+The problem with searching for "AI audit price for a business" is that four different jobs are sold under that label, with different scopes and prices. Comparing them by the final number, without looking at what they deliver, is like comparing the price of "a service" without knowing whether it is for the car, the boiler or the accounts.
+
+| Type of audit or diagnostic | For whom | What it delivers in writing | Timeline | Price at Rianex |
+|---|---|---|---|---|
+| **Automation discovery** (process diagnostic) | SME that has not yet automated and does not know where to start | Process map, what to automate first and why, proposed architecture and fixed price for the implementation | Depends on scope; set before starting | **€1,500–15,000 + VAT** (starts at €1,500) |
+| **Technical audit of AI agents** | Business or agency with agents in production, or about to scale to more clients | Findings ranked by severity (critical, high, medium), measurement of model costs, target architecture and a phased remediation plan with estimated hours | 2 weeks | **from €2,000 + VAT** |
+| **AI spend audit** | Business whose OpenAI, Anthropic or other provider bill keeps growing without anyone knowing which part is justified | Log of calls by model and task, breakdown of spend by client/task/model, tasks that can move to a cheaper model or to rules, and a savings plan with estimated impact per change | 1–2 weeks | **from €1,500 + VAT** |
+| **Independent review of an AI build** | Business that commissioned a build from another provider or its own team and wants a second opinion before signing it off | Check in the code and on the server of what has been reported as done, list of open items with an owner, summary for management and proposed closing schedule | 1–2 weeks | **from €1,500 + VAT** |
+
+All four prices are the ones published on our [offers page](/en/ofertas), excluding VAT, and the exact price is confirmed before starting, depending on scope: auditing an agent that answers WhatsApp is not the same as auditing a multi-client platform with several agents, its own database and per-client billing. What does not change with scope is the shape of the deliverable: findings or decisions in writing, ranked by impact, with a costed next step. If an audit quote does not tell you what document you will receive, it is not an audit: it is a billed conversation.
+
+### Discovery: the diagnostic before building
+
+Discovery is the automation diagnostic proper: before building anything, we map how your business works today — who does each step, with which tool and how long it takes — decide which process is automated first and design the system architecture. At Rianex it ranges from €1,500 to €15,000 + VAT depending on how many processes and systems need mapping: an SME with one clear process (answering leads, preparing proposals, sorting email) is at the low end; a business with several departments, and an ERP and CRM that do not talk to each other, at the high end.
+
+The key to discovery is that it ends in a decision with a price: what gets built, in what order and what the implementation costs (in our case, €5,000 to €25,000 + VAT for a bespoke project). A diagnostic that ends in "there are lots of opportunities with AI" with no order or budget has not done its job. And be careful with the free alternative: the 30-minute consultation is for choosing a process and seeing whether it fits, but it does not replace the full map or the design; confusing the two is the most common way to end up with a badly scoped project. How to measure a process before touching it is covered in [measuring a process before automating it](/en/blog/medir-un-proceso-antes-de-automatizarlo).
+
+### Technical audit of agents: when something is already in production
+
+If you already have agents running — your own or a provider's — and you are going to add clients or users, the question stops being "what do we automate" and becomes "will this hold up". A system that works with three clients can break, expose one client's data to another or send costs soaring with thirty. The technical audit reviews code, database and server in production and leaves the findings ranked by severity, with a phased remediation plan and estimated hours.
+
+This is not theory: at [Tribeca Media](/en/casos-de-exito/tribeca-media), a marketing agency, the technical audit took 16 hours and produced 3 critical, 9 high and 6 medium findings, with a fixed-price remediation plan. Note the shape: bounded hours, findings counted and classified, and a next step with a price. That is what you are buying. What gets reviewed before scaling an agent system is covered in [reviewing an AI agent system before scaling](/en/blog/revisar-sistema-de-agentes-ia-antes-de-escalar).
+
+### Spend audit: when the bill is in charge
+
+The third variant does not look at whether the system works, but at how much it costs to make it work. If your model bill grows every month and nobody knows which calls drive it, which client consumes it or which tasks could go to a cheaper model — or not need AI at all — the spend audit logs the calls, breaks spend down by client, task and model, and leaves a savings plan with the estimated impact of each change.
+
+At Tribeca Media, that measurement found that **64% of calls went to the expensive model** and that **73% of tokens were consumed with no client assigned**. Neither figure shows up on the provider's bill: you have to instrument the system to see them. That is why this audit pays for itself more often than the others when spend is already significant, and why it is not worth it when the bill is small, as we will see below. The underlying logic — AI only where judgement is needed, rules where the process is always the same — is in [reducing token spend with selective AI](/en/blog/reducir-gasto-tokens-ia-selectiva) and in the breakdown of [what an AI agent costs in production](/en/blog/coste-agente-de-ia-en-produccion).
+
+### Independent review: the second opinion
+
+The fourth is the least technical and sometimes the most valuable: you commissioned an AI build from another provider or your own team, you are told it is finished, and management has no way of checking. The independent review checks in the code and on the server what has been reported as done, and leaves the list of open items, each with its owner, plus a summary for management of what is fine, what is missing and what risk each item carries. At Tribeca Media that review left 9 open items with an assigned owner. It does not build anything: it turns "we think it's there" into a verifiable list.
+
+## What a serious audit includes (and what it does not)
+
+Whatever the type, an audit worthy of the name shares five traits. Use them as a checklist with any provider, including us:
+
+1. **Real access to the evidence.** Processes observed with the people who do them, or code, database, server and call logs in the technical case. An audit done only with interviews and a questionnaire is a survey.
+2. **A written, reusable deliverable.** A map, classified findings or a spend breakdown that you can show another provider and ask them to quote on. If the document is only useful inside the firm that wrote it, it is a sales brochure.
+3. **Ranked by impact, not by ease.** What to fix or automate first by money, risk or hours, with the criteria made explicit. An unranked list leaves you where you were.
+4. **A next step with a price.** A costed remediation or implementation plan, so you can say yes, no or "someone else does it" with the numbers in front of you.
+5. **Fixed timeline and fixed price before starting.** "From" is honest if the scope varies; "we'll see" is not.
+
+And what it does **not** include, even though it is sometimes sold as if it did: it is not team training, it is not implementation, it does not guarantee future savings (it estimates impact, it does not promise it) and it does not replace a legal or data protection audit if your problem is compliance. If you need the latter, you need a different profile.
+
+### Signs of a smoke-and-mirrors audit
+
+- **Suspiciously low price with a huge scope**: a "complete AI audit of your business" for a few hundred euros is usually a sales call with a template.
+- **Generic deliverable**: the same report with your logo swapped in, opportunities that would apply to any business and not a single figure from your process or your system.
+- **No access to anything**: nobody has looked at your CRM, your code or your model bills, but they already know what you need.
+- **The conclusion is always the same**: buy the auditor's own package, with no alternative and no option to do nothing.
+- **Hours without a document**: you are sold "20 hours of consultancy" without being told what you will receive at the end. Hours are the provider's cost, not your deliverable.
+
+## What the Spanish market charges (what you can see published)
+
+There is no official "average price" for an AI audit in Spain, and be wary of anyone who quotes you one down to the decimal point. What can be observed: in the search for "precio auditoría IA empresa" (AI audit price for a business) carried out on **13 December 2026**, small competitors that publish a price were within an observed range of **€690 to €6,000**, and several advertised deducting the cost of the audit from the subsequent project if the implementation was contracted. It is a snapshot of that SERP on that date, not a market statistic: the scopes behind those prices are not comparable with each other, which is exactly the problem this article describes.
+
+Two useful readings of that range. First: below about €1,000 it is hard for there to be a real review of code or processes with a serious deliverable; what you usually get is a sales diagnostic session. Second: having the audit deducted from the project does not make it free or better; it moves its cost into the implementation and gives the auditor an incentive to recommend that you build. At Rianex we do not advertise that discount: discovery and audits are charged as work with their own deliverable, and the document is yours whoever implements it. If another provider deducts it, ask what happens to the report if you decide not to continue with them.
+
+## When an audit is not worth paying for
+
+An audit is information for making a decision. If the decision has already been made or the information would not change anything, it is money thrown away:
+
+- **You already know exactly which process to automate and it is a well-defined job.** If your problem is "answering Idealista leads within minutes" or "WhatsApp reception for the clinic", there are offers with a published price (in our case, from €2,500 + €150/month + VAT) and the free consultation is enough to confirm the fit. Paying for a full discovery there is red tape.
+- **Your AI bill is small.** If you spend tens of euros a month on models, a €1,500 spend audit does not pay for itself: grow first, then optimise.
+- **You are not going to carry anything out in the coming months.** A process map ages: tools, team and volumes change. Audit when you are going to decide.
+- **The process is rare or unstable.** If the task happens twice a month or changes every week, there is no automation to diagnose; there is a process to sort out first.
+- **You are looking for validation, not information.** If you have already chosen the provider and the project and just want a document to back it up, the audit will not tell you anything you want to hear.
+
+In the free consultation we tell you exactly this, applied to your case, including when the answer is "don't pay for an audit yet". It is cheaper for you and, in the long run, for us too: a client you sell something they do not need does not come back.
+
+## How to compare two audit quotes
+
+When you have two or three proposals in front of you, compare them by deliverables, not by hours or by the bare final price:
+
+| Question | What to look for |
+|---|---|
+| What document do I get? | Map, classified findings, spend breakdown or list of open items, with a table of contents or an anonymised example if possible |
+| What will they actually look at? | Processes with the team, code and server, call logs, model bills: the specific evidence, not "your situation" |
+| Who does it? | The person doing the audit, by name. At Rianex the auditor is Ramiro Pérez Rodero, industrial engineer and founder; there is no invented team behind him |
+| In what timeline and at what fixed price? | Delivery date and final price before starting, not an open-ended range |
+| Is the report usable with another provider? | If you can ask a third party for a remediation or implementation quote with that document, it is an asset; if not, it is a toll |
+| What happens if I decide not to continue? | You keep the deliverable and owe nothing more. Any other answer needs reading twice |
+
+One last criterion: be as wary of the quote that asks nothing before giving you a price as of the one that needs three meetings to tell you what the diagnostic costs. The scope of an audit for an SME can be pinned down in a well-run 30-minute call.
+
+## Frequently asked questions
+
+### How much does an AI audit cost for a small business?
+
+At Rianex, from €1,500 + VAT: that is the starting price of the automation discovery (which can go up to €15,000 + VAT depending on the number of processes and systems), the AI spend audit and the independent review. The technical audit of an agent system in production starts at €2,000 + VAT. In the Spanish SERP observed on 13 December 2026, prices published by small competitors ranged from €690 to €6,000, with very different scopes from one another.
+
+### What is the difference between the free consultation and discovery?
+
+The free consultation lasts 30 minutes: we choose a process, map it with you and tell you what we would automate first and what it would cost, with no commitment. Discovery is the full diagnostic, architecture and design work before building, with a process map and a fixed implementation price, and it ranges from €1,500 to €15,000 + VAT depending on scope. The first is for deciding whether it is worth it; the second, for building it properly.
+
+### How long does an AI audit take?
+
+Rianex's productised audits take 1 to 2 weeks: the spend audit and the independent review, 1–2 weeks; the technical audit of agents, 2 weeks. The discovery timeline depends on the number of processes and systems to map and is set before starting. If someone promises you a complete audit in 48 hours without access to your code or your processes, ask what exactly they are going to look at.
+
+### Is the audit deducted from the project if I then implement with you?
+
+We do not advertise it that way. The audit and discovery are charged as work with their own deliverable, and the document is yours whoever implements it. Some competitors observed in the SERP on 13 December 2026 do advertise that discount; if you are offered it, check that the report can be reused with another provider and that the implementation price does not absorb the "discount".
+
+### Do I need an audit if I don't use AI yet?
+
+It depends on whether you know what to automate. If you have a clear, repetitive process in mind, the free consultation and, where appropriate, a fixed-price offer are probably enough. If you do not know where to start, there are several candidate processes or your systems do not talk to each other, discovery stops you building the first thing that comes to mind instead of what gives the best return. Where to start is also covered in [automating processes with AI: where to start](/en/blog/automatizar-procesos-con-ia-por-donde-empezar).
+
+### What exactly do I receive at the end?
+
+Depending on the type: a process map with an automation order and architecture (discovery), findings classified by severity with a phased remediation plan (technical audit), a breakdown of spend by client, task and model with a savings plan (spend audit) or a list of open items with an owner and a summary for management (independent review). In every case, in writing and with the next step costed.
+
+## The next step, without paying yet
+
+If you are comparing audit prices, the sensible order is: first the [free 30-minute consultation](/en/diagnostico), where we look at your process or your system and tell you which type of audit — if any — you need and at what fixed price; then you decide with that number in front of you. The four audits and the rest of the work with published prices are on [offers](/en/ofertas). And if your question is no longer the diagnostic but the full budget, carry on with the guide to [how much it costs to automate processes with AI in an SME](/en/blog/cuanto-cuesta-automatizar-procesos-ia-pyme), where we add up implementation, fees, licences and usage in the first year.
