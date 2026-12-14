@@ -1,0 +1,173 @@
+---
+title: "Automating WhatsApp with n8n: the official way, without bans"
+seoTitle: "Automate WhatsApp with n8n step by step (2026)"
+description: "How to automate WhatsApp with n8n through Meta's official API: webhook, 24-hour window, templates, GDPR, costs and when to use GoHighLevel."
+date: "2026-12-13"
+tags: ["whatsapp", "n8n", "automation", "whatsapp api", "templates", "gdpr"]
+cluster: "automatizacion-ia"
+author: "Ramiro Pérez Rodero"
+linkPolicy: "follow"
+draft: false
+---
+
+Automating WhatsApp with n8n means connecting the official WhatsApp Business API (Meta's WhatsApp Business Platform) to an n8n workflow that receives every message by webhook, decides what to do with it, checks your CRM or your calendar and replies within Meta's rules. n8n is not the channel: it is the brain that links WhatsApp to the rest of your business. If that distinction is clear from the start, the rest of the build is orderly. If it gets blurred, you end up with a banned number or with a bot that promises what Meta does not allow.
+
+## The short answer: what can and cannot be automated
+
+**You can automate**, the official way:
+
+- Replying instantly, at any hour, to the usual questions: opening hours, prices, how to get there, order status.
+- Collecting details in a guided way (name, what they are looking for, when they can come) and creating the contact or opportunity in the CRM without copying by hand.
+- Offering calendar slots and logging the appointment or visit request, with confirmation afterwards.
+- Sending reminders and notices with approved templates: appointment confirmation, shipping notice, access code.
+- Classifying the intent of the message with rules or with AI, and handing anything off-script to a person.
+- Logging the conversation, the consent and the opt-out in your system, not just on someone's phone.
+
+**You cannot**, even if you see it in videos and forums:
+
+- Send mass cold messages to numbers that have not given you permission. Meta requires the user's permission for the business to start the conversation, and the first message outside the 24-hour window has to be an approved template.
+- Write free text whenever you like to whoever you like. Outside the 24-hour window since the customer's last message, templates only.
+- Automate on your personal number or on the WhatsApp Business phone app as if it were an API. Serious automation runs on the official platform, with the number registered on it.
+- Promise that the assistant "understands everything". As soon as the conversation touches on symptoms, negotiated prices, complaints or sensitive data, it is a job for a person.
+
+## The official routes and the shortcuts that cost you
+
+There are three real ways to connect WhatsApp to n8n. Only two are official.
+
+### 1. Meta's official API, direct
+
+You register your business and your number on Meta's WhatsApp Business Platform, get the app credentials and point the incoming-message webhook at your n8n. It is the route with the fewest intermediaries and the one that gives you most control: the templates, the number and its quality history are yours.
+
+The price of that control is that the operation is yours too: business verification, template management, sending limits that rise with the number's quality, credentials that have to be stored properly, and an inbox for your team to reply when the workflow escalates to a human. n8n automates; it is not a customer service inbox.
+
+### 2. Official API through a provider (BSP) or a platform such as GoHighLevel
+
+A BSP (Business Solution Provider) or a platform with WhatsApp built in, such as GoHighLevel, gives you registration on the official API already sorted, a shared inbox for the team, managed templates and, in GoHighLevel's case, the CRM, calendar and funnels in the same place. n8n then comes in through webhooks and the API for what the platform does not do: connecting to your ERP, your booking software, your invoicing or your own AI model.
+
+This is the route we recommend when the CRM is in charge: if conversations have to live next to the pipeline, appointments and sales follow-up, building the inbox by hand around n8n is reinventing what GoHighLevel already includes. n8n stays as the integration and logic layer, which is where it adds value.
+
+### 3. Unofficial shortcuts: QR codes and libraries on a personal session
+
+The third route is the one with the most tutorials and the one we least recommend: libraries such as whatsapp-web.js or Baileys, or gateways such as Evolution API used on a personal session connected by QR code, as if you were WhatsApp Web. They work in the demo. In production they have three problems:
+
+- **They breach Meta's terms.** Automating a personal or app account with unofficial clients goes against WhatsApp's terms. The practical consequence is the number being banned, sometimes without warning and without any useful appeal. If that number is your business's, you lose the channel and the customer-facing history.
+- **They are fragile.** They depend on the session staying alive, on the phone not running out of battery or connection, and on WhatsApp not changing anything under the hood. Every update can break the workflow on a Friday night.
+- **They have no templates and no 24-hour window**, because they are not the official platform: everything seems allowed until the number goes down. And without a proper record of consent, the problem stops being technical and becomes legal.
+
+So what are they good for? A disposable internal test, with a number you do not mind losing. For serving real customers, no. The saving over the official API is cents per message; the cost of a ban is the whole channel.
+
+## The workflow architecture in n8n, step by step
+
+A well-built WhatsApp workflow in n8n always has the same backbone, whatever the sector. This is the one we use as a reference:
+
+| Step | What it does | Typical n8n nodes or pieces |
+|---|---|---|
+| 1. Meta webhook | Receives every incoming message and the delivery statuses | Webhook (with token verification when registering it) |
+| 2. Verification | Checks that the event comes from Meta and discards anything that is not a message | Code / IF on the signature and event type |
+| 3. Normalise | Extracts phone, name, text or button pressed and the message ID into a single format | Set / Code |
+| 4. Idempotency | If that ID has already been processed, it stops: Meta can resend events | Database or CRM lookup before acting |
+| 5. Classify intent | Rules first (buttons, keywords); AI only for free text, with a closed output | Switch + AI node with fixed categories |
+| 6. Query systems | Looks up the contact in the CRM, calendar slots, order status | HTTP Request to your CRM/calendar or native nodes |
+| 7. Decide the reply | Free text if the 24-hour window is open; approved template if not | IF on the time of the customer's last message |
+| 8. Send | Calls Meta's API (or the BSP's/GoHighLevel's) with the credential stored in n8n | HTTP Request with credential, never the token in the workflow |
+| 9. Log and escalate | Stores the conversation and consent; if a person is needed, alerts them and the bot stops replying | CRM + internal alert (email, Telegram, task) |
+
+Some decisions in that table deserve an explanation, because they are where home-made workflows break:
+
+**Verification and idempotency.** Meta's webhook is registered with a verification token and every event should be validated before processing it; otherwise anyone who discovers your webhook URL can inject fake messages into your CRM. And because Meta retries delivery of events you do not acknowledge in time, the same message can arrive twice: without a check on the message ID, the customer gets two replies and two opportunities are created.
+
+**Rules before AI.** If the customer taps the "Confirm" button on a template, you do not need a language model: you need a rule. AI comes in where the data is free text ("do you have a slot on Thursday afternoon?"), and even then with a closed output: it classifies between known intents or extracts specific fields, it does not write freely whatever comes to mind. Where the reply commits to something — a price, a confirmed appointment, a clinical detail — approval is human or the reply comes from verified data in your system, never from the model's imagination.
+
+**Credentials outside the workflow.** Meta tokens and your CRM keys go in n8n's credential store, with restricted access, and are rotated if someone leaves the team. A token pasted into an HTTP node ends up in a screenshot, in a workflow export or in a repository. It is the most common security mistake and the most avoidable.
+
+**Errors and retries.** Meta's API, your CRM and your calendar fail now and then. Every important call has a retry with increasing back-off for temporary failures and an error branch that alerts a person when the retry is not enough. A workflow without an error branch does not fail less: it fails silently, and you find out from the customer.
+
+**Escalating to a human is a feature, not a patch.** When a person takes over the conversation, the bot goes quiet in that thread until someone reactivates it. If the workflow keeps replying over the front-desk colleague, the automation destroys trust instead of building it.
+
+## The 24-hour window and templates
+
+This is the rule that most surprises people coming from the phone app:
+
+- When a customer writes to you, a **24-hour window** opens in which you can reply with free text (service messages). Each new message from the customer renews the window.
+- Outside that window, the business can only start with a **template approved by Meta**, and only to people who have given permission to receive messages from your business.
+- Templates are approved before use and fall into categories: **utility** (appointment confirmation or reminder, order notice, something the customer is expecting), **marketing** (offers, news, re-engagement) and **authentication** (one-time codes). Meta decides the category when it reviews the template: if you mix a confirmation with a discount, it may reclassify it as marketing, which costs more and needs a different legal basis.
+- The **opt-in** is captured where the relationship starts — when booking, when buying, on a form — naming your business and the channel, and it is recorded with date and source. The **opt-out** has to be just as easy: if someone asks not to receive any more messages, you stop writing to them and that suppression is respected across all your systems, not just in n8n.
+
+In practice, this shapes the design: the conversation is started by the customer or by a utility template they are expecting, and the automation replies quickly within the window. Anyone designing it the other way round — "we send a WhatsApp to the whole database" — is designing spam with extra steps.
+
+## GDPR and the AEPD: what you need to tie down
+
+This is general information, not legal advice for your case. Automating WhatsApp processes personal data (phone number, name, conversation content) and you need to be able to explain on what legal basis, who handles it and where it is kept:
+
+- **Legal basis by use.** Replying to someone who writes to you and managing their appointment or order relies on the relationship with that customer. Sending marketing over WhatsApp requires, in practice, prior and specific consent for that channel; legitimate interest does not make a promotional message the person was not expecting lawful. Each purpose, its own basis, and documented.
+- **Health data if you are a clinic.** It is a special category under GDPR. The [AEPD's guide for healthcare professionals](https://www.aepd.es/documento/guia-profesionales-sector-sanitario.pdf) (the AEPD is Spain's data protection authority) accepts using the phone number the patient provided to remind them of their appointment through whatever app, to them alone, with the minimum information and an alternative channel offered. No reason, treatment, sensitive specialty or results in the message or the template, and the medical record kept out of the conversation: the assistant neither consults nor stores it. How we apply this to reminders is in [reducing no-shows in your clinic with WhatsApp](/en/blog/reducir-no-shows-clinica).
+- **Data processors.** Meta, the BSP if you use one, n8n's cloud if you do not self-host, and the AI model provider all handle your customers' data. Each one needs its data processing agreement and has to be in your record of processing activities. If a provider cannot sign that, it does not go into the workflow.
+- **Where n8n is hosted.** Self-hosted on your own server in the EU, conversations and credentials stay under your control, in exchange for maintaining the server, updates and backups. On n8n's cloud, you delegate that operation and accept its location and terms. Neither option "complies with GDPR" on its own: your business complies through how it configures it, how long it keeps conversations and who has access to them. The general framework is in [GDPR and AI automation](/en/blog/rgpd-y-automatizacion-con-ia).
+- **Minimisation and retention.** Keep what you need to serve the customer and prove consent, delete the rest after a defined period, and do not put data the task does not need into the AI prompt.
+
+## What it really costs
+
+The cost has four layers, and it is worth not mixing them up:
+
+1. **Meta.** It charges per delivered message, by category (utility, marketing, authentication and service) and the country of the receiving number. In Spain we are talking cents per message, with rates Meta reviews periodically; marketing costs several times more than utility, so the category of each template weighs more than volume for most SMEs. Messages customers send you are not charged, and service replies within the 24-hour window have the first 1,000 a month free per number; beyond that they are paid like any other message.
+2. **The platform or BSP**, if you use one: the tool's fee (GoHighLevel, for example) or the provider's per-message surcharge, in exchange for registration already sorted and the inbox for the team.
+3. **n8n.** Self-hosted, the Community edition is free and you pay for the server and its maintenance; on their cloud you pay per full workflow execution. The comparison with Make and Zapier, including how they charge, is in [n8n vs Make vs Zapier](/en/blog/n8n-vs-make-vs-zapier).
+4. **The AI model**, if you classify or draft with one: usage-based cost depending on the provider, or a fixed cost if it runs on your own server. With rules for what is predictable and AI only for free text, this layer is usually the smallest.
+
+The practical conclusion: in an SME, Meta's messages are rarely the problem. What you pay for is the system — registration, templates, workflow, inbox, maintenance — and running it. Whoever sells you "free WhatsApp with a QR code" is saving you the cheapest layer and charging you the risk in bans.
+
+## When not to use n8n and move to GoHighLevel
+
+n8n is the logic and integration piece. There are cases where it should not be the main piece:
+
+- **The team lives in the CRM.** If the front desk or sales need a shared inbox, pipeline, calendar and follow-up in the same place, GoHighLevel (or another CRM with official WhatsApp built in) is in charge, and n8n connects what is missing. Building the inbox with n8n and spreadsheets is debt from day one.
+- **Nobody is going to maintain it.** A self-hosted n8n with nobody to update it, watch the errors and rotate credentials becomes a risk. With no technical profile in-house and no provider to run it, a managed platform is better.
+- **The case is simple and closed.** Appointment reminders with buttons and little else can be handled by the booking platform itself or the BSP, without a workflow of your own to maintain.
+- **You need full campaigns and sales follow-up.** Sequences, funnels and attribution are CRM work, not a standalone workflow.
+
+And the other way round: if your process touches an ERP, booking software with no connector, your own business rules or an AI model on your own server, that is where n8n beats any CRM's closed automations. Often the right answer is both, each in its place.
+
+## Common mistakes we see when reviewing builds
+
+- Automating on the personal number with a QR library and discovering Meta's terms when the ban arrives.
+- Not recording the opt-in: without proof of permission, every marketing template is a problem waiting for a complaint.
+- Letting the AI reply freely about prices, timelines or health, with no verified data and no handoff to a human.
+- Tokens pasted into nodes and workflows exported with the credentials inside.
+- No idempotency or error branch: duplicate replies and silent failures.
+- The bot and the person replying at the same time in the same thread.
+- Keeping every conversation forever "just in case", with no deletion period or access control.
+- Measuring messages sent instead of what matters: time to first reply, appointments or orders closed, escalated conversations and opt-outs.
+
+## How we build it
+
+Our [AI agent for WhatsApp](/en/servicios/agente-ia-whatsapp) service follows exactly this architecture: Meta's official API, rules for what is predictable, AI only where there is free text, lookups in your calendar and CRM, and handoff to a person as soon as the conversation goes off-script.
+
+For clinics there is a version with published scope and price: [WhatsApp reception for clinics](/en/ofertas#recepcion-whatsapp-clinicas), from €2,500 setup and €150/month, in 3 weeks, connected to your booking software with the medical record kept out of the conversation. The whole sector is in [automation for clinics](/en/soluciones/clinicas), and if your problem is no-shows, the [no-show cost calculator](/en/herramientas/calculadora-ausencias-clinica) gives you the number before you talk to anyone.
+
+If you already have a QR-based setup or a workflow that fails silently, in the [free consultation](/en/diagnostico) we review what you have, what risk your number is running and which official route fits your CRM. You keep the map, whether we build it or not.
+
+## Frequently asked questions
+
+### Can I automate WhatsApp with n8n without paying Meta?
+
+Not the official way: Meta charges per delivered message by category and country, in Spain cents per message. The "free" route is the unofficial one via QR code on a personal session, which breaches WhatsApp's terms and risks the number being banned. Self-hosted n8n can be free in terms of licence, but you pay for the server and its maintenance.
+
+### Do I need a BSP or can I connect n8n directly to Meta?
+
+You can connect directly: registration on the WhatsApp Business Platform, a webhook to your n8n and API calls with your credentials. A BSP or a platform such as GoHighLevel provides registration already sorted and the inbox for the team in exchange for its fee. If your CRM already includes official WhatsApp, it usually pays to have the channel live there and n8n act as the integration layer.
+
+### Can I send messages to customers who have never written to me?
+
+Only with their prior permission to receive messages from your business and, outside the 24-hour window, with a template approved by Meta. No mass cold messages to bought or scraped databases: that is the fast track to complaints, a drop in the number's quality and blocking.
+
+### What happens to my current number and the phone app?
+
+The number you automate is registered on the official platform; it is no longer managed like a normal WhatsApp on the phone and the team works from the CRM's or BSP's inbox. That is why many businesses use a dedicated number for automation and keep the usual one for personal use. Before migrating your main number, decide where your team is going to reply every day.
+
+### Can the AI answer everything on its own?
+
+It should not. What is predictable goes with rules and buttons; the AI classifies free text and extracts data with a closed output; and anything that commits to a price, an appointment or sensitive data is confirmed by a person or comes from verified data in your system. An assistant that improvises is a customer service problem with good spelling.
+
+### Self-hosted or cloud n8n for WhatsApp?
+
+Self-hosted, you control where conversations and credentials are kept, in exchange for maintaining the server. On the cloud you delegate the operation and accept its location and terms. In both cases you need a data processing agreement with whoever handles the data and a deletion period for conversations. If nobody is going to maintain it, cloud or a managed platform.

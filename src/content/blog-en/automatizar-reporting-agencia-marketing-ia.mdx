@@ -1,0 +1,140 @@
+---
+title: "Automating your agency's reporting with AI: pricing"
+seoTitle: "Automated reporting for agencies with AI: pricing"
+description: "What it costs to automate a marketing agency's reports with AI, what really gets automated, when it pays off and when it doesn't. Prices in euros."
+date: "2026-12-13"
+updated: "2026-12-14"
+tags: ["reporting", "marketing agencies", "ai automation", "automated reports", "meta ads", "google ads"]
+cluster: "automatizacion-ia"
+author: "Ramiro Pérez Rodero"
+linkPolicy: "follow"
+draft: false
+---
+
+Each client's monthly report is almost always put together the same way: log into Meta Ads, Google Ads, GA4 and the CRM, copy the figures into a spreadsheet or a deck, calculate the ratios, write four lines of explanation and send it. Multiply that by your client portfolio and you have one of the most repeated — and least billable — jobs in a marketing agency. Automating reporting with AI means that report is generated on its own, with the figures calculated by code, the explanation written by a model on data that is already closed, and a person who reviews and approves it before it goes out.
+
+## The short answer: price and who it pays off for
+
+- **Reference price in Spain:** in a search on 13 December 2026 we saw small competitors with a packaged reporting product at around **€2,800** and pilots from **€850** (prices seen in search results that day, not verified on their websites and not comparable without seeing the scope).
+- **At Rianex we do not have a fixed-price reporting offer with a published price**, and we would rather say so than make one up. Our published references are: discovery from **€1,500 + VAT**, full implementation from **€5,000 to €25,000 + VAT** and an optional monthly retainer of **€1,000 to €5,000/month + VAT**. A scoped reporting system — one template, two or three sources, human review — is quoted as fixed-price work after the free consultation; the reference format is that of our fixed-price offers for other processes, from €2,500 + VAT setup and €150/month, in [offers with published prices](/en/ofertas). If the reporting requires connecting many systems, cleaning historical data or building a client portal, it falls into the implementation range.
+- **It pays off** if you spend around **15–20 hours a month or more** putting reports together: for example, 10–15 clients with a monthly report taking 1.5–2 hours, or fewer clients with a weekly report. At that point the system pays for itself in months, not years.
+- **It does not pay off** if you have 4 or 5 clients, the report takes you less than an hour per client and you already use a decent template. In that case, a better template and a standard connector give you 80% of the benefit without a project. We tell you so in the consultation before selling you anything.
+
+The rest of the article explains what really gets automated, how it is built, what can go wrong and how to run the numbers with your own figures.
+
+## What really gets automated (and what doesn't)
+
+A serious reporting system has five pieces. If any is missing, what you have is a nice template that someone keeps filling in.
+
+**1. Extraction from sources.** Connection through the official API to Meta Ads, Google Ads, GA4, the CRM (GoHighLevel, HubSpot or whichever you use) and, where relevant, the client's shop or booking system. Each client with their own accounts and permissions: the system reads, it does not touch campaigns. Extraction is scheduled — for example, first thing every Monday or on the 1st of the month — and keeps a copy of the data exactly as it arrived, so any figure can be audited later.
+
+**2. Consolidation and cleaning.** This is where the invisible work is: unifying campaign names that each account writes differently, aligning time zones and currencies, deduplicating leads that appear both in the CRM and on the platform, and flagging gaps (an account without access, a pixel that stopped tracking) instead of filling them with silent zeros. A report that hides a gap is worse than one that points it out.
+
+**3. KPI calculation.** Spend, impressions, clicks, CTR, CPC, leads, cost per lead, appointments, sales and ROAS when there is reliable sales data. This is done by code with fixed rules, not by the AI model: the same inputs always produce the same figures, and every KPI can be traced back to the source row.
+
+**4. AI narrative on figures already calculated.** Only then does the model come in: it receives the closed KPI table and writes the explanation — what went up, what went down, what was done and what is proposed — in your agency's tone and with the notes the team left that week. The separation is the golden rule: **the AI writes, it does not calculate**. If the model makes up a figure, it is because someone asked it to do the maths instead of handing it the results. You can also automatically check that every number quoted in the text exists in the table; if it does not, the draft does not go to review.
+
+**5. Human review, approval and scheduled sending.** The report arrives as a draft to the person who runs the account, with anomalies flagged (a cost per lead that doubles, an account with no data). That person corrects it, adds context and approves it; only then is it emailed to the client or published on their portal, with a record of who approved which version. Automating the sending without review is the fastest way to send a client someone else's report.
+
+What does **not** get automated: deciding whether a campaign deserves more budget, interpreting why conversion fell on the client's website or negotiating the renewal. The system removes the assembly work; the judgement stays with your team, and in fact it is what the client pays for.
+
+## How it works, step by step
+
+1. **Report map.** Which reports go out today, to whom, how often, from which sources and how long each one takes. Without this starting point there is no way of knowing whether it pays off; it is the same thing we do with any process before automating it.
+2. **KPI definition and template.** One template per type of service (paid media, SEO, lead generation), with the agreed KPIs and their formula written down. If each client asks for "their own" different report, you have to unify first: automating ten formats is ten times the work.
+3. **Account connection.** Read access to each client's accounts, with minimal, revocable permissions. This step depends on your clients: anyone who does not grant access does not go into the system.
+4. **Build and test with real data.** The report for a month that is already closed is generated and compared figure by figure with the one your team sent by hand. Differences are explained or fixed before moving on; it is the test that separates a system from a demo.
+5. **Pilot with a few clients.** Two or three accounts for a full cycle, with reinforced human review. If the pilot does not save measured time, it is not rolled out to the rest.
+6. **Rollout and measurement.** The rest of the portfolio comes in in batches and we measure the only thing that matters: assembly hours before and after, and errors caught in review.
+
+In terms of timing, a scoped reporting system fits the usual pace of our implementations: first system in production in about 4 weeks and full rollout in 4 to 8, depending on how many accounts and sources need connecting. What causes the most delay is not the technology, it is getting access and agreeing on the template.
+
+## Manual versus automated, with the numbers worked out
+
+A worked example with explicit assumptions, so you can swap in your own figures. **Assumptions:** an agency with 15 clients, a monthly report per client, 2 hours of manual assembly per report (extract, copy, calculate, write, send), an internal cost of €25/hour for whoever puts it together, and, with the automated system, 20 minutes of review and approval per report.
+
+| | Manual | Automated with human review |
+|---|---|---|
+| Hours a month (15 reports) | 30 h | 5 h of review |
+| Internal cost a month (at €25/h, assumed) | €750 | €125 |
+| Monthly saving in this example | — | €625 |
+| Typical errors | Copying another client's figure, miscalculated ratios, wrong month | Caught in review: anomalies flagged before approval |
+| Punctuality | Depends on the week the team is having | The draft arrives on the set day; it only needs approving |
+| What the person does | Extract, copy, calculate and write | Review, add context and decide |
+
+With that assumed saving of €625/month, a €2,800 project (the packaged price seen in search on 13-12-2026) would pay for itself in about 4–5 months, and a €5,000 one (the floor of our implementation range) in about 8 months, without counting the monthly fee or tool costs. If your agency has 6 clients and each report takes 1 hour, the saving would be about 4 hours a month: at €25/h, €100/month, and any project would take years to pay back. That is why the threshold matters more than the tool.
+
+Two caveats about the maths. First, the saving is only real if those hours go to billable work or to winning clients; if they turn into idle time, you have bought convenience, which can also be worth it, but it is not a return. Second, the cost of an error in a report — an inflated figure the client spots — does not appear in the table and is sometimes the argument that weighs most: review with flagged anomalies reduces that risk more than the hours saved do.
+
+If you want to run the numbers with your own figures before talking to anyone, there is the [automation ROI calculator](/en/herramientas/calculadora-roi-automatizacion).
+
+## The honest limits
+
+**Permissions on client accounts.** The system needs read access to each client's advertising and analytics accounts. Some clients take weeks to grant it, others grant it to a personal account that later disappears. Without an orderly onboarding process — which accesses are requested on signing — automated reporting ends up half done. It is the same care we apply when an agent touches campaigns: each client with their own accounts, limits and log, as we explain in [AI agents with human approval](/en/blog/agentes-de-ia-con-aprobacion-humana).
+
+**Platform changes.** Meta, Google and GA4 change APIs, metrics and attribution windows. A connector that works today may return something else in six months. That is why the system needs maintenance and tests that warn you when a source changes or stops responding, instead of sending reports with gaps. That maintenance is part of the monthly fee or the retainer, not a surprise extra.
+
+**Data quality.** If the CRM has duplicate leads, if campaigns are named without any convention or if conversion is tracked badly on the client's website, the automated report will reproduce that mess with clockwork punctuality. Automating does not fix measurement; sometimes the first phase of the project is putting it in order.
+
+**Attribution.** The report can say how many leads each campaign brought in according to the platform; it cannot say with certainty which sale came from which ad, even less so since the platforms started modelling conversions. A good report separates what is measured from what is estimated and does not sell a model as exact. If your client needs serious attribution, that is another project (and sometimes it does not pay off).
+
+**GDPR with your agency's client data.** You are processing data from your clients' accounts and, often, data on those clients' leads. You need a legal basis and a data processing agreement with each client, minimal permissions, and care over where that data goes: if the narrative is written by an external model, what gets sent to it must be thought through — aggregated KPIs are not the same as a list of leads with names and phone numbers. We cover it in [GDPR and AI automation](/en/blog/rgpd-y-automatizacion-con-ia). This is general information, not legal advice.
+
+## Where we fit, said honestly
+
+We work with marketing agencies: it is one of our main sectors and it is on [AI automation for marketing agencies](/en/soluciones/agencias-de-marketing), where automated reports are among the things we automate. But we do not have a published reporting case with metrics, and we are not going to make one up for this page.
+
+What there is, and it is the real fit:
+
+- **Tribeca Media**, an AI agent platform for marketing: we built their Performance Agent, which reviews Meta and Google Ads and proposes pausing, cutting budget or creating campaigns, executing only with human approval; AI spend is measured per client and has a daily cap, and approvals expire after 24 hours. In other words: reading advertising accounts through the API, separation between proposal and execution, and cost control per client — the three pieces a serious reporting system also needs. [Read the Tribeca Media case](/en/casos-de-exito/tribeca-media).
+- **Growth4U**, a growth agency in Madrid: we set up their lead generation funnel with automatic scoring in GoHighLevel, leaving the sales process measured end to end, from first contact to close. A fit on the agency side and on CRM measurement, not a client reporting case. [Read the Growth4U case](/en/casos-de-exito/growth4u).
+
+If you are looking for a provider that has already automated reporting for a Spanish agency identical to yours and can prove it with figures, on paper we are not that provider today. If you are looking for someone to connect your sources, separate calculation from writing and set up human review with the same rigour as on real advertising accounts, that has been proven.
+
+## Price by phase and recurring costs
+
+| Phase | What it includes | Price reference |
+|---|---|---|
+| Free consultation (30 min) | Review your current reports, the hours they take and whether automating pays off | €0, no commitment |
+| Discovery | Report map, KPIs and formulas, template, architecture and fixed project price | From €1,500 + VAT (published range €1,500–15,000 depending on scope) |
+| Pilot | One template, 2–3 sources (e.g. Meta Ads, Google Ads, GA4), a few clients, human review | Fixed-price work after the consultation; in search we saw competitors' pilots from €850 on 13-12-2026 |
+| Full implementation | All sources and clients, portal or scheduled sending, figure validation, training | €5,000–25,000 + VAT depending on scope |
+| Maintenance | Monitoring connectors and platform changes, template adjustments, support | Fee of the fixed-price offers from €150/month + VAT as a format reference; full retainer €1,000–5,000/month + VAT |
+
+What drives the price, from most to least: the number of different sources (Meta+Google is not the same as adding CRM, shop and booking system), the number of templates, the state of the data (historical cleaning or not), whether there is a client portal or email with a PDF is enough, and how many clients come in at the initial onboarding. The number of reports a month, on the other hand, barely moves the build cost: it moves the saving.
+
+Recurring costs on top of the project, which you pay directly to each provider and with no made-up rates: the connection or automation tools you already use or that we choose (n8n, Make or Zapier, depending on your stack), usage of the AI model that writes the narrative — which at Tribeca we measure per client with a daily cap, and the same can be done here — and hosting if the system runs on your own server or in your cloud. The code and infrastructure are in your name: if you change provider one day, the system does not switch off.
+
+## Frequently asked questions
+
+### How much does it cost to automate a marketing agency's reporting with AI?
+
+It depends on the scope. As a market reference, on 13 December 2026 we saw packaged products in search at around €2,800 and pilots from €850. At Rianex, discovery starts at €1,500 + VAT and full implementation ranges from €5,000 to €25,000 + VAT; a scoped reporting system is quoted as fixed-price work after the free consultation, with the format of our fixed-price offers for other processes (from €2,500 + VAT and €150/month) as a reference. We do not have a published fixed-price reporting offer, so the exact price is confirmed in writing before building.
+
+### Can the AI make up figures in a client's report?
+
+It can if you ask it to calculate. That is why the right design separates calculation from writing: code calculates the KPIs from the sources, the model only writes on that closed table, and an automatic check confirms that every number quoted in the text exists in the data. Even so, a person reviews and approves every report before it is sent.
+
+### From how many clients does it pay off?
+
+When assembly adds up to around 15–20 hours a month or more. With 15 clients and monthly reports of 2 hours, that is 30 hours; with automation, about 5 hours of review remain. With 5 clients and 1 hour per report, the saving does not pay for a project: a template and a standard connector are better.
+
+### Do I need to give access to my clients' accounts?
+
+Yes, read access to each client's advertising and analytics accounts and CRM, with minimal, revocable permissions. Each client is kept separate, with their own accounts and their cost measured. Anyone who does not grant access stays outside the automated system and keeps a manual report.
+
+### What about GDPR if the data belongs to my clients?
+
+You need a data processing agreement with each client, a clear legal basis and to think about which data goes out to the AI model: aggregated KPIs are not the same as leads' personal data. This is general information, not legal advice; you have the framework in [GDPR and AI automation](/en/blog/rgpd-y-automatizacion-con-ia).
+
+### Does this replace Looker Studio or a reporting tool?
+
+Not necessarily: it can feed them. If your team already lives in a dashboard, the system can populate it with clean data and generate the narrative and the sending; if the dashboard falls short on narrative, review and scheduled sending, the report can go out as a document or an email with your branding. We start from what you already use.
+
+### How long does it take to get it running?
+
+A scoped pilot fits in about 4 weeks and full rollout in 4 to 8, depending on sources and access. What causes the most delay is getting permissions on client accounts and agreeing on a common template.
+
+## Shall we adapt it to your agency?
+
+In the [free consultation](/en/diagnostico) we map with you how a client report is put together today, from the moment someone opens Meta Ads until the email goes out. Bring one of those reports and the figure that decides everything: how many hours a month it takes to put together the reports for your whole portfolio. With that we tell you whether it pays off, which template and sources would go into a pilot and what fixed price it would have, or whether you are better off with a better template and not touching anything. The price references are in [offers](/en/ofertas) and the sector context in [AI automation for marketing agencies](/en/soluciones/agencias-de-marketing).
