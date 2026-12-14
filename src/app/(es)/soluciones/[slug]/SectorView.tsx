@@ -172,6 +172,54 @@ export function SectorView({ slug, lang }: { slug: string; lang: Lang }) {
             </section>
           </Reveal>
 
+          {d.example && (
+            <Reveal>
+              <section>
+                <SectionTitle>{d.example.title}</SectionTitle>
+                <div className="card mt-6">
+                  <p className="font-mono text-xs uppercase tracking-[0.08em] text-foreground-muted">{d.example.label}</p>
+                  {d.example.head && d.example.rows && (
+                    <div className="mt-4 overflow-x-auto">
+                      <table className="w-full min-w-[420px] border-collapse text-left text-sm">
+                        <thead>
+                          <tr className="border-b border-foreground/20">
+                            {d.example.head.map((h) => (
+                              <th key={h} scope="col" className="py-2 pr-4 font-semibold text-foreground">{h}</th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {d.example.rows.map((r) => (
+                            <tr key={r[0]} className="border-b border-foreground/10">
+                              {r.map((x, i) => (
+                                <td key={i} className={i === 0 ? "py-2 pr-4 text-foreground" : "py-2 pr-4 font-mono text-foreground-muted"}>{x}</td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+                  {d.example.steps && (
+                    <ol className="mt-4 flex flex-col gap-3">
+                      {d.example.steps.map((st) => (
+                        <li key={st.when + st.text} className="flex gap-4 text-sm leading-relaxed">
+                          <span className="w-28 shrink-0 font-mono text-xs text-accent-text">{st.when}</span>
+                          <span className="text-foreground-muted">{st.text}</span>
+                        </li>
+                      ))}
+                    </ol>
+                  )}
+                  <div className="mt-5 border-l-4 border-accent pl-4">
+                    <p className="font-display text-[12px] font-bold uppercase tracking-[0.08em] text-foreground">{d.example.outcome.label}</p>
+                    <p className="mt-1.5 text-sm leading-relaxed text-foreground">{d.example.outcome.text}</p>
+                  </div>
+                  <p className="mt-4 text-xs text-foreground-muted">{d.example.note}</p>
+                </div>
+              </section>
+            </Reveal>
+          )}
+
           <Reveal>
             <section>
               <SectionTitle>{d.painsTitle}</SectionTitle>
