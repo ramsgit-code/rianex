@@ -530,6 +530,11 @@ Por orden de impacto:
 
 ## Hecho
 
+- **Ejemplo en /soluciones/inmobiliarias (14-dic, PR #132)**. Un aviso de
+  Idealista un sábado a las 21:37, las tres preguntas (presupuesto, hipoteca
+  y si tiene que vender), la visita elegida y lo que encuentra el comercial
+  el lunes. Marcado como ejemplo, igual que agencias y clínicas.
+
 - **Ejemplo con números en las soluciones y cierres por sector en el blog
   (14-dic, PR #131)**. Ideas 2 y 3 del radar del 14-dic. Agencias muestra un
   informe de noviembre de ejemplo (tabla Meta/Google y el comentario que
