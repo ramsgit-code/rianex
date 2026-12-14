@@ -531,7 +531,7 @@ Por orden de impacto:
 ## Hecho
 
 - **Ejemplo con números en las soluciones y cierres por sector en el blog
-  (14-dic, PR #NUM)**. Ideas 2 y 3 del radar del 14-dic. Agencias muestra un
+  (14-dic, PR #131)**. Ideas 2 y 3 del radar del 14-dic. Agencias muestra un
   informe de noviembre de ejemplo (tabla Meta/Google y el comentario que
   redacta la IA); clínicas, la conversación de un paciente nuevo de 22:14 a
   las 9:00 del día siguiente. Los dos dicen que son datos de ejemplo. Los
