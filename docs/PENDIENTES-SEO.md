@@ -13,6 +13,46 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
 
 ## Para Ramiro (requieren login o una decisión)
 
+- [ ] **Corregir Sortlist y Clutch (13-dic, bloqueado por el acceso)**.
+      Sustituye a la tarea anterior de Sortlist. Lo que dicen hoy las fichas
+      y lo que citan los asistentes no cuadra con la web: en Sortlist
+      (sortlist.es/agency/rianex) el rango «€1000 – €1000000 / project», las
+      categorías de telemarketing, email marketing y diseño web, textos en
+      inglés en la ficha española y una dirección postal que la web no da;
+      en Clutch (clutch.co/profile/rianex) solo GoHighLevel y proceso
+      comercial, sin áreas, sectores ni clientes, 0 reseñas y un mínimo de
+      $5,000+ que contradice el discovery desde 1.500 € y las ofertas de
+      2.500 €. El 13-dic Sortlist rechazó la contraseña de hola@rianex.es y
+      sugirió que la cuenta se abrió con Google o Microsoft; no se cambió
+      nada. Antes de decidir: la ficha se editó el 25-nov desde el
+      navegador automatizado (perfil `~/.playwright-profile`, con 1Password),
+      así que puede que la sesión siga abierta allí o que 1Password tenga
+      guardado cómo se entra. Las categorías de canal se pusieron a
+      propósito ese día, cuando se vendían los cuatro servicios de canal;
+      quitarlas es coherente con el foco en los dos pilares, pero lo decides
+      tú. Falta también confirmar dirección postal, teléfono (el de empresa
+      es el +34 614 694 802), año de fundación y tarifa por hora. El paquete
+      con los textos campo a campo lo preparó otro asistente el 13-dic y no
+      está en el repo ni en el Mac: hay que pasarlo. Después, pedir a
+      Eventos Barcelona la primera reseña verificada en Clutch. Sin planes de
+      pago en ninguna de las dos.
+- [ ] **Piloto de reporting para agencias (13-dic)**.
+      `/blog/automatizar-reporting-agencia-marketing-ia` dice que todavía no
+      hay oferta cerrada ni caso de reporting. Decidir si se crea un piloto
+      con precio propio; Tribeca Media y Growth4U encajan como agencias, pero
+      no son casos de reporting.
+- [ ] **Tarifa de Meta para respuestas de WhatsApp en España (13-dic)**. El
+      PR #127 quitó de toda la web que responder dentro de las 24 horas no
+      cuesta nada en Meta, porque según la revisión del 13-dic se cobra a
+      partir de cierto volumen mensual por número desde el 1-oct-2026. No se
+      publicó tarifa porque la oficial para España no se pudo comprobar.
+      Confirmarla en la cuenta de Meta antes de presupuestar a un cliente.
+- [ ] **Campos del aviso de Idealista (13-dic)**.
+      `/blog/automatizar-respuesta-leads-idealista-inmobiliaria` describe la
+      respuesta automática a leads de portales. Antes de activarla en una
+      agencia, comprobar con avisos reales suyos qué campos trae el aviso y
+      si el formulario recoge permiso para WhatsApp.
+
 - [ ] **Quitar la oferta del ICE el 1 de enero de 2027 (14-dic)**.
       `primer-crm-ayuda-ice-castilla-y-leon` en `src/lib/ofertas.ts` solo vale
       para proyectos pagados en 2026 (convocatoria del BOCYL de 28-10-2026,
@@ -96,13 +136,6 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
         y base del bot en `rianex-chatbot-kb.2026-11-25.md` (fuera del repo).
         Pegar la base en el bot de GHL cuando valides los precios.
 
-- [ ] **Sortlist**: perfil en sortlist.com/agency/rianex con 3 reseñas
-      (5/5), 3 trabajos e índice de calidad del 58%; «Inteligencia
-      Artificial» es ya el primer servicio. Lo que queda depende de ti: foto
-      del equipo (una foto buena tuya) y decidir si quitas los servicios que
-      no vendes (creación de sitios web, email marketing). «Destaca tu mejor
-      trabajo» pide 3 trabajos por categoría: no se rellena sin proyectos
-      reales.
 - [ ] **Validar los cuatro servicios de canal (25-nov)**: `/servicios/creacion-de-webs`,
       `/servicios/email-marketing`, `/servicios/outbound-linkedin` y
       `/servicios/cold-calling`, en el grupo nuevo «Canales de captación» de
@@ -402,20 +435,30 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
 
 ## Código
 
-- [ ] **Fase 2 de posicionamiento (13-dic, rama `seo/fase2-segmentos-llm`,
-      sin merge hasta OK de Ramiro sobre la preview).** Precio publicado y
-      FAQ de coste en cada página de sector; oferta cerrada equivalente en
-      las fichas de servicio que la tienen; tablas citables de ofertas y
-      casos; calculadora de ROI/ahorro ES/EN; `llms.txt` reenfocado a los
-      pilares operativo y comercial; Clutch en `sameAs`; enlaces internos
-      desde ejemplos (15,9), propuestas comerciales (14,2), proyectos de IA
-      a medida (17,5/176 impresiones), GoHighLevel (18/22,7) y WhatsApp
-      ventas (18,1 EN) sin tocar títulos. Medir en Search Console hacia el
-      7 y el 21 de enero de 2027 junto a los cambios del 10/11-dic, y Bing
-      hacia el 8 de enero. Tras desplegar, IndexNow solo con las URLs
-      cambiadas. Fuera del PR: corregir Sortlist/Clutch, decidir Google
-      Business Profile, pedir enlaces a Eventos Barcelona/Tribeca Media y
-      preparar inclusiones en comparativas (sin enviar nada sin OK).
+- [ ] **Versión inglesa de los artículos del 13-dic**. Seis de los siete
+      artículos nuevos de los PR #126–#128 no tienen traducción en
+      `src/content/blog-en`, así que su `/en/blog/<slug>` redirige al
+      original: `instantly-vs-smartlead`,
+      `automatizar-respuesta-leads-idealista-inmobiliaria`,
+      `automatizar-whatsapp-con-n8n`, `precio-auditoria-ia-pymes`,
+      `automatizar-reporting-agencia-marketing-ia` y
+      `cuanto-cuesta-automatizar-procesos-ia-pyme`. Solo
+      `reducir-no-shows-clinica` la tiene. Ver `docs/BLOG.md`.
+- [ ] **Medir el trabajo del 12 y 13-dic hacia el 7 y el 21 de enero de
+      2027** (PR #124–#128), junto a las mediciones de los cambios del 10 y
+      el 11-dic. Posiciones en Search Console de las diez oportunidades de
+      top 1 (Instantly vs Smartlead, leads de Idealista, calculadora de
+      no-shows, GoHighLevel implementation Spain, WhatsApp con n8n,
+      consultoría IA Ávila, precio de auditoría IA, plantilla de presupuesto
+      de eventos, reporting de agencia y cuánto cuesta automatizar en una
+      pyme), de las que movieron los enlaces internos de la fase 2
+      (ejemplos 15,9, propuestas comerciales 14,2, proyectos de IA a medida
+      17,5 con 176 impresiones, GoHighLevel 18–22,7) y enlaces externos.
+      Bing hacia el 8 de enero. Base para comparar: 0 enlaces externos en
+      Search Console el 3-dic y, en la medición de Claude del 4-nov, Rianex
+      nombrada 0 de 12 veces y citada 0 de 12 (`npm run visibilidad-ia`).
+      Hasta medir, nada de contenido nuevo para estas búsquedas: el freno es
+      la autoridad externa (Sortlist, Clutch, enlaces de clientes).
 
 - [ ] **Medir las keywords del informe de Sigma hacia el 7 y el 21 de
       enero (cambios del 10-dic).** Posiciones de partida en Search Console
@@ -560,6 +603,37 @@ Por orden de impacto:
   con saldo, biblioteca de documentos, vídeo que encarga un agente), sin
   nombres internos, sin sus clientes y diciendo que se hizo con su equipo
   técnico. LASTMOD de casos, servicios y ofertas al 14-dic.
+
+- 2026-12-13 · Fin de semana de posicionamiento, con otro asistente; sin
+  gasto. Cada PR con preview y OK de Ramiro antes del merge. **PR #124**:
+  home ES/EN ordenada en los dos pilares (automatización operativa y
+  comercial con IA), ofertas cerradas con precio y plazo, bloque «Quién
+  está detrás» con Ramiro, prueba visual de vuelta en móvil y arreglos de
+  accesibilidad; sin tocar URLs ni SEO. **PR #125** (fase 2): precio y FAQ
+  de coste en las páginas de sector (clínicas e inmobiliarias, 2.500 € +
+  150 €/mes), tablas citables de ofertas y casos, schema, `llms.txt`
+  reenfocado en los pilares, Clutch en `sameAs`, calculadora de ROI ES/EN
+  (`/herramientas/calculadora-roi-automatizacion`) y enlaces internos a
+  las búsquedas cerca del top 10 sin tocar títulos; no se hizo página de
+  asesorías por no haber caso ni oferta. **PR #126**: comparativa
+  Instantly vs Smartlead con precios oficiales del 13-dic y marco
+  RGPD/LSSI; respuesta automática a leads de Idealista conectada con la
+  oferta de inmobiliarias; calculadora de ausencias en clínica ES/EN
+  (`/herramientas/calculadora-ausencias-clinica`) con la guía
+  `/blog/reducir-no-shows-clinica`. **PR #127**: la ficha inglesa de
+  implementación de CRM pasa a «GoHighLevel implementation in Spain
+  (HubSpot too)» con enlaces desde artículos ingleses que ya posicionan;
+  tutorial de WhatsApp con n8n (API oficial frente a atajos por QR,
+  ventana de 24 horas, plantillas, RGPD); sección «Consultoría de IA en
+  Ávila» en la home, sin URL nueva; y fuera de toda la web lo de que
+  responder en 24 horas no cuesta nada en Meta. **PR #128**: precio de
+  auditoría IA (discovery desde 1.500 € + IVA, auditoría de agentes desde
+  2.000 €), plantilla de presupuesto para eventos sin registro
+  (`/herramientas/plantilla-presupuesto-eventos`), reporting automático
+  para agencias (sin oferta ni caso, y lo dice) y cuánto cuesta
+  automatizar en una pyme el primer año. Las diez búsquedas salen de unas
+  73 comprobadas en Google el 13-dic. Informes y paquete de Sortlist y
+  Clutch de ese trabajo: fuera del repo.
 
 - 2026-12-11 · Páginas cerca del top 10 según Search Console. **WhatsApp
   para ventas** (ES y EN): reescrito con respuesta corta, los seis flujos que
