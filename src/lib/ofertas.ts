@@ -183,7 +183,7 @@ export const OFERTAS: Oferta[] = [
       ],
       timeline: "3-4 semanas",
       proof:
-        "Eventos Barcelona: la IA en servidor propio que lee su correo creó 17 de las 50 oportunidades nuevas en 7 semanas. El flujo tiene 155 casos de prueba y una corrección medida que cambió 19 decisiones sobre 122 correos reales.",
+        "Eventos Barcelona: la IA en servidor propio que lee su correo creó 17 de las 50 oportunidades nuevas en 7 semanas. El flujo tiene 211 casos de prueba y una corrección medida que cambió 19 decisiones sobre 122 correos reales.",
       links: [{ label: "Leer el caso de Eventos Barcelona", href: CASO_EB }],
     },
     en: {
@@ -201,7 +201,7 @@ export const OFERTAS: Oferta[] = [
       ],
       timeline: "3-4 weeks",
       proof:
-        "Eventos Barcelona: the AI on its own server that reads its email created 17 of the 50 new opportunities in 7 weeks. The flow has 155 test cases and a measured fix that changed 19 decisions across 122 real emails.",
+        "Eventos Barcelona: the AI on its own server that reads its email created 17 of the 50 new opportunities in 7 weeks. The flow has 211 test cases and a measured fix that changed 19 decisions across 122 real emails.",
       links: [{ label: "Read the Eventos Barcelona case", href: CASO_EB }],
     },
   },

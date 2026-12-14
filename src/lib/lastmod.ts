@@ -16,10 +16,10 @@ import type { Lang } from "@/lib/i18n";
  */
 export const LASTMOD = {
   home: "2026-12-13",
-  servicios: "2026-12-13",
+  servicios: "2026-12-14",
   soluciones: "2026-12-13",
-  ofertas: "2026-12-13",
-  casos: "2026-12-13",
+  ofertas: "2026-12-14",
+  casos: "2026-12-14",
   diagnostico: "2026-12-09",
   testimonios: "2026-11-25",
   sobreMi: "2026-11-25",

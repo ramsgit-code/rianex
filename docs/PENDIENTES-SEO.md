@@ -13,6 +13,18 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
 
 ## Para Ramiro (requieren login o una decisión)
 
+- [ ] **Testimonio de Xavi en el caso de EB (14-dic)**. Dice «el sistema que
+      montó Ramiro en GoHighLevel» y «hemos cerrado eventos que antes se nos
+      escapaban». La app de propuestas la hizo sobre todo Phil, y lo de los
+      eventos cerrados no tiene documento detrás. Es una cita aprobada, así
+      que solo él puede cambiarla: si se le pide una versión nueva, que diga
+      lo que ve él (por ejemplo, la propuesta en minutos y el correo ordenado
+      en el CRM).
+- [ ] **Base del bot de GHL (14-dic)**. `rianex-chatbot-kb.md` (24-nov) aún
+      dice el −85 % de EB; la del 25-nov no. Comprobar cuál está cargada en
+      el bot de GHL y, si se recarga, añadir lo de la plataforma de agentes de
+      Growth4U (igual que en `src/lib/chat-prompt.ts`).
+
 - [ ] **Hermetic fuera del artículo de WhatsApp (11-dic)**. El artículo
       `/blog/whatsapp-automatizacion-ventas` (y su versión inglesa) decía que
       «Hermetic implementó este sistema» y que pasó a «0 leads sin respuesta
@@ -510,6 +522,17 @@ Por orden de impacto:
 - [ ] **Textos legales con `noindex`** (prioridad baja).
 
 ## Hecho
+
+- 2026-12-14 · Casos al día con lo que se hace en EB y Growth4U. **EB**:
+  211 casos de prueba en el clasificador (antes 155, también en /ofertas), la
+  regla de diciembre que deja la venta en frío fuera de Clientes probada
+  contra 51 correos reales, el paso solo a ventas de quien pide presupuesto
+  en LinkedIn y el origen del lead deducido sin UTM. **Growth4U**: el caso, la
+  tarjeta, /servicios/desarrollo-software-a-medida, el bot y llms.txt suman
+  las piezas de su plataforma de agentes de IA (MCP con el CRM, cobro de APIs
+  con saldo, biblioteca de documentos, vídeo que encarga un agente), sin
+  nombres internos, sin sus clientes y diciendo que se hizo con su equipo
+  técnico. LASTMOD de casos, servicios y ofertas al 14-dic.
 
 - 2026-12-11 · Páginas cerca del top 10 según Search Console. **WhatsApp
   para ventas** (ES y EN): reescrito con respuesta corta, los seis flujos que
