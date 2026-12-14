@@ -16,7 +16,7 @@ const T = {
     see: "Ver la oferta completa",
     general:
       "No hay una oferta cerrada para este caso concreto, así que el precio se cierra por escrito tras la consultoría gratuita. Como referencia publicada: el discovery arranca en 1.500 € + IVA y la implementación completa va de 5.000 € a 25.000 € + IVA según el alcance.",
-    generalLink: "Ver las diez ofertas con precio publicado",
+    generalLink: "Ver las once ofertas con precio publicado",
     note: "Precios sin IVA. El precio exacto se confirma por escrito antes de empezar, tras la consultoría gratuita de 30 minutos.",
   },
   en: {
@@ -25,7 +25,7 @@ const T = {
     see: "See the full offer",
     general:
       "There is no fixed-price offer for this exact case, so the price is agreed in writing after the free consultation. Published reference: discovery starts at €1,500 + VAT and a full implementation runs from €5,000 to €25,000 + VAT depending on scope.",
-    generalLink: "See the ten offers with published prices",
+    generalLink: "See the eleven offers with published prices",
     note: "Prices exclude VAT. The exact price is confirmed in writing before starting, after the free 30-minute consultation.",
   },
 } as const;
