@@ -561,6 +561,18 @@ Por orden de impacto:
 
 ## Hecho
 
+- **Cámaras con IA: fuera la promesa de «no hay que comprar equipos» (15-dic)**.
+  Al montar un prototipo para el primer lead (un restaurante) se vio que el
+  análisis necesita un ordenador dedicado en el local: el del TPV no sirve y
+  el grabador no ejecuta modelos. Ficha /servicios/control-con-camaras-ia
+  (pasos, precio y tres FAQ, ES y EN), landings /l/control-con-camaras-ia y
+  /l/camaras-ia-*, los dos artículos de cámaras (ES y EN, `updated` 15-dic),
+  el prompt del chat y PRODUCT.md dicen ahora que el pequeño ordenador va
+  incluido en la instalación (o un servidor del cliente si da la talla).
+  LASTMOD de servicios al 15-dic. Sigue pendiente de decidir: la web dice
+  que no hay «control individual de empleados», pero la espera hasta que se
+  atiende una mesa mide al equipo (art. 89 LOPDGDD).
+
 - **Página /aviso-legal (14-dic)**. Datos del titular según el art. 10 de
   la LSSI (nombre, NIF, domicilio, correo, teléfono de empresa, actividad,
   sin registro mercantil por ser autónomo), en ES y EN, enlazada en el pie

@@ -86,12 +86,12 @@ const FAQ_CAMARAS_LEY = faqCamaras("¿Se puede analizar con IA el vídeo de las 
 const FAQ_CAMARAS_PRECIO = faqCamaras("¿Cuánto cuesta?");
 
 const PROOF_CAMARAS =
-  "Sin comprar equipos: antes de instalar nada, una prueba con unas horas de grabación de tus propias cámaras para ver qué se puede medir y con qué fiabilidad.";
+  "Antes de instalar nada, una prueba con unas horas de grabación de tus propias cámaras para ver qué se puede medir y con qué fiabilidad.";
 
 const CUIDADO_CAMARAS = [
   "Detecta personas, vehículos y objetos como formas: no sabe quién es quién ni guarda caras.",
   "Mide la operación (mesas, plazas, colas, muelles), no a cada empleado: los datos van por zona y por franja.",
-  "El vídeo se analiza en tus propios sistemas, sin comprar equipos, y solo salen tiempos, recuentos y avisos.",
+  "El vídeo se analiza en un pequeño ordenador dentro del local, incluido en la instalación, y solo salen tiempos, recuentos y avisos.",
   "Te damos el texto para informar a la plantilla y la descripción técnica para tu asesor de protección de datos.",
 ];
 
