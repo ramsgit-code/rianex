@@ -576,6 +576,22 @@ Por orden de impacto:
 
 ## Hecho
 
+- **Portada pulida, «Ofertas» fuera del menú y buscador en el blog (16-dic)**.
+  Ramiro: «me gusta la home ahora aunque quiero que la mejores más, las
+  ofertas no me convence que aparezca, pon un buscador en blog». Portada: el
+  final del titular («el trabajo.») en amarillo; en «Servicios por
+  resultados» el nombre de cada trabajo va en etiqueta negra; «Cómo
+  trabajamos» pasa de un párrafo y tres puntos por paso a número grande y una
+  frase, apilado en el móvil (antes, carrusel que cortaba las tarjetas), con
+  tres guías enlazadas debajo; los casos abren con la cifra y pierden el
+  párrafo. Menú: sin «Ofertas» en español ni en inglés; /ofertas sigue viva,
+  en el sitemap y enlazada desde el pie, las fichas y el blog. **Si Ramiro
+  quería quitar la página entera o el enlace del pie, está sin hacer.** Blog:
+  buscador en /blog y /en/blog que filtra en el navegador por título,
+  descripción y etiquetas, sin acentos ni mayúsculas y con varias palabras a
+  la vez; no cambia el HTML que ve Google (los 50 artículos siguen saliendo
+  enlazados en el servidor).
+
 - **Cobro 50/50 y promesa de salida, confirmados por Ramiro (16-dic)**. La
   implantación se cobra mitad al empezar y mitad a la entrega, y si el
   cliente deja el servicio se lleva el sistema documentado. Las dos cosas ya

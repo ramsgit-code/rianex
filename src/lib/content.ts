@@ -17,7 +17,6 @@ export const content = {
     nav: {
       links: [
         { href: "/servicios", label: "Servicios" },
-        { href: "/ofertas", label: "Ofertas" },
         { href: "/soluciones", label: "Sectores" },
         { href: "/casos-de-exito", label: "Casos" },
         { href: "/sobre-mi", label: "Nosotros" },
@@ -1009,6 +1008,14 @@ export const content = {
       title: "Guías prácticas",
       description: "Automatización de procesos con IA, agentes, GoHighLevel y HubSpot. Sin teoría vacía.",
       empty: "Próximamente nuevos artículos.",
+      searchLabel: "Buscar en el blog",
+      searchPlaceholder: "Busca por tema: WhatsApp, CRM, precios…",
+      searchClear: "Borrar la búsqueda",
+      searchOne: "artículo",
+      searchMany: "artículos",
+      searchOf: "de",
+      searchNone: "No hay artículos con esas palabras. Prueba con una sola o con otra más general.",
+      searchAll: "Ver todos los artículos",
     },
   },
 
@@ -1016,7 +1023,6 @@ export const content = {
     nav: {
       links: [
         { href: "/servicios", label: "Services" },
-        { href: "/ofertas", label: "Offers" },
         { href: "/soluciones", label: "Industries" },
         { href: "/casos-de-exito", label: "Cases" },
         { href: "/sobre-mi", label: "About us" },
@@ -1996,6 +2002,14 @@ export const content = {
       title: "Practical guides",
       description: "AI process automation, agents, GoHighLevel and HubSpot. No empty theory.",
       empty: "New articles coming soon.",
+      searchLabel: "Search the blog",
+      searchPlaceholder: "Search by topic: WhatsApp, CRM, pricing…",
+      searchClear: "Clear search",
+      searchOne: "article",
+      searchMany: "articles",
+      searchOf: "of",
+      searchNone: "No articles match those words. Try just one, or a broader one.",
+      searchAll: "See all articles",
     },
   },
 } as const;

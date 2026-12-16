@@ -18,7 +18,8 @@ type Chip = { name: string; href?: string };
 
 type HomeCopy = {
   hero: {
-    title: [string, string];
+    /** [rótulo pequeño, titular, final del titular en amarillo] */
+    title: [string, string, string];
     lead: string;
     ctaPrimary: string;
     ctaSecondary: string;
@@ -41,17 +42,19 @@ type HomeCopy = {
     logosLabel: string;
   };
   whatWeDo: {
+    /** Rótulo pequeño sobre el titular; los dos juntos forman el H2. */
+    kicker: string;
     title: string;
     lead: string;
+    /** Una frase por paso: el detalle vive en /servicios y en las preguntas. */
     steps: {
-      kicker: string;
       name: string;
       chip: string;
       desc: string;
-      points: string[];
       cta?: string;
     }[];
-    /** Enlaces internos bajo los tres pasos: servicios, casos y guías. */
+    /** Guías enlazadas bajo los tres pasos. */
+    linksLabel: string;
     links: { href: string; label: string }[];
   };
   services: {
@@ -113,7 +116,7 @@ type HomeCopy = {
 
 const es: HomeCopy = {
   hero: {
-    title: ["Agencia de automatización con IA:", "nosotros hacemos el trabajo."],
+    title: ["Agencia de automatización con IA:", "nosotros hacemos", "el trabajo."],
     lead: "Vendemos el trabajo hecho, no otra herramienta que aprender. Agentes de IA que atienden a tus clientes, hacen el seguimiento comercial y sacan el papeleo, y que operamos nosotros cada mes.",
     ctaPrimary: "Pide el mapa de tu proceso",
     ctaSecondary: "Ver los resultados",
@@ -142,50 +145,32 @@ const es: HomeCopy = {
     logosLabel: "Empresas con sistema activo",
   },
   whatWeDo: {
-    title: "Automatización con IA como servicio: cómo trabajamos",
-    lead: "Una empresa no quiere un CRM, quiere vender más; y una herramienta, por buena que sea, sigue necesitando a alguien que la configure, la use y la vigile. Esa parte la ponemos nosotros: montamos el sistema, lo ponemos a trabajar y respondemos de que funcione mes a mes. Siempre en este orden:",
+    kicker: "Automatización con IA como servicio:",
+    title: "cómo trabajamos",
+    lead: "Montamos el sistema, lo ponemos a trabajar y respondemos de que funcione mes a mes. Siempre en este orden.",
     steps: [
       {
-        kicker: "Paso 1",
         name: "Consultoría gratuita",
         chip: "Gratis · 30 min",
-        desc: "Buscamos contigo el cuello de botella que más dinero o tiempo te cuesta: leads que nadie contesta, propuestas que tardan días, horas copiando datos de un programa a otro. Te decimos qué resolveríamos primero, qué ganarías y cuánto costaría, y te quedas el mapa del proceso aunque no trabajemos juntos.",
-        points: [
-          "Dónde se te escapan clientes, citas u horas",
-          "Qué resolver primero, cuánto vale y cuánto costaría",
-          "El mapa por escrito, trabajemos juntos o no",
-        ],
+        desc: "Dibujamos contigo un proceso y te decimos qué trabajo quitarte primero y cuánto costaría. El mapa te lo quedas, trabajemos juntos o no.",
         cta: "Reservar la consultoría",
       },
       {
-        kicker: "Paso 2",
         name: "Implantación",
         chip: "Unas 4 semanas",
-        desc: "Montamos los agentes y las automatizaciones sobre tu CRM, tu correo, tu calendario y tu WhatsApp, para un problema concreto y con un objetivo que se pueda medir. El alcance y el precio quedan cerrados por escrito antes de empezar: la mitad al arrancar y la otra mitad a la entrega.",
-        points: [
-          "Hecho sobre tu proceso, no una plantilla",
-          "Con las herramientas que ya usas",
-          "Los datos, las cuentas y el código son tuyos",
-        ],
+        desc: "Lo montamos sobre las herramientas que ya usas, con el objetivo y el precio cerrados por escrito: la mitad al empezar y la otra mitad a la entrega.",
       },
       {
-        kicker: "Paso 3",
         name: "Operación gestionada",
         chip: "Cuota mensual",
-        desc: "Después lo operamos nosotros, como un responsable de IA externo: revisamos lo que hacen los agentes, corregimos los fallos, controlamos lo que cuesta la IA y lo mejoramos cuando salen modelos mejores. Cada mes ves el resultado contra el punto de partida y, cuando compensa, llevamos el sistema a otra área de la empresa.",
-        points: [
-          "Revisión de lo que hacen los agentes y de sus errores",
-          "Informe mensual del resultado y del coste",
-          "Si lo dejas, te llevas el sistema documentado",
-        ],
+        desc: "Después lo operamos nosotros y cada mes te enseñamos el resultado y lo que ha costado. Si lo dejas, te llevas el sistema documentado.",
       },
     ],
+    linksLabel: "Para leer antes",
     links: [
-      { href: "/servicios", label: "Servicios de automatización con IA" },
-      { href: "/casos-de-exito", label: "Casos de éxito de automatización" },
+      { href: "/blog/service-as-software-que-es", label: "Qué es service as software" },
       { href: "/blog/automatizar-procesos-con-ia-por-donde-empezar", label: "Automatización de procesos con IA: por dónde empezar" },
       { href: "/blog/agencia-automatizacion-vs-freelance-vs-equipo-interno", label: "Agencia de automatización, freelance o equipo interno" },
-      { href: "/blog/service-as-software-que-es", label: "Qué es service as software" },
     ],
   },
   services: {
@@ -378,7 +363,7 @@ const es: HomeCopy = {
 
 const en: HomeCopy = {
   hero: {
-    title: ["AI automation agency:", "we do the work for you."],
+    title: ["AI automation agency:", "we do the work", "for you."],
     lead: "We sell the work done, not another tool to learn. AI agents that answer your customers, handle sales follow-up and clear the paperwork, and that we run for you every month.",
     ctaPrimary: "Get your process map",
     ctaSecondary: "See the results",
@@ -407,49 +392,32 @@ const en: HomeCopy = {
     logosLabel: "Companies with a live system",
   },
   whatWeDo: {
-    title: "AI automation as a service: how we work",
-    lead: "A company doesn't want a CRM, it wants to sell more; and a tool, however good, still needs someone to set it up, use it and keep an eye on it. That part is ours: we build the system, put it to work and answer for it month after month. Always in this order:",
+    kicker: "AI automation as a service:",
+    title: "how we work",
+    lead: "We build the system, put it to work and answer for it running month after month. Always in this order.",
     steps: [
       {
-        kicker: "Step 1",
         name: "Free consultation",
         chip: "Free · 30 min",
-        desc: "We find with you the bottleneck that costs you the most money or time: leads nobody answers, proposals that take days, hours spent copying data from one program to another. We tell you what we would fix first, what you would gain and what it would cost, and you keep the process map even if we don't work together.",
-        points: [
-          "Where you are losing clients, appointments or hours",
-          "What to fix first, what it is worth and what it would cost",
-          "The map in writing, whether we work together or not",
-        ],
+        desc: "We map one process with you and tell you which job to take off your plate first and what it would cost. The map is yours either way.",
         cta: "Book the consultation",
       },
       {
-        kicker: "Step 2",
         name: "Implementation",
         chip: "About 4 weeks",
-        desc: "We build the agents and automations on your CRM, email, calendar and WhatsApp, for one specific problem and with a goal that can be measured. Scope and price are fixed in writing before we start: half up front and half on delivery.",
-        points: [
-          "Built around your process, not a template",
-          "With the tools you already use",
-          "The data, the accounts and the code are yours",
-        ],
+        desc: "We build it on the tools you already use, with the goal and the price fixed in writing: half at the start and half on delivery.",
       },
       {
-        kicker: "Step 3",
         name: "Managed operation",
         chip: "Monthly fee",
-        desc: "Then we run it, as your outside AI lead: we review what the agents do, fix failures, keep the AI bill under control and improve the system when better models come out. Every month you see the result against the starting point and, when it pays off, we take the system to another area of the business.",
-        points: [
-          "Review of what the agents do and their errors",
-          "Monthly report on results and cost",
-          "If you leave, you take the documented system with you",
-        ],
+        desc: "Then we run it, and every month we show you the result and what it cost. If you leave, you take the documented system with you.",
       },
     ],
+    linksLabel: "Worth reading first",
     links: [
-      { href: "/servicios", label: "AI automation services" },
-      { href: "/casos-de-exito", label: "AI automation case studies" },
-      { href: "/blog/automatizar-procesos-con-ia-por-donde-empezar", label: "AI process automation: where to start" },
       { href: "/blog/service-as-software-que-es", label: "What service as software is" },
+      { href: "/blog/automatizar-procesos-con-ia-por-donde-empezar", label: "AI process automation: where to start" },
+      { href: "/blog/agencia-automatizacion-vs-freelance-vs-equipo-interno", label: "Automation agency, freelancer or in-house team" },
     ],
   },
   services: {
