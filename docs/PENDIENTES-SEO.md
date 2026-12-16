@@ -28,23 +28,11 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
       Cuando tengas un «desde» para cada trabajo (sobre todo el responsable de
       IA externo), se cambia `workPrice` en `content.ts` por un precio por
       grupo.
-- [ ] **Service as Software: cuotas de operación y lo que incluyen (16-dic)**.
-      La web vende ahora el trabajo hecho: implantación de unas 4 semanas con
-      precio cerrado (mitad al empezar, mitad a la entrega) y después
-      «operación gestionada» con cuota mensual, en la que Rianex opera los
-      agentes, revisa lo que hacen, corrige fallos, controla el coste de la IA
-      e informa cada mes. Las cuotas de las ofertas siguen con los importes de
-      antes (150 €/mes en clínicas, inmobiliarias y clasificador de correo),
-      que se pensaron como mantenimiento y se quedan cortas para operar.
-      Propuesta de Claude, sin publicar: clínicas e inmobiliarias 390 €/mes,
-      clasificador de correo 450 €/mes, el resto igual (señales 290, radar
-      190, app interna 200, outbound desde 600). Si las validas, hay que
-      cambiarlas a la vez en `src/lib/ofertas.ts`, la calculadora de
-      ausencias (`CalculadoraAusencias.tsx`, `AusenciasView.tsx`), las FAQ de
-      `servicios.ts` y `sectores.ts` y los artículos que citan «150 €/mes»
-      (`grep -rn "150 €" src/content`). Confirmar también el cobro 50/50 y
-      que la promesa «si lo dejas, te llevas el sistema documentado» es la
-      que quieres.
+- [ ] **Service as Software: cobro 50/50 y promesa de salida (16-dic)**.
+      Las cuotas ya están validadas y publicadas (ver «Hecho»). Falta que
+      confirmes el cobro mitad al empezar y mitad a la entrega, y que la
+      promesa «si lo dejas, te llevas el sistema documentado» es la que
+      quieres.
 
 - [ ] **Reseñas en Clutch (14-dic)**. Clutch tiene 0 reseñas: las de
       Eventos Barcelona, Tribeca Media y Growth4U están en Sortlist y no se
@@ -593,6 +581,17 @@ Por orden de impacto:
 - [ ] **Textos legales con `noindex`** (prioridad baja).
 
 ## Hecho
+
+- **Cuotas de operación validadas (16-dic)**. Ramiro validó la propuesta:
+  clínicas e inmobiliarias 390 €/mes (antes 150), clasificador de correo
+  450 €/mes (antes 150); el resto igual. Cambiado en `ofertas.ts`, la
+  calculadora de ausencias (valor por defecto 390), las FAQ de
+  `servicios.ts` y `sectores.ts` y los artículos ES/EN que citaban 150 €.
+  «Cuota desde 150 €» pasa a «desde 190 €» (radar, la más baja).
+  Recalculado: escenario A de «Cuánto cuesta» 7.180 € el primer año
+  (2.500 + 390 × 12); en «Reducir no-shows» el ejemplo de la calculadora
+  pasa de ~8 a ~28 meses de payback y el texto lo dice. La calculadora de
+  ROI sigue con 150 €/mes de ejemplo genérico (no es una oferta).
 
 - **La web entera en cuatro trabajos (16-dic)**. Decisión de Ramiro: «los
   cuatro trabajos sí, cámaras fuera de portada, precio en consultoría».

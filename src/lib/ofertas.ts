@@ -179,7 +179,7 @@ export const OFERTAS: Oferta[] = [
     destacada: true,
     price: { amount: 2500, from: true },
     setup: true,
-    monthly: { amount: 150, from: false },
+    monthly: { amount: 390, from: false },
     proofKind: "caso",
     es: {
       name: "Captación de pacientes por WhatsApp para clínicas",
@@ -231,7 +231,7 @@ export const OFERTAS: Oferta[] = [
     linea: "operaciones",
     destacada: true,
     price: { amount: 4500, from: true },
-    monthly: { amount: 150, from: false },
+    monthly: { amount: 450, from: false },
     proofKind: "caso",
     es: {
       name: "Clasificador de correo con IA en servidor propio",
@@ -278,7 +278,7 @@ export const OFERTAS: Oferta[] = [
     linea: "atender",
     price: { amount: 2500, from: true },
     setup: true,
-    monthly: { amount: 150, from: false },
+    monthly: { amount: 390, from: false },
     proofKind: "caso",
     es: {
       name: "Respuesta en minutos a los leads de portales inmobiliarios",
@@ -674,7 +674,7 @@ export function precioProyecto(o: Oferta, lang: Lang): string {
   return `${o.price.from ? `${t.from} ` : ""}${eur(o.price.amount, lang)} ${t.vat}`;
 }
 
-/** "150 €/mes + IVA", "desde 600 €/mes + IVA"; null si no hay cuota. */
+/** "390 €/mes + IVA", "desde 600 €/mes + IVA"; null si no hay cuota. */
 export function precioCuota(o: Oferta, lang: Lang): string | null {
   if (!o.monthly) return null;
   const t = T[lang];
