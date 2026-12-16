@@ -62,6 +62,18 @@ type HomeCopy = {
     lead: string;
     all: string;
     see: string;
+    /**
+     * El trabajo 04 (responsable de IA externo) va destacado en la portada
+     * desde el 16-dic-2026: es lo que Rianex hace en Tribeca Media y en
+     * Growth4U. Una cifra por cada promesa del titular, todas publicadas ya en
+     * la ficha de su caso (casos.ts); nada de nombres internos ni de clientes
+     * de las dos agencias. El botón lleva a la consultoría gratuita.
+     */
+    featured: {
+      audience: string;
+      proofs: { claim: string; metric: string; label: string; client: string; href: string }[];
+      cta: string;
+    };
   };
   audience: {
     title: string;
@@ -117,7 +129,7 @@ type HomeCopy = {
 const es: HomeCopy = {
   hero: {
     title: ["Agencia de automatización con IA:", "nosotros hacemos", "el trabajo."],
-    lead: "Vendemos el trabajo hecho, no otra herramienta que aprender. Agentes de IA que atienden a tus clientes, hacen el seguimiento comercial y sacan el papeleo, y que operamos nosotros cada mes.",
+    lead: "Vendemos el trabajo hecho, no otra herramienta que aprender. Agentes de IA que atienden a tus clientes, hacen el seguimiento comercial y sacan el papeleo, y que operamos nosotros cada mes. Y si ya tienes IA en marcha, nos hacemos cargo de ella.",
     ctaPrimary: "Pide el mapa de tu proceso",
     ctaSecondary: "Ver los resultados",
     note: "30 minutos · Sin coste ni compromiso",
@@ -178,6 +190,34 @@ const es: HomeCopy = {
     lead: "Cada servicio es un resultado del que respondemos, no una herramienta para que la uses tú. Lo implantamos en unas semanas, lo operamos cada mes y te enseñamos con números qué ha movido. Los agentes, el CRM y el software a medida son cosa nuestra.",
     all: "Ver los trabajos y sus piezas en detalle",
     see: "Cómo lo hacemos",
+    featured: {
+      audience:
+        "Para empresas y agencias que ya tienen agentes de IA en marcha, o están a punto de tenerlos. Auditamos lo que hay, construimos lo que falta y nos quedamos a vigilarlo. Es el trabajo que hacemos hoy en Tribeca Media y en Growth4U, dos agencias con plataforma propia de agentes.",
+      proofs: [
+        {
+          claim: "Hace lo que debe",
+          metric: "0",
+          label: "cambios en las campañas de Meta y Google Ads sin el visto bueno de una persona. Cada aprobación caduca a las 24 horas.",
+          client: "Tribeca Media",
+          href: "/casos-de-exito/tribeca-media",
+        },
+        {
+          claim: "Cuesta lo que debe",
+          metric: "64%",
+          label: "de las llamadas iba al modelo más caro cuando auditamos la plataforma. Hoy cada llamada queda registrada con su coste, por cliente y con tope.",
+          client: "Tribeca Media",
+          href: "/casos-de-exito/tribeca-media",
+        },
+        {
+          claim: "Mejora cada mes",
+          metric: "4",
+          label: "piezas de su plataforma de agentes, hechas con su equipo técnico: conexión con el CRM, cobro de APIs con saldo, biblioteca de documentos y vídeo que encarga un agente.",
+          client: "Growth4U",
+          href: "/casos-de-exito/growth4u",
+        },
+      ],
+      cta: "Cuéntanos qué IA tienes",
+    },
   },
   audience: {
     title: "Automatización con IA para empresas: para quién trabajamos",
@@ -364,7 +404,7 @@ const es: HomeCopy = {
 const en: HomeCopy = {
   hero: {
     title: ["AI automation agency:", "we do the work", "for you."],
-    lead: "We sell the work done, not another tool to learn. AI agents that answer your customers, handle sales follow-up and clear the paperwork, and that we run for you every month.",
+    lead: "We sell the work done, not another tool to learn. AI agents that answer your customers, handle sales follow-up and clear the paperwork, and that we run for you every month. And if you already have AI running, we take charge of it.",
     ctaPrimary: "Get your process map",
     ctaSecondary: "See the results",
     note: "30 minutes · Free, no commitment",
@@ -425,6 +465,34 @@ const en: HomeCopy = {
     lead: "Each service is a result we answer for, not a tool for you to use. We implement it in a few weeks, run it every month and show you in numbers what it has moved. The agents, the CRM and custom software are our job.",
     all: "See the jobs and their pieces in detail",
     see: "How we do it",
+    featured: {
+      audience:
+        "For companies and agencies that already have AI agents running, or are about to. We audit what is there, build what is missing and stay to watch over it. It is the work we do today at Tribeca Media and Growth4U, two agencies with their own agent platform.",
+      proofs: [
+        {
+          claim: "Does what it should",
+          metric: "0",
+          label: "changes to Meta and Google Ads campaigns without a person's sign-off. Every approval expires after 24 hours.",
+          client: "Tribeca Media",
+          href: "/casos-de-exito/tribeca-media",
+        },
+        {
+          claim: "Costs what it should",
+          metric: "64%",
+          label: "of calls went to the most expensive model when we audited the platform. Today every call is logged with its cost, per client and with a cap.",
+          client: "Tribeca Media",
+          href: "/casos-de-exito/tribeca-media",
+        },
+        {
+          claim: "Gets better every month",
+          metric: "4",
+          label: "pieces of their agent platform, built with their technical team: the CRM connection, API billing against a balance, the document library and video that an agent orders.",
+          client: "Growth4U",
+          href: "/casos-de-exito/growth4u",
+        },
+      ],
+      cta: "Tell us what AI you run",
+    },
   },
   audience: {
     title: "Who we work with",

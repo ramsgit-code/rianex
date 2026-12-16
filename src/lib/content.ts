@@ -174,8 +174,8 @@ export const content = {
           solution:
             "Con su equipo técnico construimos piezas de la plataforma: agentes conectados al CRM con permisos ajustados, cobro de APIs con el saldo de cada marca, la biblioteca de documentos y vídeo que encarga un agente. Y montamos su funnel en GoHighLevel y el outbound de sus clientes.",
           stack: ["MCP", "TypeScript", "PostgreSQL", "GoHighLevel", "Clay", "Valley"],
-          metric: "86 s",
-          metricLabel: "en renderizar el primer vídeo que encargó un agente, sin nadie en medio",
+          metric: "26%",
+          metricLabel: "de contactos con móvil en una lista B2B, en un día; antes, el 9%",
         },
         {
           client: "Hospital Capilar",
@@ -407,7 +407,7 @@ export const content = {
         {
           id: "operaciones",
           result: "El papeleo sale solo y tu equipo recupera sus horas.",
-          proof: { metric: "17 de 50", label: "oportunidades nuevas en 7 semanas, creadas por la IA que lee el correo", client: "Eventos Barcelona", href: "/casos-de-exito/eventos-barcelona" },
+          proof: { metric: "17 de 50", label: "oportunidades entraron solas en el CRM en 7 semanas: las creó la IA que lee el correo, sin que nadie las tecleara", client: "Eventos Barcelona", href: "/casos-de-exito/eventos-barcelona" },
           extra: false,
           title: "Operaciones y papeleo",
           desc: "Que el trabajo de oficina salga solo. Correos clasificados, pedidos y albaranes registrados, documentos preparados y datos que pasan entre el CRM, el ERP y las hojas de cálculo sin copiarlos a mano. Cuando la herramienta que hace falta no existe, la desarrollamos.",
@@ -869,7 +869,7 @@ export const content = {
           },
           {
             title: "Pruebas antes de cada cambio",
-            desc: "El sistema de Tribeca tiene casi 1.000 tests automáticos. En un agente de atención, antes de cambiar de modelo o de instrucciones pasamos una batería de conversaciones reales: si empeora, no se cambia.",
+            desc: "En Tribeca, el bloque de observabilidad y coste que construimos lleva 135 tests automáticos, dentro de una plataforma que pasa casi 1.000. En un agente de atención, antes de cambiar de modelo o de instrucciones pasamos una batería de conversaciones reales: si empeora, no se cambia.",
             href: "/blog/revisar-sistema-de-agentes-ia-antes-de-escalar",
             label: "Qué revisar antes de escalar",
           },
@@ -888,7 +888,7 @@ export const content = {
       title: "Ramiro Pérez Rodero, ingeniero industrial que automatiza negocios con IA",
       intro: [
         "Soy Ramiro Pérez Rodero, ingeniero industrial. Vengo de trabajar en plantas industriales y hoy aplico ese rigor de procesos a la automatización con IA de negocios.",
-        "Rianex es mi estudio, con base en Ávila. Trabajo con empresas de España y Latinoamérica que quieren automatizar procesos con IA, de la operativa del día a día al proceso comercial, y las acompaño del diagnóstico al sistema en producción.",
+        "Rianex es la agencia de automatización con IA que dirijo desde Ávila. Trabajamos con empresas de España y Latinoamérica, de la operativa del día a día al proceso comercial: montamos el sistema, lo ponemos en producción y después lo operamos cada mes.",
       ],
       linkedin: "Ver mi perfil en LinkedIn",
       pillarsLabel: "Mi terreno",
@@ -982,7 +982,7 @@ export const content = {
       faq: [
         {
           q: "¿Cuánto cuesta el mapa?",
-          a: "Nada, y no compromete a nada. Si después seguimos, el discovery (diagnóstico, arquitectura y diseño del sistema) va de 1.500 € a 15.000 € y la implementación de 5.000 € a 25.000 €; algunos trabajos tienen precio cerrado en la página de ofertas. El precio exacto depende del alcance y se confirma en la consultoría, no antes.",
+          a: "Nada, y no compromete a nada. Si después seguimos, la implantación va a precio cerrado por escrito, la mitad al empezar y la otra mitad a la entrega, y después hay una cuota mensual por operarlo. Las ofertas publicadas parten de 1.500 € + IVA; un proyecto a medida va de 5.000 € a 25.000 € y empieza con un discovery de pago desde 1.500 €. El precio exacto depende del alcance y se confirma en la consultoría, no antes.",
         },
         {
           q: "¿Qué me llevo si no trabajamos juntos?",
@@ -1179,8 +1179,8 @@ export const content = {
           solution:
             "Together with its tech team we built parts of the platform: agents connected to the CRM with scoped permissions, API charging from each brand's balance, the document library and video ordered by an agent. We also built its GoHighLevel funnel and its clients' outbound.",
           stack: ["MCP", "TypeScript", "PostgreSQL", "GoHighLevel", "Clay", "Valley"],
-          metric: "86 s",
-          metricLabel: "to render the first video an agent ordered, with nobody in between",
+          metric: "26%",
+          metricLabel: "of contacts with a mobile number on a B2B list, in one day; before, 9%",
         },
         {
           client: "Hospital Capilar",
@@ -1402,7 +1402,7 @@ export const content = {
         {
           id: "operaciones",
           result: "Paperwork gets done on its own and your team gets its hours back.",
-          proof: { metric: "17 of 50", label: "new opportunities in 7 weeks, created by the AI that reads the inbox", client: "Eventos Barcelona", href: "/casos-de-exito/eventos-barcelona" },
+          proof: { metric: "17 of 50", label: "opportunities reached the CRM on their own in 7 weeks: the AI that reads the inbox created them, with nobody typing them in", client: "Eventos Barcelona", href: "/casos-de-exito/eventos-barcelona" },
           extra: false,
           title: "Operations and paperwork",
           desc: "Office work gets done on its own. Emails sorted, orders and delivery notes recorded, documents prepared and data moving between the CRM, the ERP and spreadsheets without copying it by hand. When the tool you need does not exist, we build it.",
@@ -1863,7 +1863,7 @@ export const content = {
           },
           {
             title: "Tests before every change",
-            desc: "Tribeca's system has almost 1,000 automated tests. On a customer service agent, before switching model or instructions we run a set of real conversations: if it gets worse, it does not change.",
+            desc: "At Tribeca, the observability and cost block we built carries 135 automated tests, inside a platform that passes almost 1,000. On a customer service agent, before switching model or instructions we run a set of real conversations: if it gets worse, it does not change.",
             href: "/blog/revisar-sistema-de-agentes-ia-antes-de-escalar",
             label: "What to review before scaling",
           },
@@ -1882,7 +1882,7 @@ export const content = {
       title: "Ramiro Pérez Rodero, an industrial engineer who automates businesses with AI",
       intro: [
         "I'm Ramiro Pérez Rodero, an industrial engineer. I come from working in industrial plants and now bring that process rigour to AI automation for businesses.",
-        "Rianex is my studio, based in Ávila, Spain. I work with companies in Spain and Latin America that want to automate their processes with AI, from day-to-day operations to the sales process, and take them from diagnosis to a system in production.",
+        "Rianex is the AI automation agency I run from Ávila, Spain. We work with companies in Spain and Latin America, from day-to-day operations to the sales process: we build the system, put it into production and then run it every month.",
       ],
       linkedin: "See my LinkedIn profile",
       pillarsLabel: "My ground",
@@ -1976,7 +1976,7 @@ export const content = {
       faq: [
         {
           q: "How much does the map cost?",
-          a: "Nothing, and it commits you to nothing. If we carry on afterwards, discovery (diagnosis, architecture and system design) ranges from €1,500 to €15,000 and implementation from €5,000 to €25,000; some pieces of work have a fixed price on the offers page. The exact price depends on the scope and is confirmed in the consultation, not before.",
+          a: "Nothing, and it commits you to nothing. If we carry on afterwards, implementation has a fixed price in writing, half at the start and half on delivery, followed by a monthly fee for running it. Published offers start at €1,500 + VAT; a custom project ranges from €5,000 to €25,000 and starts with a paid discovery from €1,500. The exact price depends on the scope and is confirmed in the consultation, not before.",
         },
         {
           q: "What do I keep if we don't work together?",

@@ -13,6 +13,30 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
 
 ## Para Ramiro (requieren login o una decisión)
 
+- [ ] **Discovery de pago: ¿sigue existiendo? (16-dic)**. La portada cuenta
+      tres pasos (consultoría gratuita, implantación, operación) y ninguno es
+      un discovery de pago, pero sigue publicado «discovery desde 1.500 €» en
+      unos diez artículos, en llms.txt, en la calculadora de ROI y en el
+      chat. La pregunta de precio de /diagnostico dice ahora que es como
+      empieza un proyecto a medida, que es lo que ya decían los artículos. Si
+      no quieres cobrar discovery, se quita de todos esos sitios; si sí, se
+      queda como está.
+- [ ] **El 64 % de Tribeca en la portada (16-dic)**. El bloque nuevo del
+      trabajo 04 enseña que «el 64 % de las llamadas iba al modelo más caro
+      cuando auditamos la plataforma». La cifra ya estaba en la ficha del
+      caso, pero en la portada se ve mucho más. Si a Tribeca no le gusta ahí,
+      se cambia por otra de su caso (las 129 horas del CRM que se aconsejó no
+      hacer, o los 135 tests).
+- [ ] **Página para agencias y página de industria (16-dic)**. Propuestas en
+      la revisión del 16-dic y sin hacer, a la espera de lo que salga con
+      Súmate: una página «somos vuestro equipo de IA» para agencias y
+      empresas que ya tienen IA, con la auditoría de pago como entrada, y una
+      de ERP y software de operaciones para industria, con la trayectoria de
+      planta como prueba y sin nombrar a Quatro. También: contar el caso de
+      Eventos Barcelona como operación mensual (el clasificador de correo,
+      con el visto bueno de Xavi para las cifras) y usar el trabajo de
+      evaluación de modelos como método, si el contrato deja decirlo.
+
 - [ ] **Pedir la indexación de `/blog/service-as-software-que-es` y su versión
       inglesa (16-dic)** cuando esté en producción, y revisar dos frases que
       hablan por ti: «la hemos adoptado porque reparte el riesgo» (el cobro
@@ -575,6 +599,29 @@ Por orden de impacto:
 - [ ] **Textos legales con `noindex`** (prioridad baja).
 
 ## Hecho
+
+- **Trabajo 04 destacado en la portada y pruebas revisadas (16-dic)**.
+  Ramiro: «quiero que te vendas más en el trabajo 04 que hago en Growth4U y
+  Tribeca en la home». En «Servicios por resultados», el responsable de IA
+  externo deja de ser una fila más y pasa a un bloque grafito a todo el
+  ancho: para quién es, una cifra por cada promesa del titular (0 cambios sin
+  visto bueno y 64 % de llamadas al modelo más caro, de Tribeca Media; 4
+  piezas de su plataforma de agentes, de Growth4U) y botón a la consultoría.
+  Todas las cifras estaban ya en la ficha de su caso. La entradilla del hero
+  suma «si ya tienes IA en marcha, nos hacemos cargo de ella». Pruebas: la
+  del trabajo 03 se cuenta como papeleo (17 de 50 oportunidades entraron
+  solas en el CRM, sin que nadie las tecleara); **no se cruzaron las del 02 y
+  el 03**, como se propuso al principio, porque el clasificador de correo
+  está en Operaciones y el generador de propuestas en Seguimiento, y cruzarlas
+  descuadraba /servicios y /ofertas. La tarjeta de Growth4U abre con el 26 %
+  de contactos con móvil (antes, 9 %) en vez de los 86 s del vídeo. Coherencia:
+  «casi 1.000 tests» se atribuye a la plataforma de Tribeca y lo de Rianex
+  son 135 (bloque de control de /casos-de-exito y cinco artículos, ES y EN);
+  /sobre-mi dice agencia que opera cada mes, no «mi estudio»; la pregunta de
+  precio de /diagnostico cuenta implantación a precio cerrado, cuota y
+  discovery en los proyectos a medida; PRODUCT.md y DESIGN.md describen la web
+  del 16-dic (decían que no se vende software y que los precios van en la
+  portada).
 
 - **Portada pulida, «Ofertas» fuera del menú y buscador en el blog (16-dic)**.
   Ramiro: «me gusta la home ahora aunque quiero que la mejores más, las

@@ -46,7 +46,7 @@ Una familia, **Archivo** (Google Fonts, eje `wdth`), cargada en `RootDocument.ts
 
 ## Home (`src/app/(es)/page.tsx`)
 
-Hero (titular + `ProcessBoard`) → banda de prueba grafito → Qué hacemos (tres pasos, el primero en amarillo) → Servicios (tarjetas por grupo; "Otros servicios" en grafito; complementarios en lista) → Para quién trabajamos (perfiles, encaja si…, sectores, empresas reales y bloque amarillo de consultoría) → herramientas → Casos (grafito) → Testimonios → Guías → FAQ → Cierre amarillo. Copia en `src/lib/home.ts`; los servicios salen de `content.ts`.
+Desde el 16-dic-2026 (Ramiro: «más simple, con una idea clara»): Hero grafito con el titular «Nosotros hacemos el trabajo» y los cuatro resultados en la primera pantalla → Servicios por resultados (franja amarilla: una fila por trabajo con su cifra; el trabajo 04, responsable de IA externo, va en un bloque grafito a todo el ancho con una cifra por promesa, de Tribeca Media y Growth4U) → Cómo trabajamos (tres pasos, el primero en grafito) → herramientas → Casos (grafito, cada tarjeta abre con su cifra) → Testimonios → Fundador → franja de Ávila (solo ES) → FAQ → Cierre amarillo. Fuera de la portada: ofertas, «Para quién», guías y el tablero animado. No añadir bloques: lo nuevo va a su página y la portada lo enlaza. Copia en `src/lib/home.ts`; los trabajos salen de `content.ts`.
 
 ## Páginas interiores
 
