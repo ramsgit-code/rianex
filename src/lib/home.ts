@@ -179,6 +179,7 @@ const es: HomeCopy = {
       { href: "/casos-de-exito", label: "Casos de éxito de automatización" },
       { href: "/blog/automatizar-procesos-con-ia-por-donde-empezar", label: "Automatización de procesos con IA: por dónde empezar" },
       { href: "/blog/agencia-automatizacion-vs-freelance-vs-equipo-interno", label: "Agencia de automatización, freelance o equipo interno" },
+      { href: "/blog/service-as-software-que-es", label: "Qué es service as software" },
     ],
   },
   services: {
@@ -444,6 +445,7 @@ const en: HomeCopy = {
       { href: "/servicios", label: "AI automation services" },
       { href: "/casos-de-exito", label: "AI automation case studies" },
       { href: "/blog/automatizar-procesos-con-ia-por-donde-empezar", label: "AI process automation: where to start" },
+      { href: "/blog/service-as-software-que-es", label: "What service as software is" },
     ],
   },
   services: {
