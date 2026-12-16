@@ -27,6 +27,25 @@ export function ServiciosView() {
                 <h2 className="mt-1 font-display text-3xl sm:text-4xl font-extrabold uppercase leading-[0.95] text-foreground sm:leading-[0.95]">
                   {group.title}
                 </h2>
+                {group.result && (
+                  <p className="mt-3 text-balance text-xl font-semibold leading-snug text-foreground sm:text-2xl">
+                    {group.result}
+                  </p>
+                )}
+                {group.proof && (
+                  <Link
+                    href={localize(group.proof.href)}
+                    className="group mt-4 flex items-center gap-4 bg-ink px-4 py-3 text-background"
+                  >
+                    <span className="font-display text-3xl font-extrabold leading-none text-accent">{group.proof.metric}</span>
+                    <span className="text-sm leading-snug">
+                      {group.proof.label}
+                      <span className="block font-semibold text-background/80 group-hover:text-accent">
+                        {s.proofLabel}: {group.proof.client}
+                      </span>
+                    </span>
+                  </Link>
+                )}
               </div>
               <div className="lg:col-span-7 lg:self-end">
                 <p className="measure text-pretty text-base leading-relaxed text-foreground-muted sm:text-lg sm:leading-relaxed">
