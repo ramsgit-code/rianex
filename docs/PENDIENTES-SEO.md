@@ -17,9 +17,9 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
       inglesa (16-dic)** cuando esté en producción, y revisar dos frases que
       hablan por ti: «la hemos adoptado porque reparte el riesgo» (el cobro
       50/50) y que la oferta de clínicas se reescribió por el ranking del
-      pódcast. Los artículos anteriores (`como-crear-una-agencia-de-ia` y los
-      que dicen «cuota de mantenimiento») siguen sin pasarse al lenguaje de
-      operación gestionada.
+      pódcast. Los artículos anteriores ya hablan de operación gestionada
+      (PR #142); «cómo crear una agencia de IA» y la comparativa
+      agencia/freelance/interno enlazan ahora al artículo nuevo.
 
 - [ ] **Service as Software: cuotas de operación y lo que incluyen (16-dic)**.
       La web vende ahora el trabajo hecho: implantación de unas 4 semanas con
