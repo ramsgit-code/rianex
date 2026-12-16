@@ -23,6 +23,9 @@ const LABELS = {
     back: "Todos los sectores",
     answer: "En resumen",
     timeline: "¿Cuánto tarda?",
+    after: "Y después, lo operamos nosotros",
+    afterText:
+      "Por una cuota mensual revisamos lo que hacen los agentes, corregimos los fallos, controlamos lo que cuesta la IA y cada mes te contamos el resultado contra lo que medimos al empezar. Tu equipo no tiene que aprender ni vigilar ninguna herramienta. Si un día lo dejas, te llevas el sistema documentado.",
     caseLabel: "Caso real",
     challenge: "Reto",
     solution: "Solución",
@@ -36,6 +39,9 @@ const LABELS = {
     back: "All sectors",
     answer: "In short",
     timeline: "How long does it take?",
+    after: "After that, we run it",
+    afterText:
+      "For a monthly fee we review what the agents do, fix failures, keep the AI bill under control and report every month on the result against what we measured at the start. Your team does not have to learn or watch over any tool. If you ever leave, you take the documented system with you.",
     caseLabel: "Real case",
     challenge: "Challenge",
     solution: "Solution",
@@ -286,6 +292,8 @@ export function SectorView({ slug, lang }: { slug: string; lang: Lang }) {
               <div className="card">
                 <h2 className="font-display text-2xl font-extrabold uppercase leading-none text-foreground">{t.timeline}</h2>
                 <p className="mt-3 text-sm leading-relaxed text-foreground-muted">{d.timeline}</p>
+                <h2 className="mt-6 font-display text-2xl font-extrabold uppercase leading-none text-foreground">{t.after}</h2>
+                <p className="mt-3 text-sm leading-relaxed text-foreground-muted">{t.afterText}</p>
               </div>
             </section>
           </Reveal>

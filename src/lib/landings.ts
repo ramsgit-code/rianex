@@ -29,7 +29,7 @@ export const LANDINGS: Record<string, Landing> = {
   "agente-ia-whatsapp": {
     title: "Agente de IA para WhatsApp y teléfono",
     h1: "Ningún cliente sin respuesta, ni a las 23:40.",
-    lead: "Un agente de IA atiende WhatsApp, Telegram y el teléfono, resuelve las dudas de siempre y deja la cita en tu agenda. Tú solo ves las citas confirmadas.",
+    lead: "Un agente de IA atiende WhatsApp, Telegram y el teléfono, resuelve las dudas de siempre y deja la cita en tu agenda. Nosotros lo operamos y lo mejoramos cada mes; tú solo ves las citas confirmadas.",
   },
   "outbound-b2b": {
     title: "Prospección B2B autónoma",
@@ -49,7 +49,7 @@ export const LANDINGS: Record<string, Landing> = {
   "automatizacion-procesos-ia": {
     title: "Automatización de procesos con IA",
     h1: "Lo que tu equipo repite cada semana, hecho solo.",
-    lead: "Correos, pedidos, facturas y datos que pasan de una herramienta a otra: los automatizamos con IA y reglas, conectados a lo que ya usas.",
+    lead: "Correos, pedidos, facturas y datos que pasan de una herramienta a otra: los automatizamos con IA y reglas, conectados a lo que ya usas, y después lo operamos nosotros.",
   },
   "implementacion-crm-gohighlevel": {
     title: "Implantación de CRM: GoHighLevel o HubSpot",
@@ -91,7 +91,7 @@ export const LANDINGS: Record<string, Landing> = {
   "asesoramiento-ia": {
     title: "Asesoramiento en IA para empresas",
     h1: "Un responsable de IA a tiempo parcial, sin contratarlo.",
-    lead: "Hoja de ruta de qué automatizar y en qué orden, elección de herramientas y proveedores, y seguimiento mensual con dirección.",
+    lead: "Hoja de ruta de qué automatizar y en qué orden, elección de herramientas y proveedores, seguimiento mensual con dirección y, cuando toca, montamos y operamos nosotros lo que se decide.",
   },
 };
 

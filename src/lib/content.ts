@@ -730,7 +730,7 @@ export const content = {
       tag: "Soluciones",
       title: "Adaptado a tu sector",
       description:
-        "Los procesos que más se repiten en cada sector y cómo los automatizamos. Si el tuyo no está, el método es el mismo: empezamos por el proceso que más cuesta.",
+        "Los procesos que más se repiten en cada sector, cómo los automatizamos y cómo los operamos después por ti. Si el tuyo no está, el método es el mismo: empezamos por el proceso que más cuesta.",
       problemLabel: "Problema:",
       solutionLabel: "Solución:",
       caseLabel: "Caso:",
@@ -1680,7 +1680,7 @@ export const content = {
       tag: "Solutions",
       title: "Tailored to your sector",
       description:
-        "The processes that repeat most in each industry and how we automate them. If yours is not here, the method is the same: we start with the process that costs the most.",
+        "The processes that repeat most in each industry, how we automate them and how we then run them for you. If yours is not here, the method is the same: we start with the process that costs the most.",
       problemLabel: "Problem:",
       solutionLabel: "Solution:",
       caseLabel: "Case:",

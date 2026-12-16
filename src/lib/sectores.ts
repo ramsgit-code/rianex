@@ -86,7 +86,7 @@ export const SECTORES: Record<string, Sector> = {
         "Agentes que revisan Meta y Google Ads con aprobación humana, captación con scoring en GoHighLevel e informes automáticos. Casos de Tribeca Media y Growth4U.",
       h1: "Automatización con IA para agencias de marketing",
       answer:
-        "Una agencia pierde margen en lo que se repite con cada cliente: revisar campañas, montar informes, seguir los leads y preparar propuestas. Automatizamos esas tareas con agentes de IA que revisan Meta y Google Ads y proponen cambios que una persona aprueba, captación con puntuación en GoHighLevel e informes y propuestas que se generan solos. Lo hemos hecho en Tribeca Media y en Growth4U.",
+        "Una agencia pierde margen en lo que se repite con cada cliente: revisar campañas, montar informes, seguir los leads y preparar propuestas. Automatizamos esas tareas con agentes de IA que revisan Meta y Google Ads y proponen cambios que una persona aprueba, captación con puntuación en GoHighLevel e informes y propuestas que se generan solos. Lo hemos hecho en Tribeca Media y en Growth4U. Después lo operamos nosotros, así que nadie en la agencia tiene que vigilar a los agentes: revisamos lo que proponen, corregimos los fallos y cada mes te contamos qué han hecho.",
       example: {
         title: "Así queda un informe",
         label: "Informe de noviembre · cliente de ejemplo",
@@ -159,7 +159,7 @@ export const SECTORES: Record<string, Sector> = {
         "Agents that review Meta and Google Ads with human approval, lead capture with scoring in GoHighLevel and automatic reports. Tribeca Media and Growth4U cases.",
       h1: "AI automation for marketing agencies",
       answer:
-        "An agency loses margin on what repeats with every client: reviewing campaigns, building reports, following up leads and preparing proposals. We automate those tasks with AI agents that review Meta and Google Ads and propose changes a person approves, lead capture with scoring in GoHighLevel, and reports and proposals that build themselves. We have done it at Tribeca Media and Growth4U.",
+        "An agency loses margin on what repeats with every client: reviewing campaigns, building reports, following up leads and preparing proposals. We automate those tasks with AI agents that review Meta and Google Ads and propose changes a person approves, lead capture with scoring in GoHighLevel, and reports and proposals that build themselves. We have done it at Tribeca Media and Growth4U. Then we run it, so nobody at the agency has to watch over the agents: we review what they propose, fix failures and tell you every month what they did.",
       example: {
         title: "What a report looks like",
         label: "November report · sample client",
@@ -244,7 +244,7 @@ export const SECTORES: Record<string, Sector> = {
         "Respuesta inmediata, recordatorios, lista de espera y precualificación para clínicas, conectados a tu software clínico, cuidando los datos de salud.",
       h1: "Automatización para clínicas y hospitales",
       answer:
-        "En una clínica el dinero se pierde en tres sitios: la llamada que nadie cogió, el hueco que queda vacío y el paciente que no vuelve. Automatizamos la respuesta inmediata, los recordatorios con confirmación, la lista de espera y la precualificación sobre GoHighLevel, conectados a tu software clínico y sin sacar la historia clínica del sitio donde tiene que estar.",
+        "En una clínica el dinero se pierde en tres sitios: la llamada que nadie cogió, el hueco que queda vacío y el paciente que no vuelve. Automatizamos la respuesta inmediata, los recordatorios con confirmación, la lista de espera y la precualificación sobre GoHighLevel, conectados a tu software clínico y sin sacar la historia clínica del sitio donde tiene que estar. Después lo operamos nosotros: recepción no tiene que vigilar ningún bot, y cada mes te contamos cuántas citas ha dado el sistema y cuántas se han perdido.",
       example: {
         title: "Así entra un paciente nuevo",
         label: "WhatsApp de la clínica · paciente de ejemplo",
@@ -318,7 +318,7 @@ export const SECTORES: Record<string, Sector> = {
         "Instant replies, reminders with confirmation, waitlists and pre-qualification for clinics, connected to your clinical software and careful with health data.",
       h1: "Automation for clinics and hospitals",
       answer:
-        "A clinic loses money in three places: the call nobody picked up, the slot left empty and the patient who never comes back. We automate instant response, reminders with confirmation, waiting lists and pre-qualification on GoHighLevel, connected to your clinical software and without moving medical records out of where they belong.",
+        "A clinic loses money in three places: the call nobody picked up, the slot left empty and the patient who never comes back. We automate instant response, reminders with confirmation, waiting lists and pre-qualification on GoHighLevel, connected to your clinical software and without moving medical records out of where they belong. Then we run it: the front desk does not have to watch over any bot, and every month we tell you how many appointments the system booked and how many were lost.",
       example: {
         title: "How a new patient comes in",
         label: "The clinic's WhatsApp · sample patient",
@@ -403,7 +403,7 @@ export const SECTORES: Record<string, Sector> = {
         "Del formulario tras la llamada a la propuesta en web y PDF en minutos, con seguimiento automático. El caso de Eventos Barcelona.",
       h1: "Automatización para empresas de eventos",
       answer:
-        "En eventos gana quien responde primero: el cliente pide presupuesto a varios proveedores y se queda con quien llega antes. Automatizamos el tramo que va de la llamada a la propuesta. Un formulario de intake genera la propuesta en web y PDF en minutos dentro de GoHighLevel, y el seguimiento avisa si el cliente no la abre o no contesta.",
+        "En eventos gana quien responde primero: el cliente pide presupuesto a varios proveedores y se queda con quien llega antes. Automatizamos el tramo que va de la llamada a la propuesta. Un formulario de intake genera la propuesta en web y PDF en minutos dentro de GoHighLevel, y el seguimiento avisa si el cliente no la abre o no contesta. Después lo operamos nosotros: ajustamos plantillas y precios cuando cambian y cada mes ves cuántas propuestas han salido y cuánto han tardado.",
       painsTitle: "Por qué se pierden eventos",
       pains: [
         { title: "La propuesta es lenta", desc: "Entre la llamada, el análisis, la maquetación y la revisión se van de 1 a 3 días en empresas que trabajan bien. En las que tienen más carga, más." },
@@ -452,7 +452,7 @@ export const SECTORES: Record<string, Sector> = {
         "From the form after the call to a web and PDF proposal in minutes, with automatic follow-up. The Eventos Barcelona case.",
       h1: "Automation for event companies",
       answer:
-        "In events, whoever answers first wins: the client asks several suppliers for a quote and stays with whoever arrives first. We automate the stretch from the call to the proposal. An intake form generates the proposal as a web page and PDF in minutes inside GoHighLevel, and follow-up alerts you if the client does not open it or reply.",
+        "In events, whoever answers first wins: the client asks several suppliers for a quote and stays with whoever arrives first. We automate the stretch from the call to the proposal. An intake form generates the proposal as a web page and PDF in minutes inside GoHighLevel, and follow-up alerts you if the client does not open it or reply. Then we run it: we update templates and prices when they change, and every month you see how many proposals went out and how long they took.",
       painsTitle: "Why events are lost",
       pains: [
         { title: "The proposal is slow", desc: "Between the call, analysis, layout and review, 1 to 3 days go by in companies that work well. In busier ones, longer." },
@@ -511,7 +511,7 @@ export const SECTORES: Record<string, Sector> = {
         "Respuesta inmediata, cualificación y seguimiento automático de interesados hasta la matrícula, para academias y centros de formación, medido en GoHighLevel.",
       h1: "Automatización para academias y centros de formación",
       answer:
-        "En una academia el problema suele ser el mismo: muchos interesados, pocos matriculados y nadie con una lista de quién quedó pendiente. Automatizamos la respuesta inmediata a cada solicitud, la cualificación según el curso y el momento del interesado, y el seguimiento por correo y WhatsApp hasta la matrícula, todo medido en GoHighLevel.",
+        "En una academia el problema suele ser el mismo: muchos interesados, pocos matriculados y nadie con una lista de quién quedó pendiente. Automatizamos la respuesta inmediata a cada solicitud, la cualificación según el curso y el momento del interesado, y el seguimiento por correo y WhatsApp hasta la matrícula, todo medido en GoHighLevel. Después lo operamos nosotros y cada mes ves cuántas solicitudes han acabado en matrícula.",
       painsTitle: "Dónde se quedan los interesados",
       pains: [
         { title: "Solicitudes sin respuesta a tiempo", desc: "Muchas llegan por la tarde, de noche o en fin de semana. Quien busca formación pregunta en varios sitios y se queda con quien contesta primero." },
@@ -556,7 +556,7 @@ export const SECTORES: Record<string, Sector> = {
         "Instant response, qualification and automatic follow-up of enquiries through to enrolment, for academies and training centres, measured in GoHighLevel.",
       h1: "Automation for academies and training centres",
       answer:
-        "Academies usually share the same problem: many enquiries, few enrolments and nobody with a list of who is still pending. We automate the instant reply to every enquiry, qualification by course and timing, and email and WhatsApp follow-up through to enrolment, all measured in GoHighLevel.",
+        "Academies usually share the same problem: many enquiries, few enrolments and nobody with a list of who is still pending. We automate the instant reply to every enquiry, qualification by course and timing, and email and WhatsApp follow-up through to enrolment, all measured in GoHighLevel. Then we run it, and every month you see how many enquiries turned into enrolments.",
       painsTitle: "Where enquiries get stuck",
       pains: [
         { title: "Enquiries not answered in time", desc: "Many arrive in the evening, at night or at weekends. People looking for training ask in several places and go with whoever answers first." },
@@ -612,7 +612,7 @@ export const SECTORES: Record<string, Sector> = {
         "Un agente de IA para inmobiliarias responde al momento a los leads de los portales, cualifica por presupuesto y zona, agenda la visita y lo deja en el CRM.",
       h1: "Automatización con IA para inmobiliarias",
       answer:
-        "La automatización con IA para inmobiliarias hace que cada contacto de los portales o de la web reciba respuesta en minutos, también el fin de semana, sin depender de que un comercial esté libre. Un agente de IA contesta por WhatsApp o correo, pregunta presupuesto, zona, plazo y financiación, y agenda la visita con quien encaja. Inmuebles, compradores, propietarios y operaciones quedan en un solo CRM, GoHighLevel o HubSpot.",
+        "La automatización con IA para inmobiliarias hace que cada contacto de los portales o de la web reciba respuesta en minutos, también el fin de semana, sin depender de que un comercial esté libre. Un agente de IA contesta por WhatsApp o correo, pregunta presupuesto, zona, plazo y financiación, y agenda la visita con quien encaja. Inmuebles, compradores, propietarios y operaciones quedan en un solo CRM, GoHighLevel o HubSpot. Después lo operamos nosotros y cada mes ves cuántos leads se han contestado y cuántas visitas se han agendado.",
       example: {
         title: "Así llega un comprador a la visita",
         label: "Aviso de Idealista · comprador de ejemplo",
@@ -666,7 +666,7 @@ export const SECTORES: Record<string, Sector> = {
         },
         {
           q: "¿Cuánto cuesta?",
-          a: "Contestar y cualificar los leads de los portales tiene precio cerrado: desde 2.500 € + IVA de puesta en marcha y 150 € al mes, en 3 semanas. Si además hay que montar el CRM de la agencia y el resto del proceso, el discovery arranca en 1.500 €, la implementación completa va de 5.000 € a 25.000 € y la operación gestionada se paga con una cuota mensual. El precio exacto se confirma tras la consultoría gratuita, no antes.",
+          a: "Contestar y cualificar los leads de los portales tiene precio cerrado: desde 2.500 € + IVA de implantación y 150 € al mes de operación, en 3 semanas. Si además hay que montar el CRM de la agencia y el resto del proceso, el discovery arranca en 1.500 €, la implementación completa va de 5.000 € a 25.000 € y la operación gestionada se paga con una cuota mensual. El precio exacto se confirma tras la consultoría gratuita, no antes.",
         },
       ],
     },
@@ -676,7 +676,7 @@ export const SECTORES: Record<string, Sector> = {
         "An AI agent for real estate agencies replies to portal leads at once, qualifies by budget and area, books the viewing and logs it all in the CRM.",
       h1: "AI automation for real estate agencies",
       answer:
-        "AI automation for real estate agencies means every enquiry from the property portals or your website gets a reply within minutes, weekends included, without waiting for an agent to be free. An AI agent answers on WhatsApp or email, asks about budget, area, timing and financing, and books the viewing with the buyers who fit. Properties, buyers, owners and deals sit in a single CRM, GoHighLevel or HubSpot.",
+        "AI automation for real estate agencies means every enquiry from the property portals or your website gets a reply within minutes, weekends included, without waiting for an agent to be free. An AI agent answers on WhatsApp or email, asks about budget, area, timing and financing, and books the viewing with the buyers who fit. Properties, buyers, owners and deals sit in a single CRM, GoHighLevel or HubSpot. Then we run it, and every month you see how many leads were answered and how many viewings were booked.",
       example: {
         title: "How a buyer gets to the viewing",
         label: "Idealista alert · sample buyer",
@@ -730,7 +730,7 @@ export const SECTORES: Record<string, Sector> = {
         },
         {
           q: "How much does it cost?",
-          a: "Answering and qualifying portal leads has a fixed price: from €2,500 + VAT to set up and €150 a month, in 3 weeks. If the agency's CRM and the rest of the process also need building, discovery starts at €1,500, a full build runs from €5,000 to €25,000, and managed operation is a monthly fee. The exact price is confirmed after the free consultation, not before.",
+          a: "Answering and qualifying portal leads has a fixed price: from €2,500 + VAT to implement and €150 a month to run, in 3 weeks. If the agency's CRM and the rest of the process also need building, discovery starts at €1,500, a full build runs from €5,000 to €25,000, and managed operation is a monthly fee. The exact price is confirmed after the free consultation, not before.",
         },
       ],
     },
@@ -751,7 +751,7 @@ export const SECTORES: Record<string, Sector> = {
         "Agente de IA que contesta por WhatsApp y teléfono, da la cita en tu agenda y envía el recordatorio de citas automático. Para peluquerías, estética y fisios.",
       h1: "Agente de IA para negocios con cita previa",
       answer:
-        "Un agente de IA para negocios con cita previa contesta por WhatsApp y por teléfono a cualquier hora, resuelve las dudas de siempre y da la cita en tu agenda mientras atiendes a un cliente. Después envía un recordatorio de citas automático que el cliente confirma con un mensaje, y cubre las cancelaciones con la lista de espera. Lo montamos para peluquerías, centros de estética, fisioterapia, consultas y centros deportivos.",
+        "Un agente de IA para negocios con cita previa contesta por WhatsApp y por teléfono a cualquier hora, resuelve las dudas de siempre y da la cita en tu agenda mientras atiendes a un cliente. Después envía un recordatorio de citas automático que el cliente confirma con un mensaje, y cubre las cancelaciones con la lista de espera. Lo montamos para peluquerías, centros de estética, fisioterapia, consultas y centros deportivos, y lo operamos nosotros: no tienes que estar pendiente de ningún bot, y cada mes ves cuántas citas se han dado y cuántos huecos se han recuperado.",
       painsTitle: "Dónde se pierden citas",
       pains: [
         { title: "El teléfono que no puedes coger", desc: "Estás con un cliente y suena el teléfono. Quien llama no deja mensaje: llama al siguiente." },
@@ -801,7 +801,7 @@ export const SECTORES: Record<string, Sector> = {
         },
         {
           q: "¿Cuánto cuesta un agente de IA para WhatsApp?",
-          a: "La construcción entra en el rango de implementación, de 5.000 € a 25.000 €. Lo que más mueve el precio es cuántos sistemas tiene que consultar el agente y cuántas excepciones tiene tu proceso. Aparte están los costes de uso, que pagas directamente: Meta cobra por mensaje entregado según categoría y país: las plantillas que inicia tu empresa siempre, y contestar dentro de la ventana de 24 horas solo a partir de las primeras 1.000 respuestas gratis al mes por número, a céntimos por mensaje, Vapi cobra por minuto de llamada si hay agente de voz y el modelo de IA cobra por uso, o tiene coste fijo si va en servidor propio.",
+          a: "La implantación entra en el rango de 5.000 € a 25.000 €, y después la operación (vigilar el agente, corregir fallos y mejorarlo) va con una cuota mensual. Lo que más mueve el precio es cuántos sistemas tiene que consultar el agente y cuántas excepciones tiene tu proceso. Aparte están los costes de uso, que pagas directamente: Meta cobra por mensaje entregado según categoría y país: las plantillas que inicia tu empresa siempre, y contestar dentro de la ventana de 24 horas solo a partir de las primeras 1.000 respuestas gratis al mes por número, a céntimos por mensaje, Vapi cobra por minuto de llamada si hay agente de voz y el modelo de IA cobra por uso, o tiene coste fijo si va en servidor propio.",
         },
       ],
     },
@@ -811,7 +811,7 @@ export const SECTORES: Record<string, Sector> = {
         "An AI agent that answers on WhatsApp and the phone, books into your calendar and sends automatic appointment reminders. For salons, beauty centres and physios.",
       h1: "AI agent for appointment-based businesses",
       answer:
-        "An AI agent for appointment-based businesses answers on WhatsApp and on the phone at any hour, handles the usual questions and books the appointment into your calendar while you are with a customer. It then sends an automatic appointment reminder the customer confirms with a message, and fills cancellations from the waiting list. We build it for hair salons, beauty centres, physiotherapy, private practices and sports centres.",
+        "An AI agent for appointment-based businesses answers on WhatsApp and on the phone at any hour, handles the usual questions and books the appointment into your calendar while you are with a customer. It then sends an automatic appointment reminder the customer confirms with a message, and fills cancellations from the waiting list. We build it for hair salons, beauty centres, physiotherapy, private practices and sports centres, and we run it: you do not have to keep an eye on any bot, and every month you see how many appointments were booked and how many slots were recovered.",
       painsTitle: "Where appointments are lost",
       pains: [
         { title: "The phone you cannot pick up", desc: "You are with a customer and the phone rings. The caller leaves no message: they call the next place." },
@@ -861,7 +861,7 @@ export const SECTORES: Record<string, Sector> = {
         },
         {
           q: "How much does an AI agent for WhatsApp cost?",
-          a: "The build falls within the implementation range, €5,000 to €25,000. What moves the price most is how many systems the agent has to check and how many exceptions your process has. Usage costs are separate and you pay them directly: Meta charges per delivered message by category and country: templates your business initiates always, and replies inside the 24-hour window only after the first 1,000 free replies a month per number, at cents per message, Vapi charges per call minute if there is a voice agent, and the AI model charges per use, or has a fixed cost on your own server.",
+          a: "The implementation falls within the €5,000 to €25,000 range, and after that the operation (watching over the agent, fixing failures and improving it) is a monthly fee. What moves the price most is how many systems the agent has to check and how many exceptions your process has. Usage costs are separate and you pay them directly: Meta charges per delivered message by category and country: templates your business initiates always, and replies inside the 24-hour window only after the first 1,000 free replies a month per number, at cents per message, Vapi charges per call minute if there is a voice agent, and the AI model charges per use, or has a fixed cost on your own server.",
         },
       ],
     },
@@ -883,7 +883,7 @@ export const SECTORES: Record<string, Sector> = {
         "Pedidos del correo al ERP, seguimiento de proveedores y OTIF, partes de calidad y cuadros de mando para fabricantes, distribuidores y empresas logísticas.",
       h1: "Automatización con IA para industria y logística",
       answer:
-        "En un fabricante, una distribuidora o un operador logístico, las horas se van en pasar pedidos del correo al ERP, perseguir a los proveedores por las fechas de entrega y montar a mano los partes de calidad y los cuadros de mando. Automatizamos esos procesos con IA y reglas, conectados a tu ERP, y desarrollamos la aplicación que falte. El método viene de plantas y cadenas de suministro: el fundador coordina la migración del ERP en la cadena de suministro de Nissan.",
+        "En un fabricante, una distribuidora o un operador logístico, las horas se van en pasar pedidos del correo al ERP, perseguir a los proveedores por las fechas de entrega y montar a mano los partes de calidad y los cuadros de mando. Automatizamos esos procesos con IA y reglas, conectados a tu ERP, y desarrollamos la aplicación que falte. El método viene de plantas y cadenas de suministro: el fundador coordina la migración del ERP en la cadena de suministro de Nissan. Después lo operamos nosotros: vigilamos que cada pedido llegue bien al ERP, corregimos lo que falle y cada mes te contamos las horas y los errores que se han quitado.",
       painsTitle: "Dónde se van las horas",
       pains: [
         { title: "Pedidos que se teclean", desc: "Llegan por correo en PDF o en Excel, cada cliente con su formato, y alguien los pasa al ERP línea a línea. Un error en una referencia se descubre cuando el camión ya ha salido." },
@@ -942,7 +942,7 @@ export const SECTORES: Record<string, Sector> = {
         "Orders from email into the ERP, supplier follow-up and OTIF, quality reports and dashboards for manufacturers, distributors and logistics companies.",
       h1: "AI automation for manufacturing and logistics",
       answer:
-        "At a manufacturer, a distributor or a logistics operator, the hours go on moving orders from email into the ERP, chasing suppliers for delivery dates and building quality reports and dashboards by hand. We automate those processes with AI and rules, connected to your ERP, and build whatever app is missing. The method comes from plants and supply chains: the founder coordinates the ERP migration in Nissan's supply chain.",
+        "At a manufacturer, a distributor or a logistics operator, the hours go on moving orders from email into the ERP, chasing suppliers for delivery dates and building quality reports and dashboards by hand. We automate those processes with AI and rules, connected to your ERP, and build whatever app is missing. The method comes from plants and supply chains: the founder coordinates the ERP migration in Nissan's supply chain. Then we run it: we check that every order reaches the ERP correctly, fix whatever fails and report every month on the hours and errors removed.",
       painsTitle: "Where the hours go",
       pains: [
         { title: "Orders typed by hand", desc: "They arrive by email as PDF or Excel, each customer with its own format, and someone keys them into the ERP line by line. A wrong part number is found once the lorry has already left." },
