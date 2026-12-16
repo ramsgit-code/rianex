@@ -31,15 +31,16 @@ const CABECERA = `# Rianex
 > (atender, agendar, propuestas, correo y documentos, CRM y ERP) y el
 > proceso comercial (captación, cualificación, seguimiento y outbound).
 > Como apoyo, implantamos el CRM (GoHighLevel o HubSpot), auditamos sistemas
-> de IA antes de que escalen y formamos al equipo. El código y las cuentas
-> son del cliente.
+> de IA antes de que escalen y formamos al equipo. Vendemos el trabajo hecho
+> (service as software): montamos los agentes y después los operamos por una
+> cuota mensual. Los datos, el código y las cuentas son del cliente.
 
 Estudio de ingeniería con base en Ávila, España: consultoría de IA
 presencial en Ávila y Castilla y León, y remota para el resto. Trabaja en
 español para el mercado español y latinoamericano, y en inglés cuando el
 proyecto lo pide (GoHighLevel implementation in Spain, con RGPD/LSSI y
 WhatsApp con número español).
-Actualizado: 13 de diciembre de 2026.
+Actualizado: 16 de diciembre de 2026.
 
 ## Para quién
 Pymes y empresas medianas B2B que quieren automatizar con IA procesos que hoy
@@ -53,14 +54,21 @@ inmobiliarias, negocios con cita previa, e industria y logística.
 - **Apoyo**: implantación, integración y migración de CRM (GoHighLevel/HubSpot); auditoría técnica de agentes y del gasto en IA; IA selectiva para bajar coste y errores; formación y Kit IA; software e IA a medida solo cuando la herramienta que hace falta no existe; control con cámaras e IA sin reconocimiento facial.
 
 ## Cómo trabajamos
-Consultoría gratuita de 30 minutos (el mapa de un proceso, te lo quedas
-aunque no trabajemos juntos), diseño, implantación con el primer sistema en
-producción en unas 4 semanas, y entrega con formación y 30 días de soporte.
+Tres pasos. Consultoría gratuita de 30 minutos: buscamos el cuello de botella
+que más cuesta y te quedas el mapa del proceso aunque no trabajemos juntos.
+Implantación de unas 4 semanas para un problema concreto, con objetivo medible
+y precio cerrado por escrito (mitad al empezar, mitad a la entrega). Operación
+gestionada con cuota mensual: Rianex opera los agentes como un responsable de
+IA externo, revisa lo que hacen, corrige fallos, controla el coste de la IA,
+informa cada mes del resultado contra el punto de partida y lo mejora cuando
+salen modelos mejores. Si el cliente deja el servicio, se lleva el sistema
+documentado.
 
-Precio publicado: ofertas cerradas desde 1.500 € + IVA con alcance y plazo;
-discovery desde 1.500 €, implementación completa de 5.000 € a 25.000 € según
-el alcance, y retainer mensual opcional de mantenimiento. El precio exacto
-se confirma por escrito antes de empezar.
+Precio publicado: ofertas cerradas desde 1.500 € + IVA con alcance y plazo,
+la mayoría con implantación y cuota mensual de operación; discovery desde
+1.500 €, implantación completa de 5.000 € a 25.000 € según el alcance, y
+operación gestionada de 1.000 € a 5.000 € al mes en proyectos grandes. El
+precio exacto se confirma por escrito antes de empezar.
 
 ## Quién está detrás
 Ramiro Pérez Rodero, ingeniero industrial. Coordina la migración del ERP en la

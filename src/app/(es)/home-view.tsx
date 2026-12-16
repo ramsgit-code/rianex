@@ -32,7 +32,7 @@ const LD = {
     alternateName: "Rianex, agencia de automatización con IA",
     serviceType: "Agencia de automatización con IA",
     description:
-      "Agencia de automatización con IA para empresas B2B: automatiza los procesos y el proceso comercial, construye software a medida y audita sistemas de IA antes de que escalen. Consultoría gratuita de 30 minutos y ofertas cerradas con precio publicado.",
+      "Agencia de automatización con IA para empresas B2B que vende el trabajo hecho: monta agentes de IA para el proceso operativo y el comercial y después los opera por una cuota mensual. También construye software a medida y audita sistemas de IA antes de que escalen. Consultoría gratuita de 30 minutos y ofertas cerradas con precio publicado.",
     audienceType: "Empresas que quieren automatizar procesos con IA",
     geographicArea: ["España", "Latinoamérica"],
     place: "Rianex, Ávila (España)",
@@ -45,7 +45,7 @@ const LD = {
     alternateName: "Rianex, AI automation agency",
     serviceType: "AI automation agency",
     description:
-      "AI automation agency for B2B companies: automates processes and the sales process, builds custom software and audits AI systems before they scale. A free 30-minute consultation and fixed-price offers with published prices.",
+      "AI automation agency for B2B companies that sells the work done: it builds AI agents for operations and sales and then runs them for a monthly fee. It also builds custom software and audits AI systems before they scale. A free 30-minute consultation and fixed-price offers with published prices.",
     audienceType: "Companies that want to automate processes with AI",
     geographicArea: ["Spain", "Latin America"],
     place: "Rianex, Ávila (Spain)",
@@ -114,6 +114,9 @@ const businessJsonLd = (lang: Lang) => ({
   knowsAbout: [
     "AI Workflow Automation",
     "Business Automation",
+    "Service as Software",
+    "Managed AI agents",
+    "Operación gestionada de agentes de IA",
     "Automatización de flujos de trabajo con IA",
     "Automatización empresarial",
     "Agencia de automatización con IA",

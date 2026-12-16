@@ -13,6 +13,24 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
 
 ## Para Ramiro (requieren login o una decisión)
 
+- [ ] **Service as Software: cuotas de operación y lo que incluyen (16-dic)**.
+      La web vende ahora el trabajo hecho: implantación de unas 4 semanas con
+      precio cerrado (mitad al empezar, mitad a la entrega) y después
+      «operación gestionada» con cuota mensual, en la que Rianex opera los
+      agentes, revisa lo que hacen, corrige fallos, controla el coste de la IA
+      e informa cada mes. Las cuotas de las ofertas siguen con los importes de
+      antes (150 €/mes en clínicas, inmobiliarias y clasificador de correo),
+      que se pensaron como mantenimiento y se quedan cortas para operar.
+      Propuesta de Claude, sin publicar: clínicas e inmobiliarias 390 €/mes,
+      clasificador de correo 450 €/mes, el resto igual (señales 290, radar
+      190, app interna 200, outbound desde 600). Si las validas, hay que
+      cambiarlas a la vez en `src/lib/ofertas.ts`, la calculadora de
+      ausencias (`CalculadoraAusencias.tsx`, `AusenciasView.tsx`), las FAQ de
+      `servicios.ts` y `sectores.ts` y los artículos que citan «150 €/mes»
+      (`grep -rn "150 €" src/content`). Confirmar también el cobro 50/50 y
+      que la promesa «si lo dejas, te llevas el sistema documentado» es la
+      que quieres.
+
 - [ ] **Reseñas en Clutch (14-dic)**. Clutch tiene 0 reseñas: las de
       Eventos Barcelona, Tribeca Media y Growth4U están en Sortlist y no se
       pueden pasar. En Clutch cada reseña sale de un proyecto. El de EB está
@@ -560,6 +578,16 @@ Por orden de impacto:
 - [ ] **Textos legales con `noindex`** (prioridad baja).
 
 ## Hecho
+
+- **Web orientada a Service as Software (16-dic)**. Portada (titular «nosotros
+  hacemos el trabajo», tres pasos: consultoría gratuita, implantación y
+  operación gestionada), FAQ nueva sobre vender el trabajo hecho, tabla de
+  inversión con «Operación gestionada» en vez de «Retainer», bloque de
+  operación en las fichas, /ofertas con «Implantación» y «Operación mensual»
+  y un entregable de operación en las ofertas con cuota, la oferta de
+  clínicas renombrada a «Captación de pacientes por WhatsApp para clínicas»
+  (el slug no cambia), metadatos, schema, llms.txt y prompt del chat; ES y
+  EN. Fichas de sector, landings y blog quedan para otro PR.
 
 - **Cámaras con IA: fuera la promesa de «no hay que comprar equipos» (15-dic)**.
   Al montar un prototipo para el primer lead (un restaurante) se vio que el

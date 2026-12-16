@@ -251,9 +251,9 @@ export const content = {
           desc: "Construcción y despliegue del sistema completo en producción.",
         },
         {
-          name: "Retainer mensual",
+          name: "Operación gestionada",
           range: "1.000 € – 5.000 €/mes",
-          desc: "Mantenimiento, monitorización y mejoras continuas del sistema.",
+          desc: "Operamos los agentes por ti: revisamos lo que hacen, corregimos fallos, controlamos el coste de la IA y te contamos el resultado cada mes.",
         },
       ],
       note: "Para proyectos de mayor escala también trabajamos con pricing por valor: un % del ahorro o la venta adicional que genera el sistema.",
@@ -265,7 +265,11 @@ export const content = {
       items: [
         {
           q: "¿Qué hace una agencia de automatización con IA?",
-          a: "Una agencia de automatización con IA revisa cómo trabaja tu empresa, detecta las tareas que se repiten (contestar a clientes, dar citas, hacer seguimiento comercial, preparar propuestas y papeleo) y las automatiza con agentes de IA y herramientas como n8n, Make o Zapier, conectadas a tu CRM. En Rianex, con sede en Ávila, empezamos por una consultoría gratuita de 30 minutos, seguimos con la implantación y acompañamos a tu equipo en su uso. Trabajamos con empresas de toda España y Latinoamérica.",
+          a: "Una agencia de automatización con IA revisa cómo trabaja tu empresa, detecta las tareas que se repiten (contestar a clientes, dar citas, hacer seguimiento comercial, preparar propuestas y papeleo) y las automatiza con agentes de IA y herramientas como n8n, Make o Zapier, conectadas a tu CRM. En Rianex, con sede en Ávila, empezamos por una consultoría gratuita de 30 minutos, seguimos con la implantación y después operamos el sistema por una cuota mensual. Trabajamos con empresas de toda España y Latinoamérica.",
+        },
+        {
+          q: "¿Qué quiere decir que vendéis el trabajo hecho y no una herramienta?",
+          a: "Que no te dejamos un software para que tu equipo aprenda a usarlo, lo configure y lo vigile. Montamos los agentes sobre tus herramientas y los operamos nosotros: contestan, preparan, registran y hacen el seguimiento, y nosotros revisamos lo que hacen, corregimos los errores y te contamos cada mes el resultado. Pagas la implantación una vez y una cuota mensual por la operación, y puedes compararla con lo que te costaría poner a una persona a hacer ese trabajo o a manejar la herramienta. En inglés se le llama service as software. Si algún día prefieres llevarlo tú, los datos, las cuentas y el código son de tu empresa.",
         },
         {
           q: "¿Para qué empresas trabajáis?",
@@ -297,7 +301,7 @@ export const content = {
         },
         {
           q: "¿También formáis al equipo para usar la IA?",
-          a: "Sí. Toda implantación incluye formación y 30 días de soporte. Si lo que buscas es que el equipo empiece a usar la IA en su día a día, el Kit IA deja montado Claude o ChatGPT con cuentas de empresa y un asistente que responde con vuestros documentos, y hacemos talleres prácticos por perfil: dirección, ventas, atención y administración.",
+          a: "Sí. Toda implantación incluye la formación del equipo en lo que vaya a usar, y después el sistema lo operamos nosotros con la cuota mensual. Si lo que buscas es que el equipo empiece a usar la IA en su día a día, el Kit IA deja montado Claude o ChatGPT con cuentas de empresa y un asistente que responde con vuestros documentos, y hacemos talleres prácticos por perfil: dirección, ventas, atención y administración.",
         },
         {
           q: "¿La IA va a sustituir a mi equipo?",
@@ -317,7 +321,7 @@ export const content = {
         },
         {
           q: "¿Cuánto cuesta?",
-          a: "Depende del alcance: el discovery arranca en 1.500 €, la implementación completa va de 5.000 € a 25.000 €, y hay un retainer mensual opcional para mantenimiento. El precio exacto se confirma tras el diagnóstico.",
+          a: "Depende del alcance: el discovery arranca en 1.500 €, la implantación completa va de 5.000 € a 25.000 € y la operación gestionada se paga con una cuota mensual, publicada en cada oferta cerrada y de 1.000 € a 5.000 € al mes en los proyectos grandes. El precio exacto se confirma por escrito tras el diagnóstico.",
         },
       ],
     },
@@ -337,7 +341,7 @@ export const content = {
     },
 
     footer: {
-      tagline: "AI Workflow & Business Automation: automatizamos con IA los flujos de trabajo de tu empresa. Más citas, más ventas y horas devueltas al equipo, con agentes de IA que trabajan con las herramientas que ya usas.",
+      tagline: "AI Workflow & Business Automation: montamos agentes de IA que hacen el trabajo repetitivo de tu empresa y los operamos por ti. Más citas, más ventas y horas devueltas al equipo, con las herramientas que ya usas.",
       cta: "Pide el mapa de tu proceso",
       links: [
         { href: "/servicios", label: "Servicios" },
@@ -360,7 +364,7 @@ export const content = {
       tag: "Servicios",
       title: "Servicios de automatización con IA",
       description:
-        "Cuatro líneas de trabajo: automatizamos los procesos con IA, montamos la captación y el go-to-market, desarrollamos el software y los agentes que hagan falta, y auditamos la IA que ya usas antes de que escale. Dieciocho servicios que se contratan por separado o juntos en un mismo proyecto.",
+        "Cuatro líneas de trabajo: automatizamos los procesos con IA, montamos la captación y el go-to-market, desarrollamos el software y los agentes que hagan falta, y auditamos la IA que ya usas antes de que escale. Dieciocho servicios que se contratan por separado o juntos en un mismo proyecto: se montan en unas semanas con precio cerrado y después los operamos nosotros por una cuota mensual.",
       problemLabel: "Problema:",
       forWhoLabel: "Para quién:",
       cta: "Pide el mapa de tu proceso",
@@ -880,7 +884,7 @@ export const content = {
         "Entregables claros y medibles",
         "Sistemas en producción, no prototipos",
         "El sistema es tuyo: código e infraestructura propios, sin dependencias",
-        "Soporte de 30 días incluido",
+        "Después de la entrega, lo operamos y lo mejoramos cada mes",
       ],
       stackLabel: "Stack técnico",
       stack: [
@@ -1205,9 +1209,9 @@ export const content = {
           desc: "Building and deploying the full system in production.",
         },
         {
-          name: "Monthly retainer",
+          name: "Managed operation",
           range: "€1,000 – €5,000/mo",
-          desc: "Ongoing maintenance, monitoring and improvements.",
+          desc: "We run the agents for you: we review what they do, fix failures, keep the AI bill under control and report the result every month.",
         },
       ],
       note: "For larger-scale projects we also work on value-based pricing: a % of the savings or extra revenue the system generates.",
@@ -1217,6 +1221,10 @@ export const content = {
       tag: "FAQ",
       title: "Before you ask",
       items: [
+        {
+          q: "What does it mean that you sell the work done rather than a tool?",
+          a: "It means we don't leave you with software your team has to learn, configure and keep an eye on. We build the agents on your tools and we run them: they answer, prepare, log and follow up, and we review what they do, fix the errors and report the result every month. You pay for the implementation once and a monthly fee for the operation, and you can weigh it against what it would cost to have a person do that work or run the tool. This is often called service as software. If you ever prefer to run it yourself, the data, the accounts and the code belong to your company.",
+        },
         {
           q: "What kind of companies do you work with?",
           a: "Companies that want to use AI to automate processes that are done by hand today and repeat every week: moving data between tools, sorting emails or orders, preparing reports and proposals, answering enquiries or following up with customers. We mostly work with marketing agencies, event companies, clinics and hospitals, real estate agencies and appointment-based businesses, as well as service and B2B companies. The industry matters less than the process: if the task is frequent, follows rules and costs money when it fails, it can be automated. We work with companies in Spain and Latin America.",
@@ -1247,7 +1255,7 @@ export const content = {
         },
         {
           q: "Do you also train the team to use AI?",
-          a: "Yes. Every implementation includes training and 30 days of support. If what you want is for the team to start using AI every day, the AI Kit sets up Claude or ChatGPT with company accounts and an assistant that answers from your documents, and we run hands-on workshops by profile: management, sales, customer service and admin.",
+          a: "Yes. Every implementation includes training the team on whatever they will use, and after that we run the system for the monthly fee. If what you want is for the team to start using AI every day, the AI Kit sets up Claude or ChatGPT with company accounts and an assistant that answers from your documents, and we run hands-on workshops by profile: management, sales, customer service and admin.",
         },
         {
           q: "Will AI replace my team?",
@@ -1267,7 +1275,7 @@ export const content = {
         },
         {
           q: "How much does it cost?",
-          a: "It depends on scope: discovery starts at €1,500, full implementation runs €5,000–€25,000, and there's an optional monthly retainer for maintenance. Exact price is confirmed after the diagnosis.",
+          a: "It depends on scope: discovery starts at €1,500, full implementation runs €5,000–€25,000, and managed operation is a monthly fee, published on each fixed-price offer and €1,000–€5,000 a month on larger projects. The exact price is confirmed in writing after the diagnosis.",
         },
       ],
     },
@@ -1287,7 +1295,7 @@ export const content = {
     },
 
     footer: {
-      tagline: "AI Workflow & Business Automation: we automate your company's workflows with AI. More appointments, more sales and hours back for your team, with AI agents that work with the tools you already use.",
+      tagline: "AI Workflow & Business Automation: we build AI agents that do your company's repetitive work and we run them for you. More appointments, more sales and hours back for your team, with the tools you already use.",
       cta: "Get your process map",
       links: [
         { href: "/servicios", label: "Services" },
@@ -1310,7 +1318,7 @@ export const content = {
       tag: "Services",
       title: "AI automation services",
       description:
-        "Four lines of work: we automate processes with AI, set up lead generation and go-to-market, build whatever software and agents are needed, and audit the AI you already use before it scales. Eighteen services, hired on their own or together in one project.",
+        "Four lines of work: we automate processes with AI, set up lead generation and go-to-market, build whatever software and agents are needed, and audit the AI you already use before it scales. Eighteen services, hired on their own or together in one project: each is built in a few weeks at a fixed price and then we run it for a monthly fee.",
       problemLabel: "Problem:",
       forWhoLabel: "For whom:",
       cta: "Get your process map",
@@ -1826,7 +1834,7 @@ export const content = {
         "Clear, measurable deliverables",
         "Systems in production, not prototypes",
         "The system is yours: your own code and infrastructure, no lock-in",
-        "30 days of support included",
+        "After handover, we run it and improve it every month",
       ],
       stackLabel: "Tech stack",
       stack: [

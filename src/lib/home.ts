@@ -108,8 +108,8 @@ type HomeCopy = {
 
 const es: HomeCopy = {
   hero: {
-    title: ["Agencia de automatización con IA:", "más clientes, sin más horas."],
-    lead: "Somos una agencia de automatización con IA (AI Workflow & Business Automation) con sede en Ávila: automatizamos los flujos de trabajo y los procesos de tu empresa. Montamos agentes y automatizaciones que contestan a cada cliente, llenan la agenda, hacen el seguimiento comercial y se encargan del papeleo, y formamos a tu equipo para usar la IA en su día a día.",
+    title: ["Agencia de automatización con IA:", "nosotros hacemos el trabajo."],
+    lead: "Somos una agencia de automatización con IA con sede en Ávila y vendemos el trabajo hecho, no otra herramienta que tu equipo tenga que aprender. Montamos agentes de IA sobre tu CRM, tu correo y tu WhatsApp que contestan a cada cliente, preparan propuestas y hacen el seguimiento y el papeleo, y después los operamos nosotros: los vigilamos, corregimos lo que falla y los mejoramos cada mes.",
     ctaPrimary: "Pide el mapa de tu proceso",
     ctaSecondary: "Ver servicios",
     note: "30 minutos · Sin coste ni compromiso",
@@ -136,41 +136,41 @@ const es: HomeCopy = {
     logosLabel: "Empresas con sistema activo",
   },
   whatWeDo: {
-    title: "Automatización de procesos con IA: qué hacemos",
-    lead: "Automatizamos con IA el trabajo que tu equipo repite cada semana —atender, vender, agendar, facturar y el papeleo— y nos quedamos hasta que se nota en la agenda, en las ventas y en las horas. Siempre en este orden:",
+    title: "Automatización con IA como servicio: cómo trabajamos",
+    lead: "Una empresa no quiere un CRM, quiere vender más; y una herramienta, por buena que sea, sigue necesitando a alguien que la configure, la use y la vigile. Esa parte la ponemos nosotros: montamos el sistema, lo ponemos a trabajar y respondemos de que funcione mes a mes. Siempre en este orden:",
     steps: [
       {
         kicker: "Paso 1",
         name: "Consultoría gratuita",
         chip: "Gratis · 30 min",
-        desc: "Dibujamos contigo un proceso y te decimos qué automatizar primero, qué ganarías y cuánto costaría. Te quedas el mapa, y si no compensa, te lo decimos.",
+        desc: "Buscamos contigo el cuello de botella que más dinero o tiempo te cuesta: leads que nadie contesta, propuestas que tardan días, horas copiando datos de un programa a otro. Te decimos qué resolveríamos primero, qué ganarías y cuánto costaría, y te quedas el mapa del proceso aunque no trabajemos juntos.",
         points: [
           "Dónde se te escapan clientes, citas u horas",
-          "Qué resultado conseguir primero y cuánto vale",
-          "Qué haría falta, con las herramientas que ya usas",
+          "Qué resolver primero, cuánto vale y cuánto costaría",
+          "El mapa por escrito, trabajemos juntos o no",
         ],
         cta: "Reservar la consultoría",
       },
       {
         kicker: "Paso 2",
         name: "Implantación",
-        chip: "Primer resultado: semana 4",
-        desc: "Diseñamos y construimos los agentes de IA y las automatizaciones, conectados a tu CRM, correo, calendario y WhatsApp. El objetivo y el precio, por escrito antes de empezar.",
+        chip: "Unas 4 semanas",
+        desc: "Montamos los agentes y las automatizaciones sobre tu CRM, tu correo, tu calendario y tu WhatsApp, para un problema concreto y con un objetivo que se pueda medir. El alcance y el precio quedan cerrados por escrito antes de empezar: la mitad al arrancar y la otra mitad a la entrega.",
         points: [
           "Hecho sobre tu proceso, no una plantilla",
           "Con las herramientas que ya usas",
-          "El código y las cuentas son tuyos",
+          "Los datos, las cuentas y el código son tuyos",
         ],
       },
       {
         kicker: "Paso 3",
-        name: "Formación y acompañamiento",
-        chip: "30 días incluidos",
-        desc: "Formamos al equipo para que use el sistema y la IA en su día a día, comparamos el resultado con el punto de partida y ajustamos lo que haga falta.",
+        name: "Operación gestionada",
+        chip: "Cuota mensual",
+        desc: "Después lo operamos nosotros, como un responsable de IA externo: revisamos lo que hacen los agentes, corregimos los fallos, controlamos lo que cuesta la IA y lo mejoramos cuando salen modelos mejores. Cada mes ves el resultado contra el punto de partida y, cuando compensa, llevamos el sistema a otra área de la empresa.",
         points: [
-          "Formación práctica para el equipo",
-          "Resultado medido contra el punto de partida",
-          "Soporte, mantenimiento y mejoras",
+          "Revisión de lo que hacen los agentes y de sus errores",
+          "Informe mensual del resultado y del coste",
+          "Si lo dejas, te llevas el sistema documentado",
         ],
       },
     ],
@@ -183,7 +183,7 @@ const es: HomeCopy = {
   },
   services: {
     title: "Servicios de automatización con IA",
-    lead: "Automatización con IA en dos frentes: el proceso operativo —atender, agendar, propuestas y papeleo— y el proceso comercial —captar clientes y hacer el seguimiento hasta la reunión—. El CRM, la auditoría y la formación son el apoyo para que el sistema funcione y se mantenga.",
+    lead: "Lo que montamos y después operamos, en dos frentes: el proceso operativo —atender, agendar, propuestas y papeleo— y el proceso comercial —captar clientes y hacer el seguimiento hasta la reunión—. El software a medida, el CRM y las auditorías son las piezas con las que lo construimos, y la formación sirve para lo que el equipo vaya a usar por su cuenta.",
     all: "Ver todos los servicios en detalle",
   },
   audience: {
@@ -233,7 +233,7 @@ const es: HomeCopy = {
       {
         name: "Clínicas y hospitales",
         pain: "Llamadas sin coger, citas sin confirmar y pacientes que no vuelven.",
-        fix: "Respuesta al momento por WhatsApp y teléfono, precualificación por tratamiento, recordatorios y lista de espera.",
+        fix: "La agenda llena sin cargar más a recepción: respuesta al momento por WhatsApp y teléfono, precualificación por tratamiento, recordatorios y lista de espera, y cada mes revisamos qué citas se han perdido y por qué.",
         href: "/soluciones/clinicas",
         link: "Ver cómo lo hacemos en clínicas",
         note: "Caso con Growth4U",
@@ -248,7 +248,7 @@ const es: HomeCopy = {
       {
         name: "Negocios con cita previa",
         pain: "Peluquerías, estética, fisioterapia o centros deportivos: huecos vacíos por ausencias y mensajes contestados a deshoras.",
-        fix: "Un agente que agenda 24/7, confirma y recuerda la cita, y rellena las cancelaciones con la lista de espera.",
+        fix: "Huecos cubiertos sin estar pendiente del móvil: agendamos a cualquier hora, confirmamos y recordamos la cita y rellenamos las cancelaciones con la lista de espera. Cada mes ves cuántos huecos se han recuperado.",
         href: "/soluciones/negocios-con-cita",
         link: "Ver cómo lo hacemos en negocios con cita",
       },
@@ -280,8 +280,8 @@ const es: HomeCopy = {
   },
   offers: {
     title: "Ofertas cerradas",
-    lead: "Diez trabajos con alcance, plazo y precio de partida publicados, de la operativa diaria a la captación. Estos cuatro son los que más se piden; el resto, en la página de ofertas.",
-    all: "Ver las diez ofertas",
+    lead: "Trabajos con alcance, plazo y precio publicados: una implantación a precio cerrado y, en la mayoría, una cuota mensual por operarlos. Estos cuatro son los que más se piden; el resto, en la página de ofertas.",
+    all: "Ver todas las ofertas",
     see: "Ver la oferta",
     operative: "Proceso operativo",
     commercial: "Proceso comercial",
@@ -290,7 +290,7 @@ const es: HomeCopy = {
     kicker: "Quién está detrás",
     name: "Ramiro Pérez Rodero",
     role: "Ingeniero industrial · Fundador de Rianex, Ávila",
-    text: "Vengo de trabajar en plantas industriales y hoy aplico ese rigor de procesos a la automatización con IA de negocios. En Rianex trabajamos con empresas de España y Latinoamérica, de la operativa del día a día al proceso comercial, y acompañamos cada proyecto del diagnóstico al sistema en producción.",
+    text: "Vengo de trabajar en plantas industriales y hoy aplico ese rigor de procesos a la automatización con IA de negocios. En Rianex no entregamos el sistema y desaparecemos: nos quedamos a operarlo para empresas de España y Latinoamérica, de la operativa del día a día al proceso comercial, y cada mes respondemos del resultado.",
     cta: "Conocer a Ramiro",
   },
   localConsulting: {
@@ -315,8 +315,8 @@ const es: HomeCopy = {
         desc: "Construimos los agentes y las automatizaciones sobre las herramientas que ya usas. El primer sistema suele estar en producción en unas 4 semanas; el código y las cuentas son de tu empresa.",
       },
       {
-        name: "4 · Formación y soporte",
-        desc: "Formamos a tu equipo para usar el sistema y la IA en su día a día, comparamos el resultado con el punto de partida y ajustamos lo que haga falta. Incluye 30 días de soporte.",
+        name: "4 · Operación gestionada",
+        desc: "Una vez en marcha, lo operamos nosotros por una cuota mensual: revisamos lo que hacen los agentes, corregimos fallos, controlamos el coste de la IA y cada mes te contamos el resultado contra el punto de partida. Al equipo lo formamos en lo que vaya a usar por su cuenta.",
       },
     ],
     includesTitle: "Qué incluye la consultoría",
@@ -324,7 +324,7 @@ const es: HomeCopy = {
       "Revisión de un proceso real de tu empresa, presencial en Ávila o por videollamada",
       "Mapa por escrito: qué automatizar primero, qué ganarías y qué haría falta",
       "Estimación de coste y plazo antes de comprometerte a nada",
-      "Si hay proyecto: diseño, implantación, formación del equipo y 30 días de soporte",
+      "Si hay proyecto: diseño, implantación y, después, la operación mensual del sistema",
     ],
     excludesTitle: "Qué no incluye",
     excludes: [
@@ -334,7 +334,7 @@ const es: HomeCopy = {
     ],
     priceTitle: "Cuánto cuesta",
     priceText:
-      "La primera consultoría es gratuita y sin compromiso. Si después hay proyecto, el discovery (diagnóstico, arquitectura y diseño) va de 1.500 € a 15.000 € + IVA según el alcance, y la implantación completa de 5.000 € a 25.000 € + IVA; algunos trabajos cerrados —auditorías de IA, respuesta a leads, recepción por WhatsApp— tienen precio de partida publicado desde 1.500 € + IVA en la página de ofertas. El precio exacto se confirma por escrito tras la consultoría, no antes.",
+      "La primera consultoría es gratuita y sin compromiso. Si después hay proyecto, el discovery (diagnóstico, arquitectura y diseño) va de 1.500 € a 15.000 € + IVA según el alcance, y la implantación completa de 5.000 € a 25.000 € + IVA. Después, operar, vigilar y mejorar el sistema se paga con una cuota mensual, publicada en cada oferta cerrada y de 1.000 € a 5.000 € al mes en los proyectos grandes. Algunos trabajos cerrados —auditorías de IA, respuesta a leads, recepción por WhatsApp— tienen precio de partida publicado desde 1.500 € + IVA en la página de ofertas. El precio exacto se confirma por escrito tras la consultoría, no antes.",
     faq: [
       {
         q: "¿Hacéis consultoría de IA presencial en Ávila?",
@@ -364,7 +364,7 @@ const es: HomeCopy = {
   close: {
     title: "¿Más citas, más ventas",
     highlight: "o más horas libres?",
-    lead: "En 30 minutos te decimos qué puedes conseguir con IA, cuánto tardaría y qué haría falta. Gratis, sin compromiso y con el mapa de tu proceso aunque no trabajemos juntos.",
+    lead: "En 30 minutos te decimos qué trabajo podemos quitarte de encima, cuánto tardaríamos en tenerlo funcionando y cuánto costaría montarlo y operarlo. Gratis, sin compromiso y con el mapa de tu proceso aunque no trabajemos juntos.",
     button: "Pide el mapa de tu proceso",
     mail: "o escríbenos a hola@rianex.es",
     emailPlaceholder: "Tu email de trabajo",
@@ -374,8 +374,8 @@ const es: HomeCopy = {
 
 const en: HomeCopy = {
   hero: {
-    title: ["AI automation agency:", "more clients, no extra hours."],
-    lead: "We are an AI Workflow & Business Automation agency: we use AI to automate your company's workflows and business processes. We build agents and automations that answer every customer, fill your calendar, run sales follow-up and handle the paperwork, and we train your team to use AI day to day.",
+    title: ["AI automation agency:", "we do the work for you."],
+    lead: "We are an AI automation agency based in Ávila, Spain, and we sell the work done, not another tool your team has to learn. We build AI agents on your CRM, email and WhatsApp that answer every customer, prepare proposals and handle follow-up and paperwork, and then we run them: we monitor them, fix what fails and improve them every month.",
     ctaPrimary: "Get your process map",
     ctaSecondary: "See services",
     note: "30 minutes · Free, no commitment",
@@ -402,41 +402,41 @@ const en: HomeCopy = {
     logosLabel: "Companies with a live system",
   },
   whatWeDo: {
-    title: "AI process automation: what we do",
-    lead: "We use AI to automate the work your team repeats every week —answering customers, selling, booking, invoicing and the paperwork— and we stay until it shows in your calendar, your sales and your hours. Always in this order:",
+    title: "AI automation as a service: how we work",
+    lead: "A company doesn't want a CRM, it wants to sell more; and a tool, however good, still needs someone to set it up, use it and keep an eye on it. That part is ours: we build the system, put it to work and answer for it month after month. Always in this order:",
     steps: [
       {
         kicker: "Step 1",
         name: "Free consultation",
         chip: "Free · 30 min",
-        desc: "We map one of your processes with you and tell you what to automate first, what you would gain and what it would cost. You keep the map, and if it doesn't pay off, we tell you.",
+        desc: "We find with you the bottleneck that costs you the most money or time: leads nobody answers, proposals that take days, hours spent copying data from one program to another. We tell you what we would fix first, what you would gain and what it would cost, and you keep the process map even if we don't work together.",
         points: [
           "Where you are losing clients, appointments or hours",
-          "Which result to go for first and what it is worth",
-          "What it would take, with the tools you already use",
+          "What to fix first, what it is worth and what it would cost",
+          "The map in writing, whether we work together or not",
         ],
         cta: "Book the consultation",
       },
       {
         kicker: "Step 2",
         name: "Implementation",
-        chip: "First result: week 4",
-        desc: "We design and build the AI agents and automations, connected to your CRM, email, calendar and WhatsApp. The goal and the price, in writing before we start.",
+        chip: "About 4 weeks",
+        desc: "We build the agents and automations on your CRM, email, calendar and WhatsApp, for one specific problem and with a goal that can be measured. Scope and price are fixed in writing before we start: half up front and half on delivery.",
         points: [
           "Built around your process, not a template",
           "With the tools you already use",
-          "The code and the accounts are yours",
+          "The data, the accounts and the code are yours",
         ],
       },
       {
         kicker: "Step 3",
-        name: "Training and support",
-        chip: "30 days included",
-        desc: "We train the team to use the system and AI day to day, compare the result with the starting point and adjust whatever is needed.",
+        name: "Managed operation",
+        chip: "Monthly fee",
+        desc: "Then we run it, as your outside AI lead: we review what the agents do, fix failures, keep the AI bill under control and improve the system when better models come out. Every month you see the result against the starting point and, when it pays off, we take the system to another area of the business.",
         points: [
-          "Hands-on training for the team",
-          "Result measured against the starting point",
-          "Support, maintenance and improvements",
+          "Review of what the agents do and their errors",
+          "Monthly report on results and cost",
+          "If you leave, you take the documented system with you",
         ],
       },
     ],
@@ -448,7 +448,7 @@ const en: HomeCopy = {
   },
   services: {
     title: "AI automation services",
-    lead: "AI automation on two fronts: your operations process —answering customers, booking, proposals and paperwork— and your sales process —winning clients and following up until the meeting—. The CRM, audits and training are the support that keeps the system running.",
+    lead: "What we build and then run for you, on two fronts: your operations process —answering customers, booking, proposals and paperwork— and your sales process —winning clients and following up until the meeting—. Custom software, the CRM and audits are the pieces we build it with, and training covers whatever your team will use on its own.",
     all: "See every service in detail",
   },
   audience: {
@@ -498,7 +498,7 @@ const en: HomeCopy = {
       {
         name: "Clinics and hospitals",
         pain: "Missed calls, unconfirmed appointments and patients who never come back.",
-        fix: "Instant replies on WhatsApp and phone, pre-qualification by treatment, reminders and a waiting list.",
+        fix: "A full calendar without loading the front desk: instant replies on WhatsApp and phone, pre-qualification by treatment, reminders and a waiting list, and every month we review which appointments were lost and why.",
         href: "/soluciones/clinicas",
         link: "See the solution for clinics",
         note: "Case with Growth4U",
@@ -513,7 +513,7 @@ const en: HomeCopy = {
       {
         name: "Appointment-based businesses",
         pain: "Hair salons, beauty, physio or gyms: empty slots from no-shows and messages answered at odd hours.",
-        fix: "An agent that books 24/7, confirms and reminds, and fills cancellations from the waiting list.",
+        fix: "Slots filled without watching your phone: we book at any hour, confirm and remind, and fill cancellations from the waiting list. Every month you see how many slots were recovered.",
         href: "/soluciones/negocios-con-cita",
         link: "See how we do it in appointment-based businesses",
       },
@@ -545,8 +545,8 @@ const en: HomeCopy = {
   },
   offers: {
     title: "Fixed-price offers",
-    lead: "Ten pieces of work with published scope, timeline and starting price, from day-to-day operations to lead generation. These four are the most requested; the rest are on the offers page.",
-    all: "See all ten offers",
+    lead: "Pieces of work with published scope, timeline and price: a fixed-price implementation and, for most of them, a monthly fee for us to run it. These four are the most requested; the rest are on the offers page.",
+    all: "See all offers",
     see: "See the offer",
     operative: "Operations process",
     commercial: "Sales process",
@@ -555,7 +555,7 @@ const en: HomeCopy = {
     kicker: "Who is behind Rianex",
     name: "Ramiro Pérez Rodero",
     role: "Industrial engineer · Founder of Rianex, Ávila (Spain)",
-    text: "I come from working in industrial plants, and today I apply that process rigour to AI automation for businesses. At Rianex we work with companies in Spain and Latin America, from day-to-day operations to the sales process, and we stay with every project from diagnosis to a system in production.",
+    text: "I come from working in industrial plants, and today I apply that process rigour to AI automation for businesses. At Rianex we don't hand over a system and disappear: we stay on to run it for companies in Spain and Latin America, from day-to-day operations to the sales process, and every month we answer for the result.",
     cta: "Meet Ramiro",
   },
   tools: "Works with the tools you already use",
@@ -565,7 +565,7 @@ const en: HomeCopy = {
   close: {
     title: "More appointments, more sales",
     highlight: "or more free hours?",
-    lead: "In 30 minutes we tell you what AI can get you, how long it would take and what it would need. Free, no commitment, and you keep the map of your process even if we don't work together.",
+    lead: "In 30 minutes we tell you which work we can take off your plate, how long it would take to get it running and what it would cost to build and run. Free, no commitment, and you keep the map of your process even if we don't work together.",
     button: "Get your process map",
     mail: "or email us at hola@rianex.es",
     emailPlaceholder: "Your work email",
