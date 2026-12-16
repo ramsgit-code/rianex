@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Check, AlertTriangle } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, AlertTriangle } from "lucide-react";
 import { PageShell } from "@/components/layout/PageShell";
 import { Reveal } from "@/components/Reveal";
 import { JsonLd } from "@/components/JsonLd";
@@ -178,6 +178,43 @@ export function SectorView({ slug, lang }: { slug: string; lang: Lang }) {
             </section>
           </Reveal>
 
+          {/* Cifras de casos ya publicadas, cada una enlazada a su ficha. Misma
+              pieza que el trabajo 04 de la portada: fondo tinta y cifra en
+              amarillo. En movil va a sangre, como alli. */}
+          {d.proofs && (
+            <Reveal>
+              <section className="-mx-5 bg-ink px-5 py-9 text-background sm:mx-0 sm:px-8 sm:py-10">
+                <h2 className="text-balance font-display text-3xl font-extrabold uppercase leading-[0.95] sm:text-4xl">
+                  {d.proofs.title}
+                </h2>
+                <ul className="mt-6 grid grid-cols-1 border-t border-background/25 lg:grid-cols-3">
+                  {d.proofs.items.map((p, i) => (
+                    <li
+                      key={p.metric + p.client}
+                      className={`border-background/25 ${i > 0 ? "border-t lg:border-l lg:border-t-0" : ""}`}
+                    >
+                      <Link
+                        href={href(p.href)}
+                        className={`group flex h-full gap-5 py-6 lg:flex-col lg:gap-0 lg:py-7 ${i > 0 ? "lg:pl-6" : ""} ${i < d.proofs!.items.length - 1 ? "lg:pr-6" : ""}`}
+                      >
+                        <span className="w-[6.5rem] shrink-0 whitespace-nowrap font-display text-6xl font-extrabold leading-[0.85] tabular-nums text-accent lg:w-auto lg:text-7xl">
+                          {p.metric}
+                        </span>
+                        <span className="flex min-w-0 flex-col lg:contents">
+                          <span className="text-[15px] leading-snug text-background/80 lg:mt-4">{p.label}</span>
+                          <span className="mt-auto flex items-center gap-1 pt-4 font-display text-lg font-extrabold uppercase leading-none group-hover:text-accent lg:pt-5">
+                            {p.client}
+                            <ArrowUpRight size={16} aria-hidden />
+                          </span>
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            </Reveal>
+          )}
+
           {d.example && (
             <Reveal>
               <section>
@@ -256,6 +293,58 @@ export function SectorView({ slug, lang }: { slug: string; lang: Lang }) {
               </ol>
             </section>
           </Reveal>
+
+          {/* Como se empieza: pasos numerados con el plazo y el precio ya
+              publicados en una etiqueta de cinta. */}
+          {d.ways && (
+            <Reveal>
+              <section>
+                <SectionTitle>{d.ways.title}</SectionTitle>
+                {d.ways.lead && (
+                  <p className="measure mt-4 text-pretty leading-relaxed text-foreground-muted">{d.ways.lead}</p>
+                )}
+                <ol className="mt-6 flex flex-col divide-y divide-ink border-y-2 border-ink">
+                  {d.ways.items.map((w, i) => (
+                    <li key={w.title} className="grid gap-3 py-6 sm:grid-cols-[4.5rem_1fr] sm:gap-6">
+                      <span className="font-display text-5xl font-extrabold leading-[0.85] tabular-nums text-foreground sm:text-6xl">
+                        0{i + 1}
+                      </span>
+                      <div>
+                        <h3 className="font-display text-2xl font-extrabold uppercase leading-none text-foreground">
+                          {w.title}
+                        </h3>
+                        <p className="mt-2.5 inline-block bg-accent px-2.5 py-1 font-display text-[13px] font-bold uppercase tracking-[0.06em] text-ink">
+                          {w.meta}
+                        </p>
+                        <p className="mt-3 text-sm leading-relaxed text-foreground-muted">{w.desc}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            </Reveal>
+          )}
+
+          {/* De donde viene el metodo cuando no hay caso de cliente. La nota
+              que lo aclara va siempre debajo, no en letra pequena. */}
+          {d.background && (
+            <Reveal>
+              <section>
+                <SectionTitle>{d.background.title}</SectionTitle>
+                <div className="mt-6 grid gap-5 md:grid-cols-3">
+                  {d.background.items.map((b) => (
+                    <div key={b.title} className="card">
+                      <h3 className="font-display text-2xl font-extrabold uppercase leading-none text-foreground">{b.title}</h3>
+                      <p className="mt-2 text-sm leading-relaxed text-foreground-muted">{b.desc}</p>
+                    </div>
+                  ))}
+                </div>
+                <p className="mt-5 border-l-4 border-accent pl-4 text-sm leading-relaxed text-foreground">
+                  {d.background.note}
+                </p>
+              </section>
+            </Reveal>
+          )}
 
           {d.care && (
             <Reveal>

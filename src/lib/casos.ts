@@ -180,6 +180,7 @@ export const CASOS: Record<string, Caso> = {
 
   "tribeca-media": {
     client: "Tribeca Media",
+    sector: "agencias-de-marketing",
     services: ["asesoramiento-ia", "ia-selectiva", "automatizacion-procesos-ia", "desarrollo-software-a-medida"],
     posts: ["revisar-sistema-de-agentes-ia-antes-de-escalar", "coste-agente-de-ia-en-produccion", "agente-ia-meta-ads-google-ads", "agentes-de-ia-con-aprobacion-humana", "reducir-gasto-tokens-ia-selectiva", "que-es-gtm-engineering"],
     video: {
