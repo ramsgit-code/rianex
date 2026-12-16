@@ -13,6 +13,14 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
 
 ## Para Ramiro (requieren login o una decisión)
 
+- [ ] **Pedir la indexación de `/blog/service-as-software-que-es` y su versión
+      inglesa (16-dic)** cuando esté en producción, y revisar dos frases que
+      hablan por ti: «la hemos adoptado porque reparte el riesgo» (el cobro
+      50/50) y que la oferta de clínicas se reescribió por el ranking del
+      pódcast. Los artículos anteriores (`como-crear-una-agencia-de-ia` y los
+      que dicen «cuota de mantenimiento») siguen sin pasarse al lenguaje de
+      operación gestionada.
+
 - [ ] **Service as Software: cuotas de operación y lo que incluyen (16-dic)**.
       La web vende ahora el trabajo hecho: implantación de unas 4 semanas con
       precio cerrado (mitad al empezar, mitad a la entrega) y después
@@ -578,6 +586,16 @@ Por orden de impacto:
 - [ ] **Textos legales con `noindex`** (prioridad baja).
 
 ## Hecho
+
+- **Artículo «Service as Software: qué es y qué cambia cuando lo compra una
+  pyme» (16-dic)**, `/blog/service-as-software-que-es`, ES y EN. Es el
+  artículo del blog que quedaba pendiente del PR #141: sale del resumen del
+  pódcast de Greg Isenberg con Nick (Orgo) y del ensayo de Foundation Capital
+  (2024), y apunta a quien compra, no a quien quiere montar una agencia (eso
+  ya lo cubre `/blog/como-crear-una-agencia-de-ia`). Cuenta el modelo de
+  implantación 50/50 + operación gestionada con los rangos ya publicados, sin
+  las cuotas nuevas que están por validar. Cita el caso de Eventos Barcelona
+  (8 pasos, la IA decide en 2).
 
 - **Web orientada a Service as Software (16-dic)**. Portada (titular «nosotros
   hacemos el trabajo», tres pasos: consultoría gratuita, implantación y
