@@ -12,7 +12,7 @@ Dueños, gerentes y responsables de operaciones o ventas de pymes y empresas med
 
 ## Product Purpose
 
-Rianex es una agencia de automatización con IA que vende **el trabajo hecho, no la herramienta** (Service as Software, decisión de Ramiro del 16-dic-2026). Titular de la portada: «Agencia de automatización con IA: nosotros hacemos el trabajo».
+Rianex es una agencia de automatización con IA que vende **el trabajo hecho, no la herramienta** (Service as Software, decisión de Ramiro del 16-dic-2026). Titular de la portada: «Automatización con IA para empresas. Nosotros hacemos el trabajo.», con el rótulo «Agencia de automatización con IA» encima.
 
 La web vende **cuatro trabajos**, no un catálogo de servicios (16-dic-2026). Cualquier página o texto nuevo se encaja en uno de ellos:
 
@@ -50,7 +50,7 @@ Agencia de automatización con IA dirigida por un ingeniero industrial (Ramiro P
 
 - Las URLs de servicios (`/servicios/[slug]`), soluciones, casos y blog se conservan por SEO; los servicios actuales pasan a presentarse como ejemplos de "qué podemos automatizar".
 - Precio de los cuatro trabajos: «lo cerramos en la consultoría, según el volumen» (decisión de Ramiro del 16-dic-2026), hasta que dé un «desde» por trabajo. Las ofertas con precio publicado viven en `/ofertas`, que desde el 16-dic no está en el menú ni en la portada (sigue en el pie, las fichas y el blog). No volver a llevar ofertas ni precios a la portada sin que lo pida.
-- La portada es corta a propósito (16-dic-2026): hero con los cuatro resultados, servicios por resultados con el trabajo 04 destacado, cómo trabajamos, casos, fundador, preguntas y cierre. Lo nuevo va a su página y la portada lo enlaza.
+- La portada es corta y sobria a propósito (16-dic-2026; Ramiro: «veo mucha información»): hero con cuatro cifras de casos, los cuatro trabajos en una lista con el 04 destacado, cómo trabajamos, dos testimonios, fundador, cinco preguntas y cierre. Unas 640 palabras; no volver a cargarla. Apunta a «automatización con IA» y «agencia de automatización con IA»; «Ávila» tiene su página. Lo nuevo va a su página y la portada lo enlaza.
 - Voz de agencia en plural ("nosotros") con Ramiro al frente; la página `/sobre-mi` se mantiene, en el menú aparece como "Nosotros". No inventar equipo.
 - Cola SEO en `docs/PENDIENTES-SEO.md`; mantener JSON-LD, metadatos y hreflang.
 

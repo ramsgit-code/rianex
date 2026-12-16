@@ -263,8 +263,24 @@ export const content = {
       title: "Antes de que preguntes",
       items: [
         {
+          q: "¿Qué es la automatización con IA?",
+          a: "La automatización con IA consiste en que un sistema con inteligencia artificial haga un trabajo repetitivo que hoy hace una persona: contestar a un cliente, dar una cita, preparar un presupuesto o pasar datos de un programa a otro. Se diferencia de la automatización clásica en que la IA entiende el lenguaje y los documentos, así que resuelve casos que no siguen una regla fija, como un correo escrito a su manera o un PDF sin formato. En Rianex la montamos sobre las herramientas que ya usas y la operamos cada mes.",
+        },
+        {
+          q: "¿Qué se puede automatizar con IA en una empresa?",
+          a: "Lo que se repite mucho, sigue reglas y cuesta dinero cuando falla. En la práctica son cuatro trabajos: atender y dar cita por WhatsApp, web o teléfono; el seguimiento comercial, de la primera respuesta a la propuesta; las operaciones y el papeleo, como facturas, informes o traspasos entre programas; y la supervisión de la IA que la empresa ya tiene en marcha. Lo que pide criterio o trato personal sigue en manos de tu equipo, y cuando el agente no sabe resolver algo se lo pasa a una persona.",
+        },
+        {
           q: "¿Qué hace una agencia de automatización con IA?",
           a: "Una agencia de automatización con IA revisa cómo trabaja tu empresa, detecta las tareas que se repiten (contestar a clientes, dar citas, hacer seguimiento comercial, preparar propuestas y papeleo) y las automatiza con agentes de IA y herramientas como n8n, Make o Zapier, conectadas a tu CRM. En Rianex, con sede en Ávila, empezamos por una consultoría gratuita de 30 minutos, seguimos con la implantación y después operamos el sistema por una cuota mensual. Trabajamos con empresas de toda España y Latinoamérica.",
+        },
+        {
+          q: "¿Cuánto cuesta?",
+          a: "Depende del alcance: el discovery arranca en 1.500 €, la implantación completa va de 5.000 € a 25.000 € y la operación gestionada se paga con una cuota mensual, publicada en cada oferta cerrada y de 1.000 € a 5.000 € al mes en los proyectos grandes. El precio exacto se confirma por escrito tras el diagnóstico.",
+        },
+        {
+          q: "¿Cuánto tarda en estar en producción?",
+          a: "Entre 4 y 8 semanas desde el diagnóstico, según el alcance. El primer sistema suele estar activo en la semana 4.",
         },
         {
           q: "¿Qué quiere decir que vendéis el trabajo hecho y no una herramienta?",
@@ -295,10 +311,6 @@ export const content = {
           a: "A medida. Cada automatización se diseña sobre tu proceso real — no hay dos implementaciones iguales, aunque el stack (Claude, n8n, GoHighLevel, HubSpot, Clay) sea el mismo.",
         },
         {
-          q: "¿Cuánto tarda en estar en producción?",
-          a: "Entre 4 y 8 semanas desde el diagnóstico, según el alcance. El primer sistema suele estar activo en la semana 4.",
-        },
-        {
           q: "¿También formáis al equipo para usar la IA?",
           a: "Sí. Toda implantación incluye la formación del equipo en lo que vaya a usar, y después el sistema lo operamos nosotros con la cuota mensual. Si lo que buscas es que el equipo empiece a usar la IA en su día a día, el Kit IA deja montado Claude o ChatGPT con cuentas de empresa y un asistente que responde con vuestros documentos, y hacemos talleres prácticos por perfil: dirección, ventas, atención y administración.",
         },
@@ -317,10 +329,6 @@ export const content = {
         {
           q: "¿Qué pasa si no encaja con mi negocio?",
           a: "Te lo decimos en la consultoría gratuita de 30 minutos, sin coste ni compromiso. Si no tiene sentido trabajar juntos, te lo decimos directamente.",
-        },
-        {
-          q: "¿Cuánto cuesta?",
-          a: "Depende del alcance: el discovery arranca en 1.500 €, la implantación completa va de 5.000 € a 25.000 € y la operación gestionada se paga con una cuota mensual, publicada en cada oferta cerrada y de 1.000 € a 5.000 € al mes en los proyectos grandes. El precio exacto se confirma por escrito tras el diagnóstico.",
         },
       ],
     },
@@ -1267,6 +1275,26 @@ export const content = {
       title: "Before you ask",
       items: [
         {
+          q: "What is AI automation?",
+          a: "AI automation means having a system with artificial intelligence do repetitive work a person does today: replying to a customer, booking an appointment, preparing a quote or moving data from one tool to another. It differs from classic automation in that AI understands language and documents, so it handles cases that don't follow a fixed rule, such as an email written in its own way or an unformatted PDF. At Rianex we build it on the tools you already use and run it every month.",
+        },
+        {
+          q: "What can be automated with AI in a company?",
+          a: "Whatever is frequent, follows rules and costs money when it fails. In practice, four jobs: answering and booking over WhatsApp, the website or the phone; sales follow-up, from the first reply to the proposal; operations and paperwork, such as invoices, reports or moving data between tools; and oversight of the AI the company already runs. Anything that needs judgement or a personal touch stays with your team, and when the agent can't solve something it hands it to a person.",
+        },
+        {
+          q: "What does an AI automation agency do?",
+          a: "An AI automation agency reviews how your company works, spots the tasks that repeat (replying to customers, booking appointments, sales follow-up, preparing proposals and paperwork) and automates them with AI agents and tools such as n8n, Make or Zapier, connected to your CRM. At Rianex, based in Ávila (Spain), we start with a free 30-minute consultation, continue with the implementation and then run the system for a monthly fee. We work with companies across Spain and Latin America.",
+        },
+        {
+          q: "How much does it cost?",
+          a: "It depends on scope: discovery starts at €1,500, full implementation runs €5,000–€25,000, and managed operation is a monthly fee, published on each fixed-price offer and €1,000–€5,000 a month on larger projects. The exact price is confirmed in writing after the diagnosis.",
+        },
+        {
+          q: "How long until it's live?",
+          a: "4 to 8 weeks from the diagnosis, depending on scope. The first full system is usually live by week 4.",
+        },
+        {
           q: "What does it mean that you sell the work done rather than a tool?",
           a: "It means we don't leave you with software your team has to learn, configure and keep an eye on. We build the agents on your tools and we run them: they answer, prepare, log and follow up, and we review what they do, fix the errors and report the result every month. You pay for the implementation once and a monthly fee for the operation, and you can weigh it against what it would cost to have a person do that work or run the tool. This is often called service as software. If you ever prefer to run it yourself, the data, the accounts and the code belong to your company.",
         },
@@ -1295,10 +1323,6 @@ export const content = {
           a: "Custom-built. Every automation is designed around your real process — no two implementations are the same, even though the stack (Claude, n8n, GoHighLevel, HubSpot, Clay) is.",
         },
         {
-          q: "How long until it's live?",
-          a: "4 to 8 weeks from the diagnosis, depending on scope. The first full system is usually live by week 4.",
-        },
-        {
           q: "Do you also train the team to use AI?",
           a: "Yes. Every implementation includes training the team on whatever they will use, and after that we run the system for the monthly fee. If what you want is for the team to start using AI every day, the AI Kit sets up Claude or ChatGPT with company accounts and an assistant that answers from your documents, and we run hands-on workshops by profile: management, sales, customer service and admin.",
         },
@@ -1317,10 +1341,6 @@ export const content = {
         {
           q: "What if it's not a fit for my business?",
           a: "We tell you on the free 30-minute diagnosis, no cost or commitment. If it doesn't make sense to work together, we say so directly.",
-        },
-        {
-          q: "How much does it cost?",
-          a: "It depends on scope: discovery starts at €1,500, full implementation runs €5,000–€25,000, and managed operation is a monthly fee, published on each fixed-price offer and €1,000–€5,000 a month on larger projects. The exact price is confirmed in writing after the diagnosis.",
         },
       ],
     },

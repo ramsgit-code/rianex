@@ -1,13 +1,11 @@
 import type { Lang } from "@/lib/i18n";
 
 // ──────────────────────────────────────────────────────────────────────────
-// Copia de la home (ES / EN). Orden pensado para que se entienda en segundos:
-// qué resultados damos (los cuatro trabajos de content.ts, justo debajo del
-// hero) → cómo trabajamos (tres pasos, el primero gratis) → para quién (con
-// las empresas reales y la llamada a la consultoría) → prueba y cierre.
-//
-// Las tareas y horas del tablero del hero son un EJEMPLO ilustrativo y la
-// página lo dice; las cifras reales salen solo de casos publicados.
+// Textos que quedan de la home anterior (ES / EN). Desde el 16-dic-2026 la
+// portada lee los suyos de src/lib/portada.ts; aquí sigue lo que usan otras
+// páginas: `localConsulting` (/consultoria-ia-avila), `hero` (las landings de
+// /l/, en Partes.tsx) y los textos de secciones que hoy no se pintan
+// (Audience, Guias, ProcessBoard).
 // ──────────────────────────────────────────────────────────────────────────
 
 export type BoardStage = 0 | 1 | 2; // 0 llega, 1 la IA lo gestiona, 2 hecho
@@ -41,40 +39,6 @@ type HomeCopy = {
     proof: { tag: string; metric: string; label: string; client: string; href: string }[];
     logosLabel: string;
   };
-  whatWeDo: {
-    /** Rótulo pequeño sobre el titular; los dos juntos forman el H2. */
-    kicker: string;
-    title: string;
-    lead: string;
-    /** Una frase por paso: el detalle vive en /servicios y en las preguntas. */
-    steps: {
-      name: string;
-      chip: string;
-      desc: string;
-      cta?: string;
-    }[];
-    /** Guías enlazadas bajo los tres pasos. */
-    linksLabel: string;
-    links: { href: string; label: string }[];
-  };
-  services: {
-    title: string;
-    lead: string;
-    all: string;
-    see: string;
-    /**
-     * El trabajo 04 (responsable de IA externo) va destacado en la portada
-     * desde el 16-dic-2026: es lo que Rianex hace en Tribeca Media y en
-     * Growth4U. Una cifra por cada promesa del titular, todas publicadas ya en
-     * la ficha de su caso (casos.ts); nada de nombres internos ni de clientes
-     * de las dos agencias. El botón lleva a la consultoría gratuita.
-     */
-    featured: {
-      audience: string;
-      proofs: { claim: string; metric: string; label: string; client: string; href: string }[];
-      cta: string;
-    };
-  };
   audience: {
     title: string;
     lead: string;
@@ -91,11 +55,8 @@ type HomeCopy = {
     clientCta: string;
     cta: { title: string; text: string; button: string; note: string };
   };
-  cases: { title: string; lead: string; cta: string; read: string };
   /** Ofertas cerradas en la home: tarjetas con los datos de /ofertas. */
   offers: { title: string; lead: string; all: string; see: string };
-  /** Bloque de confianza: la persona detrás de Rianex, con datos de /sobre-mi. */
-  founder: { kicker: string; name: string; role: string; text: string; cta: string };
   /**
    * Sección local ES «Consultoría de IA en Ávila» (keyword local, 13-dic-2026):
    * solo existe en español; la home EN no la renderiza. Precios de
@@ -117,13 +78,7 @@ type HomeCopy = {
     cta: { button: string; note: string };
     links: { href: string; label: string }[];
   };
-  tools: string;
-  testimonialsTitle: string;
   guides: { title: string; note?: string };
-  faqTitle: string;
-  /** La home enseña las primeras preguntas; el resto se despliega con este rótulo. */
-  faqMore: string;
-  close: { title: string; highlight: string; lead: string; button: string; mail: string; emailPlaceholder: string; emailLabel: string };
 };
 
 const es: HomeCopy = {
@@ -155,69 +110,6 @@ const es: HomeCopy = {
       { tag: "Datos", metric: "9 → 26%", label: "de contactos con móvil en una lista B2B, en un día", client: "Growth4U", href: "/casos-de-exito/growth4u" },
     ],
     logosLabel: "Empresas con sistema activo",
-  },
-  whatWeDo: {
-    kicker: "Automatización con IA como servicio:",
-    title: "cómo trabajamos",
-    lead: "Montamos el sistema, lo ponemos a trabajar y respondemos de que funcione mes a mes. Siempre en este orden.",
-    steps: [
-      {
-        name: "Consultoría gratuita",
-        chip: "Gratis · 30 min",
-        desc: "Dibujamos contigo un proceso y te decimos qué trabajo quitarte primero y cuánto costaría. El mapa te lo quedas, trabajemos juntos o no.",
-        cta: "Reservar la consultoría",
-      },
-      {
-        name: "Implantación",
-        chip: "Unas 4 semanas",
-        desc: "Lo montamos sobre las herramientas que ya usas, con el objetivo y el precio cerrados por escrito: la mitad al empezar y la otra mitad a la entrega.",
-      },
-      {
-        name: "Operación gestionada",
-        chip: "Cuota mensual",
-        desc: "Después lo operamos nosotros y cada mes te enseñamos el resultado y lo que ha costado. Si lo dejas, te llevas el sistema documentado.",
-      },
-    ],
-    linksLabel: "Para leer antes",
-    links: [
-      { href: "/blog/service-as-software-que-es", label: "Qué es service as software" },
-      { href: "/blog/automatizar-procesos-con-ia-por-donde-empezar", label: "Automatización de procesos con IA: por dónde empezar" },
-      { href: "/blog/agencia-automatizacion-vs-freelance-vs-equipo-interno", label: "Agencia de automatización, freelance o equipo interno" },
-    ],
-  },
-  services: {
-    title: "Servicios por resultados",
-    lead: "Cada servicio es un resultado del que respondemos, no una herramienta para que la uses tú. Lo implantamos en unas semanas, lo operamos cada mes y te enseñamos con números qué ha movido. Los agentes, el CRM y el software a medida son cosa nuestra.",
-    all: "Ver los trabajos y sus piezas en detalle",
-    see: "Cómo lo hacemos",
-    featured: {
-      audience:
-        "Para empresas y agencias que ya tienen agentes de IA en marcha, o están a punto de tenerlos. Auditamos lo que hay, construimos lo que falta y nos quedamos a vigilarlo. Es el trabajo que hacemos hoy en Tribeca Media y en Growth4U, dos agencias con plataforma propia de agentes.",
-      proofs: [
-        {
-          claim: "Hace lo que debe",
-          metric: "0",
-          label: "cambios en las campañas de Meta y Google Ads sin el visto bueno de una persona. Cada aprobación caduca a las 24 horas.",
-          client: "Tribeca Media",
-          href: "/casos-de-exito/tribeca-media",
-        },
-        {
-          claim: "Cuesta lo que debe",
-          metric: "64%",
-          label: "de las llamadas iba al modelo más caro cuando auditamos la plataforma. Hoy cada llamada queda registrada con su coste, por cliente y con tope.",
-          client: "Tribeca Media",
-          href: "/casos-de-exito/tribeca-media",
-        },
-        {
-          claim: "Mejora cada mes",
-          metric: "4",
-          label: "piezas de su plataforma de agentes, hechas con su equipo técnico: conexión con el CRM, cobro de APIs con saldo, biblioteca de documentos y vídeo que encarga un agente.",
-          client: "Growth4U",
-          href: "/casos-de-exito/growth4u",
-        },
-      ],
-      cta: "Cuéntanos qué IA tienes",
-    },
   },
   audience: {
     title: "Automatización con IA para empresas: para quién trabajamos",
@@ -302,24 +194,11 @@ const es: HomeCopy = {
       note: "Gratis · Sin compromiso",
     },
   },
-  cases: {
-    title: "Resultados reales de automatización",
-    lead: "Empresas que ya lo notan en sus números.",
-    cta: "Ver todos los casos",
-    read: "Leer el caso",
-  },
   offers: {
     title: "Ofertas cerradas",
     lead: "Un ejemplo de cada trabajo con alcance, plazo y precio publicados: una implantación a precio cerrado y, en la mayoría, una cuota mensual por operarlo.",
     all: "Ver todas las ofertas",
     see: "Ver la oferta",
-  },
-  founder: {
-    kicker: "Quién está detrás",
-    name: "Ramiro Pérez Rodero",
-    role: "Ingeniero industrial · Fundador de Rianex, Ávila",
-    text: "Vengo de trabajar en plantas industriales y hoy aplico ese rigor de procesos a la automatización con IA de negocios. En Rianex no entregamos el sistema y desaparecemos: nos quedamos a operarlo para empresas de España y Latinoamérica, de la operativa del día a día al proceso comercial, y cada mes respondemos del resultado.",
-    cta: "Conocer a Ramiro",
   },
   localConsulting: {
     kicker: "Consultoría de IA en Ávila",
@@ -385,20 +264,7 @@ const es: HomeCopy = {
       { href: "/sobre-mi", label: "Quién está detrás: Ramiro Pérez Rodero" },
     ],
   },
-  tools: "Funciona con las herramientas que ya usas",
-  testimonialsTitle: "Lo que dicen los clientes",
   guides: { title: "Antes de automatizar nada" },
-  faqTitle: "Preguntas frecuentes",
-  faqMore: "Ver las demás preguntas",
-  close: {
-    title: "¿Más citas, más ventas",
-    highlight: "o más horas libres?",
-    lead: "En 30 minutos te decimos qué trabajo podemos quitarte de encima, cuánto tardaríamos en tenerlo funcionando y cuánto costaría montarlo y operarlo. Gratis, sin compromiso y con el mapa de tu proceso aunque no trabajemos juntos.",
-    button: "Pide el mapa de tu proceso",
-    mail: "o escríbenos a hola@rianex.es",
-    emailPlaceholder: "Tu email de trabajo",
-    emailLabel: "Tu email",
-  },
 };
 
 const en: HomeCopy = {
@@ -430,69 +296,6 @@ const en: HomeCopy = {
       { tag: "Data", metric: "9 → 26%", label: "of contacts with a mobile in a B2B list, in one day", client: "Growth4U", href: "/casos-de-exito/growth4u" },
     ],
     logosLabel: "Companies with a live system",
-  },
-  whatWeDo: {
-    kicker: "AI automation as a service:",
-    title: "how we work",
-    lead: "We build the system, put it to work and answer for it running month after month. Always in this order.",
-    steps: [
-      {
-        name: "Free consultation",
-        chip: "Free · 30 min",
-        desc: "We map one process with you and tell you which job to take off your plate first and what it would cost. The map is yours either way.",
-        cta: "Book the consultation",
-      },
-      {
-        name: "Implementation",
-        chip: "About 4 weeks",
-        desc: "We build it on the tools you already use, with the goal and the price fixed in writing: half at the start and half on delivery.",
-      },
-      {
-        name: "Managed operation",
-        chip: "Monthly fee",
-        desc: "Then we run it, and every month we show you the result and what it cost. If you leave, you take the documented system with you.",
-      },
-    ],
-    linksLabel: "Worth reading first",
-    links: [
-      { href: "/blog/service-as-software-que-es", label: "What service as software is" },
-      { href: "/blog/automatizar-procesos-con-ia-por-donde-empezar", label: "AI process automation: where to start" },
-      { href: "/blog/agencia-automatizacion-vs-freelance-vs-equipo-interno", label: "Automation agency, freelancer or in-house team" },
-    ],
-  },
-  services: {
-    title: "Services sold as results",
-    lead: "Each service is a result we answer for, not a tool for you to use. We implement it in a few weeks, run it every month and show you in numbers what it has moved. The agents, the CRM and custom software are our job.",
-    all: "See the jobs and their pieces in detail",
-    see: "How we do it",
-    featured: {
-      audience:
-        "For companies and agencies that already have AI agents running, or are about to. We audit what is there, build what is missing and stay to watch over it. It is the work we do today at Tribeca Media and Growth4U, two agencies with their own agent platform.",
-      proofs: [
-        {
-          claim: "Does what it should",
-          metric: "0",
-          label: "changes to Meta and Google Ads campaigns without a person's sign-off. Every approval expires after 24 hours.",
-          client: "Tribeca Media",
-          href: "/casos-de-exito/tribeca-media",
-        },
-        {
-          claim: "Costs what it should",
-          metric: "64%",
-          label: "of calls went to the most expensive model when we audited the platform. Today every call is logged with its cost, per client and with a cap.",
-          client: "Tribeca Media",
-          href: "/casos-de-exito/tribeca-media",
-        },
-        {
-          claim: "Gets better every month",
-          metric: "4",
-          label: "pieces of their agent platform, built with their technical team: the CRM connection, API billing against a balance, the document library and video that an agent orders.",
-          client: "Growth4U",
-          href: "/casos-de-exito/growth4u",
-        },
-      ],
-      cta: "Tell us what AI you run",
-    },
   },
   audience: {
     title: "Who we work with",
@@ -577,39 +380,13 @@ const en: HomeCopy = {
       note: "Free · No commitment",
     },
   },
-  cases: {
-    title: "Real results",
-    lead: "Companies that already see it in their numbers.",
-    cta: "See all cases",
-    read: "Read the case",
-  },
   offers: {
     title: "Fixed-price offers",
     lead: "One example of each job with published scope, timeline and price: a fixed-price implementation and, for most of them, a monthly fee for us to run it.",
     all: "See all offers",
     see: "See the offer",
   },
-  founder: {
-    kicker: "Who is behind Rianex",
-    name: "Ramiro Pérez Rodero",
-    role: "Industrial engineer · Founder of Rianex, Ávila (Spain)",
-    text: "I come from working in industrial plants, and today I apply that process rigour to AI automation for businesses. At Rianex we don't hand over a system and disappear: we stay on to run it for companies in Spain and Latin America, from day-to-day operations to the sales process, and every month we answer for the result.",
-    cta: "Meet Ramiro",
-  },
-  tools: "Works with the tools you already use",
-  testimonialsTitle: "What clients say",
   guides: { title: "Before you automate anything" },
-  faqTitle: "Frequently asked questions",
-  faqMore: "See the other questions",
-  close: {
-    title: "More appointments, more sales",
-    highlight: "or more free hours?",
-    lead: "In 30 minutes we tell you which work we can take off your plate, how long it would take to get it running and what it would cost to build and run. Free, no commitment, and you keep the map of your process even if we don't work together.",
-    button: "Get your process map",
-    mail: "or email us at hola@rianex.es",
-    emailPlaceholder: "Your work email",
-    emailLabel: "Your email",
-  },
 };
 
 export const home: Record<Lang, HomeCopy> = { es, en };

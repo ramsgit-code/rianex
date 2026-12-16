@@ -2,20 +2,21 @@
 
 import { EmailCta } from "@/components/EmailCta";
 import { useLang } from "@/components/LanguageProvider";
-import { home } from "@/lib/home";
+import { portada } from "@/lib/portada";
 
-// Cierre de la home: la cinta amarilla ocupa toda la sección.
+// Cierre de la portada: el único bloque entero en amarillo. Una pregunta, una
+// frase y el campo del email, que llega ya escrito al paso 1 de /diagnostico.
 export function Close() {
   const { lang } = useLang();
-  const k = home[lang].close;
+  const k = portada[lang].close;
 
   return (
-    <section className="relative bg-accent text-ink">
-      <div className="section-wide grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
-        <h2 className="text-balance font-display text-[clamp(2.75rem,8vw,5.5rem)] font-extrabold uppercase leading-[0.88] lg:col-span-8">
-          {k.title} <span className="block">{k.highlight}</span>
+    <section className="bg-accent text-ink">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-12 lg:items-end lg:px-12">
+        <h2 className="text-balance text-[clamp(2.25rem,5.6vw,4.5rem)] font-extrabold leading-[1.02] tracking-[-0.035em] lg:col-span-7">
+          {k.title}
         </h2>
-        <div className="lg:col-span-4">
+        <div className="lg:col-span-5">
           <p className="measure text-pretty text-lg leading-relaxed text-ink/85">{k.lead}</p>
           <div className="mt-7">
             <EmailCta

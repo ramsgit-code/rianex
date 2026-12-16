@@ -1,20 +1,15 @@
 import { Hero } from "@/components/sections/Hero";
 import { WhatWeDo } from "@/components/sections/WhatWeDo";
 import { Services } from "@/components/sections/Services";
-import { Cases } from "@/components/sections/Cases";
 import { Close } from "@/components/sections/Close";
 import { Faq } from "@/components/sections/Faq";
-import { Testimonials } from "@/components/sections/Testimonials";
+import { Voices } from "@/components/sections/Voices";
 import { Founder } from "@/components/sections/Founder";
-import { Marquee } from "@/components/Marquee";
 import { JsonLd } from "@/components/JsonLd";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { localizePath } from "@/lib/i18n";
 import { prisma } from "@/lib/prisma";
 import { testimoniosPublicos } from "@/lib/testimonios";
 import { content } from "@/lib/content";
-import { home } from "@/lib/home";
 import { ORGANIZATION_ID, PERSON_ID, RAMIRO, RIANEX_PERFILES } from "@/lib/seo";
 import type { Lang } from "@/lib/i18n";
 
@@ -206,36 +201,17 @@ export async function HomeView({ lang }: { lang: Lang }) {
       <JsonLd data={businessJsonLd(lang)} />
       <JsonLd data={websiteJsonLd(lang)} />
       <JsonLd data={faqJsonLd(lang)} />
-      {/* Resultados → cómo trabajamos → prueba → quién → cierre (16-dic: menos bloques) */}
-      <Hero />
-      {/* Los servicios como resultados, lo primero tras el hero (16-dic). */}
-      <Services />
-      <WhatWeDo />
-      <Marquee />
-      <Cases />
-      <Testimonials items={testimonials} />
-      <Founder />
-      {/* Ávila: la consultoría local tiene su página (/consultoria-ia-avila,
-          solo ES); en la home queda una franja que la enlaza. */}
-      {lang === "es" && home.es.localConsulting && (
-        <section className="relative bg-ink text-background">
-          <div className="mx-auto flex max-w-7xl flex-col gap-5 px-5 py-10 sm:px-8 sm:py-12 lg:flex-row lg:items-center lg:justify-between lg:px-12">
-            <div>
-              <p className="font-display text-[12px] font-bold uppercase tracking-[0.08em] text-accent">
-                {home.es.localConsulting.kicker}
-              </p>
-              <p className="mt-2 max-w-2xl font-display text-2xl font-extrabold uppercase leading-[0.95] sm:text-3xl">
-                {home.es.localConsulting.title}
-              </p>
-            </div>
-            <Link href="/consultoria-ia-avila" className="btn-tape shrink-0 hover:bg-background hover:text-ink">
-              Ver la consultoría en Ávila
-              <ArrowRight size={16} aria-hidden />
-            </Link>
-          </div>
-        </section>
-      )}
-      <Faq />
+      {/* Portada sobria (16-dic-2026): un solo fondo grafito de arriba abajo,
+          secciones numeradas y una idea por bloque. Solo el cierre va en
+          amarillo. Los textos están en src/lib/portada.ts. */}
+      <div className="bg-ink text-background">
+        <Hero />
+        <Services />
+        <WhatWeDo />
+        <Voices items={testimonials} />
+        <Founder />
+        <Faq />
+      </div>
       <Close />
     </>
   );
