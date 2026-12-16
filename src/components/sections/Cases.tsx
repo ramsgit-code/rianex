@@ -4,9 +4,10 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { useLang } from "@/components/LanguageProvider";
 import { home } from "@/lib/home";
-import { RAIL, RAIL_ITEM } from "@/components/rail";
 
 // Casos propios en producción. Hospital Capilar es de Growth4U: fuera.
+// Desde el 16-dic-2026 cada tarjeta abre con la cifra del caso; el relato de
+// lo que se construyó vive en la ficha del caso, no en la portada.
 export function Cases() {
   const { lang, c, localize } = useLang();
   const k = home[lang].cases;
@@ -22,36 +23,36 @@ export function Cases() {
             </h2>
             <p className="mt-4 text-lg text-background/75">{k.lead}</p>
           </div>
-          <Link href={localize("/casos-de-exito")} className="btn-tape self-start sm:self-auto">
+          <Link href={localize("/casos-de-exito")} className="btn-tape shrink-0 self-start whitespace-nowrap sm:self-auto">
             {k.cta}
             <ArrowRight size={17} aria-hidden />
           </Link>
         </div>
 
-        <ul className={`mt-10 sm:mt-12 ${RAIL} sm:grid-cols-1 sm:gap-px sm:bg-background/15 lg:grid-cols-3`}>
+        <ul className="mt-10 grid grid-cols-1 gap-px bg-background/15 sm:mt-12 lg:grid-cols-3">
           {items.map((item) => (
-            <li key={item.slug} className={`${RAIL_ITEM} border border-background/15 bg-ink sm:border-0`}>
+            <li key={item.slug} className="bg-ink">
               <Link
                 href={localize(`/casos-de-exito/${item.slug}`)}
                 className="group flex h-full flex-col p-6 transition-colors hover:bg-[#1F2226] sm:p-8"
               >
-                <span aria-hidden className="block h-2 w-full bg-go" />
-                <p className="mt-6 font-display text-[13px] font-bold uppercase tracking-[0.08em] text-background/60">
+                <p className="font-display text-[13px] font-bold uppercase tracking-[0.08em] text-background/60">
                   {item.sector}
                 </p>
-                <h3 className="mt-2 font-display text-3xl font-extrabold uppercase leading-none">{item.client}</h3>
-                <p className="mt-1 text-sm font-medium text-accent">{item.tag}</p>
-                <p className="mt-5 line-clamp-4 text-[15px] leading-relaxed text-background/75">{item.solution}</p>
-                <p className="mt-auto flex items-end justify-between gap-4 pt-8">
-                  <span>
-                    <span className="block font-display text-4xl font-extrabold tabular-nums text-accent">{item.metric}</span>
-                    <span className="mt-1 block max-w-[22ch] text-sm text-background/70">{item.metricLabel}</span>
-                  </span>
-                  <span className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold underline-offset-4 group-hover:underline">
-                    {k.read}
-                    <ArrowUpRight size={15} aria-hidden />
-                  </span>
+                <p className="mt-6 whitespace-nowrap font-display text-7xl font-extrabold leading-[0.85] tabular-nums text-accent sm:text-8xl">
+                  {item.metric}
                 </p>
+                <p className="mt-4 max-w-[30ch] text-[15px] leading-snug text-background/80">{item.metricLabel}</p>
+                <div className="mt-auto flex items-end justify-between gap-4 pt-8">
+                  <div>
+                    <h3 className="font-display text-2xl font-extrabold uppercase leading-none sm:text-3xl">{item.client}</h3>
+                    <p className="mt-1.5 text-sm font-medium text-background/70">{item.tag}</p>
+                  </div>
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center border-2 border-background/40 transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-ink">
+                    <ArrowUpRight size={20} aria-hidden />
+                    <span className="sr-only">{k.read}</span>
+                  </span>
+                </div>
               </Link>
             </li>
           ))}

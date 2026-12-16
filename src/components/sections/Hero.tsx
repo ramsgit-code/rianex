@@ -31,9 +31,9 @@ export function Hero() {
       />
       <div className="relative mx-auto max-w-7xl px-5 pb-10 pt-10 sm:px-8 sm:pb-12 sm:pt-14 lg:px-12 lg:pt-16">
         <h1 className="font-display font-extrabold uppercase">
-          <span className="block text-[clamp(1rem,2.4vw,1.5rem)] tracking-[0.02em] text-accent">{h.title[0]}</span>
+          <span className="block text-[clamp(1rem,2.4vw,1.5rem)] tracking-[0.02em] text-accent">{h.title[0]}</span>{" "}
           <span className="mt-3 block text-balance text-[clamp(3rem,9.6vw,8.75rem)] leading-[0.84] tracking-[-0.02em]">
-            {h.title[1]}
+            {h.title[1]} <span className="whitespace-nowrap text-accent">{h.title[2]}</span>
           </span>
         </h1>
 

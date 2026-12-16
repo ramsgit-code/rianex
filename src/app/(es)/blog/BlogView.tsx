@@ -1,6 +1,8 @@
 "use client";
 
+import { useMemo, useState } from "react";
 import Link from "next/link";
+import { Search, X } from "lucide-react";
 import { useLang } from "@/components/LanguageProvider";
 import { PageShell } from "@/components/layout/PageShell";
 import { Reveal } from "@/components/Reveal";
@@ -16,9 +18,42 @@ type Post = {
   tagsEn?: string[] | null;
 };
 
+/** Sin acentos ni mayúsculas: «automatizacion» encuentra «Automatización». */
+function plano(texto: string) {
+  return texto
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase();
+}
+
 export function BlogView({ posts }: { posts: Post[] }) {
   const { c, lang, localize } = useLang();
   const b = c.blog;
+  const [query, setQuery] = useState("");
+
+  // Lo que se ve de cada artículo en el idioma activo y el texto donde se
+  // busca: título, descripción y etiquetas. El cuerpo no viaja al navegador.
+  const fichas = useMemo(
+    () =>
+      posts.map((post, orden) => {
+        const title = lang === "en" ? post.titleEn ?? post.title : post.title;
+        const description = lang === "en" ? post.descriptionEn ?? post.description : post.description;
+        const tags = (lang === "en" && post.tagsEn) || post.tags;
+        return { post, orden, title, description, tags, texto: plano(`${title} ${description} ${tags.join(" ")}`) };
+      }),
+    [posts, lang]
+  );
+
+  // Varias palabras: tienen que estar todas, en cualquier orden.
+  const palabras = plano(query).split(/\s+/).filter(Boolean);
+  const visibles =
+    palabras.length === 0 ? fichas : fichas.filter((f) => palabras.every((palabra) => f.texto.includes(palabra)));
+
+  const total = fichas.length;
+  const cuenta =
+    palabras.length === 0
+      ? `${total} ${total === 1 ? b.searchOne : b.searchMany}`
+      : `${visibles.length} ${b.searchOf} ${total} ${b.searchMany}`;
 
   return (
     <>
@@ -26,39 +61,76 @@ export function BlogView({ posts }: { posts: Post[] }) {
         {posts.length === 0 ? (
           <p className="text-sm text-muted">{b.empty}</p>
         ) : (
-          <ul className="grid grid-cols-1 gap-5 md:grid-cols-2">
-            {posts.map((post, i) => (
-              <li key={post.slug}>
-                {/* Las dos primeras tarjetas se ven al cargar: sin animacion. El
-                    retraso se acota, que con 60 articulos llegaba a 3 segundos. */}
-                <Reveal priority={i < 2} delay={(i % 4) * 0.05} className="h-full">
-                  <Link
-                    href={localize(`/blog/${post.slug}`)}
-                    className="card group flex h-full flex-col"
+          <>
+            <form role="search" onSubmit={(e) => e.preventDefault()} className="mb-8 sm:mb-10">
+              <label htmlFor="blog-buscar" className="sr-only">
+                {b.searchLabel}
+              </label>
+              <div className="relative max-w-2xl">
+                <Search size={20} aria-hidden className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-ink" />
+                <input
+                  id="blog-buscar"
+                  type="search"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder={b.searchPlaceholder}
+                  autoComplete="off"
+                  enterKeyHint="search"
+                  className="min-h-[3.5rem] w-full border-2 border-ink bg-white pl-12 pr-14 text-base font-medium text-ink outline-none placeholder:font-normal placeholder:text-muted focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-ink [&::-webkit-search-cancel-button]:appearance-none"
+                />
+                {query && (
+                  <button
+                    type="button"
+                    onClick={() => setQuery("")}
+                    aria-label={b.searchClear}
+                    className="absolute right-2 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center text-ink transition-colors hover:bg-accent"
                   >
-                    <h2 className="font-display text-2xl font-extrabold uppercase leading-none text-foreground transition-colors group-hover:text-accent-text">
-                      {lang === "en" ? post.titleEn ?? post.title : post.title}
-                    </h2>
-                    <p className="mb-4 mt-2 flex-1 text-sm leading-relaxed text-foreground-muted">
-                      {lang === "en"
-                        ? post.descriptionEn ?? post.description
-                        : post.description}
-                    </p>
-                    <p className="text-xs text-muted">
-                      {post.publishedAt
-                        ? new Date(post.publishedAt).toLocaleDateString(
-                            lang === "en" ? "en-GB" : "es-ES",
-                            { timeZone: "UTC" }
-                          )
-                        : ""}
-                      {post.tags.length > 0 &&
-                        ` · ${((lang === "en" && post.tagsEn) || post.tags).slice(0, 2).join(", ")}`}
-                    </p>
-                  </Link>
-                </Reveal>
-              </li>
-            ))}
-          </ul>
+                    <X size={18} aria-hidden />
+                  </button>
+                )}
+              </div>
+              <p aria-live="polite" className="mt-3 text-sm text-foreground-muted">
+                {cuenta}
+              </p>
+            </form>
+
+            {visibles.length === 0 ? (
+              <div className="border-2 border-ink bg-white p-6 sm:p-8">
+                <p className="measure text-lg leading-relaxed text-foreground">{b.searchNone}</p>
+                <button type="button" onClick={() => setQuery("")} className="btn-primary mt-6">
+                  {b.searchAll}
+                </button>
+              </div>
+            ) : (
+              <ul className="grid grid-cols-1 gap-5 md:grid-cols-2">
+                {visibles.map(({ post, orden, title, description, tags }) => (
+                  <li key={post.slug}>
+                    {/* Las dos primeras tarjetas se ven al cargar: sin animacion. El
+                        retraso se acota, que con 60 articulos llegaba a 3 segundos.
+                        Las dos cosas salen del orden en la lista completa, no del
+                        orden tras filtrar: asi una tarjeta no cambia de modo de
+                        animacion mientras se escribe en el buscador. */}
+                    <Reveal priority={orden < 2} delay={(orden % 4) * 0.05} className="h-full">
+                      <Link href={localize(`/blog/${post.slug}`)} className="card group flex h-full flex-col">
+                        <h2 className="font-display text-2xl font-extrabold uppercase leading-none text-foreground transition-colors group-hover:text-accent-text">
+                          {title}
+                        </h2>
+                        <p className="mb-4 mt-2 flex-1 text-sm leading-relaxed text-foreground-muted">{description}</p>
+                        <p className="text-xs text-muted">
+                          {post.publishedAt
+                            ? new Date(post.publishedAt).toLocaleDateString(lang === "en" ? "en-GB" : "es-ES", {
+                                timeZone: "UTC",
+                              })
+                            : ""}
+                          {tags.length > 0 && ` · ${tags.slice(0, 2).join(", ")}`}
+                        </p>
+                      </Link>
+                    </Reveal>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </>
         )}
       </PageShell>
     </>

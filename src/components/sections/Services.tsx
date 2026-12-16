@@ -36,11 +36,11 @@ export function Services() {
                 className="group grid grid-cols-1 gap-5 py-8 sm:py-10 lg:grid-cols-12 lg:items-end lg:gap-10"
               >
                 <div className="lg:col-span-8">
-                  <p className="font-display text-[13px] font-bold uppercase tracking-[0.08em]">
-                    <span className="mr-2 tabular-nums">{String(n + 1).padStart(2, "0")}</span>
+                  <p className="inline-flex items-center gap-2.5 bg-ink px-3 py-1.5 font-display text-sm font-bold uppercase tracking-[0.06em] text-accent sm:text-base">
+                    <span className="tabular-nums text-background/60">{String(n + 1).padStart(2, "0")}</span>
                     {job.title}
                   </p>
-                  <h3 className="mt-3 text-balance font-display text-[clamp(2rem,4.6vw,4rem)] font-extrabold uppercase leading-[0.9] transition-transform duration-300 group-hover:translate-x-1">
+                  <h3 className="mt-4 text-balance font-display text-[clamp(2rem,4.6vw,4rem)] font-extrabold uppercase leading-[0.9] transition-transform duration-300 group-hover:translate-x-1">
                     {job.result}
                   </h3>
                 </div>
