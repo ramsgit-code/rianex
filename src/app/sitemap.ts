@@ -99,6 +99,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...bilingual("/herramientas/calculadora-ausencias-clinica", day(LASTMOD.calculadora), 0.8),
     // Solo en español: el hueco de búsqueda es ES y no hay versión EN.
     {
+      url: `${BASE_URL}/consultoria-ia-avila`,
+      lastModified: day(LASTMOD.home),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    },
+    {
       url: `${BASE_URL}/ayuda-digitalizacion-castilla-y-leon`,
       lastModified: day(LASTMOD.ofertas),
       changeFrequency: "weekly" as const,

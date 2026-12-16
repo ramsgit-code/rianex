@@ -22,8 +22,8 @@ export function EmailCta({
   label: string;
   /** Sección desde la que se envía, para GA4. */
   origin: string;
-  /** "light" sobre fondo claro; "tape" sobre el amarillo del cierre. */
-  tone?: "light" | "tape";
+  /** "light" sobre fondo claro; "tape" sobre el amarillo del cierre; "dark" sobre grafito. */
+  tone?: "light" | "tape" | "dark";
   /** Campo y botón uno encima de otro (columnas estrechas). */
   stacked?: boolean;
 }) {
@@ -45,7 +45,9 @@ export function EmailCta({
   const inputClass =
     tone === "tape"
       ? "border-ink bg-background text-ink placeholder:text-ink/55"
-      : "border-ink bg-white text-foreground placeholder:text-muted";
+      : tone === "dark"
+        ? "border-background bg-white text-foreground placeholder:text-muted focus-visible:outline-accent"
+        : "border-ink bg-white text-foreground placeholder:text-muted";
 
   return (
     <form
@@ -65,7 +67,7 @@ export function EmailCta({
         placeholder={placeholder}
         className={`min-h-[3.25rem] w-full min-w-0 border-2 px-4 text-base outline-none focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-ink ${stacked ? "" : "sm:flex-1 sm:border-r-0"} ${inputClass}`}
       />
-      <button type="submit" className="btn-primary shrink-0 whitespace-nowrap sm:min-h-[3.25rem]">
+      <button type="submit" className={`${tone === "dark" ? "btn-tape hover:bg-background hover:text-ink" : "btn-primary"} shrink-0 whitespace-nowrap sm:min-h-[3.25rem]`}>
         {button}
         <ArrowRight size={17} aria-hidden />
       </button>

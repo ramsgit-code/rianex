@@ -2,13 +2,15 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowDown } from "lucide-react";
 import { useLang } from "@/components/LanguageProvider";
 import { home } from "@/lib/home";
-import { ProcessBoard } from "@/components/sections/ProcessBoard";
 import { EmailCta } from "@/components/EmailCta";
 
-// Versiones claras de los logos (la banda es grafito).
-// Solo casos propios de Rianex: Hospital Capilar es de Growth4U y no va aquí.
+// Hero desde el 16-dic-2026: grafito a sangre, una sola idea en el titular y
+// los cuatro resultados que ofrecemos a la vista (antes, un tablero animado y
+// una banda de cifras que ahora van en cada resultado, más abajo). Solo casos propios de Rianex en los logos: Hospital
+// Capilar es de Growth4U y no va aquí.
 const clientLogos = [
   { src: "/logos/eventos-barcelona.png", alt: "Eventos Barcelona", h: "h-7 sm:h-8", w: 435, height: 117, href: "https://www.eventosbarcelona.com" },
   { src: "/logos/tribeca.png", alt: "Tribeca Media", h: "h-9 sm:h-10", w: 800, height: 800, href: "https://www.tribecamedia.com" },
@@ -16,122 +18,103 @@ const clientLogos = [
 ];
 
 export function Hero() {
-  const { lang, localize } = useLang();
+  const { lang, c } = useLang();
   const h = home[lang].hero;
+  const jobs = c.servicios.groups.filter((g) => !g.extra);
 
   return (
-    <section className="relative pt-[4.5rem] sm:pt-20">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-5 pb-10 pt-8 sm:px-8 sm:pt-14 lg:grid-cols-12 lg:gap-12 lg:px-12 lg:pb-14 lg:pt-14">
-        <div className="lg:col-span-6 xl:col-span-5 xl:pt-2">
-          <h1 className="font-display text-[clamp(2.25rem,9.5vw,4.25rem)] lg:text-[clamp(2.75rem,4.6vw,4.25rem)] font-extrabold uppercase leading-[0.86] tracking-[-0.015em] text-foreground">
-            <span className="block">{h.title[0]}</span>
-            <span className="mt-2 inline-block bg-accent px-2 pb-1 sm:px-2.5">{h.title[1]}</span>
-          </h1>
+    <section className="relative overflow-hidden bg-ink pt-[4.5rem] text-background sm:pt-20">
+      {/* Retícula de fondo, muy tenue: textura sin imagen que pesar. */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 opacity-[0.07] [background-image:linear-gradient(to_right,#fff_1px,transparent_1px),linear-gradient(to_bottom,#fff_1px,transparent_1px)] [background-size:56px_56px]"
+      />
+      <div className="relative mx-auto max-w-7xl px-5 pb-10 pt-10 sm:px-8 sm:pb-12 sm:pt-14 lg:px-12 lg:pt-16">
+        <h1 className="font-display font-extrabold uppercase">
+          <span className="block text-[clamp(1rem,2.4vw,1.5rem)] tracking-[0.02em] text-accent">{h.title[0]}</span>
+          <span className="mt-3 block text-balance text-[clamp(3rem,9.6vw,8.75rem)] leading-[0.84] tracking-[-0.02em]">
+            {h.title[1]}
+          </span>
+        </h1>
 
-          <p className="measure mt-6 text-pretty text-base leading-relaxed sm:mt-7 sm:text-lg text-foreground-muted sm:leading-relaxed">
+        <div className="mt-8 grid grid-cols-1 gap-8 sm:mt-10 lg:grid-cols-12 lg:items-end lg:gap-12">
+          <p className="measure text-pretty text-lg leading-relaxed text-background/80 sm:text-xl sm:leading-relaxed lg:col-span-6">
             {h.lead}
           </p>
-
-          {/* Captura progresiva: el email llega ya escrito al paso 1 del diagnóstico */}
-          <div className="mt-8">
+          <div className="lg:col-span-6">
+            {/* Captura progresiva: el email llega ya escrito al paso 1 del diagnóstico */}
             <EmailCta
               button={h.ctaPrimary}
               placeholder={h.emailPlaceholder}
               label={h.emailLabel}
               origin="hero"
+              tone="dark"
             />
-          </div>
-          <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted">
-            <span>{h.note}</span>
-            <Link href="#servicios" className="font-semibold text-foreground underline underline-offset-4 hover:text-accent-text">
-              {h.ctaSecondary}
-            </Link>
-          </p>
-
-          {/* Franja compacta del tablero solo en móvil: la misma idea
-              (llega → la IA lo gestiona → hecho) sin animación ni altura. */}
-          <div className="mt-8 sm:hidden">
-            <p className="font-display text-[12px] font-bold uppercase tracking-[0.08em] text-foreground">
-              {h.boardLabel}
+            <p className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-background/60">
+              <span>{h.note}</span>
+              <Link href="#servicios" className="inline-flex items-center gap-1 font-semibold text-background underline decoration-accent decoration-2 underline-offset-4 hover:text-accent">
+                {h.ctaSecondary}
+                <ArrowDown size={14} aria-hidden />
+              </Link>
             </p>
-            <ol className="mt-2 grid grid-cols-3 border-l-[6px] border-ink">
-              {h.lanes.map((lane, li) => {
-                const task = h.tasks.find((t) => t.start === li);
-                const band = li === 0 ? "bg-stop" : li === 1 ? "bg-accent" : "bg-go";
-                return (
-                  <li key={lane} className="border-r-2 border-dashed border-border bg-white px-2.5 pb-3">
-                    <span aria-hidden className={`-mx-2.5 block h-2 ${band}`} />
-                    <span className="mt-2 block font-display text-[11px] font-bold uppercase leading-tight tracking-[0.06em] text-foreground">
-                      {lane}
-                    </span>
-                    {task && (
-                      <span className="mt-1.5 block text-[12.5px] font-semibold leading-snug text-foreground-muted">
-                        {task.title}
-                      </span>
-                    )}
-                  </li>
-                );
-              })}
-            </ol>
           </div>
-        </div>
-
-        {/* En móvil el tablero ocupaba una pantalla entera y repite lo que ya
-            dice el texto: se ve desde sm. */}
-        <div className="hidden sm:block lg:col-span-6 xl:col-span-7">
-          <ProcessBoard tasks={h.tasks} lanes={h.lanes} label={h.boardLabel} hoursLabel={h.hoursLabel} />
         </div>
       </div>
 
-      {/* banda de prueba: cifras de casos propios, cada una con la objeción que responde */}
-      <div className="bg-ink text-background">
-        <div className="mx-auto flex max-w-7xl flex-col gap-8 px-5 py-8 sm:px-8 lg:px-12">
-          <h2 className="sr-only">{h.proofTitle}</h2>
-          <ul className="grid grid-cols-2 gap-px bg-background/15 lg:grid-cols-4">
-            {h.proof.map((p) => (
-              <li key={p.tag} className="bg-ink">
+      {/* Los cuatro resultados que ofrecemos, a la vista en la primera pantalla.
+          Cada uno baja a su fila en «Servicios por resultados», donde está la
+          cifra de su caso. */}
+      <div className="relative border-t border-background/15">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+          <p className="pt-6 font-display text-[12px] font-bold uppercase tracking-[0.08em] text-background/50 sm:pt-8">
+            {h.jobsLabel}
+          </p>
+          <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+            {jobs.map((job, n) => (
+              <li key={job.id} className={`border-background/15 ${n > 0 ? "border-t sm:border-t-0" : ""} ${n >= 2 ? "sm:border-t lg:border-t-0" : ""} ${n % 2 === 1 ? "sm:border-l" : ""} ${n === 2 ? "lg:border-l" : ""}`}>
                 <Link
-                  href={localize(p.href)}
-                  className="group flex h-full flex-col gap-2 px-3 py-4 sm:px-5"
+                  href={`#r-${job.id}`}
+                  className={`group flex h-full flex-col gap-2 py-5 sm:py-7 ${n % 2 === 1 ? "sm:pl-6" : ""} ${n === 2 ? "lg:pl-6" : ""} sm:pr-4`}
                 >
-                  <span className="font-display text-[12px] font-bold uppercase tracking-[0.08em] text-background/60">
-                    {p.tag}
+                  <span className="flex items-center justify-between font-display text-[13px] font-bold tabular-nums text-accent">
+                    {String(n + 1).padStart(2, "0")}
+                    <ArrowDown size={16} aria-hidden className="text-background/40 transition-transform group-hover:translate-y-0.5 group-hover:text-accent" />
                   </span>
-                  <span className="font-display text-3xl font-extrabold tabular-nums text-accent sm:text-4xl">{p.metric}</span>
-                  <span className="text-sm leading-snug text-background/80">{p.label}</span>
-                  <span className="mt-auto pt-1 text-sm font-semibold text-background underline-offset-4 group-hover:underline">
-                    {p.client} →
+                  <span className="font-display text-2xl font-extrabold uppercase leading-[0.95] group-hover:text-accent">
+                    {job.title}
                   </span>
+                  <span className="text-sm leading-snug text-background/70">{job.result}</span>
                 </Link>
               </li>
             ))}
-          </ul>
-          <div className="flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-background/15 pt-6">
-            <span className="sr-only">{h.logosLabel}</span>
-            {clientLogos.map((logo) => (
-              <a
-                key={logo.alt}
-                href={logo.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={logo.alt}
-                className="opacity-70 transition-opacity hover:opacity-100"
-              >
-                <Image
-                  src={logo.src}
-                  alt={`Logotipo de ${logo.alt}`}
-                  width={logo.w}
-                  height={logo.height}
-                  // Se ven a 32-40 px de alto (unos 120 px de ancho como mucho):
-                  // sin sizes, Next servia la version de 1080 px. Arriba del todo,
-                  // sin lazy.
-                  sizes="120px"
-                  loading="eager"
-                  className={`${logo.h} w-auto object-contain`}
-                />
-              </a>
-            ))}
-          </div>
+          </ol>
+        </div>
+      </div>
+
+      <div className="relative border-t border-background/15">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-10 gap-y-4 px-5 py-6 sm:px-8 lg:px-12">
+          <span className="font-display text-[12px] font-bold uppercase tracking-[0.08em] text-background/50">{h.logosLabel}</span>
+          {clientLogos.map((logo) => (
+            <a
+              key={logo.alt}
+              href={logo.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={logo.alt}
+              className="opacity-70 transition-opacity hover:opacity-100"
+            >
+              <Image
+                src={logo.src}
+                alt={`Logotipo de ${logo.alt}`}
+                width={logo.w}
+                height={logo.height}
+                // Se ven a 32-40 px de alto (unos 120 px de ancho como mucho).
+                sizes="120px"
+                loading="eager"
+                className={`${logo.h} w-auto object-contain`}
+              />
+            </a>
+          ))}
         </div>
       </div>
     </section>

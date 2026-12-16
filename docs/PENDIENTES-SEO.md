@@ -582,6 +582,25 @@ Por orden de impacto:
 
 ## Hecho
 
+- **Portada más impactante y con menos bloques, /servicios compacta, Nosotros sin
+  trayectoria (16-dic)**. Ramiro: «quita lo de dónde viene el método en
+  nosotros; mejora la página de servicios (hay mucha info); la home tiene
+  mucha info, quiero algo más bestia visualmente» y después «más simple,
+  con una idea clara y que se vean los servicios/resultados». Portada: hero
+  grafito con una sola idea en el titular gigante y, en la misma pantalla,
+  los cuatro resultados (fuera el tablero animado y la banda de cifras, que
+  ahora van en cada resultado), «Servicios por resultados» en franja
+  amarilla con letra grande y la cifra de cada caso, preguntas frecuentes
+  con seis visibles y el resto plegado, y fuera de la home las ofertas,
+  «Para quién» (Audience), las guías y el bloque largo de Ávila. Ese bloque pasa entero a
+  `/consultoria-ia-avila` (solo ES, con su FAQPage; en sitemap, SOLO_ES y
+  pie), y la home deja una franja que lo enlaza. El menú cambia «Para quién»
+  por «Sectores» (/soluciones). /servicios: cabecera negra por resultado y
+  fichas como tarjetas compactas (título y una línea); el problema, para
+  quién y entregables quedan en cada ficha. /sobre-mi sin «De dónde viene el
+  método» (Nissan, UCAV, Michelin; `trayectoria.ts` se queda sin usar en la
+  web). Medir en enero si la home baja en «consultoría IA Ávila».
+
 - **Servicios por resultados (16-dic)**. Ramiro: «orienta la web más a
   servicios como resultados y que se vea muy visible». Cada trabajo de
   `servicios.groups` lleva `result` (el titular) y `proof` (cifra de un caso
