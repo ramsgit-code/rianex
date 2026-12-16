@@ -12,12 +12,21 @@ Dueños, gerentes y responsables de operaciones o ventas de pymes y empresas med
 
 ## Product Purpose
 
-Rianex es una agencia de automatización con IA. Foco decidido por Ramiro el 13-dic-2026: **automatización con IA del proceso comercial y de las operaciones internas**, dos pilares bajo una misma idea. La consultoría gratuita es la puerta de entrada; CRM, auditoría, formación, software a medida y cámaras son apoyo o líneas secundarias, no titulares al mismo nivel.
+Rianex es una agencia de automatización con IA que vende **el trabajo hecho, no la herramienta** (Service as Software, decisión de Ramiro del 16-dic-2026). Titular de la portada: «Agencia de automatización con IA: nosotros hacemos el trabajo».
 
-1. **Automatización operativa con IA**: atender y agendar, propuestas, correo y documentos, procesos conectados al CRM y al ERP.
-2. **Automatización comercial con IA**: captación, cualificación, seguimiento y outbound sistemático.
-3. **Consultoría gratuita**: una sesión en la que se revisan los procesos de la empresa y se señala qué se puede automatizar o agilizar con IA y qué se ganaría; el cliente se queda el mapa por escrito.
-4. **Asesoramiento e implantación**: acompañar a la empresa a integrar esas automatizaciones y a adoptar la IA en el día a día del equipo (diseño, construcción, puesta en producción, formación y mantenimiento).
+La web vende **cuatro trabajos**, no un catálogo de servicios (16-dic-2026). Cualquier página o texto nuevo se encaja en uno de ellos:
+
+1. **Atender y agendar**: cada cliente recibe respuesta en minutos y, si encaja, sale con cita.
+2. **Seguimiento comercial**: ninguna oportunidad se queda sin respuesta ni sin seguimiento.
+3. **Operaciones y papeleo**: el papeleo sale solo y el equipo recupera sus horas. Incluye el software a medida cuando la herramienta no existe.
+4. **Responsable de IA externo**: la IA de la empresa hace lo que debe, cuesta lo que debe y mejora cada mes. Es lo que Rianex hace en Tribeca Media y en Growth4U, y va destacado en la portada (petición de Ramiro del 16-dic-2026). Para empresas y agencias que ya tienen agentes de IA en marcha.
+
+Modelo, igual en toda la web: **consultoría gratuita de 30 minutos** (se dibuja un proceso con el cliente y se le manda el mapa por escrito, trabaje o no con Rianex) → **implantación de unas 4 semanas a precio cerrado** (mitad al empezar, mitad a la entrega) → **operación gestionada con cuota mensual** (Rianex opera los agentes, revisa, corrige, controla el coste e informa cada mes). Los datos, las cuentas y el código son del cliente y, si lo deja, se lleva el sistema documentado. El cobro 50/50 y la promesa de salida son firmes.
+
+Las fichas de `/servicios/[slug]` son las piezas con las que se hace cada trabajo. Cámaras, formación y Kit IA son «Otros servicios»: viven en `/servicios` y en sus landings, no en la portada.
+
+Detalle de las líneas que no son uno de los cuatro trabajos:
+
 5. **Control con cámaras e IA** (24-nov-2026): con las cámaras IP que ya tiene el cliente, un modelo de visión mide esperas, colas y ocupación por zona (mesas sin atender o sin recoger en restaurantes, plazas libres y estancias en parkings, visitas por hora desde el parking, previsión de cola y limpieza según el uso en supermercados, colas en tiendas, muelles en almacenes, elevadores en talleres, usos y derrames para empresas de limpieza), avisa al encargado y lo enseña en un panel web. Sin reconocimiento facial ni control individual. Las cámaras son las del cliente; el análisis va en un pequeño ordenador que Rianex deja en el local, incluido en la instalación (o en un servidor del cliente si ya tiene uno con capacidad). Desde el 15-dic-2026 no se promete que no haya que comprar nada. Primero una prueba con sus grabaciones (de pago, aparte de la consultoría gratuita, precio cerrado); después instalación y cuota mensual; plazo de 3 a 6 semanas. Sin caso propio todavía: nada de cifras de resultados.
 6. **IA selectiva** (25-nov-2026): para empresas que ya tienen agentes o flujos con IA en marcha. Se mide el coste de cada tarea (tokens, tiempo y errores), se pasa a reglas, código o n8n lo que siempre se resuelve igual y el modelo se queda solo donde hay que entender texto libre o decidir con criterio; después, avisos y tope de gasto. Incluye el antiguo complementario "Control del coste de la IA". Cifras publicables: solo las de la prueba del vídeo (13 veces menos tokens, 19 veces más rápido) y el caso de Eventos Barcelona del artículo.
 7. **IA para el equipo** ("Otros servicios", nov-2026): Kit IA (Claude o ChatGPT con cuentas de empresa, asistente con los documentos de la empresa, plantillas por puesto, guía de datos y formación), formación en IA por perfiles y asesoramiento mensual en IA para dirección. Más servicios complementarios: mantenimiento, auditoría de agentes, control del coste de la IA y medición del punto de partida.
@@ -28,19 +37,20 @@ Mensaje central: casi cualquier proceso que se repite se puede automatizar o agi
 
 Categoría (nov-2026, decisión de Ramiro): **AI Workflow & Business Automation**, igual en español y en inglés: es el título de la home, la entradilla del hero, el pie, el `slogan` del schema y la cabecera de llms.txt. En español se explica a continuación como "automatizamos con IA los flujos de trabajo y los procesos de tu empresa".
 
-Agencia de automatización con IA dirigida por un ingeniero industrial (Ramiro Pérez), que parte del proceso de negocio y no de la herramienta: primero mapa de procesos y consultoría gratuita, luego implantación con las herramientas que la empresa ya usa. El código y la infraestructura son del cliente. No vende desarrollo de software ni apps.
+Agencia de automatización con IA dirigida por un ingeniero industrial (Ramiro Pérez), que parte del proceso de negocio y no de la herramienta: primero mapa de procesos y consultoría gratuita, luego implantación con las herramientas que la empresa ya usa y después la operación mensual. El código y la infraestructura son del cliente. Sí desarrolla software a medida (decisión del 25-nov-2026), como pieza del trabajo de operaciones, no como estudio de desarrollo.
 
 ## Operating Context
 
 - Herramientas: Claude y OpenAI, n8n, Make, Zapier, tareas programadas; GoHighLevel y HubSpot como CRM; Clay, Instantly y Valley para el proceso comercial; Vapi para voz; para el control con cámaras, las cámaras IP del cliente por RTSP u ONVIF y un modelo de detección instalado en sus sistemas (ordenador o servidor del local, o su nube).
 - Áreas automatizables que se usan como ejemplos: operativa interna, ventas y prospección, atención al cliente (WhatsApp, Telegram, voz), CRM e integraciones, captación de leads, propuestas y documentos.
-- Proceso: consultoría gratuita (30 min) → diseño → implantación → entrega con formación y 30 días de soporte. Primer sistema en producción en ~4 semanas.
+- Proceso: consultoría gratuita (30 min) → implantación de unas 4 semanas a precio cerrado → operación gestionada con cuota mensual.
 - Web bilingüe ES/EN (Next.js 15 + Tailwind 3), contenido en `src/lib/content.ts`, servicios en `src/lib/servicios.ts`; blog en MDX; panel admin interno.
 
 ## Capabilities and Constraints
 
 - Las URLs de servicios (`/servicios/[slug]`), soluciones, casos y blog se conservan por SEO; los servicios actuales pasan a presentarse como ejemplos de "qué podemos automatizar".
-- Los precios sí aparecen en la home desde el 13-dic-2026: cuatro ofertas cerradas con precio de partida, además de la FAQ y `/ofertas`. No volver a esconderlos.
+- Precio de los cuatro trabajos: «lo cerramos en la consultoría, según el volumen» (decisión de Ramiro del 16-dic-2026), hasta que dé un «desde» por trabajo. Las ofertas con precio publicado viven en `/ofertas`, que desde el 16-dic no está en el menú ni en la portada (sigue en el pie, las fichas y el blog). No volver a llevar ofertas ni precios a la portada sin que lo pida.
+- La portada es corta a propósito (16-dic-2026): hero con los cuatro resultados, servicios por resultados con el trabajo 04 destacado, cómo trabajamos, casos, fundador, preguntas y cierre. Lo nuevo va a su página y la portada lo enlaza.
 - Voz de agencia en plural ("nosotros") con Ramiro al frente; la página `/sobre-mi` se mantiene, en el menú aparece como "Nosotros". No inventar equipo.
 - Cola SEO en `docs/PENDIENTES-SEO.md`; mantener JSON-LD, metadatos y hreflang.
 
@@ -51,9 +61,10 @@ Agencia de automatización con IA dirigida por un ingeniero industrial (Ramiro P
 
 ## Evidence on Hand
 
-- Eventos Barcelona: propuestas de 1-3 días a 8 minutos; −85% tiempo de respuesta. Caso propio.
-- Tribeca Media: Performance Agent (Meta y Google Ads con aprobación humana), Content Agent en construcción. Caso propio; sin precios ni clientes de Tribeca.
-- Growth4U: funnel de captación con scoring en GoHighLevel.
+- Eventos Barcelona: propuestas de 1-3 días a 8 minutos, y 17 de 50 oportunidades en 7 semanas creadas por la IA que lee el correo. Caso propio. El −85 % no tiene documento detrás: no usarlo.
+- Tribeca Media: auditoría técnica, coste de IA medido por cliente y con tope (el 64 % de las llamadas iba al modelo más caro), Performance Agent en Meta y Google Ads con aprobación humana (0 cambios sin visto bueno) y Content Agent. De Rianex son 135 tests del bloque de observabilidad; los casi 1.000 son de toda la plataforma. Caso propio; sin precios, clientes de Tribeca ni detalles de seguridad.
+- Growth4U: cliente de Rianex. Piezas de su plataforma de agentes hechas con su equipo técnico (conexión con el CRM, cobro de APIs con saldo, biblioteca de documentos y vídeo que encarga un agente), funnel en GoHighLevel y outbound de sus clientes (contactos con móvil del 9 % al 26 % en una lista). Sin nombres internos de la plataforma ni de sus clientes.
+- Nissan se nombra como trayectoria del fundador, nunca con cifras.
 - Hospital Capilar es cliente de Growth4U: solo puede aparecer como "con Growth4U", nunca como caso propio ni en logos de la home.
 - Testimonios desde la BD (filtro `src/lib/testimonios.ts`). No inventar testimonios, métricas ni clientes.
 

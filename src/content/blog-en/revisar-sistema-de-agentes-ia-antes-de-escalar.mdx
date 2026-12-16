@@ -100,7 +100,7 @@ We took care of two blocks:
 - **Observability and cost.** A single alert bot per channel, a health check that tests the database, the backups and the services and alerts only when something changes, logs with rotation and without sensitive data, model prices in a single place, campaign audits in batches at half price with a daily cap per client and a global one, and the service configuration stored in the repository. It was closed with 135 automated tests passing and every database change tested against a real copy of Postgres.
 - **Scaling.** Clients are processed in parallel, so a slow one no longer delays the others, the backups have a replica off the main machine and there is a written procedure for restoring them.
 
-With that closed we built the [Meta Ads and Google Ads agent](/en/blog/agente-ia-meta-ads-google-ads), with [human approval](/en/blog/agentes-de-ia-con-aprobacion-humana) for everything and almost 1,000 automated tests.
+With that closed we built the [Meta Ads and Google Ads agent](/en/blog/agente-ia-meta-ads-google-ads), with [human approval](/en/blog/agentes-de-ia-con-aprobacion-humana) for everything, on top of a platform that now passes almost 1,000 automated tests.
 
 ## Frequently asked questions
 

@@ -29,8 +29,8 @@ export function CasosView() {
     tableProcess: en ? "Process automated" : "Proceso automatizado",
     tableResult: en ? "Published result" : "Resultado publicado",
     tableNote: en
-      ? "Only figures with a document behind them, updated 13 December 2026. Hospital Capilar is a project with Growth4U, not a Rianex case of its own."
-      : "Solo cifras con documento detrás, actualizado el 13 de diciembre de 2026. Hospital Capilar es un proyecto con Growth4U, no un caso propio de Rianex.",
+      ? "Only figures with a document behind them, updated 16 December 2026. Hospital Capilar is a project with Growth4U, not a Rianex case of its own."
+      : "Solo cifras con documento detrás, actualizado el 16 de diciembre de 2026. Hospital Capilar es un proyecto con Growth4U, no un caso propio de Rianex.",
   };
 
   return (
