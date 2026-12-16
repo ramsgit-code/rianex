@@ -38,13 +38,14 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
       enlaza a la web), Europages en francés, TechBehemoths («No Reviews
       Yet», «Freelancer»), Sortlist en francés y YouTube; rianex.es no sale
       como resultado normal en la primera página, solo dentro de la
-      respuesta de IA. Buscando «consultoría inteligencia artificial ávila»
-      salen nueve empresas, ninguna de Ávila, y Rianex no está. Buscando tu
+      respuesta de IA (una sola prueba, con sesión iniciada). Buscando
+      «consultoría inteligencia artificial ávila» salen nueve webs y Rianex
+      no está entre ellas; no se ha comprobado cuáles tienen sede en Ávila,
+      varias son páginas por ciudad de empresas de fuera. Buscando tu
       nombre sí: LinkedIn primero y /sobre-mi después. Lo que solo puedes
       hacer tú, por orden de efecto:
       1. Ficha de Google Business Profile con la dirección de Ávila. Es lo
-         único que te mete en el mapa de «consultoría IA Ávila», y hoy no hay
-         ninguna empresa local en esa búsqueda.
+         único que te mete en el mapa de «consultoría IA Ávila».
       2. Pedir a Xavi, Antonio y Philippe la reseña en Clutch (los tres
          proyectos están en borrador con 0 reseñas) y, cuando exista la
          ficha, en Google.
