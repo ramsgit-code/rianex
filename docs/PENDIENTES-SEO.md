@@ -28,12 +28,6 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
       Cuando tengas un «desde» para cada trabajo (sobre todo el responsable de
       IA externo), se cambia `workPrice` en `content.ts` por un precio por
       grupo.
-- [ ] **Service as Software: cobro 50/50 y promesa de salida (16-dic)**.
-      Las cuotas ya están validadas y publicadas (ver «Hecho»). Falta que
-      confirmes el cobro mitad al empezar y mitad a la entrega, y que la
-      promesa «si lo dejas, te llevas el sistema documentado» es la que
-      quieres.
-
 - [ ] **Reseñas en Clutch (14-dic)**. Clutch tiene 0 reseñas: las de
       Eventos Barcelona, Tribeca Media y Growth4U están en Sortlist y no se
       pueden pasar. En Clutch cada reseña sale de un proyecto. El de EB está
@@ -581,6 +575,13 @@ Por orden de impacto:
 - [ ] **Textos legales con `noindex`** (prioridad baja).
 
 ## Hecho
+
+- **Cobro 50/50 y promesa de salida, confirmados por Ramiro (16-dic)**. La
+  implantación se cobra mitad al empezar y mitad a la entrega, y si el
+  cliente deja el servicio se lleva el sistema documentado. Las dos cosas ya
+  estaban publicadas desde el PR #141; no hay que cambiar textos. Del
+  modelo Service as Software solo queda pendiente el «desde» de cada
+  trabajo.
 
 - **Portada más impactante y con menos bloques, /servicios compacta, Nosotros sin
   trayectoria (16-dic)**. Ramiro: «quita lo de dónde viene el método en
