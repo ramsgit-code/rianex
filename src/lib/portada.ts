@@ -1,0 +1,329 @@
+import type { Lang } from "@/lib/i18n";
+
+// ──────────────────────────────────────────────────────────────────────────
+// Textos de la portada (ES / EN) desde el 16-dic-2026.
+//
+// Ramiro la veía con demasiada información y puso de referencia una portada
+// sobria: un solo fondo oscuro, titulares tranquilos en minúscula, secciones
+// numeradas y muy poco texto por bloque. Aquí manda eso:
+//
+//   · Una idea por bloque y una frase por idea. Si hace falta un párrafo,
+//     va en la página de dentro, no aquí.
+//   · La portada apunta a «automatización con IA» y a «agencia de
+//     automatización con IA»: están en el H1, en el rótulo, en el H2 de los
+//     trabajos y en las preguntas. No hace falta repetirlas más.
+//   · Las cifras son las de casos publicados (casos.ts), con su cliente.
+//     Nada de cifras sin caso ni de precios: el precio se cierra en la
+//     consultoría.
+//   · El trabajo 04 (responsable de IA externo) es el que más pesa: es lo
+//     que Rianex hace hoy en Tribeca Media y en Growth4U.
+//
+// Los nombres y resultados de los cuatro trabajos salen de content.ts
+// (servicios.groups); aquí solo están los enlaces a sus piezas. Las
+// preguntas salen de content.ts (faq.items), que también alimenta el
+// FAQPage. home.ts conserva lo que usan otras páginas (Ávila, landings).
+// ──────────────────────────────────────────────────────────────────────────
+
+type Enlace = { href: string; label: string };
+
+export type PortadaCopy = {
+  hero: {
+    eyebrow: string;
+    title: string;
+    highlight: string;
+    lead: string;
+    cta: string;
+    secondary: string;
+    note: string;
+    proofs: { metric: string; label: string; client: string; href: string }[];
+    logosLabel: string;
+  };
+  jobs: {
+    label: string;
+    title: string;
+    lead: string;
+    /** Piezas de cada trabajo (id del grupo en content.ts): fichas de /servicios. */
+    pieces: Record<string, Enlace[]>;
+    /** Solo en el trabajo 04. */
+    featured: { badge: string; note: string; cta: string; link: Enlace };
+    all: string;
+  };
+  steps: {
+    label: string;
+    title: string;
+    items: { name: string; chip: string; desc: string }[];
+    cta: string;
+    toolsLabel: string;
+    tools: string;
+    linksLabel: string;
+    links: Enlace[];
+  };
+  voices: { label: string; title: string; cta: string };
+  founder: { label: string; name: string; role: string; text: string; cta: string; local?: Enlace };
+  faq: { label: string; title: string; more: string };
+  close: {
+    title: string;
+    lead: string;
+    button: string;
+    mail: string;
+    emailPlaceholder: string;
+    emailLabel: string;
+  };
+};
+
+const es: PortadaCopy = {
+  hero: {
+    eyebrow: "Agencia de automatización con IA",
+    title: "Automatización con\u00a0IA para\u00a0empresas.",
+    highlight: "Nosotros hacemos el trabajo.",
+    lead: "Montamos los agentes de IA que atienden a tus clientes, siguen cada oportunidad y sacan el papeleo. Después los operamos nosotros, mes a mes.",
+    cta: "Reservar la consultoría gratuita",
+    secondary: "Ver casos reales",
+    note: "30 minutos · Sin coste ni compromiso",
+    proofs: [
+      {
+        metric: "8 min",
+        label: "de la llamada a la propuesta enviada. Antes, de 1 a 3 días.",
+        client: "Eventos Barcelona",
+        href: "/casos-de-exito/eventos-barcelona",
+      },
+      {
+        metric: "17 de 50",
+        label: "oportunidades entraron solas en el CRM en 7 semanas.",
+        client: "Eventos Barcelona",
+        href: "/casos-de-exito/eventos-barcelona",
+      },
+      {
+        metric: "0",
+        label: "cambios en campañas de Meta y Google Ads sin el visto bueno de una persona.",
+        client: "Tribeca Media",
+        href: "/casos-de-exito/tribeca-media",
+      },
+      {
+        metric: "26%",
+        label: "de contactos con móvil en una lista B2B, en un día. Antes, el 9%.",
+        client: "Growth4U",
+        href: "/casos-de-exito/growth4u",
+      },
+    ],
+    logosLabel: "Empresas con sistema activo",
+  },
+  jobs: {
+    label: "Qué automatizamos",
+    title: "Cuatro trabajos que automatizamos con IA.",
+    lead: "Tú eliges el resultado. Nosotros montamos el sistema, lo operamos y respondemos de que funcione.",
+    pieces: {
+      atender: [
+        { href: "/servicios/agente-ia-whatsapp", label: "Agentes de IA para WhatsApp y voz" },
+        { href: "/servicios/embudo-de-captacion", label: "Embudo de captación" },
+        { href: "/servicios/creacion-de-webs", label: "Creación de webs" },
+      ],
+      seguimiento: [
+        { href: "/servicios/outbound-b2b", label: "Outbound B2B" },
+        { href: "/servicios/generador-de-propuestas", label: "Generador de propuestas" },
+        { href: "/servicios/implementacion-crm-gohighlevel", label: "Implantación de CRM" },
+      ],
+      operaciones: [
+        { href: "/servicios/automatizacion-procesos-ia", label: "Automatización de procesos con IA" },
+        { href: "/servicios/desarrollo-software-a-medida", label: "Software a medida" },
+        { href: "/servicios/integracion-gohighlevel-hubspot", label: "Integraciones" },
+      ],
+      responsable: [
+        { href: "/servicios/asesoramiento-ia", label: "Asesoramiento en IA" },
+        { href: "/servicios/ia-selectiva", label: "IA selectiva" },
+      ],
+    },
+    featured: {
+      badge: "Para quien ya tiene IA en marcha",
+      note: "Es el trabajo que hacemos hoy en Tribeca Media y en Growth4U, dos agencias con plataforma propia de agentes.",
+      cta: "Cuéntanos qué IA tienes",
+      link: { href: "/soluciones/agencias-de-marketing", label: "Equipo de IA para agencias" },
+    },
+    all: "Ver los cuatro trabajos",
+  },
+  steps: {
+    label: "Cómo trabajamos",
+    title: "Consultoría, implantación y operación mensual.",
+    items: [
+      {
+        name: "Consultoría gratuita",
+        chip: "Gratis · 30 min",
+        desc: "Dibujamos contigo un proceso y te decimos qué automatizar primero y cuánto costaría. El mapa te lo quedas.",
+      },
+      {
+        name: "Implantación",
+        chip: "Unas 4 semanas",
+        desc: "Lo montamos sobre las herramientas que ya usas, con objetivo y precio cerrados: mitad al empezar, mitad a la entrega.",
+      },
+      {
+        name: "Operación gestionada",
+        chip: "Cuota mensual",
+        desc: "Lo operamos nosotros y cada mes te enseñamos el resultado y el coste. Si lo dejas, te llevas el sistema documentado.",
+      },
+    ],
+    cta: "Reservar la consultoría",
+    toolsLabel: "Trabajamos con",
+    tools: "Claude · OpenAI · n8n · Make · GoHighLevel · HubSpot · WhatsApp · Vapi",
+    linksLabel: "Para leer antes",
+    links: [
+      { href: "/blog/automatizar-procesos-con-ia-por-donde-empezar", label: "Automatización de procesos con IA: por dónde empezar" },
+      { href: "/blog/service-as-software-que-es", label: "Qué es service as software" },
+      { href: "/blog/agencia-automatizacion-vs-freelance-vs-equipo-interno", label: "Agencia, freelance o equipo interno" },
+    ],
+  },
+  voices: {
+    label: "Clientes",
+    title: "Lo cuentan ellos.",
+    cta: "Ver todos los casos",
+  },
+  founder: {
+    label: "Quién está detrás",
+    name: "Ramiro Pérez Rodero",
+    role: "Ingeniero industrial · Fundador de Rianex, Ávila",
+    text: "Vengo de trabajar en plantas industriales y aplico ese rigor de procesos a la automatización con IA. En Rianex no entregamos el sistema y desaparecemos: nos quedamos a operarlo.",
+    cta: "Conocer a Ramiro",
+    local: { href: "/consultoria-ia-avila", label: "Consultoría de IA en Ávila" },
+  },
+  faq: {
+    label: "Preguntas",
+    title: "Preguntas sobre automatización con IA.",
+    more: "Ver las demás preguntas",
+  },
+  close: {
+    title: "¿Qué trabajo te quitamos primero?",
+    lead: "En 30 minutos te decimos qué automatizar primero, cuánto tardaría y cuánto costaría. Gratis, y el mapa de tu proceso te lo quedas.",
+    button: "Pide el mapa de tu proceso",
+    mail: "o escríbenos a hola@rianex.es",
+    emailPlaceholder: "Tu email de trabajo",
+    emailLabel: "Tu email",
+  },
+};
+
+const en: PortadaCopy = {
+  hero: {
+    eyebrow: "AI automation agency",
+    title: "AI automation for\u00a0businesses.",
+    highlight: "We do the work.",
+    lead: "We build the AI agents that answer your customers, follow up every opportunity and handle the paperwork. Then we run them for you, month after month.",
+    cta: "Book the free consultation",
+    secondary: "See real cases",
+    note: "30 minutes · No cost, no commitment",
+    proofs: [
+      {
+        metric: "8 min",
+        label: "from the call to the proposal sent. Before, 1 to 3 days.",
+        client: "Eventos Barcelona",
+        href: "/casos-de-exito/eventos-barcelona",
+      },
+      {
+        metric: "17 of 50",
+        label: "opportunities reached the CRM on their own in 7 weeks.",
+        client: "Eventos Barcelona",
+        href: "/casos-de-exito/eventos-barcelona",
+      },
+      {
+        metric: "0",
+        label: "changes to Meta and Google Ads campaigns without a person's sign-off.",
+        client: "Tribeca Media",
+        href: "/casos-de-exito/tribeca-media",
+      },
+      {
+        metric: "26%",
+        label: "of contacts with a mobile number on a B2B list, in one day. Before, 9%.",
+        client: "Growth4U",
+        href: "/casos-de-exito/growth4u",
+      },
+    ],
+    logosLabel: "Companies with a live system",
+  },
+  jobs: {
+    label: "What we automate",
+    title: "Four jobs we automate with AI.",
+    lead: "You choose the result. We build the system, run it and answer for it working.",
+    pieces: {
+      atender: [
+        { href: "/servicios/agente-ia-whatsapp", label: "AI agents for WhatsApp and voice" },
+        { href: "/servicios/embudo-de-captacion", label: "Lead capture funnel" },
+        { href: "/servicios/creacion-de-webs", label: "Websites" },
+      ],
+      seguimiento: [
+        { href: "/servicios/outbound-b2b", label: "B2B outbound" },
+        { href: "/servicios/generador-de-propuestas", label: "Proposal generator" },
+        { href: "/servicios/implementacion-crm-gohighlevel", label: "CRM implementation" },
+      ],
+      operaciones: [
+        { href: "/servicios/automatizacion-procesos-ia", label: "AI process automation" },
+        { href: "/servicios/desarrollo-software-a-medida", label: "Custom software" },
+        { href: "/servicios/integracion-gohighlevel-hubspot", label: "Integrations" },
+      ],
+      responsable: [
+        { href: "/servicios/asesoramiento-ia", label: "AI advisory" },
+        { href: "/servicios/ia-selectiva", label: "Selective AI" },
+      ],
+    },
+    featured: {
+      badge: "For teams that already run AI",
+      note: "It is the work we do today at Tribeca Media and Growth4U, two agencies with their own agent platform.",
+      cta: "Tell us what AI you have",
+      link: { href: "/soluciones/agencias-de-marketing", label: "AI team for agencies" },
+    },
+    all: "See the four jobs",
+  },
+  steps: {
+    label: "How we work",
+    title: "Consultation, implementation and monthly operation.",
+    items: [
+      {
+        name: "Free consultation",
+        chip: "Free · 30 min",
+        desc: "We map one process with you and tell you what to automate first and what it would cost. The map is yours to keep.",
+      },
+      {
+        name: "Implementation",
+        chip: "About 4 weeks",
+        desc: "We build it on the tools you already use, with a fixed goal and price: half up front, half on delivery.",
+      },
+      {
+        name: "Managed operation",
+        chip: "Monthly fee",
+        desc: "We run it and every month we show you the result and the cost. If you leave, you keep the documented system.",
+      },
+    ],
+    cta: "Book the consultation",
+    toolsLabel: "We work with",
+    tools: "Claude · OpenAI · n8n · Make · GoHighLevel · HubSpot · WhatsApp · Vapi",
+    linksLabel: "Worth reading first",
+    links: [
+      { href: "/blog/automatizar-procesos-con-ia-por-donde-empezar", label: "AI process automation: where to start" },
+      { href: "/blog/service-as-software-que-es", label: "What service as software is" },
+      { href: "/blog/agencia-automatizacion-vs-freelance-vs-equipo-interno", label: "Agency, freelancer or in-house team" },
+    ],
+  },
+  voices: {
+    label: "Clients",
+    title: "In their words.",
+    cta: "See all cases",
+  },
+  founder: {
+    label: "Who is behind it",
+    name: "Ramiro Pérez Rodero",
+    role: "Industrial engineer · Founder of Rianex, Ávila (Spain)",
+    text: "I come from working in industrial plants and I bring that process discipline to AI automation. At Rianex we don't hand over the system and disappear: we stay to run it.",
+    cta: "Meet Ramiro",
+  },
+  faq: {
+    label: "Questions",
+    title: "Questions about AI automation.",
+    more: "See the other questions",
+  },
+  close: {
+    title: "Which job do we take off your plate first?",
+    lead: "In 30 minutes we tell you what to automate first, how long it would take and what it would cost. Free, and the map of your process is yours to keep.",
+    button: "Get your process map",
+    mail: "or email us at hola@rianex.es",
+    emailPlaceholder: "Your work email",
+    emailLabel: "Your email",
+  },
+};
+
+export const portada: Record<Lang, PortadaCopy> = { es, en };

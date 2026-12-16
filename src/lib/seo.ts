@@ -61,14 +61,14 @@ type PageCopy = { title: string; description: string };
 export const PAGES: Record<string, Record<Lang, PageCopy>> = {
   "/": {
     es: {
-      title: "Agencia de automatización con IA en Ávila",
+      title: "Agencia de automatización con IA para empresas",
       description:
-        "Agencia de automatización con IA: montamos agentes que atienden, venden, agendan y hacen el papeleo, y los operamos por ti cada mes. Consultoría gratuita.",
+        "Automatización con IA para empresas: montamos los agentes que atienden, siguen cada venta y sacan el papeleo, y los operamos cada mes. Consultoría gratuita.",
     },
     en: {
-      title: "AI Automation Agency in Ávila, Spain",
+      title: "AI Automation Agency for Businesses",
       description:
-        "AI automation agency: we build agents that answer customers, sell, book and handle paperwork, then run them for you every month. Free 30-minute consultation.",
+        "AI automation for businesses: we build the agents that answer customers, follow up sales and handle paperwork, then run them every month. Free consultation.",
     },
   },
   "/servicios": {

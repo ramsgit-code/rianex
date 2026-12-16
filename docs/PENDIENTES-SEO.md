@@ -21,12 +21,23 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
       empieza un proyecto a medida, que es lo que ya decían los artículos. Si
       no quieres cobrar discovery, se quita de todos esos sitios; si sí, se
       queda como está.
-- [ ] **El 64 % de Tribeca en la portada (16-dic)**. El bloque nuevo del
-      trabajo 04 enseña que «el 64 % de las llamadas iba al modelo más caro
-      cuando auditamos la plataforma». La cifra ya estaba en la ficha del
-      caso, pero en la portada se ve mucho más. Si a Tribeca no le gusta ahí,
-      se cambia por otra de su caso (las 129 horas del CRM que se aconsejó no
-      hacer, o los 135 tests).
+- [ ] **«Automatización con IA»: lo que la portada no puede hacer sola
+      (16-dic)**. Ramiro quiere posicionar en «automatización con IA». La
+      portada ya apunta ahí (título, H1, preguntas), pero el término general
+      es informativo: en Google España lo ocupan Microsoft, ServiceNow, AWS,
+      IBM y guías de «qué es y cómo empezar», y Rianex está en la posición
+      70 (363 impresiones y 2 clics en 28 días). La portada compite por las
+      variantes con intención de compra («agencia de automatización con IA»,
+      posición 5 con 3 impresiones; «automatización con IA para empresas»).
+      Para el término general hacen falta dos cosas que no son de portada:
+      la guía (ver «Código») y enlaces de otros sitios, que es lo que hoy
+      falta (ver «Cómo te encuentra hoy una empresa»). Medir el 21-ene.
+- [ ] **¿Llevamos el estilo sobrio de la portada al resto de la web?
+      (16-dic)**. La portada va ahora en grafito, con titulares en minúscula
+      y secciones numeradas; las páginas de dentro siguen con el estilo
+      anterior (fondo claro, mayúsculas condensadas). Conviven porque
+      comparten cabecera, pie, color y tipo de letra, pero se nota el salto.
+      Si te gusta la portada, lo siguiente es /servicios y las fichas.
 - [ ] **Cómo te encuentra hoy una empresa (medido el 16-dic)**. Datos de
       Search Console, 17-nov a 14-dic: 18 clics, 7.780 impresiones, posición
       media 63. La marca «rianex» se buscó 3 veces en 28 días. Ninguna
@@ -505,6 +516,14 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
 
 ## Código
 
+- [ ] **Guía pilar de «automatización con IA» (16-dic)**. La guía
+      /blog/automatizar-procesos-con-ia-por-donde-empezar es la página que
+      Google ya asocia al término (3.445 impresiones en 28 días, posición
+      74,5) y la portada la enlaza desde «Cómo trabajamos». Para subir hay
+      que rehacerla como respuesta a lo que pregunta la gente en ese
+      resultado: qué es la automatización con IA, cómo se hace, qué se puede
+      automatizar y qué herramientas se usan, con la definición en las dos
+      primeras frases y ejemplos de casos propios. No cambiar la URL.
 - [ ] **Medir el trabajo del 12 y 13-dic hacia el 7 y el 21 de enero de
       2027** (PR #124–#128), junto a las mediciones de los cambios del 10 y
       el 11-dic. Posiciones en Search Console de las diez oportunidades de
@@ -634,6 +653,32 @@ Por orden de impacto:
 
 ## Hecho
 
+- **Portada sobria y orientada a «automatización con IA» (16-dic)**.
+  Ramiro: «mejora la web home, veo mucha información… quiero posicionar en
+  la automatización con IA», con una portada de referencia que le gusta
+  «porque es simple e impacta». De ella se toma la estructura y la
+  contención, no los textos ni la marca: un solo fondo grafito, titulares en
+  minúscula, secciones numeradas y una idea por bloque. La portada pasa de
+  8.310 a 6.159 px en escritorio, de 11.110 a 8.241 en el móvil y de 1.040 a
+  unas 640 palabras. Los cuatro trabajos se contaban tres veces (tira del
+  hero, «Servicios por resultados» y casos) y ahora una: lista numerada con
+  enlaces a sus piezas, y el 04 como única fila amarilla, con Tribeca Media
+  y Growth4U y el enlace a la página de agencias. Las cifras de los casos
+  suben al hero como panel de pruebas (8 min, 17 de 50, 0 y 26 %, cada una
+  con su cliente y su caso); el 64 % de Tribeca ya no está en la portada,
+  que era una duda abierta. Fuera: el carrusel de herramientas, las tarjetas
+  de casos, el carrusel de testimonios (quedan dos fijos) y la franja de
+  Ávila (queda el enlace junto al fundador). El hero cambia el campo de
+  email por dos botones; el campo sigue en el cierre. SEO: título «Agencia
+  de automatización con IA para empresas» (antes «… en Ávila», que tiene su
+  página), H1 «Automatización con IA para empresas. Nosotros hacemos el
+  trabajo.», dos preguntas nuevas arriba («¿Qué es la automatización con
+  IA?» y «¿Qué se puede automatizar con IA en una empresa?», las que salen
+  en «Otras preguntas» de Google) y, en inglés, la de qué hace una agencia,
+  que faltaba. Las preguntas visibles pasan a cinco y en este orden: qué es,
+  qué se puede automatizar, qué hace una agencia, cuánto cuesta y cuánto
+  tarda. Textos en src/lib/portada.ts; de home.ts se quitan los de las
+  secciones sustituidas.
 - **Páginas de agencias y de industria rehechas (16-dic)**. Ramiro: «haz la
   página de agencias y la de industria». Se rehacen en sus mismas
   direcciones, /soluciones/agencias-de-marketing y
