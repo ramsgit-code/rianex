@@ -26,6 +26,9 @@ import {
 // prueba → es para ti si → así funciona → qué incluye y cómo empezamos →
 // casos → formulario → preguntas → cierre amarillo.
 
+// Servicios que se entregan y no se operan despues: sin paso de operacion.
+const SIN_OPERACION = new Set(["kit-ia", "formacion-ia-empresas"]);
+
 export function LandingView({ slug }: { slug: string }) {
   const l = LANDINGS[slug];
   const base = content.es.servicios.items.find((i) => i.slug === slug)!;
@@ -82,8 +85,8 @@ export function LandingView({ slug }: { slug: string }) {
             </ul>
           </div>
           <div>
-            <H2>Cómo empezamos</H2>
-            <StartSteps timeline={d.timeline} />
+            <H2>Cómo trabajamos</H2>
+            <StartSteps timeline={d.timeline} operated={!SIN_OPERACION.has(slug)} />
           </div>
         </div>
       </section>
