@@ -219,8 +219,23 @@ function sectorMd(slug: string, lang: Lang): string | null {
   const partes = [
     cabecera(d.h1, d.metaDescription, fichaUrl("soluciones", slug, lang), LASTMOD.soluciones, lang),
     seccion(t.answer, d.answer),
+    d.proofs
+      ? seccion(
+          d.proofs.title,
+          lista(d.proofs.items.map((x) => `${x.metric} ${x.label} ([${x.client}](${enlace(x.href, lang)}))`))
+        )
+      : "",
     seccion(d.painsTitle, items(d.pains)),
     seccion(d.automationsTitle, items(d.automations)),
+    d.ways
+      ? seccion(
+          d.ways.title,
+          [d.ways.lead, d.ways.items.map((w, i) => `${i + 1}. ${w.title} (${w.meta}): ${w.desc}`).join("\n")]
+            .filter(Boolean)
+            .join("\n\n")
+        )
+      : "",
+    d.background ? seccion(d.background.title, `${items(d.background.items)}\n\n${d.background.note}`) : "",
     d.care ? seccion(d.care.title, lista(d.care.items)) : "",
     seccion(d.metricsTitle, lista(d.metrics)),
     seccion(t.timeline, d.timeline),

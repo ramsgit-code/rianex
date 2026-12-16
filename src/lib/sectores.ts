@@ -17,6 +17,13 @@ import type { CaseClient } from "@/lib/servicios";
 // Industria y logistica (25-nov-2026): sin caso ni caseClient. La unica prueba
 // es la trayectoria del fundador (Nissan, Michelin, UCAV) tal y como la fija
 // POSICIONAMIENTO; Nissan y Michelin no son clientes y asi se dice.
+//
+// 16-dic-2026: las dos paginas que mas pesan en el posicionamiento cambian de
+// enfoque sin cambiar de URL. Agencias pasa de «automatizamos tu agencia» a
+// «somos tu equipo de IA» (trabajo 04: auditar, construir y operar), con las
+// cifras de Tribeca Media y Growth4U. Industria pasa de «automatizacion con
+// IA» a software de operaciones y ERP a medida por modulos, y dice a las
+// claras que todavia no hay caso de cliente industrial. Nissan, sin cifras.
 
 type Item = { title: string; desc: string };
 type Faq = { q: string; a: string };
@@ -40,11 +47,34 @@ export type SectorEjemplo = {
   note: string;
 };
 
+/** Cifras ya publicadas en la ficha de un caso, enlazadas a ella. Nunca nuevas. */
+export type SectorPruebas = {
+  title: string;
+  items: { metric: string; label: string; client: string; href: string }[];
+};
+
+/** Como se empieza: pasos con el plazo y el precio que la web ya publica. */
+export type SectorPasos = {
+  title: string;
+  lead?: string;
+  items: { title: string; desc: string; meta: string }[];
+};
+
+/** De donde viene el metodo cuando no hay caso de cliente; la nota lo dice. */
+export type SectorOrigen = {
+  title: string;
+  items: Item[];
+  note: string;
+};
+
 export type SectorDetalle = {
   seoTitle: string;
   metaDescription: string;
   h1: string;
   answer: string;
+  proofs?: SectorPruebas;
+  ways?: SectorPasos;
+  background?: SectorOrigen;
   painsTitle: string;
   pains: Item[];
   automationsTitle: string;
@@ -71,52 +101,97 @@ export const SECTORES: Record<string, Sector> = {
   "agencias-de-marketing": {
     index: 0,
     caseClient: "Tribeca Media",
-    services: ["automatizacion-procesos-ia", "embudo-de-captacion", "agente-ia-whatsapp", "generador-de-propuestas"],
+    services: ["asesoramiento-ia", "ia-selectiva", "automatizacion-procesos-ia", "desarrollo-software-a-medida", "embudo-de-captacion", "agente-ia-whatsapp"],
     posts: [
-      "automatizar-reporting-agencia-marketing-ia",
-      "agente-ia-meta-ads-google-ads",
-      "agentes-de-ia-con-aprobacion-humana",
-      "como-cualificar-leads-automaticamente",
+      "revisar-sistema-de-agentes-ia-antes-de-escalar",
       "coste-agente-de-ia-en-produccion",
+      "agentes-de-ia-con-aprobacion-humana",
+      "agente-ia-meta-ads-google-ads",
+      "automatizar-reporting-agencia-marketing-ia",
       "como-crear-una-agencia-de-ia",
     ],
     es: {
-      seoTitle: "Automatización con IA para agencias de marketing",
+      seoTitle: "IA para agencias de marketing: tu equipo de IA externo",
       metaDescription:
-        "Agentes que revisan Meta y Google Ads con aprobación humana, captación con scoring en GoHighLevel e informes automáticos. Casos de Tribeca Media y Growth4U.",
-      h1: "Automatización con IA para agencias de marketing",
+        "Auditamos los agentes de IA de tu agencia, construimos lo que falta y lo operamos cada mes, con el coste medido por cliente. Casos: Tribeca Media y Growth4U.",
+      h1: "El equipo de IA de tu agencia de marketing",
       answer:
-        "Una agencia pierde margen en lo que se repite con cada cliente: revisar campañas, montar informes, seguir los leads y preparar propuestas. Automatizamos esas tareas con agentes de IA que revisan Meta y Google Ads y proponen cambios que una persona aprueba, captación con puntuación en GoHighLevel e informes y propuestas que se generan solos. Lo hemos hecho en Tribeca Media y en Growth4U. Después lo operamos nosotros, así que nadie en la agencia tiene que vigilar a los agentes: revisamos lo que proponen, corregimos los fallos y cada mes te contamos qué han hecho.",
+        "Rianex hace de equipo de IA de una agencia de marketing. Si ya tienes agentes en marcha, los auditamos: qué riesgos tienen, cuánto cuestan y qué hay que arreglar primero. Si te faltan, los construimos a precio cerrado, con una persona que aprueba cada acción sobre las cuentas de tus clientes. Después nos quedamos a operarlos: revisamos lo que hacen, medimos el coste de la IA por cliente y cada mes te contamos el resultado. Es el trabajo que hacemos hoy en Tribeca Media y en Growth4U, dos agencias con plataforma propia de agentes.",
+      proofs: {
+        title: "Lo que ya hemos hecho en dos agencias",
+        items: [
+          {
+            metric: "64%",
+            label: "de las llamadas a la IA iba al modelo más caro cuando auditamos su plataforma. Desde entonces cada llamada queda registrada con su coste y hay tope de gasto.",
+            client: "Tribeca Media",
+            href: "/casos-de-exito/tribeca-media",
+          },
+          {
+            metric: "0",
+            label: "cambios en Meta y Google Ads sin el visto bueno de una persona. El agente propone, la aprobación caduca a las 24 horas y una bajada de presupuesto se puede deshacer.",
+            client: "Tribeca Media",
+            href: "/casos-de-exito/tribeca-media",
+          },
+          {
+            metric: "94",
+            label: "pruebas automáticas pasa el cobro de APIs con saldo por marca, una de las cuatro piezas de su plataforma que hemos construido con su equipo técnico. Está en preproducción.",
+            client: "Growth4U",
+            href: "/casos-de-exito/growth4u",
+          },
+        ],
+      },
       example: {
-        title: "Así queda un informe",
-        label: "Informe de noviembre · cliente de ejemplo",
-        head: ["Canal", "Invertido", "Contactos", "Coste por contacto"],
+        title: "Así se ve el coste de la IA por cliente",
+        label: "Resumen de noviembre · datos de ejemplo",
+        head: ["Cliente", "Llamadas a la IA", "Coste del mes", "Tope"],
         rows: [
-          ["Meta Ads", "1.200 €", "48", "25 €"],
-          ["Google Ads", "800 €", "20", "40 €"],
+          ["Cliente A", "4.120", "38 €", "60 €"],
+          ["Cliente B", "9.870", "112 €", "120 €"],
+          ["Sin asignar", "0", "0 €", "—"],
         ],
         outcome: {
-          label: "Comentario que redacta la IA",
-          text: "«El coste por contacto de Google subió por la campaña de marca. Proponemos pasar 200 € a Meta en diciembre.» Las cifras salen de cada cuenta con reglas fijas; la IA solo escribe el comentario, y el responsable de la cuenta lo aprueba antes de enviarlo.",
+          label: "Lo que te contamos a final de mes",
+          text: "«El cliente B ha llegado al 93 % de su tope porque sus informes usan el modelo más caro. Proponemos pasar los resúmenes a un modelo más barato y comprobar que el resultado es el mismo antes de cambiarlo.» Que no quede ninguna llamada sin cliente asignado es lo primero que se arregla.",
         },
         note: "Datos de ejemplo, no de un cliente.",
       },
-      painsTitle: "Dónde se le va el margen a una agencia",
+      painsTitle: "¿En cuál de estas está tu agencia?",
       pains: [
-        { title: "Campañas revisadas tarde", desc: "Un anuncio fatigado o un presupuesto mal repartido se ve en la reunión semanal, cuando ya ha gastado." },
-        { title: "Informes a mano", desc: "Cada mes, horas sacando datos de Meta, Google y el CRM para montar el mismo informe para cada cliente." },
-        { title: "Leads que nadie sigue", desc: "La campaña trae leads, pero el cliente tarda en contestarlos y acaba diciendo que la agencia no le trae ventas." },
-        { title: "Propuestas y altas lentas", desc: "Cada cliente nuevo pide una propuesta a medida y un alta que el equipo monta a mano." },
+        { title: "Agentes que nadie ha revisado", desc: "Un sistema que aguanta con tres clientes puede exponer datos o disparar el coste con treinta, y quien lo ha construido es quien dice que está bien." },
+        { title: "Una factura de IA que sube", desc: "Nadie sabe qué cliente la consume, qué llamadas la pagan ni qué tareas podrían ir a un modelo más barato o resolverse sin IA." },
+        { title: "Clientes que te piden IA", desc: "Quieren agentes, automatizaciones o un asistente en WhatsApp, y tu equipo es de marketing: no tiene quién lo construya ni quién lo mantenga después." },
+        { title: "Un equipo técnico que no llega", desc: "Tienes plataforma y desarrolladores, pero las piezas se acumulan: integraciones, cobros, permisos, pruebas. Hace falta alguien que cierre bloques completos." },
       ],
-      automationsTitle: "Qué automatizamos",
+      automationsTitle: "Qué construimos y operamos",
       automations: [
-        { title: "Agente de performance", desc: "Revisa Meta y Google Ads, detecta lo que deja de funcionar y propone pausar, bajar presupuesto o crear campañas, que nacen en pausa. Nada se ejecuta sin aprobación." },
-        { title: "Creatividades cuando un anuncio se fatiga", desc: "Genera una imagen nueva y la deja lista para revisar. Solo se sube lo que se aprueba." },
-        { title: "Captación con scoring", desc: "Cada lead entra en GoHighLevel con una puntuación y su seguimiento automático, para la agencia o para sus clientes." },
-        { title: "Respuesta a los leads de tus clientes", desc: "Un agente de WhatsApp que contesta y agenda por ellos, para que el resultado de la campaña se vea en ventas y no solo en leads." },
-        { title: "Informes que se hacen solos", desc: "Los datos de las plataformas y del CRM, en el mismo informe cada semana, sin montarlo a mano." },
-        { title: "Propuestas en minutos", desc: "Un formulario corto tras la llamada y la propuesta sale en web y PDF, con la marca de la agencia." },
+        { title: "Agente de performance con aprobación", desc: "Revisa Meta y Google Ads, detecta lo que deja de funcionar y propone pausar, bajar presupuesto o crear campañas, que nacen en pausa. Nada se ejecuta sin que una persona lo apruebe." },
+        { title: "Coste de la IA por cliente", desc: "Cada llamada y cada imagen, registrada con su coste y asignada a un cliente, con tope de gasto. Sabes qué cuenta deja margen y cuál se lo come." },
+        { title: "Agentes conectados al CRM", desc: "Integraciones para que los agentes lean el CRM y las reuniones de cada cliente con permisos ajustados a lo que necesitan, y no a todo." },
+        { title: "Captación y respuesta a los leads", desc: "Cada lead entra en GoHighLevel con una puntuación y su seguimiento, y un agente de WhatsApp contesta y agenda. Para la agencia o para sus clientes." },
+        { title: "Informes y propuestas que se hacen solos", desc: "Los datos de las plataformas y del CRM en el mismo informe cada semana, y la propuesta en web y PDF minutos después de la llamada, con la marca de la agencia." },
+        { title: "Vigilancia de lo que ya funciona", desc: "Chequeos de salud con avisos, pruebas automáticas antes de cada cambio y copia de seguridad fuera del servidor, para enterarte de un fallo antes que tu cliente." },
       ],
+      ways: {
+        title: "Cómo empezamos",
+        lead: "Si todavía no tienes nada montado, se empieza por la consultoría gratuita de 30 minutos. Si ya tienes agentes en marcha, por la auditoría.",
+        items: [
+          {
+            title: "Auditoría de lo que tienes",
+            meta: "2 semanas · desde 2.000 € + IVA",
+            desc: "Revisamos el código, la base de datos y el servidor en producción, medimos el coste de los modelos y entregamos los hallazgos ordenados por gravedad, con un plan de corrección por fases.",
+          },
+          {
+            title: "Construcción a precio cerrado",
+            meta: "Por bloques · mitad al empezar, mitad a la entrega",
+            desc: "Cada bloque tiene un criterio de aceptación que se puede comprobar. Lo hacemos nosotros o con tu equipo técnico, y si lo hace tu equipo revisamos su trabajo de forma independiente.",
+          },
+          {
+            title: "Operación cada mes",
+            meta: "Cuota mensual",
+            desc: "Revisamos lo que hacen los agentes, corregimos los fallos y controlamos el coste, sin que nadie de la agencia tenga que vigilarlos. Cada mes te contamos el resultado contra lo que medimos al empezar.",
+          },
+        ],
+      },
       care: {
         title: "Lo que hay que tocar con cuidado",
         items: [
@@ -128,24 +203,32 @@ export const SECTORES: Record<string, Sector> = {
       },
       metricsTitle: "Qué medimos",
       metrics: [
-        "Horas al mes que el equipo dedica a revisar campañas, montar informes y preparar propuestas.",
-        "Cuánto tarda en recibir respuesta un lead nuevo de cada cliente.",
-        "Coste de IA por cliente y acciones propuestas, aprobadas y rechazadas.",
+        "Coste de IA por cliente y por tarea, y qué parte va al modelo más caro.",
+        "Acciones que proponen los agentes, y cuántas se aprueban, se rechazan o caducan.",
+        "Horas al mes que el equipo deja de dedicar a revisar campañas, montar informes y preparar propuestas.",
       ],
       timeline:
-        "El primer sistema suele estar en marcha en 4 a 8 semanas desde la consultoría, según cuántas cuentas y herramientas haya que conectar.",
+        "La auditoría se entrega en 2 semanas. Un primer agente o una primera automatización suele estar en marcha en 4 a 8 semanas desde la consultoría, según cuántas cuentas y herramientas haya que conectar.",
       faqs: [
+        {
+          q: "¿Trabajáis con nuestro equipo técnico o en su lugar?",
+          a: "De las dos formas. En Growth4U construimos piezas de su plataforma de agentes con su equipo técnico: la conexión con el CRM, el cobro de APIs con saldo, la biblioteca de documentos y la producción de vídeo. En Tribeca Media hicimos la auditoría y el plan de corrección, y cuando su equipo hizo una parte por su cuenta revisamos ese trabajo y dejamos nueve puntos abiertos, cada uno con responsable.",
+        },
         {
           q: "¿La IA toca las campañas de mis clientes sin control?",
           a: "No. El agente propone y una persona con permiso aprueba cada acción. En Tribeca Media las aprobaciones caducan a las 24 horas, cada acción queda registrada, subir presupuesto nunca es automático y una bajada se puede deshacer.",
         },
         {
-          q: "¿Funciona con varias cuentas de clientes?",
-          a: "Sí. Cada cliente con sus cuentas, sus límites y su coste: en Tribeca Media el gasto en IA se mide por cliente y tiene un tope diario.",
+          q: "¿Podéis hacer la IA que nos piden nuestros clientes?",
+          a: "Sí. La construimos y la operamos nosotros, coordinados con quien lleva la cuenta en tu agencia. En Growth4U, además de las piezas de su plataforma, montamos su funnel en GoHighLevel y llevamos el outbound de varios de sus clientes B2B, con listas enriquecidas y el coste de cada contacto medido.",
         },
         {
-          q: "¿Qué se automatiza primero en una agencia?",
-          a: "Lo que se repite con cada cliente y se puede medir: la revisión diaria de campañas, el informe semanal o la respuesta a los leads. En Growth4U, una agencia de marketing, empezamos por la captación: un funnel en GoHighLevel con puntuación automática y seguimiento.",
+          q: "¿Y si la auditoría dice que algo no hay que construirlo?",
+          a: "Se dice. En Tribeca Media aconsejamos no montar el CRM mientras no hubiera clientes de pago, y eso ahorró un bloque de 129 horas. La auditoría da dos salidas para cada hallazgo: asumir el riesgo por escrito o corregirlo.",
+        },
+        {
+          q: "¿Funciona con varias cuentas de clientes?",
+          a: "Sí. Cada cliente con sus cuentas, sus límites y su coste: en Tribeca Media el gasto en IA se mide por cliente y tiene un tope diario.",
         },
         {
           q: "¿Con qué herramientas trabajáis?",
@@ -154,42 +237,87 @@ export const SECTORES: Record<string, Sector> = {
       ],
     },
     en: {
-      seoTitle: "AI automation for marketing agencies",
+      seoTitle: "AI for marketing agencies: your external AI team",
       metaDescription:
-        "Agents that review Meta and Google Ads with human approval, lead capture with scoring in GoHighLevel and automatic reports. Tribeca Media and Growth4U cases.",
-      h1: "AI automation for marketing agencies",
+        "We audit your agency's AI agents, build what is missing and run it every month, with AI cost measured per client. Cases: Tribeca Media and Growth4U.",
+      h1: "The AI team for your marketing agency",
       answer:
-        "An agency loses margin on what repeats with every client: reviewing campaigns, building reports, following up leads and preparing proposals. We automate those tasks with AI agents that review Meta and Google Ads and propose changes a person approves, lead capture with scoring in GoHighLevel, and reports and proposals that build themselves. We have done it at Tribeca Media and Growth4U. Then we run it, so nobody at the agency has to watch over the agents: we review what they propose, fix failures and tell you every month what they did.",
+        "Rianex works as the AI team of a marketing agency. If you already have agents running, we audit them: what risks they carry, what they cost and what to fix first. If you are missing them, we build them at a fixed price, with a person approving every action on your clients' accounts. Then we stay to run them: we review what they do, measure AI cost per client and report the result every month. It is the work we do today at Tribeca Media and Growth4U, two agencies with their own agent platform.",
+      proofs: {
+        title: "What we have already done at two agencies",
+        items: [
+          {
+            metric: "64%",
+            label: "of AI calls went to the most expensive model when we audited their platform. Since then every call is logged with its cost, and there is a spending cap.",
+            client: "Tribeca Media",
+            href: "/casos-de-exito/tribeca-media",
+          },
+          {
+            metric: "0",
+            label: "changes in Meta and Google Ads without a person's sign-off. The agent proposes, the approval expires after 24 hours and a budget cut can be undone.",
+            client: "Tribeca Media",
+            href: "/casos-de-exito/tribeca-media",
+          },
+          {
+            metric: "94",
+            label: "automated tests pass on API billing against each brand's balance, one of the four pieces of their platform we have built with their technical team. It is in pre-production.",
+            client: "Growth4U",
+            href: "/casos-de-exito/growth4u",
+          },
+        ],
+      },
       example: {
-        title: "What a report looks like",
-        label: "November report · sample client",
-        head: ["Channel", "Spent", "Contacts", "Cost per contact"],
+        title: "What AI cost per client looks like",
+        label: "November summary · sample data",
+        head: ["Client", "AI calls", "Cost this month", "Cap"],
         rows: [
-          ["Meta Ads", "€1,200", "48", "€25"],
-          ["Google Ads", "€800", "20", "€40"],
+          ["Client A", "4,120", "€38", "€60"],
+          ["Client B", "9,870", "€112", "€120"],
+          ["Unassigned", "0", "€0", "—"],
         ],
         outcome: {
-          label: "Comment written by the AI",
-          text: "“Google's cost per contact rose because of the brand campaign. We suggest moving €200 to Meta in December.” The figures come from each account with fixed rules; the AI only writes the comment, and the account manager approves it before it is sent.",
+          label: "What we tell you at the end of the month",
+          text: "“Client B has reached 93% of its cap because its reports use the most expensive model. We suggest moving the summaries to a cheaper model and checking the result is the same before switching.” Making sure no call is left without a client assigned is the first thing we fix.",
         },
         note: "Sample data, not from a client.",
       },
-      painsTitle: "Where an agency loses its margin",
+      painsTitle: "Which of these is your agency in?",
       pains: [
-        { title: "Campaigns reviewed late", desc: "A fatigued ad or a badly split budget shows up in the weekly meeting, once it has already spent." },
-        { title: "Reports by hand", desc: "Every month, hours pulling data from Meta, Google and the CRM to build the same report for each client." },
-        { title: "Leads nobody follows", desc: "The campaign brings leads, but the client is slow to answer them and ends up saying the agency brings no sales." },
-        { title: "Slow proposals and onboarding", desc: "Every new client needs a tailored proposal and an onboarding the team builds by hand." },
+        { title: "Agents nobody has reviewed", desc: "A system that holds up with three clients can expose data or blow up the bill with thirty, and whoever built it is the one saying it is fine." },
+        { title: "An AI bill that keeps growing", desc: "Nobody knows which client consumes it, which calls pay for it or which tasks could go to a cheaper model or be solved without AI." },
+        { title: "Clients asking you for AI", desc: "They want agents, automations or a WhatsApp assistant, and yours is a marketing team: it has nobody to build it or to maintain it afterwards." },
+        { title: "A technical team that is stretched", desc: "You have a platform and developers, but the pieces pile up: integrations, billing, permissions, tests. You need someone who closes whole blocks." },
       ],
-      automationsTitle: "What we automate",
+      automationsTitle: "What we build and run",
       automations: [
-        { title: "Performance agent", desc: "Reviews Meta and Google Ads, spots what stops working and proposes pausing, cutting budget or creating campaigns, which start paused. Nothing runs without approval." },
-        { title: "Creatives when an ad fatigues", desc: "Generates a new image and leaves it ready for review. Only what is approved gets uploaded." },
-        { title: "Lead capture with scoring", desc: "Every lead lands in GoHighLevel with a score and automatic follow-up, for the agency or for its clients." },
-        { title: "Replies to your clients' leads", desc: "A WhatsApp agent that answers and books for them, so the campaign result shows up in sales, not just leads." },
-        { title: "Reports that build themselves", desc: "Platform and CRM data in the same report every week, without building it by hand." },
-        { title: "Proposals in minutes", desc: "A short form after the call and the proposal goes out as a web page and PDF, with the agency's branding." },
+        { title: "Performance agent with approval", desc: "Reviews Meta and Google Ads, spots what stops working and proposes pausing, cutting budget or creating campaigns, which start paused. Nothing runs until a person approves it." },
+        { title: "AI cost per client", desc: "Every call and every image, logged with its cost and assigned to a client, with a spending cap. You know which account leaves margin and which one eats it." },
+        { title: "Agents connected to the CRM", desc: "Integrations so agents read each client's CRM and meetings with permissions fitted to what they need, not to everything." },
+        { title: "Lead capture and replies", desc: "Every lead lands in GoHighLevel with a score and its follow-up, and a WhatsApp agent answers and books. For the agency or for its clients." },
+        { title: "Reports and proposals that build themselves", desc: "Platform and CRM data in the same report every week, and the proposal as a web page and PDF minutes after the call, with the agency's branding." },
+        { title: "Watching over what already works", desc: "Health checks with alerts, automated tests before every change and a backup off the server, so you hear about a failure before your client does." },
       ],
+      ways: {
+        title: "How we start",
+        lead: "If you have nothing in place yet, we start with the free 30-minute consultation. If you already have agents running, with the audit.",
+        items: [
+          {
+            title: "Audit of what you have",
+            meta: "2 weeks · from €2,000 + VAT",
+            desc: "We review the code, the database and the production server, measure what the models cost and deliver the findings ranked by severity, with a phased correction plan.",
+          },
+          {
+            title: "Fixed-price build",
+            meta: "In blocks · half upfront, half on delivery",
+            desc: "Each block has an acceptance criterion that can be checked. We do it ourselves or with your technical team, and if your team does it we review their work independently.",
+          },
+          {
+            title: "Run every month",
+            meta: "Monthly fee",
+            desc: "We review what the agents do, fix failures and keep the cost under control, so nobody at the agency has to watch over them. Every month we report the result against what we measured at the start.",
+          },
+        ],
+      },
       care: {
         title: "What needs careful handling",
         items: [
@@ -201,24 +329,32 @@ export const SECTORES: Record<string, Sector> = {
       },
       metricsTitle: "What we measure",
       metrics: [
-        "Hours a month the team spends reviewing campaigns, building reports and preparing proposals.",
-        "How long a new lead from each client waits for a reply.",
-        "AI cost per client, and actions proposed, approved and rejected.",
+        "AI cost per client and per task, and what share goes to the most expensive model.",
+        "Actions the agents propose, and how many are approved, rejected or expire.",
+        "Hours a month the team stops spending on reviewing campaigns, building reports and preparing proposals.",
       ],
       timeline:
-        "The first system is usually running 4 to 8 weeks after the consultation, depending on how many accounts and tools need connecting.",
+        "The audit is delivered in 2 weeks. A first agent or automation is usually running 4 to 8 weeks after the consultation, depending on how many accounts and tools need connecting.",
       faqs: [
+        {
+          q: "Do you work with our technical team or instead of it?",
+          a: "Both ways. At Growth4U we build pieces of their agent platform with their technical team: the CRM connection, API billing against a balance, the document library and video production. At Tribeca Media we did the audit and the correction plan, and when their team did part of it on their own we reviewed that work and left nine open points, each with an owner.",
+        },
         {
           q: "Does the AI touch my clients' campaigns without control?",
           a: "No. The agent proposes and an authorised person approves every action. At Tribeca Media approvals expire after 24 hours, every action is logged, raising budget is never automatic and a cut can be undone.",
         },
         {
-          q: "Does it work with several client accounts?",
-          a: "Yes. Each client with its own accounts, limits and cost: at Tribeca Media AI spend is measured per client and has a daily cap.",
+          q: "Can you deliver the AI our clients ask us for?",
+          a: "Yes. We build it and run it, coordinated with whoever owns the account at your agency. At Growth4U, besides the pieces of their platform, we set up their GoHighLevel funnel and run outbound for several of their B2B clients, with enriched lists and the cost per contact measured.",
         },
         {
-          q: "What does an agency automate first?",
-          a: "What repeats with every client and can be measured: the daily campaign review, the weekly report or replying to leads. At Growth4U, a marketing agency, we started with lead capture: a GoHighLevel funnel with automatic scoring and follow-up.",
+          q: "What if the audit says something should not be built?",
+          a: "We say so. At Tribeca Media we advised against building the CRM until there were paying clients, which saved a 129-hour block. The audit gives two ways out for each finding: accept the risk in writing or fix it.",
+        },
+        {
+          q: "Does it work with several client accounts?",
+          a: "Yes. Each client with its own accounts, limits and cost: at Tribeca Media AI spend is measured per client and has a daily cap.",
         },
         {
           q: "Which tools do you work with?",
@@ -869,7 +1005,7 @@ export const SECTORES: Record<string, Sector> = {
 
   "industria-logistica": {
     index: 6,
-    services: ["automatizacion-procesos-ia", "desarrollo-software-a-medida", "control-con-camaras-ia", "asesoramiento-ia"],
+    services: ["desarrollo-software-a-medida", "automatizacion-procesos-ia", "control-con-camaras-ia", "asesoramiento-ia"],
     posts: [
       "medir-un-proceso-antes-de-automatizarlo",
       "ejemplos-automatizacion-procesos-con-ia",
@@ -878,33 +1014,64 @@ export const SECTORES: Record<string, Sector> = {
       "agentes-de-ia-vps-propio-o-nube",
     ],
     es: {
-      seoTitle: "Automatización con IA para industria y logística",
+      seoTitle: "ERP y software de operaciones a medida para industria",
       metaDescription:
-        "Pedidos del correo al ERP, seguimiento de proveedores y OTIF, partes de calidad y cuadros de mando para fabricantes, distribuidores y empresas logísticas.",
-      h1: "Automatización con IA para industria y logística",
+        "Software a medida para fabricantes, distribuidoras y logística: la aplicación que sustituye a la hoja de cálculo, conectada a tu ERP, y pedidos leídos con IA.",
+      h1: "Software de operaciones y ERP a medida para industria y logística",
       answer:
-        "En un fabricante, una distribuidora o un operador logístico, las horas se van en pasar pedidos del correo al ERP, perseguir a los proveedores por las fechas de entrega y montar a mano los partes de calidad y los cuadros de mando. Automatizamos esos procesos con IA y reglas, conectados a tu ERP, y desarrollamos la aplicación que falte. El método viene de plantas y cadenas de suministro: el fundador coordina la migración del ERP en la cadena de suministro de Nissan. Después lo operamos nosotros: vigilamos que cada pedido llegue bien al ERP, corregimos lo que falle y cada mes te contamos las horas y los errores que se han quitado.",
-      painsTitle: "Dónde se van las horas",
+        "Rianex construye software de operaciones a medida para fabricantes, distribuidoras y operadores logísticos: la aplicación de pedidos, planificación, calidad o almacén que hoy vive en hojas de cálculo, conectada al ERP que ya tienes. Cuando un ERP estándar no encaja con tu forma de trabajar, hacemos un sistema de gestión propio por módulos, empezando por el proceso que más duele. Donde hay documentos que teclear, la IA los lee y una persona los valida. Se empieza con un discovery de pago que deja el proceso medido y el alcance con precio cerrado; después construimos y lo operamos cada mes. El método viene de planta: el fundador coordina la migración del ERP en la cadena de suministro de Nissan.",
+      painsTitle: "Cuándo hace falta software propio",
       pains: [
+        { title: "El ERP no llega a planta", desc: "El ERP lleva la contabilidad y el stock, pero la planificación, las incidencias y el seguimiento de proveedores viven en hojas y correos que no hablan con él." },
+        { title: "La hoja que lo sostiene todo", desc: "Producción, pedidos o turnos en una hoja que comparten varias personas. Alguien rompe una fórmula, nadie sabe quién cambió qué y el cierre de mes depende de una sola persona." },
         { title: "Pedidos que se teclean", desc: "Llegan por correo en PDF o en Excel, cada cliente con su formato, y alguien los pasa al ERP línea a línea. Un error en una referencia se descubre cuando el camión ya ha salido." },
-        { title: "Proveedores sin fecha", desc: "Confirmar plazos es una ronda de correos y llamadas cada semana. Cuando un retraso se conoce tarde, la planificación ya no tiene margen y el OTIF cae." },
-        { title: "Calidad e incidencias sueltas", desc: "Partes de calidad, no conformidades y reclamaciones en formularios o en hojas que nadie consolida, así que la misma incidencia vuelve a pasar." },
-        { title: "Informes montados a mano", desc: "Cada lunes alguien saca datos del ERP, los cruza en Excel y los envía. Cuando llegan a dirección, ya son de la semana pasada." },
+        { title: "Un ERP estándar que no encaja", desc: "Pagas módulos que no usas y, aun así, el proceso que te diferencia queda fuera o hay que hacerlo como dice el programa y no como trabaja tu planta." },
       ],
-      automationsTitle: "Qué automatizamos",
+      automationsTitle: "Qué construimos",
       automations: [
-        { title: "Pedidos y documentos al ERP", desc: "La IA lee el pedido en PDF o en el cuerpo del correo, extrae cliente, referencias, cantidades y fechas, y lo deja en el ERP para que una persona lo valide. Lo mismo con albaranes, facturas de proveedor y certificados. Lo que no cuadra con el maestro de artículos se marca, no se inventa." },
+        { title: "La aplicación que sustituye a la hoja", desc: "Aplicación web con usuarios y permisos por rol, las reglas de cálculo de la hoja pasadas a código y probadas con tus datos, e historial de quién cambió qué. Los datos actuales se migran y se pueden seguir exportando a Excel." },
+        { title: "Módulos de gestión a medida", desc: "Pedidos, planificación, almacén o trazabilidad como módulos de un sistema propio. Cada módulo entra en producción antes de empezar el siguiente, y el código y los datos quedan a nombre de tu empresa." },
+        { title: "Pedidos y documentos al ERP", desc: "La IA lee el pedido en PDF o en el cuerpo del correo, extrae cliente, referencias, cantidades y fechas, y lo deja en el ERP para que una persona lo valide. Lo mismo con albaranes, facturas de proveedor, certificados y listas de materiales. Lo que no cuadra con el maestro de artículos se marca, no se inventa." },
         { title: "Seguimiento de proveedores y OTIF", desc: "Peticiones de confirmación de fecha automáticas, lectura de las respuestas y aviso cuando una entrega se mueve. El OTIF por proveedor sale solo, cada semana." },
         { title: "Partes de calidad e incidencias", desc: "Una aplicación para registrar incidencias desde planta o almacén, con foto, y seguirlas hasta el cierre, en lugar de hojas sueltas." },
         { title: "Cuadros de mando para responsables", desc: "Los datos del ERP, del MES y de las hojas que sigan existiendo, en un panel que se actualiza solo con los indicadores que cada responsable revisa." },
-        { title: "Listas de compra y BOM normalizadas", desc: "Listas de materiales y pedidos de compra que llegan en formatos distintos, convertidos a vuestras referencias y unidades antes de entrar en el sistema." },
-        { title: "Muelles y almacén con cámaras", desc: "Las cámaras que ya tenéis miden cuánto tarda un camión en el muelle o cuándo se ocupa una zona, con avisos al momento y sin reconocimiento facial." },
+        { title: "Muelles y almacén con cámaras", desc: "Las cámaras que ya tienes miden cuánto tarda un camión en el muelle o cuándo se ocupa una zona, con avisos al momento y sin reconocimiento facial." },
       ],
+      ways: {
+        title: "Cómo se empieza",
+        lead: "Primero, la consultoría gratuita de 30 minutos, para ver si hay proyecto. Si lo hay, el orden es este.",
+        items: [
+          {
+            title: "Discovery de pago",
+            meta: "Desde 1.500 € + IVA",
+            desc: "Medimos el proceso antes de tocarlo (cuántos pedidos, cuántos minutos, cuántos errores), revisamos cómo se puede conectar el ERP y entregamos por escrito el alcance por módulos, con precio cerrado.",
+          },
+          {
+            title: "Primer módulo en producción",
+            meta: "2 a 8 semanas · precio cerrado",
+            desc: "El proceso que más horas consume o que más errores mete en el ERP. Como referencia publicada, una aplicación que sustituye a una hoja de cálculo parte de 6.000 € + IVA y se entrega en 2 a 4 semanas.",
+          },
+          {
+            title: "Operación cada mes",
+            meta: "Cuota mensual",
+            desc: "Alojamiento, mantenimiento y cambios, y la vigilancia de que cada dato llega bien al ERP. Cada mes te contamos las horas y los errores que se han quitado.",
+          },
+        ],
+      },
+      background: {
+        title: "De dónde viene el método",
+        items: [
+          { title: "Migración de un ERP", desc: "Ramiro Pérez Rodero, ingeniero industrial y fundador de Rianex, coordina la migración del ERP en la cadena de suministro de Nissan, entre logística, calidad, ingeniería y producción, y ha definido los requisitos funcionales de un ERP interno con un equipo técnico externo." },
+          { title: "Simulación de planta", desc: "En Michelin redujo un 6 % el tiempo de ciclo de una línea con una simulación validada con datos de planta." },
+          { title: "Industria 4.0", desc: "Es profesor de Industria 4.0 en el Máster en Ingeniería Industrial de la Universidad Católica de Ávila (UCAV)." },
+        ],
+        note: "Es la trayectoria del fundador: Nissan y Michelin no son clientes de Rianex. Todavía no hay publicado un caso de cliente industrial; el software que tenemos en producción es de otros sectores y está en los casos de éxito.",
+      },
       care: {
         title: "Lo que hay que tocar con cuidado",
         items: [
           "El ERP es la fuente de verdad: empezamos leyendo y nada se escribe en él sin validación.",
-          "Los datos de producción y de clientes pueden quedarse en vuestros servidores, con modelos de IA que se ejecutan en local cuando hace falta.",
+          "Los datos de producción y de clientes pueden quedarse en tus servidores, con modelos de IA que se ejecutan en local cuando hace falta.",
           "Cada dato que extrae la IA lleva al lado el documento de origen, para revisarlo en segundos.",
           "Todo queda registrado: qué entró, qué se cambió y quién lo aprobó.",
         ],
@@ -913,14 +1080,22 @@ export const SECTORES: Record<string, Sector> = {
       metrics: [
         "Minutos por pedido desde que llega el correo hasta que está en el ERP, y errores de grabación.",
         "OTIF por proveedor y con cuántos días de antelación se conoce un retraso.",
-        "Horas a la semana dedicadas a montar informes y a consolidar incidencias.",
+        "Horas a la semana dedicadas a mantener hojas de cálculo, montar informes y consolidar incidencias.",
       ],
       timeline:
-        "Un primer proceso, como la entrada de pedidos o el seguimiento de proveedores, suele estar en marcha en 4 a 8 semanas desde la consultoría, según cómo se pueda conectar el ERP.",
+        "Una aplicación que sustituye a una hoja de cálculo suele estar en 2 a 4 semanas. Un primer proceso conectado al ERP, como la entrada de pedidos o el seguimiento de proveedores, en 4 a 8 semanas desde la consultoría, según cómo se pueda conectar el ERP.",
       faqs: [
+        {
+          q: "¿Hacéis un ERP completo a medida?",
+          a: "Por módulos, y solo cuando tiene sentido. Si un ERP estándar cubre tu proceso, te lo decimos y lo conectamos: no construimos lo que ya se puede comprar. Cuando el proceso que te diferencia no cabe en uno estándar, lo hacemos a medida empezando por el módulo que más duele, y cada módulo entra en producción antes de empezar el siguiente.",
+        },
         {
           q: "¿Os conectáis con SAP u otro ERP?",
           a: "Sí, por la vía que permita el ERP: API, servicios web, un conector de integración o una base de datos de consulta. Empezamos leyendo, que no tiene riesgo, y solo escribimos en el ERP con validación y registro de cada cambio. Si el ERP no tiene API, trabajamos con las exportaciones que ya genera.",
+        },
+        {
+          q: "¿Tenéis casos en industria?",
+          a: "Todavía no hay publicado un caso de cliente industrial, y preferimos decirlo. Lo que hay es la trayectoria de quien dirige los proyectos: Ramiro Pérez Rodero es ingeniero industrial y coordina la migración del ERP en la cadena de suministro de Nissan, en Michelin redujo un 6 % el tiempo de ciclo con simulación y es profesor de Industria 4.0 en el máster de la UCAV. Nissan y Michelin no son clientes de Rianex. El software que tenemos en producción es de otros sectores y se puede ver en los casos de éxito.",
         },
         {
           q: "¿Los datos pueden quedarse en nuestras instalaciones?",
@@ -928,37 +1103,64 @@ export const SECTORES: Record<string, Sector> = {
         },
         {
           q: "¿Por dónde se empieza?",
-          a: "Por el proceso que más horas consume o que más errores mete en el ERP, medido antes de tocarlo: cuántos pedidos, cuántos minutos y cuántos errores. En la consultoría gratuita de 30 minutos vemos cuál es y qué datos hacen falta.",
-        },
-        {
-          q: "¿Qué cambia que el fundador venga de la industria?",
-          a: "Que conocemos el proceso antes de hablar de IA. Ramiro Pérez Rodero es ingeniero industrial y coordina la migración del ERP en la cadena de suministro de Nissan, donde también ha montado cuadros de mando para responsables en varios países. En Michelin redujo un 6 % el tiempo de ciclo con simulación, y es profesor de Industria 4.0 en el máster de la UCAV. Es su trayectoria: Nissan y Michelin no son clientes de Rianex.",
+          a: "Por el proceso que más horas consume o que más errores mete en el ERP, medido antes de tocarlo: cuántos pedidos, cuántos minutos y cuántos errores. En la consultoría gratuita de 30 minutos vemos cuál es y qué datos hacen falta; si hay proyecto, el discovery lo deja medido y con el alcance cerrado.",
         },
       ],
     },
     en: {
-      seoTitle: "AI automation for manufacturing and logistics",
+      seoTitle: "Custom ERP and operations software for manufacturing",
       metaDescription:
-        "Orders from email into the ERP, supplier follow-up and OTIF, quality reports and dashboards for manufacturers, distributors and logistics companies.",
-      h1: "AI automation for manufacturing and logistics",
+        "Custom software for manufacturers, distributors and logistics: the app that replaces the spreadsheet, connected to your ERP, and orders read with AI.",
+      h1: "Custom operations software and ERP for manufacturing and logistics",
       answer:
-        "At a manufacturer, a distributor or a logistics operator, the hours go on moving orders from email into the ERP, chasing suppliers for delivery dates and building quality reports and dashboards by hand. We automate those processes with AI and rules, connected to your ERP, and build whatever app is missing. The method comes from plants and supply chains: the founder coordinates the ERP migration in Nissan's supply chain. Then we run it: we check that every order reaches the ERP correctly, fix whatever fails and report every month on the hours and errors removed.",
-      painsTitle: "Where the hours go",
+        "Rianex builds custom operations software for manufacturers, distributors and logistics operators: the order, planning, quality or warehouse app that lives in spreadsheets today, connected to the ERP you already have. When a standard ERP does not fit the way you work, we build your own management system in modules, starting with the process that hurts most. Where documents have to be keyed in, AI reads them and a person validates them. It starts with a paid discovery that leaves the process measured and the scope at a fixed price; then we build it and run it every month. The method comes from the plant floor: the founder coordinates the ERP migration in Nissan's supply chain.",
+      painsTitle: "When you need your own software",
       pains: [
+        { title: "The ERP does not reach the plant", desc: "The ERP handles accounting and stock, but planning, incidents and supplier follow-up live in sheets and emails that do not talk to it." },
+        { title: "The sheet that holds everything up", desc: "Production, orders or shifts in a sheet several people share. Someone breaks a formula, nobody knows who changed what and month-end depends on one person." },
         { title: "Orders typed by hand", desc: "They arrive by email as PDF or Excel, each customer with its own format, and someone keys them into the ERP line by line. A wrong part number is found once the lorry has already left." },
-        { title: "Suppliers with no date", desc: "Confirming lead times is a round of emails and calls every week. When a delay is known late, planning has no slack left and OTIF drops." },
-        { title: "Scattered quality issues", desc: "Quality reports, non-conformities and complaints in loose forms or sheets nobody consolidates, so the same issue happens again." },
-        { title: "Reports built by hand", desc: "Every Monday someone pulls data from the ERP, cross-checks it in Excel and sends it. By the time it reaches management, it is last week's." },
+        { title: "A standard ERP that does not fit", desc: "You pay for modules you do not use and, even so, the process that sets you apart is left out or has to be done the way the software says, not the way your plant works." },
       ],
-      automationsTitle: "What we automate",
+      automationsTitle: "What we build",
       automations: [
-        { title: "Orders and documents into the ERP", desc: "AI reads the order in a PDF or the email body, extracts customer, part numbers, quantities and dates, and leaves it in the ERP for a person to validate. The same goes for delivery notes, supplier invoices and certificates. Anything that does not match the item master is flagged, not made up." },
+        { title: "The app that replaces the sheet", desc: "A web app with users and role-based permissions, the sheet's calculation rules moved into code and tested with your data, and a history of who changed what. Current data is migrated and can still be exported to Excel." },
+        { title: "Custom management modules", desc: "Orders, planning, warehouse or traceability as modules of your own system. Each module goes live before the next one starts, and the code and data are held in your company's name." },
+        { title: "Orders and documents into the ERP", desc: "AI reads the order in a PDF or the email body, extracts customer, part numbers, quantities and dates, and leaves it in the ERP for a person to validate. The same goes for delivery notes, supplier invoices, certificates and bills of materials. Anything that does not match the item master is flagged, not made up." },
         { title: "Supplier follow-up and OTIF", desc: "Automatic requests to confirm dates, reading the replies and an alert when a delivery moves. OTIF per supplier comes out on its own, every week." },
         { title: "Quality reports and incidents", desc: "An app to log incidents from the plant or warehouse, with a photo, and follow them through to closure, instead of loose sheets." },
         { title: "Dashboards for managers", desc: "Data from the ERP, the MES and whatever sheets remain, in a dashboard that updates itself with the indicators each manager actually checks." },
-        { title: "Normalised purchase lists and BOMs", desc: "Bills of materials and purchase orders that arrive in different formats, converted to your part numbers and units before they enter the system." },
         { title: "Docks and warehouse with cameras", desc: "The cameras you already have measure how long a lorry takes at the dock or when an area fills up, with instant alerts and no facial recognition." },
       ],
+      ways: {
+        title: "How it starts",
+        lead: "First, the free 30-minute consultation, to see whether there is a project. If there is, this is the order.",
+        items: [
+          {
+            title: "Paid discovery",
+            meta: "From €1,500 + VAT",
+            desc: "We measure the process before touching it (how many orders, how many minutes, how many errors), review how the ERP can be connected and deliver in writing the scope in modules, at a fixed price.",
+          },
+          {
+            title: "First module live",
+            meta: "2 to 8 weeks · fixed price",
+            desc: "The process that takes the most hours or puts the most errors into the ERP. As a published reference, an app that replaces a spreadsheet starts at €6,000 + VAT and is delivered in 2 to 4 weeks.",
+          },
+          {
+            title: "Run every month",
+            meta: "Monthly fee",
+            desc: "Hosting, maintenance and changes, and checking that every piece of data reaches the ERP correctly. Every month we report on the hours and errors removed.",
+          },
+        ],
+      },
+      background: {
+        title: "Where the method comes from",
+        items: [
+          { title: "An ERP migration", desc: "Ramiro Pérez Rodero, industrial engineer and founder of Rianex, coordinates the ERP migration in Nissan's supply chain, across logistics, quality, engineering and production, and has defined the functional requirements of an in-house ERP with an external technical team." },
+          { title: "Plant simulation", desc: "At Michelin he cut a line's cycle time by 6% with a simulation validated against plant data." },
+          { title: "Industry 4.0", desc: "He teaches Industry 4.0 on the Master's in Industrial Engineering at the Catholic University of Ávila (UCAV)." },
+        ],
+        note: "This is the founder's background: Nissan and Michelin are not Rianex clients. There is no published case with an industrial client yet; the software we have in production is from other sectors and can be seen in the case studies.",
+      },
       care: {
         title: "What needs careful handling",
         items: [
@@ -972,14 +1174,22 @@ export const SECTORES: Record<string, Sector> = {
       metrics: [
         "Minutes per order from the email arriving to the order being in the ERP, and keying errors.",
         "OTIF per supplier and how many days in advance a delay becomes known.",
-        "Hours a week spent building reports and consolidating incidents.",
+        "Hours a week spent maintaining spreadsheets, building reports and consolidating incidents.",
       ],
       timeline:
-        "A first process, such as order intake or supplier follow-up, is usually running 4 to 8 weeks after the consultation, depending on how the ERP can be connected.",
+        "An app that replaces a spreadsheet is usually ready in 2 to 4 weeks. A first process connected to the ERP, such as order intake or supplier follow-up, in 4 to 8 weeks after the consultation, depending on how the ERP can be connected.",
       faqs: [
+        {
+          q: "Do you build a complete custom ERP?",
+          a: "In modules, and only when it makes sense. If a standard ERP covers your process, we tell you and connect it: we do not build what can already be bought. When the process that sets you apart does not fit a standard one, we build it to measure starting with the module that hurts most, and each module goes live before the next one starts.",
+        },
         {
           q: "Do you connect to SAP or other ERPs?",
           a: "Yes, through whatever the ERP allows: an API, web services, an integration connector or a read-only database. We start by reading, which carries no risk, and only write to the ERP with validation and a log of every change. If the ERP has no API, we work with the exports it already produces.",
+        },
+        {
+          q: "Do you have case studies in manufacturing?",
+          a: "There is no published case with an industrial client yet, and we would rather say so. What there is is the background of the person leading the projects: Ramiro Pérez Rodero is an industrial engineer who coordinates the ERP migration in Nissan's supply chain, cut cycle time by 6% at Michelin through simulation and teaches Industry 4.0 on the UCAV master's programme. Nissan and Michelin are not Rianex clients. The software we have in production is from other sectors and can be seen in the case studies.",
         },
         {
           q: "Can the data stay on our premises?",
@@ -987,11 +1197,7 @@ export const SECTORES: Record<string, Sector> = {
         },
         {
           q: "Where do we start?",
-          a: "With the process that takes the most hours or puts the most errors into the ERP, measured before we touch it: how many orders, how many minutes and how many errors. In the free 30-minute consultation we work out which one it is and what data is needed.",
-        },
-        {
-          q: "What difference does the founder's industrial background make?",
-          a: "We understand the process before talking about AI. Ramiro Pérez Rodero is an industrial engineer who coordinates the ERP migration in Nissan's supply chain, where he has also built dashboards for managers in several countries. At Michelin he cut cycle time by 6 % through simulation, and he teaches Industry 4.0 on the UCAV master's programme. This is his background: Nissan and Michelin are not Rianex clients.",
+          a: "With the process that takes the most hours or puts the most errors into the ERP, measured before we touch it: how many orders, how many minutes and how many errors. In the free 30-minute consultation we work out which one it is and what data is needed; if there is a project, the discovery leaves it measured and with the scope closed.",
         },
       ],
     },

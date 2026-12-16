@@ -11,7 +11,7 @@ import { OFERTAS, type Oferta } from "@/lib/ofertas";
 // de partida general y enlaza a /ofertas.
 
 export const OFERTAS_POR_SECTOR: Record<string, string[]> = {
-  "agencias-de-marketing": ["auditoria-agentes-ia", "outbound-linkedin-listas"],
+  "agencias-de-marketing": ["auditoria-agentes-ia", "auditoria-gasto-ia", "revision-independiente-ia", "outbound-linkedin-listas"],
   clinicas: ["recepcion-whatsapp-clinicas"],
   inmobiliarias: ["leads-portales-inmobiliarias"],
   "industria-logistica": ["app-interna-hoja-de-calculo", "clasificador-correo-ia"],

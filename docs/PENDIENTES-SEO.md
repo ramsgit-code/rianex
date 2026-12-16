@@ -27,15 +27,48 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
       caso, pero en la portada se ve mucho más. Si a Tribeca no le gusta ahí,
       se cambia por otra de su caso (las 129 horas del CRM que se aconsejó no
       hacer, o los 135 tests).
-- [ ] **Página para agencias y página de industria (16-dic)**. Propuestas en
-      la revisión del 16-dic y sin hacer, a la espera de lo que salga con
-      Súmate: una página «somos vuestro equipo de IA» para agencias y
-      empresas que ya tienen IA, con la auditoría de pago como entrada, y una
-      de ERP y software de operaciones para industria, con la trayectoria de
-      planta como prueba y sin nombrar a Quatro. También: contar el caso de
-      Eventos Barcelona como operación mensual (el clasificador de correo,
-      con el visto bueno de Xavi para las cifras) y usar el trabajo de
-      evaluación de modelos como método, si el contrato deja decirlo.
+- [ ] **Cómo te encuentra hoy una empresa (medido el 16-dic)**. Datos de
+      Search Console, 17-nov a 14-dic: 18 clics, 7.780 impresiones, posición
+      media 63. La marca «rianex» se buscó 3 veces en 28 días. Ninguna
+      búsqueda con «Ávila» enseña la web. Lo que tiene volumen
+      («automatización de procesos con ia», 1.063 impresiones) está en la
+      posición 70-80, que es no existir. Google España, mismo día:
+      buscando «rianex» sale primero la página de LinkedIn (7 seguidores),
+      luego la respuesta de IA de Google (que sí describe bien la empresa y
+      enlaza a la web), Europages en francés, TechBehemoths («No Reviews
+      Yet», «Freelancer»), Sortlist en francés y YouTube; rianex.es no sale
+      como resultado normal en la primera página, solo dentro de la
+      respuesta de IA. Buscando «consultoría inteligencia artificial ávila»
+      salen nueve empresas, ninguna de Ávila, y Rianex no está. Buscando tu
+      nombre sí: LinkedIn primero y /sobre-mi después. Lo que solo puedes
+      hacer tú, por orden de efecto:
+      1. Ficha de Google Business Profile con la dirección de Ávila. Es lo
+         único que te mete en el mapa de «consultoría IA Ávila», y hoy no hay
+         ninguna empresa local en esa búsqueda.
+      2. Pedir a Xavi, Antonio y Philippe la reseña en Clutch (los tres
+         proyectos están en borrador con 0 reseñas) y, cuando exista la
+         ficha, en Google.
+      3. Corregir lo que dicen los directorios, que es lo que lee quien busca
+         la marca: Sortlist enseña «€1000 - €1000000 / project» y otra
+         dirección; TechBehemoths, «Freelancer» y sin reseñas; Europages
+         sigue viva en francés aunque la dieron por rechazada el 14-dic.
+      4. La página de LinkedIn de Rianex es el primer resultado de la marca y
+         tiene 7 seguidores: invitar a tus contactos desde tu perfil.
+      Volver a medir el 21 de enero con las mismas cuatro búsquedas.
+- [ ] **Caso de Eventos Barcelona como operación mensual y evaluación de
+      modelos como método (16-dic)**. Quedan de la revisión del 16-dic:
+      contar el clasificador de correo de Eventos Barcelona como operación
+      de cada mes (con el visto bueno de Xavi para las cifras) y usar el
+      trabajo de evaluación de modelos como método, si el contrato deja
+      decirlo.
+- [ ] **Página de industria: el discovery y el ERP por módulos (16-dic)**. La
+      página nueva de industria dice que se empieza con un discovery de pago
+      desde 1.500 € + IVA (es la misma decisión de arriba: si lo quitas, se
+      quita también de ahí, está en un solo bloque, «Cómo se empieza») y que
+      hacemos «un sistema de gestión propio por módulos» cuando un ERP
+      estándar no encaja. Dice también, dos veces, que todavía no hay caso
+      de cliente industrial. Cuando haya uno que se pueda contar, se cambia
+      el bloque «De dónde viene el método» por el caso.
 
 - [ ] **Pedir la indexación de `/blog/service-as-software-que-es` y su versión
       inglesa (16-dic)** cuando esté en producción, y revisar dos frases que
@@ -599,6 +632,27 @@ Por orden de impacto:
 - [ ] **Textos legales con `noindex`** (prioridad baja).
 
 ## Hecho
+
+- **Páginas de agencias y de industria rehechas (16-dic)**. Ramiro: «haz la
+  página de agencias y la de industria». Se rehacen en sus mismas
+  direcciones, /soluciones/agencias-de-marketing y
+  /soluciones/industria-logistica, para no competir con las que ya estaban
+  indexadas (138 y 40 impresiones en 28 días, posición 70-80: no había nada
+  que perder). Agencias pasa de «automatizamos tu agencia» a «el equipo de
+  IA de tu agencia»: auditar, construir y operar, con tres cifras de casos
+  (64 % y 0 de Tribeca Media, 94 pruebas de Growth4U), un ejemplo de coste
+  de IA por cliente con datos inventados y marcados, y la auditoría de
+  2 semanas desde 2.000 € como entrada cuando ya hay agentes. Industria pasa
+  de «automatización con IA» a «software de operaciones y ERP a medida»: la
+  aplicación que sustituye a la hoja, módulos de gestión propios, discovery
+  de pago como entrada y la trayectoria de planta como origen del método.
+  Nissan, sin cifras; Michelin, con el 6 % que ya estaba publicado; y se
+  dice que no hay caso de cliente industrial. La plantilla de sector gana
+  tres bloques opcionales (`proofs`, `ways`, `background` en sectores.ts),
+  que también salen en la versión `.md`. El caso de Tribeca enlaza ahora a
+  la página de agencias, y esta enseña las tres ofertas de responsable de
+  IA además de la de outbound. No hay cifras nuevas: todas salen de
+  casos.ts, ofertas.ts y trayectoria.ts.
 
 - **«Ofertas» fuera del pie (16-dic)**. Ramiro: «quita también el enlace de
   ofertas del pie». Quitado en español e inglés. /ofertas sigue viva y en el
