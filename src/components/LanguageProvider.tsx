@@ -33,7 +33,7 @@ function otherLangHref(pathname: string, lang: Lang): string {
 }
 
 /** Paginas sin version inglesa: landings y las sueltas que solo existen en castellano. */
-const SOLO_ES = ["/herramientas/plantilla-presupuesto-eventos", "/ayuda-digitalizacion-castilla-y-leon"];
+const SOLO_ES = ["/herramientas/plantilla-presupuesto-eventos", "/ayuda-digitalizacion-castilla-y-leon", "/consultoria-ia-avila"];
 
 function soloEnCastellano(pathname: string): boolean {
   return pathname.startsWith("/l/") || SOLO_ES.includes(pathname);

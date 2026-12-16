@@ -18,7 +18,7 @@ export const content = {
       links: [
         { href: "/servicios", label: "Servicios" },
         { href: "/ofertas", label: "Ofertas" },
-        { href: "/#para-quien", label: "Para quién" },
+        { href: "/soluciones", label: "Sectores" },
         { href: "/casos-de-exito", label: "Casos" },
         { href: "/sobre-mi", label: "Nosotros" },
         { href: "/blog", label: "Blog" },
@@ -346,10 +346,10 @@ export const content = {
       links: [
         { href: "/servicios", label: "Servicios" },
         { href: "/ofertas", label: "Ofertas cerradas" },
-        { href: "/#para-quien", label: "Para quién trabajamos" },
         { href: "/casos-de-exito", label: "Casos de éxito" },
         { href: "/testimonios", label: "Testimonios" },
         { href: "/soluciones", label: "Soluciones" },
+        { href: "/consultoria-ia-avila", label: "Consultoría de IA en Ávila" },
         { href: "/sobre-mi", label: "Nosotros" },
         { href: "/blog", label: "Blog" },
         { href: "/diagnostico", label: "Mapa gratis de tu proceso" },
@@ -364,7 +364,7 @@ export const content = {
       tag: "Servicios",
       title: "Servicios de automatización con IA",
       description:
-        "Hacemos cuatro trabajos por ti: atender y agendar, el seguimiento comercial, las operaciones y el papeleo, y la IA de tu empresa como responsable externo. Cada uno se implanta en unas semanas a precio cerrado y después lo operamos nosotros por una cuota mensual, con un informe de resultados cada mes. Debajo de cada trabajo están las piezas con las que lo hacemos; el precio de cada trabajo lo cerramos en la consultoría, según el volumen.",
+        "Cuatro resultados de los que respondemos cada mes. Cada uno se implanta en unas semanas a precio cerrado y después lo operamos nosotros. Debajo, las piezas con las que lo hacemos.",
       problemLabel: "Problema:",
       forWhoLabel: "Para quién:",
       cta: "Pide el mapa de tu proceso",
@@ -1017,7 +1017,7 @@ export const content = {
       links: [
         { href: "/servicios", label: "Services" },
         { href: "/ofertas", label: "Offers" },
-        { href: "/#para-quien", label: "Who it's for" },
+        { href: "/soluciones", label: "Industries" },
         { href: "/casos-de-exito", label: "Cases" },
         { href: "/sobre-mi", label: "About us" },
         { href: "/blog", label: "Blog" },
@@ -1340,7 +1340,6 @@ export const content = {
       links: [
         { href: "/servicios", label: "Services" },
         { href: "/ofertas", label: "Fixed-price offers" },
-        { href: "/#para-quien", label: "Who we work with" },
         { href: "/casos-de-exito", label: "Case studies" },
         { href: "/testimonios", label: "Testimonials" },
         { href: "/soluciones", label: "Solutions" },
@@ -1358,7 +1357,7 @@ export const content = {
       tag: "Services",
       title: "AI automation services",
       description:
-        "We do four jobs for you: answering and booking, sales follow-up, operations and paperwork, and your company's AI as an outsourced head of AI. Each one is implemented in a few weeks at a fixed price and then we run it for a monthly fee, with a results report every month. Under each job are the pieces we do it with; the price of each job is agreed in the consultation, depending on volume.",
+        "Four results we answer for every month. Each one is implemented in a few weeks at a fixed price and then we run it. Underneath, the pieces we do it with.",
       problemLabel: "Problem:",
       forWhoLabel: "For whom:",
       cta: "Get your process map",

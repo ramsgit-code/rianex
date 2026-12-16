@@ -35,6 +35,8 @@ type HomeCopy = {
      * responde (rapidez, atención, control, alcance). Nunca cifras sin caso.
      */
     proofTitle: string;
+    /** Rótulo de la franja de los cuatro resultados, en el propio hero. */
+    jobsLabel: string;
     proof: { tag: string; metric: string; label: string; client: string; href: string }[];
     logosLabel: string;
   };
@@ -104,13 +106,15 @@ type HomeCopy = {
   testimonialsTitle: string;
   guides: { title: string; note?: string };
   faqTitle: string;
+  /** La home enseña las primeras preguntas; el resto se despliega con este rótulo. */
+  faqMore: string;
   close: { title: string; highlight: string; lead: string; button: string; mail: string; emailPlaceholder: string; emailLabel: string };
 };
 
 const es: HomeCopy = {
   hero: {
     title: ["Agencia de automatización con IA:", "nosotros hacemos el trabajo."],
-    lead: "Somos una agencia de automatización con IA con sede en Ávila y vendemos el trabajo hecho, no otra herramienta que tu equipo tenga que aprender. Montamos agentes de IA sobre tu CRM, tu correo y tu WhatsApp que contestan a cada cliente, preparan propuestas y hacen el seguimiento y el papeleo, y después los operamos nosotros: los vigilamos, corregimos lo que falla y los mejoramos cada mes.",
+    lead: "Vendemos el trabajo hecho, no otra herramienta que aprender. Agentes de IA que atienden a tus clientes, hacen el seguimiento comercial y sacan el papeleo, y que operamos nosotros cada mes.",
     ctaPrimary: "Pide el mapa de tu proceso",
     ctaSecondary: "Ver los resultados",
     note: "30 minutos · Sin coste ni compromiso",
@@ -128,6 +132,7 @@ const es: HomeCopy = {
     emailPlaceholder: "Tu email de trabajo",
     emailLabel: "Tu email",
     proofTitle: "Resultados en empresas con sistema activo",
+    jobsLabel: "Cuatro resultados de los que nos hacemos cargo",
     proof: [
       { tag: "Rapidez", metric: "8 min", label: "de la llamada a la propuesta enviada; antes, 1-3 días", client: "Eventos Barcelona", href: "/casos-de-exito/eventos-barcelona" },
       { tag: "Correo", metric: "17", label: "de 50 oportunidades nuevas en 7 semanas, creadas por la IA que lee el correo", client: "Eventos Barcelona", href: "/casos-de-exito/eventos-barcelona" },
@@ -359,6 +364,7 @@ const es: HomeCopy = {
   testimonialsTitle: "Lo que dicen los clientes",
   guides: { title: "Antes de automatizar nada" },
   faqTitle: "Preguntas frecuentes",
+  faqMore: "Ver las demás preguntas",
   close: {
     title: "¿Más citas, más ventas",
     highlight: "o más horas libres?",
@@ -373,7 +379,7 @@ const es: HomeCopy = {
 const en: HomeCopy = {
   hero: {
     title: ["AI automation agency:", "we do the work for you."],
-    lead: "We are an AI automation agency based in Ávila, Spain, and we sell the work done, not another tool your team has to learn. We build AI agents on your CRM, email and WhatsApp that answer every customer, prepare proposals and handle follow-up and paperwork, and then we run them: we monitor them, fix what fails and improve them every month.",
+    lead: "We sell the work done, not another tool to learn. AI agents that answer your customers, handle sales follow-up and clear the paperwork, and that we run for you every month.",
     ctaPrimary: "Get your process map",
     ctaSecondary: "See the results",
     note: "30 minutes · Free, no commitment",
@@ -391,6 +397,7 @@ const en: HomeCopy = {
     emailPlaceholder: "Your work email",
     emailLabel: "Your email",
     proofTitle: "Results at companies with a live system",
+    jobsLabel: "Four results we take off your hands",
     proof: [
       { tag: "Speed", metric: "8 min", label: "from call to proposal sent; previously 1-3 days", client: "Eventos Barcelona", href: "/casos-de-exito/eventos-barcelona" },
       { tag: "Inbox", metric: "17", label: "of 50 new opportunities in 7 weeks, created by the AI that reads the inbox", client: "Eventos Barcelona", href: "/casos-de-exito/eventos-barcelona" },
@@ -557,6 +564,7 @@ const en: HomeCopy = {
   testimonialsTitle: "What clients say",
   guides: { title: "Before you automate anything" },
   faqTitle: "Frequently asked questions",
+  faqMore: "See the other questions",
   close: {
     title: "More appointments, more sales",
     highlight: "or more free hours?",
