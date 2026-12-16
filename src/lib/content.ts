@@ -344,7 +344,6 @@ export const content = {
       cta: "Pide el mapa de tu proceso",
       links: [
         { href: "/servicios", label: "Servicios" },
-        { href: "/ofertas", label: "Ofertas cerradas" },
         { href: "/casos-de-exito", label: "Casos de éxito" },
         { href: "/testimonios", label: "Testimonios" },
         { href: "/soluciones", label: "Soluciones" },
@@ -1345,7 +1344,6 @@ export const content = {
       cta: "Get your process map",
       links: [
         { href: "/servicios", label: "Services" },
-        { href: "/ofertas", label: "Fixed-price offers" },
         { href: "/casos-de-exito", label: "Case studies" },
         { href: "/testimonios", label: "Testimonials" },
         { href: "/soluciones", label: "Solutions" },

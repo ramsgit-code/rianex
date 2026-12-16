@@ -600,6 +600,13 @@ Por orden de impacto:
 
 ## Hecho
 
+- **«Ofertas» fuera del pie (16-dic)**. Ramiro: «quita también el enlace de
+  ofertas del pie». Quitado en español e inglés. /ofertas sigue viva y en el
+  sitemap, pero ya no tiene ningún enlace en el menú ni en el pie: se llega
+  desde las fichas de servicio y de sector, las calculadoras, la página de
+  Ávila, el blog y llms.txt. No volver a enlazarla desde el menú, el pie ni
+  la portada.
+
 - **Trabajo 04 destacado en la portada y pruebas revisadas (16-dic)**.
   Ramiro: «quiero que te vendas más en el trabajo 04 que hago en Growth4U y
   Tribeca en la home». En «Servicios por resultados», el responsable de IA
@@ -632,8 +639,8 @@ Por orden de impacto:
   frase, apilado en el móvil (antes, carrusel que cortaba las tarjetas), con
   tres guías enlazadas debajo; los casos abren con la cifra y pierden el
   párrafo. Menú: sin «Ofertas» en español ni en inglés; /ofertas sigue viva,
-  en el sitemap y enlazada desde el pie, las fichas y el blog. **Si Ramiro
-  quería quitar la página entera o el enlace del pie, está sin hacer.** Blog:
+  en el sitemap y enlazada desde el pie, las fichas y el blog. El enlace del pie se quitó
+  después, el mismo día (entrada de arriba). Blog:
   buscador en /blog y /en/blog que filtra en el navegador por título,
   descripción y etiquetas, sin acentos ni mayúsculas y con varias palabras a
   la vez; no cambia el HTML que ve Google (los 50 artículos siguen saliendo
