@@ -213,8 +213,9 @@ export async function HomeView({ lang }: { lang: Lang }) {
       <JsonLd data={faqJsonLd(lang)} />
       {/* Qué hacemos → qué servicios damos → para quién → prueba → cierre */}
       <Hero />
-      <WhatWeDo />
+      {/* Los servicios como resultados, lo primero tras el hero (16-dic). */}
       <Services />
+      <WhatWeDo />
       {/* Ofertas cerradas: una tarjeta por trabajo, con los datos ya
           publicados en /ofertas. */}
       <section className="relative">

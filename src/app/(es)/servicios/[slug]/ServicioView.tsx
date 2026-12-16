@@ -117,6 +117,8 @@ export function ServicioView({ slug, lang }: { slug: string; lang: Lang }) {
   const c = content[lang];
   const t = LABELS[lang];
   const base = c.servicios.items.find((i) => i.slug === slug)!;
+  // El trabajo del que este servicio es pieza (el grupo extra no tiene resultado).
+  const job = c.servicios.groups.find((g) => !g.extra && g.slugs.includes(slug));
   const d = getServicio(slug, lang)!;
   const video = SERVICIO_VIDEO[slug];
   const href = (path: string) => localizePath(path, lang);
@@ -253,6 +255,22 @@ export function ServicioView({ slug, lang }: { slug: string; lang: Lang }) {
             <ArrowLeft size={15} />
             {t.back}
           </Link>
+
+          {/* El resultado del que este servicio es pieza (cuatro trabajos, 16-dic). */}
+          {job && (
+            <Link
+              href={`${href("/servicios")}#${job.id}`}
+              className="group -mt-6 block border-2 border-ink bg-white p-5 sm:p-6"
+            >
+              <span className="font-display text-[12px] font-bold uppercase tracking-[0.08em] text-accent-text">
+                {c.servicios.partOf}: {job.title}
+              </span>
+              <span className="mt-2 flex items-start justify-between gap-4 font-display text-2xl font-extrabold uppercase leading-[0.95] text-foreground group-hover:text-accent-text sm:text-3xl">
+                {job.result}
+                <ArrowUpRight size={20} aria-hidden className="mt-1 shrink-0" />
+              </span>
+            </Link>
+          )}
 
           {/* Respuesta directa: lo primero que extrae un buscador o un asistente. */}
           {/* priority: en movil es lo mas grande del primer pantallazo (LCP). */}

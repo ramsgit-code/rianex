@@ -373,7 +373,9 @@ export const content = {
       video: "Con vídeo",
       bySector: "Por sector",
       builtOn: "Construido sobre",
-      job: "Trabajo",
+      job: "Resultado",
+      proofLabel: "Caso real",
+      partOf: "Este servicio es una pieza de",
       pieces: "Con qué lo hacemos",
       outcomeLabel: "Lo que medimos",
       workPrice: "Precio: lo cerramos en la consultoría, según el volumen.",
@@ -385,6 +387,8 @@ export const content = {
       groups: [
         {
           id: "atender",
+          result: "Cada cliente recibe respuesta en minutos y, si encaja, sale con cita.",
+          proof: { metric: "24/7", label: "respuesta por WhatsApp y cita en la agenda de la clínica, sin pasar por recepción", client: "Hospital Capilar, con Growth4U", href: "/casos-de-exito/hospital-capilar" },
           extra: false,
           title: "Atender y agendar",
           desc: "Que nadie se quede sin respuesta. Un agente contesta en WhatsApp, en la web o por teléfono, resuelve lo habitual, cualifica a quien escribe y le da cita en tu calendario. Lo que no sabe resolver pasa a una persona de tu equipo con la conversación delante.",
@@ -393,6 +397,8 @@ export const content = {
         },
         {
           id: "seguimiento",
+          result: "Ninguna oportunidad se queda sin respuesta ni sin seguimiento.",
+          proof: { metric: "8 min", label: "de la llamada a la propuesta enviada; antes, de 1 a 3 días", client: "Eventos Barcelona", href: "/casos-de-exito/eventos-barcelona" },
           extra: false,
           title: "Seguimiento comercial",
           desc: "Que ninguna oportunidad se enfríe. Buscamos empresas que encajan, les escribimos por LinkedIn, correo o teléfono, preparamos las propuestas, seguimos los presupuestos enviados y reactivamos a los clientes parados, con todo registrado en tu CRM.",
@@ -401,6 +407,8 @@ export const content = {
         },
         {
           id: "operaciones",
+          result: "El papeleo sale solo y tu equipo recupera sus horas.",
+          proof: { metric: "17 de 50", label: "oportunidades nuevas en 7 semanas, creadas por la IA que lee el correo", client: "Eventos Barcelona", href: "/casos-de-exito/eventos-barcelona" },
           extra: false,
           title: "Operaciones y papeleo",
           desc: "Que el trabajo de oficina salga solo. Correos clasificados, pedidos y albaranes registrados, documentos preparados y datos que pasan entre el CRM, el ERP y las hojas de cálculo sin copiarlos a mano. Cuando la herramienta que hace falta no existe, la desarrollamos.",
@@ -409,6 +417,8 @@ export const content = {
         },
         {
           id: "responsable",
+          result: "Tu IA hace lo que debe, cuesta lo que debe y mejora cada mes.",
+          proof: { metric: "0", label: "cambios en las campañas de Meta y Google Ads sin el visto bueno de una persona", client: "Tribeca Media", href: "/casos-de-exito/tribeca-media" },
           extra: false,
           title: "Responsable de IA externo",
           desc: "Alguien que se ocupa de la IA de tu empresa sin que tengas que contratarlo. Decidimos contigo qué automatizar primero, implantamos los agentes, controlamos lo que gastan en modelos, revisamos lo que hizo otro proveedor y mejoramos el sistema cuando sale un modelo mejor.",
@@ -426,6 +436,8 @@ export const content = {
         },
         {
           id: "otros",
+          result: "",
+          proof: null,
           extra: true,
           title: "Otros servicios",
           desc: "Lo que hacemos aparte de los cuatro trabajos: controlar la operación con las cámaras que ya tienes, formar al equipo en lo que va a usar por su cuenta y el Kit IA para empezar con orden.",
@@ -1355,13 +1367,17 @@ export const content = {
       video: "With video",
       bySector: "By sector",
       builtOn: "Built on",
-      job: "Job",
+      job: "Result",
+      proofLabel: "Real case",
+      partOf: "This service is one piece of",
       pieces: "What we do it with",
       outcomeLabel: "What we measure",
       workPrice: "Price: agreed in the consultation, depending on volume.",
       groups: [
         {
           id: "atender",
+          result: "Every customer gets a reply within minutes and, if they fit, leaves with an appointment.",
+          proof: { metric: "24/7", label: "replies on WhatsApp and appointments in the clinic's calendar, without going through reception", client: "Hospital Capilar, with Growth4U", href: "/casos-de-exito/hospital-capilar" },
           extra: false,
           title: "Answering and booking",
           desc: "Nobody is left without a reply. An agent answers on WhatsApp, on the website or by phone, handles the usual questions, qualifies whoever writes and books them into your calendar. Whatever it cannot solve goes to someone on your team with the conversation in front of them.",
@@ -1370,6 +1386,8 @@ export const content = {
         },
         {
           id: "seguimiento",
+          result: "No opportunity is left without a reply or follow-up.",
+          proof: { metric: "8 min", label: "from the call to the proposal sent; before, 1 to 3 days", client: "Eventos Barcelona", href: "/casos-de-exito/eventos-barcelona" },
           extra: false,
           title: "Sales follow-up",
           desc: "No opportunity goes cold. We find companies that fit, write to them on LinkedIn, by email or by phone, prepare the proposals, follow up on quotes and reactivate dormant clients, with everything logged in your CRM.",
@@ -1378,6 +1396,8 @@ export const content = {
         },
         {
           id: "operaciones",
+          result: "Paperwork gets done on its own and your team gets its hours back.",
+          proof: { metric: "17 of 50", label: "new opportunities in 7 weeks, created by the AI that reads the inbox", client: "Eventos Barcelona", href: "/casos-de-exito/eventos-barcelona" },
           extra: false,
           title: "Operations and paperwork",
           desc: "Office work gets done on its own. Emails sorted, orders and delivery notes recorded, documents prepared and data moving between the CRM, the ERP and spreadsheets without copying it by hand. When the tool you need does not exist, we build it.",
@@ -1386,6 +1406,8 @@ export const content = {
         },
         {
           id: "responsable",
+          result: "Your AI does what it should, costs what it should and gets better every month.",
+          proof: { metric: "0", label: "changes to Meta and Google Ads campaigns without a person's sign-off", client: "Tribeca Media", href: "/casos-de-exito/tribeca-media" },
           extra: false,
           title: "Outsourced head of AI",
           desc: "Someone who looks after your company's AI without you having to hire them. We decide with you what to automate first, implement the agents, control what they spend on models, review another provider's work and improve the system when a better model comes out.",
@@ -1402,6 +1424,8 @@ export const content = {
         },
         {
           id: "otros",
+          result: "",
+          proof: null,
           extra: true,
           title: "Other services",
           desc: "What we do apart from the four jobs: monitoring operations with the cameras you already have, training your team in what it will use on its own, and the AI Kit to start properly.",

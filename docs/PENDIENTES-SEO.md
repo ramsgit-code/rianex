@@ -582,6 +582,16 @@ Por orden de impacto:
 
 ## Hecho
 
+- **Servicios por resultados (16-dic)**. Ramiro: «orienta la web más a
+  servicios como resultados y que se vea muy visible». Cada trabajo de
+  `servicios.groups` lleva `result` (el titular) y `proof` (cifra de un caso
+  propio publicado: HC con G4U 24/7, EB 8 min, EB 17 de 50, Tribeca 0). En
+  la portada la sección pasa a «Servicios por resultados», va justo debajo
+  del hero (antes de «cómo trabajamos») y cada tarjeta se titula con el
+  resultado y una banda negra con la cifra. /servicios enseña resultado y
+  caso en cada trabajo, y cada ficha de servicio dice de qué resultado es
+  pieza. llms.txt igual.
+
 - **Cuotas de operación validadas (16-dic)**. Ramiro validó la propuesta:
   clínicas e inmobiliarias 390 €/mes (antes 150), clasificador de correo
   450 €/mes (antes 150); el resto igual. Cambiado en `ofertas.ts`, la

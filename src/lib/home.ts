@@ -2,8 +2,8 @@ import type { Lang } from "@/lib/i18n";
 
 // ──────────────────────────────────────────────────────────────────────────
 // Copia de la home (ES / EN). Orden pensado para que se entienda en segundos:
-// qué hacemos (tres pasos, el primero gratis) → qué servicios damos (las
-// fichas de content.ts, con sus URLs intactas) → para quién trabajamos (con
+// qué resultados damos (los cuatro trabajos de content.ts, justo debajo del
+// hero) → cómo trabajamos (tres pasos, el primero gratis) → para quién (con
 // las empresas reales y la llamada a la consultoría) → prueba y cierre.
 //
 // Las tareas y horas del tablero del hero son un EJEMPLO ilustrativo y la
@@ -112,7 +112,7 @@ const es: HomeCopy = {
     title: ["Agencia de automatización con IA:", "nosotros hacemos el trabajo."],
     lead: "Somos una agencia de automatización con IA con sede en Ávila y vendemos el trabajo hecho, no otra herramienta que tu equipo tenga que aprender. Montamos agentes de IA sobre tu CRM, tu correo y tu WhatsApp que contestan a cada cliente, preparan propuestas y hacen el seguimiento y el papeleo, y después los operamos nosotros: los vigilamos, corregimos lo que falla y los mejoramos cada mes.",
     ctaPrimary: "Pide el mapa de tu proceso",
-    ctaSecondary: "Ver servicios",
+    ctaSecondary: "Ver los resultados",
     note: "30 minutos · Sin coste ni compromiso",
     lanes: ["Llega", "La IA lo gestiona", "Hecho"],
     boardLabel: "Tablero de ejemplo",
@@ -184,10 +184,10 @@ const es: HomeCopy = {
     ],
   },
   services: {
-    title: "Cuatro trabajos que hacemos por ti",
-    lead: "No te vendemos herramientas para que las uses tú. Te quitamos de encima uno de estos trabajos: lo implantamos en unas semanas, lo operamos cada mes y te decimos con números qué ha movido. Los agentes, el CRM y el software a medida son las piezas con las que lo hacemos.",
+    title: "Servicios por resultados",
+    lead: "Cada servicio es un resultado del que respondemos, no una herramienta para que la uses tú. Lo implantamos en unas semanas, lo operamos cada mes y te enseñamos con números qué ha movido. Los agentes, el CRM y el software a medida son cosa nuestra.",
     all: "Ver los trabajos y sus piezas en detalle",
-    see: "Ver el trabajo",
+    see: "Cómo lo hacemos",
   },
   audience: {
     title: "Automatización con IA para empresas: para quién trabajamos",
@@ -375,7 +375,7 @@ const en: HomeCopy = {
     title: ["AI automation agency:", "we do the work for you."],
     lead: "We are an AI automation agency based in Ávila, Spain, and we sell the work done, not another tool your team has to learn. We build AI agents on your CRM, email and WhatsApp that answer every customer, prepare proposals and handle follow-up and paperwork, and then we run them: we monitor them, fix what fails and improve them every month.",
     ctaPrimary: "Get your process map",
-    ctaSecondary: "See services",
+    ctaSecondary: "See the results",
     note: "30 minutes · Free, no commitment",
     lanes: ["Comes in", "AI handles it", "Done"],
     boardLabel: "Example board",
@@ -446,10 +446,10 @@ const en: HomeCopy = {
     ],
   },
   services: {
-    title: "Four jobs we do for you",
-    lead: "We don't sell you tools to use yourself. We take one of these jobs off your hands: we implement it in a few weeks, run it every month and show you in numbers what it has moved. Agents, the CRM and custom software are the pieces we do it with.",
+    title: "Services sold as results",
+    lead: "Each service is a result we answer for, not a tool for you to use. We implement it in a few weeks, run it every month and show you in numbers what it has moved. The agents, the CRM and custom software are our job.",
     all: "See the jobs and their pieces in detail",
-    see: "See the job",
+    see: "How we do it",
   },
   audience: {
     title: "Who we work with",
