@@ -148,7 +148,7 @@ export function NichoView({ slug }: { slug: string }) {
             </ul>
           </div>
           <div>
-            <H2>Cómo empezamos</H2>
+            <H2>Cómo trabajamos</H2>
             <StartSteps timeline={n.timeline} />
           </div>
         </div>

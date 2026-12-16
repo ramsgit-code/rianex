@@ -107,7 +107,7 @@ export const NICHOS: Record<string, Nicho> = {
   "agencias-de-marketing": {
     title: "Automatización con IA para agencias de marketing",
     h1: "Tu agencia lleva más clientes sin contratar a más gente.",
-    lead: "Agentes de IA que revisan las campañas de Meta y Google Ads y proponen cambios con aprobación humana, captación con scoring en GoHighLevel, e informes y propuestas que se hacen solos.",
+    lead: "Agentes de IA que revisan las campañas de Meta y Google Ads y proponen cambios con aprobación humana, captación con scoring en GoHighLevel, e informes y propuestas que se hacen solos. Lo montamos y lo operamos nosotros.",
     outcomes: [
       "Campañas revisadas cada día, no cuando hay tiempo",
       "Los leads de tus clientes, contestados y cualificados al momento",
@@ -180,7 +180,7 @@ export const NICHOS: Record<string, Nicho> = {
   clinicas: {
     title: "Automatización con IA para clínicas y hospitales",
     h1: "Ni una llamada sin coger ni un hueco vacío en la agenda.",
-    lead: "Respuesta inmediata por WhatsApp y teléfono, recordatorios con confirmación, lista de espera y precualificación por tratamiento, conectados a tu software de citas.",
+    lead: "Respuesta inmediata por WhatsApp y teléfono, recordatorios con confirmación, lista de espera y precualificación por tratamiento, conectados a tu software de citas y operados por nosotros cada mes.",
     outcomes: [
       "Cada paciente recibe respuesta en minutos, también fuera de horario",
       "Menos ausencias, con recordatorios que se confirman solos",
@@ -202,7 +202,7 @@ export const NICHOS: Record<string, Nicho> = {
   inmobiliarias: {
     title: "Automatización con IA para inmobiliarias",
     h1: "Cada lead de los portales, atendido antes de que llame a otra agencia.",
-    lead: "Respuesta al momento a los contactos de los portales y de tu web, cualificación por presupuesto y zona, visitas agendadas y cada operación en el CRM.",
+    lead: "Respuesta al momento a los contactos de los portales y de tu web, cualificación por presupuesto y zona, visitas agendadas y cada operación en el CRM, con el sistema operado por nosotros.",
     outcomes: [
       "Respuesta en minutos a cada lead, también el fin de semana",
       "Solo visitas con compradores que encajan en presupuesto y zona",
@@ -253,7 +253,7 @@ export const NICHOS: Record<string, Nicho> = {
   "negocios-con-cita": {
     title: "Agente de IA para negocios con cita previa",
     h1: "Tu agenda se llena sola, aunque estés con un cliente.",
-    lead: "Peluquerías, estética, fisioterapia, consultas o centros deportivos: un agente de IA contesta por WhatsApp y por teléfono, da la cita, la recuerda y cubre las cancelaciones.",
+    lead: "Peluquerías, estética, fisioterapia, consultas o centros deportivos: un agente de IA contesta por WhatsApp y por teléfono, da la cita, la recuerda y cubre las cancelaciones. Lo operamos nosotros: no tienes que estar pendiente de ningún bot.",
     outcomes: [
       "Ningún mensaje ni llamada sin contestar, aunque tengas las manos ocupadas",
       "Menos ausencias, con recordatorios que se confirman solos",

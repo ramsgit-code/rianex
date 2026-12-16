@@ -35,7 +35,7 @@ const T = {
     refillHelp: "Supuesto prudente. Un hueco descubierto a la hora de la cita casi nunca se reocupa.",
     costTitle: "3 · Lo que costaría",
     setup: "Implantación (€, sin IVA)",
-    setupHelp: "Referencia publicada en Rianex: recepción por WhatsApp para clínicas desde 2.500 € y 150 €/mes.",
+    setupHelp: "Referencia publicada en Rianex: captación de pacientes por WhatsApp para clínicas desde 2.500 € y 150 €/mes.",
     monthly: "Cuota mensual (€)",
     resultTitle: "Tu resultado al mes",
     lostSlots: "huecos perdidos al mes",

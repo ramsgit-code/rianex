@@ -606,6 +606,18 @@ Por orden de impacto:
   clínicas renombrada a «Captación de pacientes por WhatsApp para clínicas»
   (el slug no cambia), metadatos, schema, llms.txt y prompt del chat; ES y
   EN. Fichas de sector, landings y blog quedan para otro PR.
+- **Service as Software en sectores, landings y blog (16-dic)**. Fichas de
+  /soluciones: el resumen de cada sector dice que lo operamos después y qué
+  se informa cada mes, y un bloque común «Y después, lo operamos nosotros»
+  junto al plazo (ES y EN). Landings /l/: el bloque «Cómo trabajamos» pasa a
+  consultoría, implantación y operación gestionada (sin operación en Kit IA y
+  formación) y los titulares de WhatsApp, procesos, asesoramiento y nichos
+  lo mencionan. Blog: «cuánto cuesta automatizar» reescrito con la operación
+  gestionada en lugar del retainer, «reporting de agencias» y «proyectos a
+  medida» igual, la comparativa agencia/freelance/interno y «cómo crear una
+  agencia de IA» con un párrafo sobre service as software, y el precio de
+  las ofertas rotulado como implantación más operación en todos los
+  artículos (ES y EN, con `updated`).
 
 - **Cámaras con IA: fuera la promesa de «no hay que comprar equipos» (15-dic)**.
   Al montar un prototipo para el primer lead (un restaurante) se vio que el

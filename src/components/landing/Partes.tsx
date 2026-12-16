@@ -28,7 +28,7 @@ const LOGOS_CLAROS = [
 
 const CONSULTORIA = [
   "Dónde se te escapan clientes, citas u horas",
-  "Qué resultado conseguir primero y cuánto vale",
+  "Qué resolver primero, cuánto vale y cuánto costaría montarlo y operarlo",
   "Qué haría falta, con las herramientas que ya usas",
   "Si no compensa, te lo decimos",
 ];
@@ -296,12 +296,18 @@ export function CasesSection({ casos }: { casos: CasoLanding[] }) {
   );
 }
 
-/** "Cómo empezamos": consultoría, propuesta por escrito y el plazo propio. */
-export function StartSteps({ timeline }: { timeline: string }) {
+/**
+ * "Cómo trabajamos": consultoría, implantación con su plazo y, si el servicio
+ * se opera (todo salvo formación y Kit IA), la operación gestionada mensual
+ * (service as software, dic-2026).
+ */
+export function StartSteps({ timeline, operated = true }: { timeline: string; operated?: boolean }) {
   const steps = [
     { t: "Consultoría gratuita", d: "30 minutos: dibujamos contigo tu proceso y te decimos qué conseguirías, cuánto vale y si compensa. Te quedas el mapa." },
-    { t: "Propuesta por escrito", d: "El objetivo, cómo lo vamos a conseguir, el plazo y el precio, antes de empezar." },
-    { t: "Puesta en marcha", d: timeline },
+    { t: "Implantación", d: `${timeline} El objetivo, el plazo y el precio quedan cerrados por escrito antes de empezar.` },
+    ...(operated
+      ? [{ t: "Operación gestionada", d: "Después lo operamos nosotros por una cuota mensual: revisamos lo que hace el sistema, corregimos los fallos y cada mes te contamos el resultado. Tu equipo no tiene que vigilarlo." }]
+      : []),
   ];
   return (
     <ol className="mt-7 flex flex-col">
