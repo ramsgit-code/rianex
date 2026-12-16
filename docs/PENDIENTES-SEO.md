@@ -21,6 +21,13 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
       (PR #142); «cómo crear una agencia de IA» y la comparativa
       agencia/freelance/interno enlazan ahora al artículo nuevo.
 
+- [ ] **Precio de los cuatro trabajos (16-dic)**. La portada y /servicios
+      venden cuatro trabajos (atender y agendar, seguimiento comercial,
+      operaciones y papeleo, responsable de IA externo) con «Precio: lo
+      cerramos en la consultoría, según el volumen», por decisión de Ramiro.
+      Cuando tengas un «desde» para cada trabajo (sobre todo el responsable de
+      IA externo), se cambia `workPrice` en `content.ts` por un precio por
+      grupo.
 - [ ] **Service as Software: cuotas de operación y lo que incluyen (16-dic)**.
       La web vende ahora el trabajo hecho: implantación de unas 4 semanas con
       precio cerrado (mitad al empezar, mitad a la entrega) y después
@@ -586,6 +593,23 @@ Por orden de impacto:
 - [ ] **Textos legales con `noindex`** (prioridad baja).
 
 ## Hecho
+
+- **La web entera en cuatro trabajos (16-dic)**. Decisión de Ramiro: «los
+  cuatro trabajos sí, cámaras fuera de portada, precio en consultoría».
+  `servicios.groups` de `content.ts` pasa de cuatro líneas de catálogo a
+  cuatro trabajos (ids `atender`, `seguimiento`, `operaciones`,
+  `responsable`) con qué hacemos, qué medimos cada mes y las fichas como
+  piezas, más un grupo `extra` (cámaras, formación, Kit IA) que solo sale en
+  /servicios y en el pie. La portada (`Services.tsx`) enseña los cuatro
+  trabajos y «Para empezar» (mapa gratis, auditoría, medición, calculadora)
+  en vez de «Servicios complementarios»; sin chips de cámaras en «Y
+  también» ni en industria. `ofertas.ts`: `LineaId` son los mismos cuatro
+  trabajos y cada uno tiene una oferta `destacada` (clínicas, outbound
+  LinkedIn, clasificador de correo, auditoría de agentes); en /ofertas las
+  demás van plegadas en `<details>` con su ancla (un script las abre si se
+  llega por `#slug`) y la portada enseña las cuatro destacadas. También
+  llms.txt (servicios agrupados por trabajo), metadatos de /servicios y el
+  prompt del chat. Ninguna URL cambia.
 
 - **Artículo «Service as Software: qué es y qué cambia cuando lo compra una
   pyme» (16-dic)**, `/blog/service-as-software-que-es`, ES y EN. Es el

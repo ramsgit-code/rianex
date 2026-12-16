@@ -15,16 +15,38 @@ export function ServiciosView() {
   return (
     <PageShell tag={s.tag} title={s.title} description={s.description} wide cta={{ href: localize("/diagnostico"), label: c.pageCta.button }}>
       <div className="flex flex-col gap-14 sm:gap-20">
-        {s.groups.map((group) => (
-          <section key={group.title}>
+        {s.groups.map((group, n) => (
+          <section key={group.title} id={group.id} className="scroll-mt-24">
             <div className="grid grid-cols-1 gap-3 border-b-[6px] border-accent pb-5 sm:gap-4 sm:pb-6 lg:grid-cols-12 lg:gap-10">
-              <h2 className="font-display text-3xl sm:text-4xl font-extrabold uppercase leading-[0.95] text-foreground lg:col-span-5 sm:leading-[0.95]">
-                {group.title}
-              </h2>
-              <p className="measure text-pretty text-base leading-relaxed text-foreground-muted sm:text-lg lg:col-span-7 lg:self-end sm:leading-relaxed">
-                {group.desc}
-              </p>
+              <div className="lg:col-span-5">
+                {!group.extra && (
+                  <p className="font-display text-[12px] font-bold uppercase tracking-[0.08em] text-accent-text">
+                    {s.job} {String(n + 1).padStart(2, "0")}
+                  </p>
+                )}
+                <h2 className="mt-1 font-display text-3xl sm:text-4xl font-extrabold uppercase leading-[0.95] text-foreground sm:leading-[0.95]">
+                  {group.title}
+                </h2>
+              </div>
+              <div className="lg:col-span-7 lg:self-end">
+                <p className="measure text-pretty text-base leading-relaxed text-foreground-muted sm:text-lg sm:leading-relaxed">
+                  {group.desc}
+                </p>
+                {!group.extra && (
+                  <>
+                    <p className="measure mt-3 text-pretty text-[15px] leading-relaxed text-foreground">
+                      {group.outcome}
+                    </p>
+                    <p className="mt-2 text-[15px] font-semibold text-foreground">{s.workPrice}</p>
+                  </>
+                )}
+              </div>
             </div>
+            {!group.extra && (
+              <p className="mt-6 font-display text-[12px] font-bold uppercase tracking-[0.08em] text-foreground">
+                {s.pieces}
+              </p>
+            )}
 
             <div>
               {group.slugs

@@ -17,57 +17,60 @@ import type { Lang } from "@/lib/i18n";
 // Rianex; la prueba es el caso de Hospital Capilar, siempre «con Growth4U» y
 // sin cifras. Precios orientativos del radar, pendientes de validar.
 
-export type LineaId = "automatizacion" | "captacion" | "software" | "auditoria";
+// Las ofertas se agrupan por los cuatro TRABAJOS de content.ts
+// (servicios.groups, mismos ids). En cada trabajo, la oferta `destacada` se
+// enseña entera y el resto plegadas (16-dic-2026: vender trabajos, no catálogo).
+export type LineaId = "atender" | "seguimiento" | "operaciones" | "responsable";
 
 type LineaCopy = { name: string; summary: string };
 
 export const LINEAS: { id: LineaId; es: LineaCopy; en: LineaCopy }[] = [
   {
-    id: "automatizacion",
+    id: "atender",
     es: {
-      name: "Automatización de procesos con IA",
-      summary: "Operativa, correo, documentos, CRM y ERP.",
+      name: "Atender y agendar",
+      summary: "Contestar a quien escribe en WhatsApp, en la web o en un portal, cualificarlo y darle cita.",
     },
     en: {
-      name: "AI process automation",
-      summary: "Operations, email, documents, CRM and ERP.",
+      name: "Answering and booking",
+      summary: "Replying to whoever writes on WhatsApp, the website or a listings portal, qualifying them and booking them in.",
     },
   },
   {
-    id: "captacion",
+    id: "seguimiento",
     es: {
-      name: "Captación y go-to-market",
+      name: "Seguimiento comercial",
       summary:
-        "Outbound en LinkedIn, listas enriquecidas con coste por acierto, cold calling, email marketing, webs y señales de compra.",
+        "Encontrar empresas que encajan, escribirles en el momento oportuno y tener el seguimiento registrado en el CRM.",
     },
     en: {
-      name: "Lead generation and go-to-market",
+      name: "Sales follow-up",
       summary:
-        "LinkedIn outbound, enriched lists priced per valid contact, cold calling, email marketing, websites and buying signals.",
+        "Finding companies that fit, writing to them at the right moment and keeping the follow-up logged in the CRM.",
     },
   },
   {
-    id: "software",
+    id: "operaciones",
     es: {
-      name: "Software e IA a medida",
-      summary: "Aplicaciones internas, portales, agentes e integraciones con ERP y MES.",
+      name: "Operaciones y papeleo",
+      summary: "Correo, pedidos y documentos, y la aplicación a medida cuando la hoja de cálculo ya no da más.",
     },
     en: {
-      name: "Custom software and AI",
-      summary: "Internal apps, portals, agents and integrations with ERP and MES.",
+      name: "Operations and paperwork",
+      summary: "Email, orders and documents, and a custom app when the spreadsheet can no longer cope.",
     },
   },
   {
-    id: "auditoria",
+    id: "responsable",
     es: {
-      name: "Auditoría y consultoría de IA",
+      name: "Responsable de IA externo",
       summary:
-        "Auditoría técnica de agentes, gasto en IA, revisión independiente de otro proveedor, formación y Kit IA.",
+        "Revisar la IA que ya usas, controlar lo que gasta y dar una segunda opinión sobre el trabajo de otro proveedor.",
     },
     en: {
-      name: "AI audits and consulting",
+      name: "Outsourced head of AI",
       summary:
-        "Technical audits of agents, AI spend, independent review of another provider's work, training and the AI Kit.",
+        "Reviewing the AI you already use, controlling what it spends and giving a second opinion on another provider's work.",
     },
   },
 ];
@@ -95,6 +98,8 @@ type OfertaCopy = {
 export type Oferta = {
   slug: string;
   linea: LineaId;
+  /** La oferta que representa a su trabajo: se enseña entera en /ofertas. */
+  destacada?: boolean;
   /** Precio del proyecto o de la puesta en marcha. */
   price: Precio;
   /** El precio principal es una puesta en marcha seguida de una cuota. */
@@ -111,14 +116,15 @@ const CASO_EB = "/casos-de-exito/eventos-barcelona";
 const CASO_HC = "/casos-de-exito/hospital-capilar";
 
 export const OFERTAS: Oferta[] = [
-  // ── Automatizacion de procesos con IA ──────────────────────────────────
+  // El orden del array ya no agrupa por trabajo: cada oferta lleva su `linea`
+  // y ofertasDeLinea() pone la destacada primero.
   // Temporal (radar del 14-dic-2026): ayuda de digitalizacion basica del ICE
   // para microempresas de Castilla y Leon (BOCYL 28-10-2026, BDNS 937837;
   // bases Orden EYH/575/2026). Solo vale para proyectos pagados en 2026:
   // QUITARLA el 1-ene-2027 o cambiarla si sale otra convocatoria.
   {
     slug: "primer-crm-ayuda-ice-castilla-y-leon",
-    linea: "automatizacion",
+    linea: "seguimiento",
     price: { amount: 2500, from: true },
     proofKind: "caso",
     es: {
@@ -169,7 +175,8 @@ export const OFERTAS: Oferta[] = [
   },
   {
     slug: "recepcion-whatsapp-clinicas",
-    linea: "automatizacion",
+    linea: "atender",
+    destacada: true,
     price: { amount: 2500, from: true },
     setup: true,
     monthly: { amount: 150, from: false },
@@ -221,7 +228,8 @@ export const OFERTAS: Oferta[] = [
   },
   {
     slug: "clasificador-correo-ia",
-    linea: "automatizacion",
+    linea: "operaciones",
+    destacada: true,
     price: { amount: 4500, from: true },
     monthly: { amount: 150, from: false },
     proofKind: "caso",
@@ -265,10 +273,9 @@ export const OFERTAS: Oferta[] = [
     },
   },
 
-  // ── Captacion y go-to-market ───────────────────────────────────────────
   {
     slug: "leads-portales-inmobiliarias",
-    linea: "captacion",
+    linea: "atender",
     price: { amount: 2500, from: true },
     setup: true,
     monthly: { amount: 150, from: false },
@@ -320,7 +327,8 @@ export const OFERTAS: Oferta[] = [
   },
   {
     slug: "outbound-linkedin-listas",
-    linea: "captacion",
+    linea: "seguimiento",
+    destacada: true,
     price: { amount: 2500, from: true },
     setup: true,
     monthly: { amount: 600, from: true },
@@ -370,7 +378,7 @@ export const OFERTAS: Oferta[] = [
   },
   {
     slug: "radar-contenido",
-    linea: "captacion",
+    linea: "seguimiento",
     price: { amount: 3100, from: false },
     monthly: { amount: 190, from: false },
     proofKind: "propio",
@@ -413,7 +421,7 @@ export const OFERTAS: Oferta[] = [
   },
   {
     slug: "senales-compra-empresas",
-    linea: "captacion",
+    linea: "seguimiento",
     price: { amount: 3500, from: true },
     monthly: { amount: 290, from: false },
     proofKind: "propio",
@@ -457,10 +465,9 @@ export const OFERTAS: Oferta[] = [
     },
   },
 
-  // ── Software e IA a medida ─────────────────────────────────────────────
   {
     slug: "app-interna-hoja-de-calculo",
-    linea: "software",
+    linea: "operaciones",
     price: { amount: 6000, from: true },
     monthly: { amount: 200, from: false },
     proofKind: "fundador",
@@ -502,10 +509,10 @@ export const OFERTAS: Oferta[] = [
     },
   },
 
-  // ── Auditoria y consultoria de IA ──────────────────────────────────────
   {
     slug: "auditoria-agentes-ia",
-    linea: "auditoria",
+    linea: "responsable",
+    destacada: true,
     price: { amount: 2000, from: true },
     proofKind: "caso",
     es: {
@@ -547,7 +554,7 @@ export const OFERTAS: Oferta[] = [
   },
   {
     slug: "auditoria-gasto-ia",
-    linea: "auditoria",
+    linea: "responsable",
     price: { amount: 1500, from: true },
     proofKind: "caso",
     es: {
@@ -593,7 +600,7 @@ export const OFERTAS: Oferta[] = [
   },
   {
     slug: "revision-independiente-ia",
-    linea: "auditoria",
+    linea: "responsable",
     price: { amount: 1500, from: true },
     proofKind: "caso",
     es: {
@@ -636,7 +643,8 @@ export const OFERTAS: Oferta[] = [
 export const OFERTA_SLUGS = OFERTAS.map((o) => o.slug);
 
 export function ofertasDeLinea(linea: LineaId) {
-  return OFERTAS.filter((o) => o.linea === linea);
+  const de = OFERTAS.filter((o) => o.linea === linea);
+  return [...de.filter((o) => o.destacada), ...de.filter((o) => !o.destacada)];
 }
 
 /** 2000 -> "2.000 €" / "€2,000". A mano: Intl en es-ES no agrupa los miles de 4 cifras. */
