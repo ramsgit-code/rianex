@@ -37,7 +37,7 @@ export const AUSENCIAS_COPY = {
     ],
     defaultsTitle: "De dónde salen los valores por defecto",
     defaults:
-      "Son un ejemplo prudente, no una media del sector: 400 citas al mes, 10% de huecos perdidos, 80 € por cita y 50% de margen. No existe una tasa fiable publicada para la clínica privada española: en hospital público español se han medido tasas del 12-14%, en Inglaterra con recordatorios extendidos el 5,4%, y en clínicas universitarias dentales y fisioterapia hospitalaria en torno al 7-10% de no-presentación. Mide la tuya durante un mes y cambia el porcentaje: es el dato que decide. La implantación de referencia es la oferta publicada de captación de pacientes por WhatsApp para clínicas, desde 2.500 € + IVA y 150 €/mes.",
+      "Son un ejemplo prudente, no una media del sector: 400 citas al mes, 10% de huecos perdidos, 80 € por cita y 50% de margen. No existe una tasa fiable publicada para la clínica privada española: en hospital público español se han medido tasas del 12-14%, en Inglaterra con recordatorios extendidos el 5,4%, y en clínicas universitarias dentales y fisioterapia hospitalaria en torno al 7-10% de no-presentación. Mide la tuya durante un mes y cambia el porcentaje: es el dato que decide. La implantación de referencia es la oferta publicada de captación de pacientes por WhatsApp para clínicas, desde 2.500 € + IVA y 390 €/mes.",
     whyTitle: "Ingreso recuperado no es beneficio garantizado",
     why:
       "Un hueco reocupado solo vale su margen si el profesional y la sala ya estaban pagados y el paciente de la lista no habría venido otro día de todos modos. Por eso la calculadora separa ticket y margen, usa un 20% de recuperación por recordatorios en vez del máximo de la literatura y etiqueta la lista de espera como supuesto. Si tu clínica ya recuerda siempre, baja el porcentaje de recordatorios a 5-10%: el beneficio de automatizar pasa a ser tiempo de recepción y velocidad para reocupar, no más asistencia.",
@@ -72,7 +72,7 @@ export const AUSENCIAS_COPY = {
     guideLink: "Cómo reducir los no-shows en tu clínica",
     guideText: "La guía completa: secuencia de recordatorios, plantillas sin datos de salud, lista de espera y qué dice la evidencia.",
     offerLink: "Captación de pacientes por WhatsApp para clínicas",
-    offerText: "La oferta cerrada con precio publicado: desde 2.500 € de implantación y 150 €/mes de operación, en 3 semanas.",
+    offerText: "La oferta cerrada con precio publicado: desde 2.500 € de implantación y 390 €/mes de operación, en 3 semanas.",
     roiLink: "Calculadora de ROI de automatización",
     roiText: "El mismo cálculo para cualquier proceso operativo o comercial: horas liberadas, neto y payback.",
     home: "Inicio",
@@ -95,7 +95,7 @@ export const AUSENCIAS_COPY = {
     ],
     defaultsTitle: "Where the default values come from",
     defaults:
-      "They are a prudent example, not an industry average: 400 appointments a month, 10% of slots lost, €80 per appointment and 50% margin. There is no reliable published rate for Spanish private clinics: Spanish public hospitals have measured 12-14%, England with widespread reminders sits at 5.4%, and university dental clinics and hospital physiotherapy around 7-10% non-attendance. Measure yours for a month and change the percentage: it is the number that decides. The implementation reference is the published WhatsApp reception offer for clinics, from €2,500 + VAT and €150/month.",
+      "They are a prudent example, not an industry average: 400 appointments a month, 10% of slots lost, €80 per appointment and 50% margin. There is no reliable published rate for Spanish private clinics: Spanish public hospitals have measured 12-14%, England with widespread reminders sits at 5.4%, and university dental clinics and hospital physiotherapy around 7-10% non-attendance. Measure yours for a month and change the percentage: it is the number that decides. The implementation reference is the published WhatsApp reception offer for clinics, from €2,500 + VAT and €390/month.",
     whyTitle: "Recovered revenue is not guaranteed profit",
     why:
       "A refilled slot is only worth its margin if the clinician and the room were already paid for and the waitlist patient would not have come another day anyway. That is why the calculator separates ticket from margin, uses 20% recovery from reminders instead of the literature maximum and labels the waitlist as an assumption. If your clinic already reminds consistently, drop the reminder percentage to 5-10%: the benefit of automating becomes front-desk time and refill speed, not more attendance.",
@@ -130,7 +130,7 @@ export const AUSENCIAS_COPY = {
     guideLink: "How to reduce no-shows in your clinic",
     guideText: "The full guide: reminder sequence, templates with no health data, waitlist and what the evidence says.",
     offerLink: "WhatsApp patient intake for clinics",
-    offerText: "The fixed-price offer: from €2,500 implementation and €150/month operation, in 3 weeks.",
+    offerText: "The fixed-price offer: from €2,500 implementation and €390/month operation, in 3 weeks.",
     roiLink: "AI automation ROI calculator",
     roiText: "The same maths for any operational or sales process: hours freed, net and payback.",
     home: "Home",

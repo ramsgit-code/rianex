@@ -43,7 +43,7 @@ export const ROI_COPY = {
     faqs: [
       {
         q: "¿Cuánto cuesta automatizar un proceso con IA?",
-        a: "En Rianex hay ofertas cerradas desde 1.500 € + IVA (auditorías y trabajos acotados) y proyectos completos de 5.000 a 25.000 € + IVA según el alcance, con cuota mensual de mantenimiento y consumo cuando el sistema queda en marcha. El precio exacto se confirma por escrito tras la consultoría gratuita de 30 minutos.",
+        a: "En Rianex hay ofertas cerradas desde 1.500 € + IVA (auditorías y trabajos acotados) y proyectos completos de 5.000 a 25.000 € + IVA según el alcance, con cuota mensual de operación y consumo cuando el sistema queda en marcha. El precio exacto se confirma por escrito tras la consultoría gratuita de 30 minutos.",
       },
       {
         q: "¿En cuánto tiempo se recupera la inversión?",
@@ -93,7 +93,7 @@ export const ROI_COPY = {
     faqs: [
       {
         q: "How much does it cost to automate a process with AI?",
-        a: "At Rianex there are fixed-price offers from €1,500 + VAT (audits and scoped work) and full projects from €5,000 to €25,000 + VAT depending on scope, with a monthly maintenance and usage fee once the system is live. The exact price is confirmed in writing after the free 30-minute consultation.",
+        a: "At Rianex there are fixed-price offers from €1,500 + VAT (audits and scoped work) and full projects from €5,000 to €25,000 + VAT depending on scope, with a monthly operation and usage fee once the system is live. The exact price is confirmed in writing after the free 30-minute consultation.",
       },
       {
         q: "How long does the investment take to pay back?",
