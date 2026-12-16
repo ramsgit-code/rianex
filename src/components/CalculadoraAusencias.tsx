@@ -69,7 +69,7 @@ const T = {
     refillHelp: "Prudent assumption. A slot discovered at appointment time is almost never refilled.",
     costTitle: "3 · What it would cost",
     setup: "Implementation (€, excl. VAT)",
-    setupHelp: "Published Rianex reference: WhatsApp reception for clinics from €2,500 and €150/month.",
+    setupHelp: "Published Rianex reference: WhatsApp patient intake for clinics from €2,500 and €150/month.",
     monthly: "Monthly fee (€)",
     resultTitle: "Your result per month",
     lostSlots: "slots lost per month",

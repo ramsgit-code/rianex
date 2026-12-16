@@ -175,17 +175,18 @@ export const OFERTAS: Oferta[] = [
     monthly: { amount: 150, from: false },
     proofKind: "caso",
     es: {
-      name: "Recepción por WhatsApp para clínicas",
+      name: "Captación de pacientes por WhatsApp para clínicas",
       forWho:
         "Clínicas dentales, de fisioterapia y de estética de una a tres sedes, donde la misma recepción atiende el teléfono, el mostrador y el WhatsApp.",
       problem:
-        "Los pacientes nuevos escriben por la tarde, por la noche o en fin de semana, y en puentes y vacaciones la respuesta tarda días. Mientras tanto piden cita en otra clínica.",
+        "Los pacientes nuevos escriben por la tarde, por la noche o en fin de semana, y en puentes y vacaciones la respuesta tarda días. Mientras tanto piden cita en otra clínica, y nadie sabe cuántos pacientes se han ido así.",
       deliverables: [
         "Respuesta por WhatsApp en el momento, a cualquier hora, a las dudas de siempre: tratamientos, precios, horarios y cómo llegar.",
         "Recogida del nombre, el tratamiento que busca y cuándo puede venir, con la cita propuesta en vuestra agenda o la petición lista para que recepción la confirme.",
         "Paso a una persona de todo lo que no sea una duda habitual. El asistente no interpreta síntomas ni orienta sobre tratamientos.",
         "Lista diaria para recepción con las conversaciones y las peticiones de cita pendientes.",
         "Consentimiento registrado y la historia clínica fuera de la conversación: el asistente no la consulta ni la guarda.",
+        "Operación mensual: revisamos las conversaciones, ajustamos las respuestas y os contamos cuántas citas ha dado el sistema y cuántas se han perdido.",
       ],
       timeline: "3 semanas",
       proof:
@@ -196,17 +197,18 @@ export const OFERTAS: Oferta[] = [
       ],
     },
     en: {
-      name: "WhatsApp reception for clinics",
+      name: "WhatsApp patient intake for clinics",
       forWho:
         "Dental, physiotherapy and aesthetic clinics with one to three sites, where the same front desk handles the phone, walk-ins and WhatsApp.",
       problem:
-        "New patients write in the afternoon, at night or at the weekend, and over bank holidays and vacations the reply takes days. Meanwhile they book with another clinic.",
+        "New patients write in the afternoon, at night or at the weekend, and over bank holidays and vacations the reply takes days. Meanwhile they book with another clinic, and nobody knows how many patients were lost that way.",
       deliverables: [
         "Instant WhatsApp replies, at any hour, to the usual questions: treatments, prices, opening hours and how to get there.",
         "The patient's name, the treatment they want and when they can come, with an appointment offered in your calendar or a request ready for the front desk to confirm.",
         "Anything beyond the usual questions goes to a person. The assistant does not interpret symptoms or advise on treatments.",
         "A daily list for the front desk with the conversations and pending appointment requests.",
         "Recorded consent, and the medical record kept out of the conversation: the assistant neither reads nor stores it.",
+        "Monthly operation: we review the conversations, adjust the replies and tell you how many appointments the system booked and how many were lost.",
       ],
       timeline: "3 weeks",
       proof:
@@ -235,6 +237,7 @@ export const OFERTAS: Oferta[] = [
         "Modelo de IA en un servidor propio: el correo no sale a un proveedor de IA externo y no hay coste por uso.",
         "Batería de pruebas con correos reales que se pasa antes de cada cambio.",
         "Avisos por Telegram de los errores y de los correos que la IA no sabe clasificar.",
+        "Operación mensual: revisamos los correos dudosos y los errores, ampliamos la batería de pruebas y os contamos cuántas oportunidades ha creado.",
       ],
       timeline: "3-4 semanas",
       proof:
@@ -253,6 +256,7 @@ export const OFERTAS: Oferta[] = [
         "The AI model runs on your own server: email never goes to an outside AI provider and there is no per-use cost.",
         "A test suite built from real emails that runs before every change.",
         "Telegram alerts for errors and for emails the AI cannot classify.",
+        "Monthly operation: we review doubtful emails and errors, extend the test suite and tell you how many opportunities it created.",
       ],
       timeline: "3-4 weeks",
       proof:
@@ -281,6 +285,7 @@ export const OFERTAS: Oferta[] = [
         "Dos huecos de visita propuestos en la agenda del comercial, con recordatorio.",
         "Contacto y conversación dados de alta en vuestro CRM (GoHighLevel, HubSpot o el que uséis) y aviso al agente que lleva el inmueble.",
         "Paso a una persona cuando la conversación se sale de lo previsto: negociar el precio, valorar un inmueble o una queja.",
+        "Operación mensual: revisamos las conversaciones, ajustamos las preguntas y os contamos cuántos leads se han contestado y cuántas visitas se han agendado.",
       ],
       timeline: "3 semanas",
       proof:
@@ -302,6 +307,7 @@ export const OFERTAS: Oferta[] = [
         "Two viewing slots offered from the agent's calendar, with a reminder.",
         "The contact and the conversation logged in your CRM (GoHighLevel, HubSpot or whichever you use) and an alert to the agent handling the property.",
         "Handover to a person when the conversation goes off script: price negotiation, a valuation or a complaint.",
+        "Monthly operation: we review the conversations, adjust the questions and tell you how many leads were answered and how many viewings were booked.",
       ],
       timeline: "3 weeks",
       proof:
@@ -423,6 +429,7 @@ export const OFERTAS: Oferta[] = [
         "Empresa, decisor y datos de contacto de las señales que superan el corte.",
         "Mensajes redactados y secuencia de LinkedIn y correo con topes diarios, con panel para pausar o vetar cualquier envío.",
         "Aviso aparte de las licitaciones que encajan, para preparar la oferta.",
+        "Operación mensual: vigilamos las fuentes, afinamos la puntuación con lo que descartáis y os contamos cuántas señales han acabado en conversación.",
       ],
       timeline: "3-4 semanas",
       proof:
@@ -441,6 +448,7 @@ export const OFERTAS: Oferta[] = [
         "Company, decision-maker and contact details for the signals above the cut-off.",
         "Drafted messages and a LinkedIn and email sequence with daily caps, with a panel to pause or veto any send.",
         "A separate alert for matching public tenders, so you can prepare the bid.",
+        "Monthly operation: we watch the sources, tune the scoring with what you discard and tell you how many signals turned into a conversation.",
       ],
       timeline: "3-4 weeks",
       proof:
@@ -638,13 +646,17 @@ export function eur(amount: number, lang: Lang): string {
 }
 
 const T = {
-  es: { from: "desde", vat: "+ IVA", month: "/mes", setup: "Puesta en marcha" },
-  en: { from: "from", vat: "+ VAT", month: "/month", setup: "Setup" },
+  es: { from: "desde", vat: "+ IVA", month: "/mes", setup: "Implantación", operation: "operación" },
+  en: { from: "from", vat: "+ VAT", month: "/month", setup: "Implementation", operation: "operation" },
 } as const;
 
-/** Rotulo del precio principal: "Puesta en marcha" o "Proyecto". */
+/**
+ * Rotulo del precio principal: "Implantación" si despues hay operacion
+ * mensual (service as software, dic-2026) o "Proyecto" si es un trabajo
+ * cerrado sin cuota, como las auditorias.
+ */
 export function rotuloPrecio(o: Oferta, lang: Lang): string {
-  if (o.setup) return T[lang].setup;
+  if (o.setup || o.monthly) return T[lang].setup;
   return lang === "es" ? "Proyecto" : "Project";
 }
 
@@ -664,7 +676,7 @@ export function precioCuota(o: Oferta, lang: Lang): string | null {
 /** Precio en una linea, para llms.txt y textos cortos. */
 export function precioTexto(o: Oferta, lang: Lang): string {
   const t = T[lang];
-  const proyecto = `${o.setup ? `${t.setup.toLowerCase()} ` : ""}${precioProyecto(o, lang)}`;
   const cuota = precioCuota(o, lang);
-  return cuota ? `${proyecto} ${lang === "es" ? "y" : "and"} ${cuota}` : proyecto;
+  const proyecto = `${o.setup || cuota ? `${t.setup.toLowerCase()} ` : ""}${precioProyecto(o, lang)}`;
+  return cuota ? `${proyecto} ${lang === "es" ? "y" : "and"} ${t.operation} ${cuota}` : proyecto;
 }

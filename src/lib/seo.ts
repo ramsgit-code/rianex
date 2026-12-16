@@ -63,12 +63,12 @@ export const PAGES: Record<string, Record<Lang, PageCopy>> = {
     es: {
       title: "Agencia de automatización con IA en Ávila",
       description:
-        "Agencia de automatización con IA: automatizamos los procesos de tu empresa —atención, ventas, agenda y papeleo— con agentes. Consultoría gratuita de 30 minutos.",
+        "Agencia de automatización con IA: montamos agentes que atienden, venden, agendan y hacen el papeleo, y los operamos por ti cada mes. Consultoría gratuita.",
     },
     en: {
       title: "AI Automation Agency in Ávila, Spain",
       description:
-        "AI automation agency (AI Workflow & Business Automation): we automate customer service, sales, scheduling and paperwork with AI agents. Free consultation.",
+        "AI automation agency: we build agents that answer customers, sell, book and handle paperwork, then run them for you every month. Free 30-minute consultation.",
     },
   },
   "/servicios": {
@@ -111,12 +111,12 @@ export const PAGES: Record<string, Record<Lang, PageCopy>> = {
     es: {
       title: "Ofertas de automatización e IA a precio cerrado",
       description:
-        "Diez ofertas de IA con alcance, plazo y precio publicados: WhatsApp para clínicas e inmobiliarias, auditorías de IA, clasificador de correo y outbound.",
+        "Ofertas de IA con implantación a precio cerrado y operación mensual: WhatsApp para clínicas e inmobiliarias, auditorías de IA, correo con IA y outbound.",
     },
     en: {
       title: "Fixed-price AI automation and audit offers",
       description:
-        "Ten AI offers with published scope, timeline and price: WhatsApp for clinics and estate agencies, AI audits, an email classifier and LinkedIn outbound.",
+        "AI offers with a fixed-price implementation and monthly operation: WhatsApp for clinics and estate agencies, AI audits, AI email and LinkedIn outbound.",
     },
   },
   "/blog": {

@@ -54,7 +54,7 @@ export type Nicho = {
 };
 
 const PRECIO =
-  "Depende del alcance: el discovery arranca en 1.500 €, la implementación completa va de 5.000 € a 25.000 € y hay un retainer mensual opcional de mantenimiento. El precio exacto se confirma tras la consultoría gratuita, no antes.";
+  "Depende del alcance: el discovery arranca en 1.500 €, la implementación completa va de 5.000 € a 25.000 € y después la operación gestionada, en la que operamos y mejoramos el sistema, se paga con una cuota mensual. El precio exacto se confirma tras la consultoría gratuita, no antes.";
 
 const clinicas = SECTORES.clinicas.es;
 const eventos = SECTORES.eventos.es;

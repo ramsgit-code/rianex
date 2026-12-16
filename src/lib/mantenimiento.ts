@@ -3,7 +3,7 @@ import type { Lang } from "@/lib/i18n";
 // Bloque fijo "Mantenimiento mensual" de las fichas de servicio con agentes o
 // automatizaciones (agente-ia-whatsapp, automatizacion-procesos-ia e
 // implementacion-crm-gohighlevel; se activa con `maintenance: true` en
-// servicios.ts). Es el retainer mensual de la tabla de precios (content.ts),
+// servicios.ts). Es la operacion gestionada (antes retainer) de la tabla de precios (content.ts),
 // contado por lo que incluye.
 //
 // Nov-2026: pendiente de que Ramiro valide lo que incluye
@@ -23,10 +23,10 @@ export type Mantenimiento = {
 
 export const MANTENIMIENTO: Record<Lang, Mantenimiento> = {
   es: {
-    tag: "Después de la puesta en marcha",
-    title: "Mantenimiento mensual",
+    tag: "Después de la implantación",
+    title: "Operación gestionada",
     lead:
-      "Un agente o una automatización no se queda quieto. Tu herramienta cambia el modelo de IA por defecto, sale una versión que rompe una integración o un proveedor sufre una brecha de seguridad. Con el plan mensual, cada cambio se prueba antes de llegar a tus clientes y sabes en todo momento qué ha cambiado.",
+      "Un agente o una automatización no se queda quieto. Tu herramienta cambia el modelo de IA por defecto, sale una versión que rompe una integración o un proveedor sufre una brecha de seguridad. Con la operación gestionada lo llevamos nosotros por una cuota mensual: tu equipo no tiene que vigilarlo, cada cambio se prueba antes de llegar a tus clientes y sabes en todo momento qué ha cambiado.",
     items: [
       {
         title: "Pruebas antes de cada cambio de modelo",
@@ -46,14 +46,14 @@ export const MANTENIMIENTO: Record<Lang, Mantenimiento> = {
       },
     ],
     price:
-      "Es el retainer mensual de la tabla de inversión: de 1.000 € a 5.000 € al mes, según cuántos flujos y agentes tengas en producción. El precio exacto se confirma en la consultoría gratuita.",
+      "Es la operación gestionada de la tabla de inversión: de 1.000 € a 5.000 € al mes, según cuántos flujos y agentes tengas en producción. El precio exacto se confirma en la consultoría gratuita.",
     link: { href: "/blog/coste-agente-de-ia-en-produccion", label: "Cómo se mide y se limita el coste de un agente" },
   },
   en: {
-    tag: "After go-live",
-    title: "Monthly maintenance",
+    tag: "After implementation",
+    title: "Managed operation",
     lead:
-      "An agent or an automation does not stand still. Your tool changes its default AI model, a new version breaks an integration or a provider suffers a security breach. With the monthly plan, every change is tested before it reaches your customers, and you always know what changed.",
+      "An agent or an automation does not stand still. Your tool changes its default AI model, a new version breaks an integration or a provider suffers a security breach. With managed operation we run it for a monthly fee: your team does not have to watch over it, every change is tested before it reaches your customers, and you always know what changed.",
     items: [
       {
         title: "Tests before every model change",
@@ -73,7 +73,7 @@ export const MANTENIMIENTO: Record<Lang, Mantenimiento> = {
       },
     ],
     price:
-      "This is the monthly retainer in the investment table: €1,000 to €5,000 a month, depending on how many workflows and agents you have in production. The exact price is confirmed in the free consultation.",
+      "This is the managed operation in the investment table: €1,000 to €5,000 a month, depending on how many workflows and agents you have in production. The exact price is confirmed in the free consultation.",
     link: { href: "/blog/coste-agente-de-ia-en-produccion", label: "How to measure and cap an agent's cost" },
   },
 };
