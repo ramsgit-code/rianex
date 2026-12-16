@@ -75,12 +75,12 @@ export const PAGES: Record<string, Record<Lang, PageCopy>> = {
     es: {
       title: "Servicios de automatización de procesos con IA",
       description:
-        "Automatización de procesos con IA, agentes de WhatsApp y voz, prospección B2B, CRM GoHighLevel y HubSpot, control con cámaras e IA, Kit IA y formación en IA.",
+        "Cuatro trabajos que hacemos y operamos por ti con IA: atender y agendar, seguimiento comercial, operaciones y papeleo, y responsable de IA externo.",
     },
     en: {
       title: "AI process automation services",
       description:
-        "AI process automation, WhatsApp and voice agents, B2B prospecting, GoHighLevel and HubSpot CRM, AI camera monitoring, an AI Kit and AI training.",
+        "Four jobs we do and run for you with AI: answering and booking, sales follow-up, operations and paperwork, and an outsourced head of AI. Free consultation.",
     },
   },
   "/casos-de-exito": {

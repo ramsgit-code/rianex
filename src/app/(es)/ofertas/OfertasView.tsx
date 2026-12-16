@@ -30,11 +30,13 @@ const LABELS = {
     tag: "Ofertas",
     title: "Ofertas cerradas",
     description:
-      "Diez trabajos con lo que entregamos, cuánto tardamos y desde cuánto cuesta, cada uno con la prueba que lo respalda.",
+      "Un ejemplo de cada uno de los cuatro trabajos que hacemos por ti, con lo que entregamos, cuánto tarda y desde cuánto cuesta, y la prueba que lo respalda.",
     answer: "En resumen",
     answerText:
-      "Once ofertas con alcance, plazo y precio de partida publicados, agrupadas en nuestras cuatro líneas de trabajo. Casi todas tienen dos partes: una implantación a precio cerrado y una cuota mensual con la que operamos el sistema, lo vigilamos y lo mejoramos, para que tu equipo no tenga que hacerlo. Las auditorías son trabajos cerrados, sin cuota. Todos los precios son sin IVA. El precio exacto lo cerramos por escrito tras la consultoría gratuita de 30 minutos, antes de empezar.",
-    index: "Ir a una oferta",
+      "Once ofertas con alcance, plazo y precio de partida publicados, agrupadas en los cuatro trabajos que hacemos por ti: atender y agendar, seguimiento comercial, operaciones y papeleo, y responsable de IA externo. De cada trabajo enseñamos una oferta entera y el resto quedan plegadas debajo. Casi todas tienen dos partes: una implantación a precio cerrado y una cuota mensual con la que operamos el sistema, lo vigilamos y lo mejoramos, para que tu equipo no tenga que hacerlo. Las auditorías son trabajos cerrados, sin cuota. Todos los precios son sin IVA. El precio exacto lo cerramos por escrito tras la consultoría gratuita de 30 minutos, antes de empezar.",
+    index: "Ir a un trabajo",
+    more: "Otras ofertas de este trabajo",
+    open: "Ver la oferta",
     forWho: "Para quién",
     problem: "El problema",
     deliverables: "Qué entregamos",
@@ -45,7 +47,7 @@ const LABELS = {
     cta: "Pedir esta oferta",
     closingTitle: "Si tu caso no encaja en ninguna",
     closingText:
-      "Estas diez tienen alcance y precio publicados; lo demás lo presupuestamos a medida. En la consultoría gratuita dibujamos contigo el proceso y te decimos qué haríamos, en cuánto tiempo y por cuánto. Te quedas el mapa.",
+      "Estas once tienen alcance y precio publicados; un trabajo completo, con varias piezas, lo presupuestamos según el volumen. En la consultoría gratuita dibujamos contigo el proceso y te decimos qué haríamos, en cuánto tiempo y por cuánto. Te quedas el mapa.",
     closingCta: "Pide el mapa de tu proceso",
     services: "Ver todos los servicios",
     catalog: "Ofertas cerradas de Rianex",
@@ -70,11 +72,13 @@ const LABELS = {
     tag: "Offers",
     title: "Fixed-price offers",
     description:
-      "Ten pieces of work with what we deliver, how long it takes and the starting price, each with the proof behind it.",
+      "One example of each of the four jobs we do for you, with what we deliver, how long it takes and the starting price, and the proof behind it.",
     answer: "In short",
     answerText:
-      "Eleven offers with published scope, timeline and starting price, grouped under our four lines of work. Most have two parts: a fixed-price implementation and a monthly fee for us to run the system, monitor it and improve it, so your team doesn't have to. Audits are one-off pieces of work with no fee. All prices exclude VAT. We confirm the exact price in writing after the free 30-minute consultation, before any work starts.",
-    index: "Jump to an offer",
+      "Eleven offers with published scope, timeline and starting price, grouped under the four jobs we do for you: answering and booking, sales follow-up, operations and paperwork, and outsourced head of AI. For each job we show one offer in full and the rest are folded underneath. Most have two parts: a fixed-price implementation and a monthly fee for us to run the system, monitor it and improve it, so your team doesn't have to. Audits are one-off pieces of work with no fee. All prices exclude VAT. We confirm the exact price in writing after the free 30-minute consultation, before any work starts.",
+    index: "Jump to a job",
+    more: "Other offers for this job",
+    open: "See the offer",
     forWho: "Who it is for",
     problem: "The problem",
     deliverables: "What we deliver",
@@ -85,7 +89,7 @@ const LABELS = {
     cta: "Ask for this offer",
     closingTitle: "If your case fits none of them",
     closingText:
-      "These ten have published scope and prices; anything else we quote case by case. In the free consultation we map the process with you and tell you what we would do, how long it would take and what it would cost. You keep the map.",
+      "These eleven have published scope and prices; a whole job, with several pieces, we quote according to volume. In the free consultation we map the process with you and tell you what we would do, how long it would take and what it would cost. You keep the map.",
     closingCta: "Get your process map",
     services: "See all services",
     catalog: "Rianex fixed-price offers",
@@ -234,7 +238,7 @@ function SmallTitle({ children }: { children: React.ReactNode }) {
   );
 }
 
-function OfertaCard({ o, lang }: { o: Oferta; lang: Lang }) {
+function OfertaCard({ o, lang, anchor = true }: { o: Oferta; lang: Lang; anchor?: boolean }) {
   const t = LABELS[lang];
   const copy = o[lang];
   const href = (path: string) => localizePath(path, lang);
@@ -242,17 +246,20 @@ function OfertaCard({ o, lang }: { o: Oferta; lang: Lang }) {
 
   return (
     <article
-      id={o.slug}
+      id={anchor ? o.slug : undefined}
       className="grid scroll-mt-28 border-2 border-ink bg-white md:grid-cols-[1.5fr_1fr]"
     >
       <div className="flex flex-col p-5 sm:p-8">
-        <h3 className="font-display text-2xl sm:text-3xl font-extrabold uppercase leading-[0.95] text-foreground sm:leading-[0.95]">
-          <a href={`#${o.slug}`} className="hover:text-accent-text">
-            {copy.name}
-          </a>
-        </h3>
+        {/* Plegada, el título ya está en el <summary>. */}
+        {anchor && (
+          <h3 className="font-display text-2xl sm:text-3xl font-extrabold uppercase leading-[0.95] text-foreground sm:leading-[0.95]">
+            <a href={`#${o.slug}`} className="hover:text-accent-text">
+              {copy.name}
+            </a>
+          </h3>
+        )}
 
-        <div className="mt-5 grid gap-4 sm:mt-6 sm:grid-cols-2 sm:gap-5">
+        <div className={`${anchor ? "mt-5 sm:mt-6" : ""} grid gap-4 sm:grid-cols-2 sm:gap-5`}>
           <div>
             <SmallTitle>{t.forWho}</SmallTitle>
             <p className="mt-2 text-[15px] leading-relaxed text-foreground-muted">{copy.forWho}</p>
@@ -368,7 +375,7 @@ export function OfertasView({ lang }: { lang: Lang }) {
                     {linea[lang].name}
                   </a>
                   <ul className="mt-3 flex flex-col gap-1.5">
-                    {ofertasDeLinea(linea.id).map((o) => (
+                    {ofertasDeLinea(linea.id).filter((o) => o.destacada).map((o) => (
                       <li key={o.slug}>
                         <a
                           href={`#${o.slug}`}
@@ -453,10 +460,41 @@ export function OfertasView({ lang }: { lang: Lang }) {
                 <p className="measure mt-3 text-base leading-relaxed text-foreground-muted sm:text-lg sm:leading-relaxed">{linea[lang].summary}</p>
               </Reveal>
               <div className="mt-6 flex flex-col gap-6 sm:mt-8 sm:gap-8">
-                {ofertasDeLinea(linea.id).map((o) => (
-                  <OfertaCard key={o.slug} o={o} lang={lang} />
-                ))}
+                {ofertasDeLinea(linea.id)
+                  .filter((o) => o.destacada)
+                  .map((o) => (
+                    <OfertaCard key={o.slug} o={o} lang={lang} />
+                  ))}
               </div>
+              {ofertasDeLinea(linea.id).some((o) => !o.destacada) && (
+                <div className="mt-6">
+                  <p className="font-display text-[12px] font-bold uppercase tracking-[0.08em] text-foreground">
+                    {t.more}
+                  </p>
+                  <div className="mt-3 flex flex-col border-t-2 border-ink">
+                    {ofertasDeLinea(linea.id)
+                      .filter((o) => !o.destacada)
+                      .map((o) => (
+                        <details key={o.slug} id={o.slug} className="group scroll-mt-28 border-b-2 border-ink">
+                          <summary className="flex cursor-pointer list-none flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6 [&::-webkit-details-marker]:hidden">
+                            <h3 className="font-display text-lg font-extrabold uppercase leading-[0.95] text-foreground group-hover:text-accent-text sm:text-xl">
+                              {o[lang].name}
+                            </h3>
+                            <span className="flex shrink-0 items-center gap-3 text-sm">
+                              <span className="font-semibold text-foreground">{precioTexto(o, lang)}</span>
+                              <span className="font-semibold underline decoration-accent decoration-2 underline-offset-4 group-open:hidden">
+                                {t.open}
+                              </span>
+                            </span>
+                          </summary>
+                          <div className="pb-6">
+                            <OfertaCard o={o} lang={lang} anchor={false} />
+                          </div>
+                        </details>
+                      ))}
+                  </div>
+                </div>
+              )}
             </section>
           ))}
 
@@ -495,6 +533,13 @@ export function OfertasView({ lang }: { lang: Lang }) {
           </section>
 
           <PageSources lang={lang} updated={LASTMOD.ofertas} />
+          {/* Un enlace a /ofertas#slug de una oferta plegada la abre. */}
+          <script
+            dangerouslySetInnerHTML={{
+              __html:
+                "(function(){function o(){var h=decodeURIComponent(location.hash.slice(1));var d=h&&document.getElementById(h);if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView();}}o();addEventListener('hashchange',o);})();",
+            }}
+          />
         </div>
       </PageShell>
     </>

@@ -56,6 +56,7 @@ type HomeCopy = {
     title: string;
     lead: string;
     all: string;
+    see: string;
   };
   audience: {
     title: string;
@@ -75,7 +76,7 @@ type HomeCopy = {
   };
   cases: { title: string; lead: string; cta: string; read: string };
   /** Ofertas cerradas en la home: tarjetas con los datos de /ofertas. */
-  offers: { title: string; lead: string; all: string; see: string; operative: string; commercial: string };
+  offers: { title: string; lead: string; all: string; see: string };
   /** Bloque de confianza: la persona detrás de Rianex, con datos de /sobre-mi. */
   founder: { kicker: string; name: string; role: string; text: string; cta: string };
   /**
@@ -183,9 +184,10 @@ const es: HomeCopy = {
     ],
   },
   services: {
-    title: "Servicios de automatización con IA",
-    lead: "Lo que montamos y después operamos, en dos frentes: el proceso operativo —atender, agendar, propuestas y papeleo— y el proceso comercial —captar clientes y hacer el seguimiento hasta la reunión—. El software a medida, el CRM y las auditorías son las piezas con las que lo construimos, y la formación sirve para lo que el equipo vaya a usar por su cuenta.",
-    all: "Ver todos los servicios en detalle",
+    title: "Cuatro trabajos que hacemos por ti",
+    lead: "No te vendemos herramientas para que las uses tú. Te quitamos de encima uno de estos trabajos: lo implantamos en unas semanas, lo operamos cada mes y te decimos con números qué ha movido. Los agentes, el CRM y el software a medida son las piezas con las que lo hacemos.",
+    all: "Ver los trabajos y sus piezas en detalle",
+    see: "Ver el trabajo",
   },
   audience: {
     title: "Automatización con IA para empresas: para quién trabajamos",
@@ -226,7 +228,7 @@ const es: HomeCopy = {
       {
         name: "Industria y logística",
         pain: "Pedidos que entran por correo y se pasan a mano al ERP, proveedores que hay que perseguir y cuadros de mando que se montan en Excel cada semana.",
-        fix: "Pedidos y documentos leídos con IA y cargados en el ERP, seguimiento de proveedores y plazos, cuadros de mando automáticos y control de muelles con cámaras.",
+        fix: "Pedidos y documentos leídos con IA y cargados en el ERP, seguimiento de proveedores y plazos, y cuadros de mando automáticos.",
         href: "/soluciones/industria-logistica",
         link: "Ver cómo lo hacemos en industria",
         note: "Método de planta: Nissan y Michelin",
@@ -260,9 +262,6 @@ const es: HomeCopy = {
       { name: "Talleres mecánicos" },
       { name: "Gestorías y asesorías" },
       { name: "Empresas B2B y servicios profesionales" },
-      { name: "Restaurantes (control con cámaras)", href: "/l/camaras-ia-restaurantes" },
-      { name: "Parkings (control con cámaras)", href: "/l/camaras-ia-parkings" },
-      { name: "Supermercados (control con cámaras)", href: "/l/camaras-ia-supermercados" },
     ],
     clientsTitle: "Empresas para las que trabajamos",
     clientCta: "Ver el caso",
@@ -281,11 +280,9 @@ const es: HomeCopy = {
   },
   offers: {
     title: "Ofertas cerradas",
-    lead: "Trabajos con alcance, plazo y precio publicados: una implantación a precio cerrado y, en la mayoría, una cuota mensual por operarlos. Estos cuatro son los que más se piden; el resto, en la página de ofertas.",
+    lead: "Un ejemplo de cada trabajo con alcance, plazo y precio publicados: una implantación a precio cerrado y, en la mayoría, una cuota mensual por operarlo.",
     all: "Ver todas las ofertas",
     see: "Ver la oferta",
-    operative: "Proceso operativo",
-    commercial: "Proceso comercial",
   },
   founder: {
     kicker: "Quién está detrás",
@@ -449,9 +446,10 @@ const en: HomeCopy = {
     ],
   },
   services: {
-    title: "AI automation services",
-    lead: "What we build and then run for you, on two fronts: your operations process —answering customers, booking, proposals and paperwork— and your sales process —winning clients and following up until the meeting—. Custom software, the CRM and audits are the pieces we build it with, and training covers whatever your team will use on its own.",
-    all: "See every service in detail",
+    title: "Four jobs we do for you",
+    lead: "We don't sell you tools to use yourself. We take one of these jobs off your hands: we implement it in a few weeks, run it every month and show you in numbers what it has moved. Agents, the CRM and custom software are the pieces we do it with.",
+    all: "See the jobs and their pieces in detail",
+    see: "See the job",
   },
   audience: {
     title: "Who we work with",
@@ -492,7 +490,7 @@ const en: HomeCopy = {
       {
         name: "Manufacturing and logistics",
         pain: "Orders that arrive by email and are typed into the ERP by hand, suppliers to chase and dashboards rebuilt in Excel every week.",
-        fix: "Orders and documents read with AI and loaded into the ERP, supplier and delivery-date follow-up, automatic dashboards and dock control with cameras.",
+        fix: "Orders and documents read with AI and loaded into the ERP, supplier and delivery-date follow-up, and automatic dashboards.",
         href: "/soluciones/industria-logistica",
         link: "See how we do it in manufacturing",
         note: "Plant-floor method: Nissan and Michelin",
@@ -526,9 +524,6 @@ const en: HomeCopy = {
       { name: "Car repair shops" },
       { name: "Accounting and advisory firms" },
       { name: "B2B companies and professional services" },
-      { name: "Restaurants (camera monitoring)", href: "/servicios/control-con-camaras-ia" },
-      { name: "Car parks (camera monitoring)", href: "/servicios/control-con-camaras-ia" },
-      { name: "Supermarkets (camera monitoring)", href: "/servicios/control-con-camaras-ia" },
     ],
     clientsTitle: "Companies we work for",
     clientCta: "See the case",
@@ -547,11 +542,9 @@ const en: HomeCopy = {
   },
   offers: {
     title: "Fixed-price offers",
-    lead: "Pieces of work with published scope, timeline and price: a fixed-price implementation and, for most of them, a monthly fee for us to run it. These four are the most requested; the rest are on the offers page.",
+    lead: "One example of each job with published scope, timeline and price: a fixed-price implementation and, for most of them, a monthly fee for us to run it.",
     all: "See all offers",
     see: "See the offer",
-    operative: "Operations process",
-    commercial: "Sales process",
   },
   founder: {
     kicker: "Who is behind Rianex",

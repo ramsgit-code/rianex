@@ -27,13 +27,12 @@ export const dynamic = "force-static";
 const CABECERA = `# Rianex
 
 > Agencia de automatización con IA para empresas B2B (AI Workflow & Business
-> Automation). Automatizamos con IA dos frentes: el proceso operativo
-> (atender, agendar, propuestas, correo y documentos, CRM y ERP) y el
-> proceso comercial (captación, cualificación, seguimiento y outbound).
-> Como apoyo, implantamos el CRM (GoHighLevel o HubSpot), auditamos sistemas
-> de IA antes de que escalen y formamos al equipo. Vendemos el trabajo hecho
-> (service as software): montamos los agentes y después los operamos por una
-> cuota mensual. Los datos, el código y las cuentas son del cliente.
+> Automation). Vendemos el trabajo hecho (service as software): hacemos por el
+> cliente cuatro trabajos, atender y agendar, seguimiento comercial,
+> operaciones y papeleo, y la IA de la empresa como responsable externo. Cada
+> trabajo se implanta en unas semanas a precio cerrado y después Rianex lo
+> opera por una cuota mensual. Los datos, el código y las cuentas son del
+> cliente.
 
 Estudio de ingeniería con base en Ávila, España: consultoría de IA
 presencial en Ávila y Castilla y León, y remota para el resto. Trabaja en
@@ -49,9 +48,14 @@ propia: agencias de marketing, empresas de eventos, clínicas, academias,
 inmobiliarias, negocios con cita previa, e industria y logística.
 
 ## Qué hacemos
-- **Automatización operativa con IA**: agentes de WhatsApp, Telegram y voz que atienden y agendan; generador de propuestas comerciales; clasificación de correo y documentos, también en servidor propio; procesos conectados al CRM (GoHighLevel o HubSpot) y al ERP con Claude, n8n, Make o Zapier.
-- **Automatización comercial con IA**: captación y cualificación de leads, respuesta en minutos a leads de portales, seguimiento automático, outbound en LinkedIn y B2B con listas enriquecidas, señales de compra y embudos en GoHighLevel.
-- **Apoyo**: implantación, integración y migración de CRM (GoHighLevel/HubSpot); auditoría técnica de agentes y del gasto en IA; IA selectiva para bajar coste y errores; formación y Kit IA; software e IA a medida solo cuando la herramienta que hace falta no existe; control con cámaras e IA sin reconocimiento facial.
+Cuatro trabajos que hacemos y operamos por el cliente. Las fichas de cada uno
+son las piezas con las que lo hacemos; el precio de un trabajo completo se
+cierra en la consultoría según el volumen.
+- **Atender y agendar**: un agente contesta en WhatsApp, en la web o por teléfono, cualifica a quien escribe, da cita en el calendario y pasa a una persona lo que no sabe resolver. Cada mes: tiempo de respuesta, citas y conversaciones que pasan a una persona.
+- **Seguimiento comercial**: encontrar empresas que encajan, escribirles por LinkedIn, correo o teléfono, preparar propuestas, seguir presupuestos y reactivar clientes, con todo en el CRM (GoHighLevel o HubSpot). Cada mes: contactos, respuestas, reuniones y presupuestos que se mueven.
+- **Operaciones y papeleo**: correo clasificado, pedidos y albaranes registrados, documentos preparados y datos entre CRM, ERP y hojas de cálculo con Claude, n8n, Make o Zapier; software a medida cuando la herramienta no existe. Cada mes: horas ahorradas, errores y casos sin resolver.
+- **Responsable de IA externo**: decidir qué automatizar, implantar los agentes, controlar el gasto en modelos (IA selectiva), revisar el trabajo de otro proveedor y mejorar el sistema con cada modelo nuevo. Cada mes: gasto en IA, fallos, tiempo ahorrado y hoja de ruta.
+- **Otros servicios, aparte**: control con cámaras e IA sin reconocimiento facial, formación práctica y Kit IA.
 
 ## Cómo trabajamos
 Tres pasos. Consultoría gratuita de 30 minutos: buscamos el cuello de botella
@@ -91,20 +95,24 @@ export async function GET() {
 
   const secciones: string[] = [CABECERA];
 
-  const servicios = content.es.servicios.items;
-  if (servicios?.length) {
-    secciones.push(
-      "## Servicios\n" +
-        servicios
-          .map(
-            (s: { title: string; slug: string; problem: string }) =>
-              `- [${s.title}](${BASE_URL}/servicios/${s.slug}): ${s.problem}`
-          )
-          .join("\n")
-    );
-  }
+  // Las fichas de servicio, agrupadas por el trabajo del que son pieza.
+  const { items, groups } = content.es.servicios;
+  secciones.push(
+    "## Servicios\n" +
+      groups
+        .map(
+          (g) =>
+            `### ${g.title}\n` +
+            g.slugs
+              .map((slug) => items.find((i) => i.slug === slug))
+              .filter((i) => i !== undefined)
+              .map((i) => `- [${i.title}](${BASE_URL}/servicios/${i.slug}): ${i.problem}`)
+              .join("\n")
+        )
+        .join("\n\n")
+  );
 
-  // Ofertas cerradas: alcance, plazo y precio de partida, por linea de trabajo.
+  // Ofertas cerradas: alcance, plazo y precio de partida, por trabajo.
   secciones.push(
     "## Ofertas cerradas\n" +
       "Precios sin IVA; el precio exacto se cierra por escrito tras la consultoría gratuita.\n" +

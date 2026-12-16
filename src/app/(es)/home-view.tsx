@@ -17,7 +17,7 @@ import { prisma } from "@/lib/prisma";
 import { testimoniosPublicos } from "@/lib/testimonios";
 import { content } from "@/lib/content";
 import { home } from "@/lib/home";
-import { OFERTAS, precioTexto } from "@/lib/ofertas";
+import { LINEAS, OFERTAS, ofertasDeLinea, precioTexto } from "@/lib/ofertas";
 import { ORGANIZATION_ID, PERSON_ID, RAMIRO, RIANEX_PERFILES } from "@/lib/seo";
 import type { Lang } from "@/lib/i18n";
 
@@ -199,13 +199,8 @@ async function getTestimonials() {
   }
 }
 
-/** Ofertas destacadas en la home: dos operativas y dos comerciales. */
-const OFERTAS_DESTACADAS = [
-  "recepcion-whatsapp-clinicas",
-  "clasificador-correo-ia",
-  "leads-portales-inmobiliarias",
-  "outbound-linkedin-listas",
-];
+/** Ofertas en la home: la destacada de cada uno de los cuatro trabajos. */
+const OFERTAS_DESTACADAS = LINEAS.flatMap((l) => ofertasDeLinea(l.id).filter((o) => o.destacada)).map((o) => o.slug);
 
 /** La home en un idioma: la usan / y /en, cada una con su JSON-LD. */
 export async function HomeView({ lang }: { lang: Lang }) {
@@ -220,8 +215,8 @@ export async function HomeView({ lang }: { lang: Lang }) {
       <Hero />
       <WhatWeDo />
       <Services />
-      {/* Ofertas cerradas: cuatro tarjetas con los datos ya publicados en
-          /ofertas (dos del proceso operativo y dos del comercial). */}
+      {/* Ofertas cerradas: una tarjeta por trabajo, con los datos ya
+          publicados en /ofertas. */}
       <section className="relative">
         <div className="tape" />
         <div className="section-wide">
@@ -243,9 +238,7 @@ export async function HomeView({ lang }: { lang: Lang }) {
                     className="group flex h-full flex-col border-2 border-ink bg-white p-5 transition-colors hover:bg-background sm:p-6"
                   >
                     <span className="font-display text-[12px] font-bold uppercase tracking-[0.08em] text-accent-text">
-                      {oferta.linea === "captacion"
-                        ? home[lang].offers.commercial
-                        : home[lang].offers.operative}
+                      {LINEAS.find((l) => l.id === oferta.linea)?.[lang].name}
                     </span>
                     <span className="mt-3 block font-display text-xl font-extrabold uppercase leading-[0.95] text-foreground">
                       {copy.name}
