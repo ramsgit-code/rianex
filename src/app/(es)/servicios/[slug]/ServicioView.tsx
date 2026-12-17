@@ -465,7 +465,7 @@ export function ServicioView({ slug, lang }: { slug: string; lang: Lang }) {
                         </div>
                       ))}
                     </dl>
-                    <p className="mt-4 text-xs text-muted">{t.priceNote}</p>
+                    <p className="mt-4 text-xs text-muted">{d.priceNote ?? t.priceNote}</p>
                   </>
                 ) : (
                   <p className="mt-3 text-sm leading-relaxed text-foreground-muted">{d.priceNote}</p>

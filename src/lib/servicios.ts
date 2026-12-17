@@ -73,6 +73,7 @@ export type ServicioDetalle = {
  * Como se enseña la inversion en la ficha:
  * - "tiers": los dos rangos de pricing (implementacion y operacion gestionada).
  * - "advisory": solo la operacion gestionada (asesoramiento).
+ *   Con rangos, priceNote sustituye a la nota generica del bloque.
  * - "quote": sin rangos, con el texto de priceNote (kit y formacion).
  */
 export type PriceKind = "tiers" | "advisory" | "quote";
@@ -2436,7 +2437,9 @@ export const SERVICIOS: Record<string, Servicio> = {
         { title: "Seguimiento mensual", desc: "Revisión con dirección de lo que está en marcha, de los proveedores y del coste de la IA." },
         { title: "Ajuste", desc: "El orden cambia cuando los datos lo piden, no cuando aparece una herramienta nueva." },
       ],
-      timeline: "El mapa y la hoja de ruta están en 2 a 4 semanas. Después, el seguimiento es mensual.",
+      timeline: "El mapa y la hoja de ruta están en 2 a 4 semanas y van dentro de la primera cuota. Después, el seguimiento es mensual.",
+      priceNote:
+        "El mapa de procesos y la hoja de ruta del arranque van dentro de la primera cuota. El precio exacto se confirma en la consultoría gratuita, no antes.",
       caseFocus: {
         "Tribeca Media":
           "Antes de construir nada, un diagnóstico técnico del código y del sistema en vivo, y un plan de corrección por fases priorizado por riesgo. Después, observabilidad: chequeos de salud con avisos, el coste de cada llamada a la IA registrado y un tope de gasto por cliente.",
@@ -2456,7 +2459,7 @@ export const SERVICIOS: Record<string, Servicio> = {
         },
         {
           q: "¿Cuánto cuesta?",
-          a: "El seguimiento mensual va de 1.000 € a 5.000 € al mes según el alcance. El precio exacto, con el mapa y la hoja de ruta del arranque, se confirma por escrito tras la consultoría gratuita.",
+          a: "El seguimiento mensual va de 1.000 € a 5.000 € al mes según el alcance. El mapa de procesos y la hoja de ruta del arranque van dentro de la primera cuota y no se cobran aparte. El precio exacto se confirma por escrito tras la consultoría gratuita.",
         },
       ],
     },
@@ -2492,7 +2495,9 @@ export const SERVICIOS: Record<string, Servicio> = {
         { title: "Monthly follow-up", desc: "A review with management of what is running, the vendors and the cost of AI." },
         { title: "Adjust", desc: "The order changes when the data says so, not when a new tool appears." },
       ],
-      timeline: "The map and roadmap take 2 to 4 weeks. After that, follow-up is monthly.",
+      timeline: "The map and roadmap take 2 to 4 weeks and are included in the first monthly fee. After that, follow-up is monthly.",
+      priceNote:
+        "The initial process map and roadmap are included in the first monthly fee. The exact price is confirmed in the free consultation, not before.",
       caseFocus: {
         "Tribeca Media":
           "Before building anything, a technical review of the code and the live system, and a phased fix plan prioritised by risk. Then observability: health checks with alerts, the cost of every AI call recorded and a spending cap per client.",
@@ -2512,7 +2517,7 @@ export const SERVICIOS: Record<string, Servicio> = {
         },
         {
           q: "How much does it cost?",
-          a: "Monthly follow-up runs from €1,000 to €5,000 a month depending on scope. The exact price, including the initial process map and roadmap, is confirmed in writing after the free consultation.",
+          a: "Monthly follow-up runs from €1,000 to €5,000 a month depending on scope. The initial process map and roadmap are included in the first monthly fee and are not charged separately. The exact price is confirmed in writing after the free consultation.",
         },
       ],
     },
