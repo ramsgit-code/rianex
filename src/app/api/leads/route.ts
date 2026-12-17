@@ -90,8 +90,8 @@ export async function POST(req: NextRequest) {
     // Upsert: actualiza el MISMO contacto creado en la captura parcial
     // (match por email/teléfono), sin crear duplicados, y fija "lead-completo"
     // conservando las etiquetas que el contacto ya tuviera.
-    // La empresa va también al contacto: el aviso interno de "lead nuevo" la lee
-    // de ahí y llegaba con el campo vacío.
+    // La empresa va también al contacto: antes solo quedaba en el nombre de la
+    // oportunidad y la ficha del contacto salía sin ella.
     const contact = await upsertContact(
       {
         firstName,

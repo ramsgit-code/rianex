@@ -646,11 +646,15 @@ Por orden de impacto:
     formulario (el de pruebas perdió `chat-ia`). `upsertContact`
     (`src/lib/ghl.ts`) lee antes las que tiene y las manda juntas; para un
     contacto nuevo no cambia nada.
-  - La empresa va también al contacto (`companyName`): el aviso interno
-    «Nuevo Lead Recibido» la lee de ahí y llegaba vacía.
+  - La empresa va también al contacto (`companyName`): antes solo quedaba
+    en el nombre de la oportunidad.
   - La pantalla final decía «Hemos recibido tu diagnóstico»; ahora,
     «solicitud». Y un fallo del servidor se enseñaba en inglés y crudo
     («Database unavailable»); ahora sale el texto del idioma.
+
+  Verificado en producción tras el merge (PR #163), con un tercer envío:
+  el contacto de pruebas llevaba una etiqueta de control y la conserva, la
+  empresa queda en su ficha y los dos correos siguen saliendo.
 
   Pendiente, fuera del código:
   - **El chat de precualificación da error** («No he podido responder»):
@@ -658,7 +662,9 @@ Por orden de impacto:
     recargar.
   - **Los dos correos salen de workflows de GHL** («New lead») y hay que
     editarlos allí: la confirmación sigue hablando de «diagnóstico» y de
-    «proceso comercial», y el aviso interno solo dice «Empresa:».
+    «proceso comercial», y el aviso interno solo dice «Empresa:» y llega
+    vacío aunque el contacto ya tenga la empresa (su plantilla lee otro
+    campo).
   - Para probar el formulario sin contar una conversión, cortar las
     llamadas a Google Analytics en el navegador de la prueba.
 
