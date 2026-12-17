@@ -634,6 +634,38 @@ Por orden de impacto:
 
 ## Hecho
 
+- **Repaso de toda la web: markdown del blog sin convertir y tres páginas
+  que se salían del móvil (17-dic)**. Ramiro: «¿ya está toda la web
+  bien?». Control en local a 390 px sobre las 191 URL del sitemap (ancho,
+  errores de JavaScript, imágenes rotas, un solo H1) y repaso visual de
+  las plantillas que faltaban. Salió esto, todo ya en producción antes del
+  arreglo:
+  - El conversor de markdown del blog (`src/lib/markdown.tsx`) solo
+    entendía negritas y enlaces, y sin anidar. Un enlace dentro de una
+    negrita salía como texto: en «proyectos de IA a medida» las dos
+    llamadas a la consultoría se leían `[Diagnóstico gratis…](/diagnostico)`
+    y no enlazaban; lo mismo en «agentes de IA para empresas» y en
+    «integrar GoHighLevel». Las cursivas salían con sus asteriscos (30 en
+    6 artículos), el código con comillas invertidas (2 artículos), las
+    citas con «>» delante (2) y el separador como «---» (3). Todo por
+    duplicado, en castellano e inglés. Ahora se convierten: negrita con
+    enlace dentro, `<em>`, `<code>`, `<blockquote>` y `<hr>`. Sin
+    lookbehind en la expresión, porque el artículo es un componente de
+    cliente y un Safari anterior al 16.4 no la compila.
+  - Se salían de la pantalla en móvil la plantilla de presupuesto de
+    eventos (436 px en un móvil de 390: la tabla de «Margen sobre venta o
+    sobre coste» ensanchaba la rejilla) y los artículos de n8n 3 (535 px,
+    por una variable de entorno de 44 caracteres en una lista) y de
+    integrar GoHighLevel (445 px, por la URL del enlace sin convertir).
+    Arreglado con `min-w-0` en las columnas y en las filas de lista, y
+    `break-words` en el cuerpo del artículo.
+  - De paso, las preguntas de las tres calculadoras y de la plantilla van
+    en acordeón, como en el resto de la web.
+  Tras el arreglo, los 100 artículos pasan sin markdown a la vista, sin
+  desbordes y sin errores. Al escribir un artículo nuevo: la sintaxis que
+  entiende el conversor es `##`, `###`, listas con `-` y numeradas, tablas,
+  `>`, `---`, `**negrita**`, `*cursiva*`, `` `código` `` y enlaces; nada
+  más (ni imágenes, ni `####`, ni listas anidadas).
 - **Fichas de servicio y páginas de sector, con menos información a la
   vista (17-dic)**. Ramiro: «¿podrías mejorar aún más la web?». La
   auditoría de ese día (191 URL del sitemap, Lighthouse en móvil) dio la

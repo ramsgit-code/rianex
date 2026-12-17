@@ -5,6 +5,7 @@ import { Reveal } from "@/components/Reveal";
 import { JsonLd } from "@/components/JsonLd";
 import { PlantillaPresupuestoEventos } from "@/components/PlantillaPresupuestoEventos";
 import { ORGANIZATION_ID, RAMIRO, SITE_URL } from "@/lib/seo";
+import { Preguntas } from "@/components/ui/Preguntas";
 
 // Plantilla interactiva de presupuesto para una empresa organizadora de
 // eventos. Solo en espanol: el hueco de busqueda («plantilla presupuesto
@@ -210,8 +211,10 @@ export function PresupuestoEventosView() {
           </Reveal>
 
           <Reveal>
+            {/* min-w-0: sin él, la tabla de la segunda columna (26rem de mínimo)
+                ensancha la rejilla y toda la página se sale del móvil. */}
             <section className="grid gap-8 md:grid-cols-2">
-              <div>
+              <div className="min-w-0">
                 <TituloSeccion>Margen sobre venta o sobre coste</TituloSeccion>
                 <p className="mt-4 leading-relaxed text-foreground-muted">
                   Son dos cuentas distintas que comparten nombre, y confundirlas es la forma más
@@ -240,7 +243,7 @@ export function PresupuestoEventosView() {
                   real ya no es del 20 %, y conviene verlo antes de enviar, no al cerrar el evento.
                 </p>
               </div>
-              <div>
+              <div className="min-w-0">
                 <h3 className="h-card text-foreground">
                   El mismo 20 %, dos precios
                 </h3>
@@ -384,13 +387,8 @@ export function PresupuestoEventosView() {
           <Reveal>
             <section>
               <TituloSeccion>Preguntas frecuentes</TituloSeccion>
-              <div className="mt-6 flex flex-col divide-y divide-border border-y border-border">
-                {FAQS.map((f) => (
-                  <div key={f.q} className="py-5">
-                    <h3 className="text-lg font-semibold text-foreground">{f.q}</h3>
-                    <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-foreground-muted">{f.a}</p>
-                  </div>
-                ))}
+              <div className="mt-6">
+                <Preguntas items={FAQS} />
               </div>
             </section>
           </Reveal>
