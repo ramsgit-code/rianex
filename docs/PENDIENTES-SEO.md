@@ -634,6 +634,34 @@ Por orden de impacto:
 
 ## Hecho
 
+- **Prueba real del formulario de la consultoría (17-dic)**. Ramiro:
+  «prueba el formulario de la consultoría con el correo de pruebas». Dos
+  envíos en producción (el correo de pruebas y un alias suyo). Funciona:
+  los cinco pasos y sus validaciones, la captura parcial, el guardado, el
+  contacto y la oportunidad en GHL con sus 16 campos, el correo de
+  confirmación al lead, el aviso interno y el enlace al calendario con los
+  datos puestos. Arreglado en el código:
+  - `/contacts/upsert` de GHL **sustituye** las etiquetas del contacto. Un
+    contacto que ya estuviera en el CRM perdía las suyas al rellenar el
+    formulario (el de pruebas perdió `chat-ia`). `upsertContact`
+    (`src/lib/ghl.ts`) lee antes las que tiene y las manda juntas; para un
+    contacto nuevo no cambia nada.
+  - La empresa va también al contacto (`companyName`): el aviso interno
+    «Nuevo Lead Recibido» la lee de ahí y llegaba vacía.
+  - La pantalla final decía «Hemos recibido tu diagnóstico»; ahora,
+    «solicitud». Y un fallo del servidor se enseñaba en inglés y crudo
+    («Database unavailable»); ahora sale el texto del idioma.
+
+  Pendiente, fuera del código:
+  - **El chat de precualificación da error** («No he podido responder»):
+    la clave de la API de Claude de la web no tiene saldo. Vuelve solo al
+    recargar.
+  - **Los dos correos salen de workflows de GHL** («New lead») y hay que
+    editarlos allí: la confirmación sigue hablando de «diagnóstico» y de
+    «proceso comercial», y el aviso interno solo dice «Empresa:».
+  - Para probar el formulario sin contar una conversión, cortar las
+    llamadas a Google Analytics en el navegador de la prueba.
+
 - **Repaso de toda la web: markdown del blog sin convertir y tres páginas
   que se salían del móvil (17-dic)**. Ramiro: «¿ya está toda la web
   bien?». Control en local a 390 px sobre las 191 URL del sitemap (ancho,

@@ -88,16 +88,23 @@ export async function POST(req: NextRequest) {
     const lastName = rest.join(" ");
 
     // Upsert: actualiza el MISMO contacto creado en la captura parcial
-    // (match por email/teléfono), sin crear duplicados, y fija "lead-completo".
-    const contact = await upsertContact({
-      firstName,
-      lastName,
-      email: data.email,
-      phone: data.telefono,
-      website: data.web,
-      source: data.como_conociste,
-      tags: ["lead-completo", ...origenTags(data.origen)],
-    });
+    // (match por email/teléfono), sin crear duplicados, y fija "lead-completo"
+    // conservando las etiquetas que el contacto ya tuviera.
+    // La empresa va también al contacto: el aviso interno de "lead nuevo" la lee
+    // de ahí y llegaba con el campo vacío.
+    const contact = await upsertContact(
+      {
+        firstName,
+        lastName,
+        email: data.email,
+        phone: data.telefono,
+        companyName: data.empresa,
+        website: data.web,
+        source: data.como_conociste,
+        tags: ["lead-completo", ...origenTags(data.origen)],
+      },
+      ["lead-incompleto"]
+    );
 
     if (contact?.contact?.id) {
       const contactId: string = contact.contact.id;

@@ -32,14 +32,17 @@ export async function POST(req: NextRequest) {
   const lastName = rest.join(" ");
 
   try {
-    await upsertContact({
-      firstName: firstName || "Lead",
-      lastName,
-      email,
-      phone: telefono,
-      source: "web-form-parcial",
-      tags: ["lead-incompleto", ...origenTags(origen)],
-    });
+    await upsertContact(
+      {
+        firstName: firstName || "Lead",
+        lastName,
+        email,
+        phone: telefono,
+        source: "web-form-parcial",
+        tags: ["lead-incompleto", ...origenTags(origen)],
+      },
+      ["lead-completo"]
+    );
   } catch (err) {
     // no bloqueante: el formulario sigue su curso; si GHL falla, se captura al final
     console.error("[leads/partial] GHL sync failed", err);
