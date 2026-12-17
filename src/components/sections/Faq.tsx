@@ -18,7 +18,7 @@ export function Faq() {
   const k = portada[lang].faq;
 
   const pregunta = (item: { q: string; a: string }) => (
-    <details key={item.q} className="group border-t border-background/20 [&_summary::-webkit-details-marker]:hidden">
+    <details key={item.q} className="group border-t border-paper/20 [&_summary::-webkit-details-marker]:hidden">
       <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 text-base font-semibold transition-colors hover:text-accent sm:text-lg">
         {item.q}
         <Plus
@@ -27,12 +27,12 @@ export function Faq() {
           className="mt-0.5 shrink-0 text-accent transition-transform duration-300 group-open:rotate-45"
         />
       </summary>
-      <p className="measure pb-6 text-[16px] leading-relaxed text-background/75">{item.a}</p>
+      <p className="measure pb-6 text-[16px] leading-relaxed text-paper/75">{item.a}</p>
     </details>
   );
 
   return (
-    <section className="border-t border-background/15">
+    <section className="border-t border-paper/15">
       <div className={`${WRAP} grid grid-cols-1 gap-10 lg:grid-cols-12`}>
         <div className="lg:col-span-4">
           <SectionLabel n="05">{k.label}</SectionLabel>
@@ -40,13 +40,13 @@ export function Faq() {
         </div>
 
         <div className="lg:col-span-8">
-          <div className="border-b border-background/20">{f.items.slice(0, VISIBLES).map(pregunta)}</div>
+          <div className="border-b border-paper/20">{f.items.slice(0, VISIBLES).map(pregunta)}</div>
           {f.items.length > VISIBLES && (
             <details className="[&>summary::-webkit-details-marker]:hidden">
               <summary className="mt-5 inline-flex cursor-pointer list-none items-center gap-2 text-sm font-semibold underline decoration-accent decoration-2 underline-offset-4 hover:text-accent">
                 {k.more}
               </summary>
-              <div className="mt-5 border-b border-background/20">{f.items.slice(VISIBLES).map(pregunta)}</div>
+              <div className="mt-5 border-b border-paper/20">{f.items.slice(VISIBLES).map(pregunta)}</div>
             </details>
           )}
         </div>

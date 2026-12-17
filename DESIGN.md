@@ -1,59 +1,91 @@
-# Design: Planta Lean
+# Design: Rianex sobria
 
-Sistema visual de rianex.es desde noviembre de 2026. La web es un tablero de planta Lean: cada proceso de una empresa es una tarjeta kanban que pasa de Manual a Automatizado.
+Sistema visual de rianex.es desde el 17 de diciembre de 2026. Toda la web pública va en el registro de la portada: una sola superficie grafito, titulares en minúscula y a ancho normal, líneas finas y el amarillo solo para lo que importa. Sustituye a «Planta Lean» (noviembre de 2026: fondo claro, titulares condensados en mayúsculas y cinta amarilla de 6 px), que Ramiro pidió dejar atrás: «veo mucha información», con una web de referencia que le gusta «porque es simple e impacta».
 
 ## Principios
 
-- **Plano.** Sin degradados, sin sombras, sin cristal ni blur decorativo. Esquinas rectas.
-- **La cinta estructura.** La cinta amarilla de suelo (`.tape`, 6px) separa secciones y marca la navegación; las secciones no se encierran en tarjetas.
-- **El estado es una marca.** Rojo/amarillo/verde siempre acompañado de texto, banda o tachado; nunca color solo.
-- **Sin eyebrow.** Nada de rótulos pequeños encima de un titular: el titular habla solo.
-- **Una sola animación de autor:** el tablero del hero. El resto del contenido es visible por defecto.
+- **Una superficie.** Fondo grafito de arriba abajo. Sin degradados, sin sombras, sin cristal. Esquinas rectas.
+- **La línea fina estructura.** Las secciones se separan con una línea de 1 px (`border-border`), no con cajas ni cintas. Las tarjetas no llevan relleno: solo línea.
+- **El amarillo es escaso.** Botón principal, numeración, subrayado de enlaces y, como mucho, un bloque entero por página (la llamada del pie; en la portada, la fila del trabajo 04 y el cierre). Si todo es amarillo, nada lo es.
+- **Titulares tranquilos.** Minúscula, ancho normal, tamaño contenido. Las mayúsculas condensadas quedan para rótulos pequeños y cifras.
+- **El estado es una marca.** Rojo/ámbar/verde siempre acompañado de texto o de una línea; nunca color solo.
+- **Una idea por bloque.** Lo nuevo va a su página y se enlaza; no se añaden bloques para «completar».
 
-## Color (`tailwind.config.ts`)
+## Color (`tailwind.config.ts` y variables en `globals.css`)
+
+Hay dos clases de color.
+
+**Fijos**, que no cambian nunca:
 
 | Token | Valor | Uso |
 |---|---|---|
-| `background` | `#ECEDEA` | Suelo de hormigón claro, fondo de página |
-| `surface` / `surface-2` | `#E3E4E0` / `#D8DAD4` | Superficies secundarias |
-| `ink` / `foreground` | `#16181B` | Texto, botón principal, bandas oscuras (casos, footer) |
-| `foreground-muted` | `#3E4147` | Texto secundario |
-| `muted` | `#5F6267` | Metadatos (≥4.5:1 sobre el fondo) |
-| `border` | `#C9CBC4` | Líneas finas |
-| `accent` | `#FFC20E` | Cinta: fondos, bandas, CTA de la nav, cierre. Nunca texto sobre claro |
-| `accent-text` | `#7A5600` | Texto/iconos en tono ámbar sobre claro |
-| `go` / `go-text` | `#1E9E5A` / `#16733F` | Andon verde: automatizado |
-| `stop` | `#D7392B` | Andon rojo: manual |
+| `ink` | `#16181B` | Grafito. Texto y botón dentro de un bloque amarillo |
+| `paper` | `#ECEDEA` | Hormigón claro. Texto sobre grafito cuando hace falta un fijo (pie, portada) |
+| `accent` | `#FFC20E` | Cinta amarilla |
+| `go` / `stop` | `#1E9E5A` / `#D7392B` | Andon: hecho / manual |
 
-Estrategia: comprometida. El amarillo ocupa regiones enteras (paso 1 de la oferta, cierre, CTA del footer) y el grafito otras (banda de prueba, casos, footer).
+**Semánticos**, que salen de variables CSS (`--c-*`) y dependen del tema:
+
+| Token | Web (grafito) | Admin (`data-theme="light"`) |
+|---|---|---|
+| `background` | `#16181B` | `#ECEDEA` |
+| `surface` / `surface-2` | `#1D2024` / `#272A2F` (panel un punto por encima) | `#E3E4E0` / `#D8DAD4` |
+| `card` | igual que el fondo | blanco |
+| `border` | `#383A3D` | `#C9CBC4` |
+| `foreground` | `#ECEDEA` | `#16181B` |
+| `foreground-muted` | `#BCBEBB` (9:1) | `#3E4147` |
+| `muted` | `#969897` (6:1) | `#5F6267` |
+| `accent-text` | amarillo | ámbar `#7A5600` |
+| `go-text` / `stop-text` | `#57C98C` / `#F07064` | `#16733F` / `#B02A1E` |
+
+Tres contextos cambian las variables: `[data-theme="light"]` (el panel `/admin` y la hoja del presupuesto imprimible), `.on-tape` (va junto a `bg-accent`: dentro, los semánticos se leen en grafito y `.btn-primary` pasa a grafito) y `@media print` (cualquier página se imprime en claro).
+
+Regla práctica: en una vista se usan los semánticos (`text-foreground`, `border-border`). Los fijos solo donde el fondo es fijo: `text-ink` sobre amarillo, `text-paper` en el pie.
 
 ## Tipografía
 
-Una familia, **Archivo** (Google Fonts, eje `wdth`), cargada en `RootDocument.tsx` como `--font-archivo`.
+Una familia, **Archivo** (eje `wdth`, servida desde `src/fonts`), cargada en `RootDocument.tsx` como `--font-archivo`.
 
-- Titulares: `.font-display` = Archivo al 72% de anchura, extrabold, MAYÚSCULAS, interlineado 0.86–0.95.
-- Texto: Archivo al 100%, 16–20px, medida máxima 65ch (`.measure`).
-- Rótulos de datos: condensada, 11–13px, mayúsculas, tracking 0.06–0.08em.
-- `JetBrains Mono` solo para datos/código (`.data-tag`).
+| Clase | Uso |
+|---|---|
+| `.h-page` | H1 de página: `clamp(2.25rem, 5.2vw, 4.25rem)`, extrabold, tracking −0.035em |
+| `.h-section` | H2 de sección: `clamp(1.75rem, 3.4vw, 2.75rem)`, bold |
+| `.h-sub` | Subtítulo, H2 de artículo, nombre de un caso |
+| `.h-card` / `.h-item` | Título de tarjeta (20 px) y de elemento de lista (18 px) |
+| `.eyebrow` | Rótulo pequeño: condensada, 13 px, mayúsculas, tracking 0.14em, gris |
+
+- La portada usa su propia escala, algo mayor (`H2` y `SectionLabel` en `src/components/sections/SectionLabel.tsx`).
+- `.font-display` (Archivo al 72 % de anchura) solo para cifras y rótulos.
+- Texto: 16–20 px, medida máxima 65ch (`.measure`). El cuerpo de los artículos va a 17 px con interlineado 1,75 (`src/lib/markdown.tsx`).
+- `JetBrains Mono` solo para datos y fórmulas (`.data-tag`).
+- Cifras: una cifra sola va en amarillo; en un panel de varias, en claro con un guion amarillo encima.
 
 ## Componentes (`globals.css`)
 
-- `.btn-primary` grafito → amarillo al hover. `.btn-tape` amarillo → grafito. `.btn-secondary` borde 2px grafito → relleno.
-- `.card`: blanco, borde 1px `border`, recto; hover borde grafito.
-- `.tag`: chip grafito con texto claro en mayúsculas (solo para chips y etiquetas de lista, nunca encima de un H1).
-- `.section-title`: titular de sección condensado.
-- Focus: contorno grafito 3px con offset; selección amarilla; scrollbar grafito.
+- `.btn-primary`: amarillo, hover claro. Dentro de `.on-tape` y en el admin, grafito. `.btn-tape`: amarillo siempre. `.btn-ink`: grafito siempre (dentro de un bloque amarillo). `.btn-secondary`: línea al 30 %, hover amarillo.
+- `.card`: sin relleno, línea de 1 px, recta; hover con la línea más clara. Las tarjetas que son enlace pasan a línea amarilla.
+- `.field`: campo de formulario. Línea al 40 % (3:1 sobre el fondo), foco amarillo, 16 px en móvil para que iOS no haga zoom.
+- `.tag`: chip de línea con texto gris en mayúsculas.
+- `.tape`: separador de 1 px (antes, cinta amarilla de 6 px).
+- `Answer` (`src/components/ui/Answer.tsx`): la respuesta directa «En resumen» de cada ficha, con línea amarilla a la izquierda y texto grande.
+- Focus: contorno claro de 3 px (grafito dentro de un bloque amarillo); selección amarilla.
+
+## Cabecera y pie
+
+- Cabecera grafito con la marca en claro, sin cinta: una línea fina aparece al hacer scroll. La barra de progreso amarilla de arriba es el único color.
+- Pie grafito. Encima lleva la llamada a la consultoría en un bloque amarillo en todas las páginas salvo la portada y `/diagnostico`; las fichas no la repiten.
 
 ## Home (`src/app/(es)/page.tsx`)
 
-Desde el 16-dic-2026, portada sobria (Ramiro: «veo mucha información», con una portada de referencia que le gusta «porque es simple e impacta»). Es la única página con otro registro: un solo fondo grafito de arriba abajo, titulares en minúscula y ancho normal (sin condensar ni mayúsculas), secciones numeradas con rótulo pequeño («01 | Qué automatizamos»), separadas por una línea fina, y una idea por bloque. El amarillo queda para tres cosas: la segunda frase del titular, la fila del trabajo 04 y el cierre. Las mayúsculas condensadas solo en rótulos y cifras. Orden: Hero (H1, una frase, dos botones y un panel con cuatro cifras de casos y los logos) → 01 Qué automatizamos (lista de los cuatro trabajos con enlaces a sus piezas; el 04, responsable de IA externo, es la única fila amarilla) → 02 Cómo trabajamos (tres pasos en una fila; debajo, herramientas y guías en pequeño) → 03 Clientes (dos testimonios fijos, sin carrusel) → 04 Quién está detrás (con el enlace a la consultoría de Ávila, solo ES) → 05 Preguntas (cinco visibles) → Cierre amarillo. Fuera de la portada: ofertas, «Para quién», el carrusel de herramientas, las tarjetas de casos y la franja de Ávila. No añadir bloques ni párrafos: lo nuevo va a su página y la portada lo enlaza. Textos en `src/lib/portada.ts`; los trabajos y las preguntas salen de `content.ts`. Las páginas interiores siguen con el estilo de siempre.
+Orden: Hero (H1, una frase, dos botones y un panel con cuatro cifras de casos y los logos) → 01 Qué automatizamos (lista de los cuatro trabajos con enlaces a sus piezas; el 04, responsable de IA externo, es la única fila amarilla) → 02 Cómo trabajamos (tres pasos en una fila; debajo, herramientas y guías en pequeño) → 03 Clientes (dos testimonios fijos, sin carrusel) → 04 Quién está detrás (con el enlace a la consultoría de Ávila, solo ES) → 05 Preguntas (cinco visibles) → Cierre amarillo. Fuera de la portada: ofertas, «Para quién», el carrusel de herramientas, las tarjetas de casos y la franja de Ávila. No añadir bloques ni párrafos: lo nuevo va a su página y la portada lo enlaza. Textos en `src/lib/portada.ts`; los trabajos y las preguntas salen de `content.ts`.
 
 ## Páginas interiores
 
-- Cabecera común en `PageShell`: H1 condensado grande, entradilla a 65ch, sin rótulo encima.
-- Listados (`/servicios`, `/casos-de-exito`, `/soluciones`): filas separadas por línea grafito de 2px, título de grupo sobre cinta amarilla, resultado de cada caso en bloque grafito con la cifra en amarillo.
-- Fichas: "En resumen" en bloque amarillo; vídeo (si lo hay, `src/lib/servicio-media.ts`) junto a "Qué consigues"; "Así funciona" en cuatro tarjetas con banda andon (rojo lo que llega, ámbar lo que hace el sistema, verde lo hecho) y la etiqueta "Ejemplo ilustrativo"; casos reales en bloque grafito; rótulos de dato con `<Label>` (`src/components/ui/Label.tsx`); viñetas de "incluye" en verde andon.
-- La llamada a la consultoría la pone el pie (bloque amarillo) en todas las páginas salvo la home y `/diagnostico`; las fichas no la repiten.
+- Cabecera común en `PageShell`: H1 con `.h-page`, entradilla y, en fichas y listados, el botón de la consultoría.
+- Listados (`/servicios`, `/casos-de-exito`, `/soluciones`): bloques separados por línea fina. En `/servicios` cada trabajo lleva su número y rótulo («01 | Atender y agendar»), el resultado como titular y su cifra a la derecha. En `/casos-de-exito` la cifra de cada caso va en un panel de línea.
+- Fichas: «En resumen» con `Answer`; vídeo (si lo hay, `src/lib/servicio-media.ts`) junto a «Qué consigues»; «Así funciona» en cuatro tarjetas con una línea andon arriba (rojo lo que llega, ámbar lo que hace el sistema, verde lo hecho) y la etiqueta «Ejemplo ilustrativo»; casos reales en filas separadas por línea; viñetas de «incluye» en verde andon.
+- Herramientas (calculadoras y plantilla): campos con `.field`, resultado en un panel `bg-surface`. El presupuesto que se imprime es una hoja clara (`data-theme="light"`).
+- Blog: artículo en una columna de 46rem, título grande, firma y fechas sobre una línea, cuerpo a 17 px.
 - `Reveal` anima a estado final en 0 s con `prefers-reduced-motion`: el contenido nunca se queda oculto.
 
 ## Landings de campaña (`/l/<nicho>` y `/l/<servicio>`)
@@ -61,4 +93,4 @@ Desde el 16-dic-2026, portada sobria (Ramiro: «veo mucha información», con un
 - Sin menú, pie ni chat (`PublicLayout` las detecta por la ruta): cabecera con la marca y un solo botón, pie legal mínimo.
 - Todos los botones van a `#formulario`, que lleva el `DiagnosticForm` con `landing=<slug>`.
 - Mismo sistema visual que la web, sin `Reveal`: todo visible desde el primer render.
-- Por nicho (`src/lib/nichos.ts`, vista `NichoView`): titular, problemas en tarjetas con banda roja, qué automatizamos con banda verde (en las de control con cámaras, "Qué medimos"), servicios que lo componen y casos del sector. Las de cámaras (`/l/camaras-ia-<sector>`) llevan el bloque de privacidad y, la de restaurantes, el vídeo de simulación y la captura del panel del gerente (`panel`). Por servicio (`src/lib/landings.ts`, `LandingView`): titular propio y el resto de la ficha del servicio. Piezas comunes en `src/components/landing/Partes.tsx`.
+- Por nicho (`src/lib/nichos.ts`, vista `NichoView`): titular, problemas en tarjetas con línea roja, qué automatizamos con línea verde (en las de control con cámaras, "Qué medimos"), servicios que lo componen y casos del sector. Las de cámaras (`/l/camaras-ia-<sector>`) llevan el bloque de privacidad y, la de restaurantes, el vídeo de simulación y la captura del panel del gerente (`panel`). Por servicio (`src/lib/landings.ts`, `LandingView`): titular propio y el resto de la ficha del servicio. Piezas comunes en `src/components/landing/Partes.tsx`.

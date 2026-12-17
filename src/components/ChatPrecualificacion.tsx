@@ -93,8 +93,8 @@ export function ChatPrecualificacion({ token, lang, name }: { token: string; lan
   };
 
   return (
-    <div className="mx-auto mt-8 w-full max-w-xl border-2 border-ink bg-white text-left">
-      <div className="flex items-center justify-between border-b-2 border-ink bg-ink px-4 py-2.5 text-background">
+    <div className="mx-auto mt-8 w-full max-w-xl border border-foreground/40 text-left">
+      <div className="flex items-center justify-between border-b border-border bg-surface px-4 py-2.5 text-foreground">
         <span className="text-sm font-bold">{t.title}</span>
         <span className="bg-accent px-1.5 py-0.5 font-display text-[11px] font-bold uppercase tracking-[0.08em] text-ink">
           {t.badge}
@@ -112,13 +112,13 @@ export function ChatPrecualificacion({ token, lang, name }: { token: string; lan
             <span className="sr-only">…</span>
           </div>
         )}
-        {done && <p className="border-l-4 border-go bg-surface px-3 py-2 text-sm text-foreground">{t.done}</p>}
-        {error && <p className="text-sm text-stop">{error}</p>}
+        {done && <p className="border-l-2 border-go bg-surface px-3 py-2 text-sm text-foreground">{t.done}</p>}
+        {error && <p className="text-sm text-stop-text">{error}</p>}
       </div>
 
       {!done && (
         <>
-          <form onSubmit={onSubmit} className="flex border-t-2 border-ink">
+          <form onSubmit={onSubmit} className="flex border-t border-border">
             <label htmlFor="chat-input" className="sr-only">
               {t.placeholder}
             </label>
@@ -132,13 +132,13 @@ export function ChatPrecualificacion({ token, lang, name }: { token: string; lan
               rows={2}
               maxLength={1200}
               placeholder={t.placeholder}
-              className="min-h-[3.25rem] flex-1 resize-none px-4 py-3 text-base text-foreground outline-none placeholder:text-muted"
+              className="min-h-[3.25rem] flex-1 resize-none bg-transparent px-4 py-3 text-base text-foreground outline-none placeholder:text-muted"
             />
             <button
               type="submit"
               disabled={loading || !input.trim()}
               aria-label={t.send}
-              className="flex w-14 shrink-0 items-center justify-center bg-ink text-background transition-colors hover:bg-accent hover:text-ink disabled:opacity-40"
+              className="flex w-14 shrink-0 items-center justify-center bg-accent text-ink transition-colors hover:bg-paper disabled:opacity-40"
             >
               <ArrowUp size={18} aria-hidden />
             </button>
@@ -164,7 +164,7 @@ function Bubble({ role, text }: { role: "user" | "assistant"; text: string }) {
     <div className={role === "user" ? "flex justify-end" : "flex justify-start"}>
       <p
         className={`max-w-[85%] whitespace-pre-line px-3.5 py-2.5 text-[15px] leading-relaxed ${
-          role === "user" ? "bg-ink text-background" : "bg-surface text-foreground"
+          role === "user" ? "bg-paper text-ink" : "bg-surface text-foreground"
         }`}
       >
         {text}

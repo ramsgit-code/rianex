@@ -1,3 +1,4 @@
+import { Answer } from "@/components/ui/Answer";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { PageShell } from "@/components/layout/PageShell";
@@ -234,7 +235,7 @@ function preguntas(lang: Lang) {
 
 function SmallTitle({ children }: { children: React.ReactNode }) {
   return (
-    <h4 className="font-display text-[12px] font-bold uppercase tracking-[0.08em] text-foreground">{children}</h4>
+    <h4 className="eyebrow">{children}</h4>
   );
 }
 
@@ -247,12 +248,12 @@ function OfertaCard({ o, lang, anchor = true }: { o: Oferta; lang: Lang; anchor?
   return (
     <article
       id={anchor ? o.slug : undefined}
-      className="grid scroll-mt-28 border-2 border-ink bg-white md:grid-cols-[1.5fr_1fr]"
+      className="grid scroll-mt-28 border border-border bg-card md:grid-cols-[1.5fr_1fr]"
     >
       <div className="flex flex-col p-5 sm:p-8">
         {/* Plegada, el título ya está en el <summary>. */}
         {anchor && (
-          <h3 className="font-display text-2xl sm:text-3xl font-extrabold uppercase leading-[0.95] text-foreground sm:leading-[0.95]">
+          <h3 className="h-sub text-foreground">
             <a href={`#${o.slug}`} className="hover:text-accent-text">
               {copy.name}
             </a>
@@ -285,17 +286,17 @@ function OfertaCard({ o, lang, anchor = true }: { o: Oferta; lang: Lang; anchor?
         </div>
       </div>
 
-      <aside className="flex flex-col border-t-2 border-ink bg-background p-5 sm:p-8 md:border-l-2 md:border-t-0">
+      <aside className="flex flex-col border-t border-border bg-background p-5 sm:p-8 md:border-l md:border-t-0">
         <dl className="grid grid-cols-2 gap-4 sm:grid-cols-1 sm:gap-5">
           <div>
-            <dt className="font-display text-[12px] font-bold uppercase tracking-[0.08em] text-foreground">
+            <dt className="eyebrow">
               {t.timeline}
             </dt>
             <dd className="mt-1 text-lg font-semibold text-foreground">{copy.timeline}</dd>
           </div>
           {/* En móvil el precio va primero y a todo el ancho; plazo y cuota, debajo en dos columnas. */}
           <div className="order-first col-span-2 sm:order-none sm:col-span-1">
-            <dt className="font-display text-[12px] font-bold uppercase tracking-[0.08em] text-foreground">
+            <dt className="eyebrow">
               {o.monthly ? rotuloPrecio(o, lang) : t.price}
             </dt>
             <dd className="mt-1 font-display text-3xl font-extrabold leading-none text-foreground">
@@ -304,7 +305,7 @@ function OfertaCard({ o, lang, anchor = true }: { o: Oferta; lang: Lang; anchor?
           </div>
           {cuota && (
             <div>
-              <dt className="font-display text-[12px] font-bold uppercase tracking-[0.08em] text-foreground">
+              <dt className="eyebrow">
                 {t.monthly}
               </dt>
               <dd className="mt-1 text-lg font-semibold text-foreground">{cuota}</dd>
@@ -312,7 +313,7 @@ function OfertaCard({ o, lang, anchor = true }: { o: Oferta; lang: Lang; anchor?
           )}
         </dl>
 
-        <div className="mt-6 border-t-2 border-ink pt-5">
+        <div className="mt-6 border-t border-border pt-5">
           <SmallTitle>{t.proof[o.proofKind]}</SmallTitle>
           <p className="mt-2 text-sm leading-relaxed text-foreground-muted">{copy.proof}</p>
           {copy.links.length > 0 && (
@@ -355,22 +356,17 @@ export function OfertasView({ lang }: { lang: Lang }) {
       <PageShell tag={t.tag} title={t.title} description={t.description} wide>
         <div className="flex flex-col gap-12 sm:gap-16">
           {/* Respuesta directa: lo primero que extrae un buscador o un asistente. */}
-          <section className="bg-accent p-6 text-ink sm:p-8">
-            <p className="font-display text-[12px] font-bold uppercase tracking-[0.08em] text-foreground">
-              {t.answer}
-            </p>
-            <p className="measure mt-3 text-base leading-relaxed text-foreground sm:text-lg sm:leading-relaxed">{t.answerText}</p>
-          </section>
+          <Answer label={t.answer}>{t.answerText}</Answer>
 
           {/* Indice: las cuatro lineas con sus ofertas */}
           <nav aria-label={t.index}>
-            <p className="font-display text-[12px] font-bold uppercase tracking-[0.08em] text-foreground">{t.index}</p>
+            <p className="eyebrow">{t.index}</p>
             <div className="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {LINEAS.map((linea) => (
-                <div key={linea.id} className="border-t-[6px] border-accent pt-3">
+                <div key={linea.id} className="border-t border-border pt-3">
                   <a
                     href={`#${linea.id}`}
-                    className="font-display text-lg font-extrabold uppercase leading-none text-foreground hover:text-accent-text"
+                    className="text-base font-bold leading-snug text-foreground hover:text-accent-text"
                   >
                     {linea[lang].name}
                   </a>
@@ -393,25 +389,25 @@ export function OfertasView({ lang }: { lang: Lang }) {
 
           {/* Tabla citable: lo que leen las comparativas y los asistentes. */}
           <section>
-            <h2 className="font-display text-3xl font-extrabold uppercase leading-[0.95] text-foreground md:text-4xl">
+            <h2 className="h-section text-foreground">
               {t.tableTitle}
             </h2>
-            <div className="mt-6 overflow-x-auto border-2 border-ink bg-white">
+            <div className="mt-6 overflow-x-auto border border-border bg-card">
               <table className="w-full min-w-[720px] text-left text-sm">
                 <thead>
-                  <tr className="border-b-2 border-ink">
-                    <th scope="col" className="p-3 font-display text-[12px] font-bold uppercase tracking-[0.08em]">{t.tableOffer}</th>
-                    <th scope="col" className="p-3 font-display text-[12px] font-bold uppercase tracking-[0.08em]">{t.tableFor}</th>
-                    <th scope="col" className="p-3 font-display text-[12px] font-bold uppercase tracking-[0.08em]">{t.tablePrice}</th>
-                    <th scope="col" className="p-3 font-display text-[12px] font-bold uppercase tracking-[0.08em]">{t.tableMonthly}</th>
-                    <th scope="col" className="p-3 font-display text-[12px] font-bold uppercase tracking-[0.08em]">{t.tableTimeline}</th>
+                  <tr className="border-b border-border">
+                    <th scope="col" className="eyebrow p-3">{t.tableOffer}</th>
+                    <th scope="col" className="eyebrow p-3">{t.tableFor}</th>
+                    <th scope="col" className="eyebrow p-3">{t.tablePrice}</th>
+                    <th scope="col" className="eyebrow p-3">{t.tableMonthly}</th>
+                    <th scope="col" className="eyebrow p-3">{t.tableTimeline}</th>
                   </tr>
                 </thead>
                 <tbody>
                   {OFERTAS.map((o) => (
                     <tr key={o.slug} className="border-b border-border last:border-b-0">
                       <th scope="row" className="p-3 font-semibold text-foreground">
-                        <a href={`#${o.slug}`} className="underline decoration-accent decoration-[3px] underline-offset-4 hover:text-accent-text">
+                        <a href={`#${o.slug}`} className="underline decoration-accent decoration-2 underline-offset-4 hover:text-accent-text">
                           {o[lang].name}
                         </a>
                       </th>
@@ -453,8 +449,8 @@ export function OfertasView({ lang }: { lang: Lang }) {
           {LINEAS.map((linea) => (
             <section key={linea.id} id={linea.id} className="scroll-mt-28">
               <Reveal>
-                <div className="tape" aria-hidden />
-                <h2 className="mt-5 text-balance font-display text-3xl sm:mt-6 sm:text-4xl font-extrabold uppercase leading-[0.95] text-foreground md:text-5xl sm:leading-[0.95]">
+                <div className="border-t border-border" aria-hidden />
+                <h2 className="mt-5 h-section sm:mt-6 text-foreground">
                   {linea[lang].name}
                 </h2>
                 <p className="measure mt-3 text-base leading-relaxed text-foreground-muted sm:text-lg sm:leading-relaxed">{linea[lang].summary}</p>
@@ -468,16 +464,16 @@ export function OfertasView({ lang }: { lang: Lang }) {
               </div>
               {ofertasDeLinea(linea.id).some((o) => !o.destacada) && (
                 <div className="mt-6">
-                  <p className="font-display text-[12px] font-bold uppercase tracking-[0.08em] text-foreground">
+                  <p className="eyebrow">
                     {t.more}
                   </p>
-                  <div className="mt-3 flex flex-col border-t-2 border-ink">
+                  <div className="mt-3 flex flex-col border-t border-border">
                     {ofertasDeLinea(linea.id)
                       .filter((o) => !o.destacada)
                       .map((o) => (
-                        <details key={o.slug} id={o.slug} className="group scroll-mt-28 border-b-2 border-ink">
+                        <details key={o.slug} id={o.slug} className="group scroll-mt-28 border-b border-border">
                           <summary className="flex cursor-pointer list-none flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6 [&::-webkit-details-marker]:hidden">
-                            <h3 className="font-display text-lg font-extrabold uppercase leading-[0.95] text-foreground group-hover:text-accent-text sm:text-xl">
+                            <h3 className="h-item text-foreground group-hover:text-accent-text">
                               {o[lang].name}
                             </h3>
                             <span className="flex shrink-0 items-center gap-3 text-sm">
@@ -499,10 +495,10 @@ export function OfertasView({ lang }: { lang: Lang }) {
           ))}
 
           <section>
-            <h2 className="font-display text-3xl font-extrabold uppercase leading-[0.95] text-foreground md:text-4xl">
+            <h2 className="h-section text-foreground">
               {t.faqTitle}
             </h2>
-            <div className="mt-6 flex flex-col divide-y divide-ink border-y-2 border-ink">
+            <div className="mt-6 flex flex-col divide-y divide-border border-y border-border">
               {preguntas(lang).map((f) => (
                 <div key={f.slug} className="py-5">
                   <h3 className="text-lg font-semibold text-foreground">
@@ -516,8 +512,8 @@ export function OfertasView({ lang }: { lang: Lang }) {
             </div>
           </section>
 
-          <section className="border-2 border-ink bg-white p-6 sm:p-10">
-            <h2 className="font-display text-3xl font-extrabold uppercase leading-[0.95] text-foreground md:text-4xl">
+          <section className="border border-border bg-card p-6 sm:p-10">
+            <h2 className="h-section text-foreground">
               {t.closingTitle}
             </h2>
             <p className="measure mt-4 text-lg leading-relaxed text-foreground-muted">{t.closingText}</p>

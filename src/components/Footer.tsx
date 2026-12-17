@@ -18,14 +18,14 @@ export function Footer() {
   const showCta = !["/diagnostico", "/en/diagnostico", "/", "/en"].includes(pathname);
 
   return (
-    <footer className="relative bg-ink text-background">
+    <footer className="relative border-t border-border bg-ink text-paper">
       {showCta && (
-        <div className="bg-accent text-ink">
+        <div className="on-tape bg-accent text-ink">
           <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 py-12 sm:px-8 md:flex-row md:items-center md:justify-between lg:px-12">
-            <p className="max-w-2xl text-balance font-display text-4xl font-extrabold uppercase leading-[0.92] md:text-5xl">
+            <p className="max-w-2xl h-section">
               {c.pageCta.title}
             </p>
-            <Link href={localize("/diagnostico")} className="btn-primary shrink-0">
+            <Link href={localize("/diagnostico")} className="btn-ink shrink-0">
               {c.footer.cta}
               <ArrowUpRight size={17} aria-hidden />
             </Link>
@@ -46,9 +46,9 @@ export function Footer() {
               sizes="130px"
               className="h-7 w-auto"
             />
-            <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-background/70">{c.footer.tagline}</p>
+            <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-paper/70">{c.footer.tagline}</p>
             <div className="mt-6 flex flex-col gap-3 text-[15px]">
-              <a href={`mailto:${EMAIL}`} className="inline-flex items-center gap-2.5 text-background hover:text-accent">
+              <a href={`mailto:${EMAIL}`} className="inline-flex items-center gap-2.5 text-paper hover:text-accent">
                 <Mail size={16} aria-hidden className="text-accent" />
                 {EMAIL}
               </a>
@@ -56,7 +56,7 @@ export function Footer() {
                 href={RIANEX_LINKEDIN}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 text-background hover:text-accent"
+                className="inline-flex items-center gap-2.5 text-paper hover:text-accent"
               >
                 <Linkedin size={16} aria-hidden className="text-accent" />
                 {lang === "en" ? "Follow Rianex on LinkedIn" : "Sigue a Rianex en LinkedIn"}
@@ -68,14 +68,14 @@ export function Footer() {
               pagina, para la gente y para los rastreadores. */}
           <nav className="grid grid-cols-1 gap-10 text-[15px] sm:grid-cols-[2fr_1fr] lg:col-span-8">
             <div>
-              <p className="border-b-2 border-accent pb-2 font-display text-[13px] font-bold uppercase tracking-[0.08em] text-background">
+              <p className="border-b border-paper/15 pb-3 font-display text-[13px] font-bold uppercase tracking-[0.14em] text-paper/60">
                 {c.footer.servicesLabel}
               </p>
               {/* En móvil la lista entera eran 19 líneas: se ve desde sm y en
                   móvil queda un enlace a /servicios. */}
               <Link
                 href={localize("/servicios")}
-                className="mt-4 inline-flex items-center gap-1.5 font-semibold text-background hover:text-accent sm:hidden"
+                className="mt-4 inline-flex items-center gap-1.5 font-semibold text-paper hover:text-accent sm:hidden"
               >
                 {lang === "en" ? `See all ${c.servicios.items.length} services` : `Ver los ${c.servicios.items.length} servicios`}
                 <ArrowUpRight size={15} aria-hidden />
@@ -83,7 +83,7 @@ export function Footer() {
               <ul className="mt-4 hidden grid-cols-1 gap-2.5 sm:grid sm:grid-cols-2">
                 {c.servicios.items.map((s) => (
                   <li key={s.slug}>
-                    <Link href={localize(`/servicios/${s.slug}`)} className="text-background/70 transition-colors hover:text-accent">
+                    <Link href={localize(`/servicios/${s.slug}`)} className="text-paper/70 transition-colors hover:text-accent">
                       {s.title}
                     </Link>
                   </li>
@@ -91,13 +91,13 @@ export function Footer() {
               </ul>
             </div>
             <div>
-              <p className="border-b-2 border-accent pb-2 font-display text-[13px] font-bold uppercase tracking-[0.08em] text-background">
+              <p className="border-b border-paper/15 pb-3 font-display text-[13px] font-bold uppercase tracking-[0.14em] text-paper/60">
                 {c.footer.pagesLabel}
               </p>
               <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 sm:flex sm:flex-col">
                 {c.footer.links.map((l) => (
                   <li key={l.href}>
-                    <Link href={localize(l.href)} className="text-background/70 transition-colors hover:text-accent">
+                    <Link href={localize(l.href)} className="text-paper/70 transition-colors hover:text-accent">
                       {l.label}
                     </Link>
                   </li>
@@ -107,7 +107,7 @@ export function Footer() {
           </nav>
         </div>
 
-        <div className="mt-10 flex flex-col gap-3 border-t sm:mt-14 border-background/15 pt-6 text-xs text-background/60 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col gap-3 border-t sm:mt-14 border-paper/15 pt-6 text-xs text-paper/60 sm:flex-row sm:items-center sm:justify-between">
           <p>© {year} Rianex · {c.footer.rights}</p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <Link href={lang === "en" ? "/en/aviso-legal" : "/aviso-legal"} className="hover:text-accent">

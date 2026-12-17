@@ -65,7 +65,7 @@ export function CookieConsent() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 16 }}
           transition={{ duration: 0.2 }}
-          className="fixed inset-x-2 bottom-2 z-[70] border-2 border-ink border-t-4 border-t-accent bg-white p-3 sm:inset-x-auto sm:bottom-4 sm:right-4 sm:w-[22rem] sm:p-4"
+          className="fixed inset-x-2 bottom-2 z-[70] border border-foreground/25 border-t-2 border-t-accent bg-surface p-3 sm:inset-x-auto sm:bottom-4 sm:right-4 sm:w-[22rem] sm:p-4"
         >
           <p className="text-[13px] leading-snug text-foreground-muted sm:text-sm">
             {t.text}{" "}

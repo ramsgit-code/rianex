@@ -32,12 +32,6 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
       Para el término general hacen falta dos cosas que no son de portada:
       la guía (ver «Código») y enlaces de otros sitios, que es lo que hoy
       falta (ver «Cómo te encuentra hoy una empresa»). Medir el 21-ene.
-- [ ] **¿Llevamos el estilo sobrio de la portada al resto de la web?
-      (16-dic)**. La portada va ahora en grafito, con titulares en minúscula
-      y secciones numeradas; las páginas de dentro siguen con el estilo
-      anterior (fondo claro, mayúsculas condensadas). Conviven porque
-      comparten cabecera, pie, color y tipo de letra, pero se nota el salto.
-      Si te gusta la portada, lo siguiente es /servicios y las fichas.
 - [ ] **Cómo te encuentra hoy una empresa (medido el 16-dic)**. Datos de
       Search Console, 17-nov a 14-dic: 18 clics, 7.780 impresiones, posición
       media 63. La marca «rianex» se buscó 3 veces en 28 días. Ninguna
@@ -653,6 +647,25 @@ Por orden de impacto:
 
 ## Hecho
 
+- **El estilo sobrio de la portada, en toda la web (17-dic)**. Ramiro, al
+  ver la portada: «lleva el estilo al resto de la web». Todas las páginas
+  públicas pasan a fondo grafito, titulares en minúscula y a ancho normal,
+  líneas finas en vez de cajas y cintas, y el amarillo solo en botones,
+  numeración y la llamada del pie. Cabecera en grafito con la marca en
+  claro. Cómo está hecho: los colores semánticos son variables CSS con dos
+  temas (grafito para la web, claro para `/admin` y para la hoja del
+  presupuesto que se imprime), más `.on-tape` para lo que va dentro de un
+  bloque amarillo; los titulares usan clases comunes (`.h-page`,
+  `.h-section`, `.h-sub`, `.h-card`) y los campos de formulario `.field`.
+  El bloque amarillo «En resumen» de las fichas es ahora una respuesta con
+  línea a la izquierda (`Answer`), para que el único bloque amarillo de
+  cada página sea la llamada del pie. El cuerpo de los artículos sube de 14
+  a 17 px en una columna más estrecha. La tarjeta social de `/og` llevaba
+  la paleta de una versión anterior (blanco y lima) y pasa a grafito y
+  amarillo. De paso: Tailwind no leía `src/lib`, así que las clases del
+  cuerpo de los artículos solo funcionaban si existían en otro sitio.
+  Sin cambios de texto, de URL ni de datos estructurados. `DESIGN.md`
+  describe el sistema nuevo.
 - **Portada sobria y orientada a «automatización con IA» (16-dic)**.
   Ramiro: «mejora la web home, veo mucha información… quiero posicionar en
   la automatización con IA», con una portada de referencia que le gusta

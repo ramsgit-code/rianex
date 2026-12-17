@@ -68,7 +68,7 @@ export function LandingView({ slug }: { slug: string }) {
       {video && <FlowSection flow={d.flow} />}
 
       {/* Qué incluye y cómo empezamos */}
-      <section className={video ? "" : "bg-white"}>
+      <section className={video ? "" : "bg-card"}>
         <div className="tape" />
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-2 lg:px-12">
           <div>

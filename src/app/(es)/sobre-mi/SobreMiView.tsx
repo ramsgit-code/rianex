@@ -13,7 +13,7 @@ function Checklist({ items }: { items: readonly string[] }) {
     <ul className="flex flex-col gap-4">
       {items.map((item) => (
         <li key={item} className="flex items-start gap-3 text-sm text-foreground-muted">
-          <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-ink bg-accent text-accent-text">
+          <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center bg-accent text-ink">
             <Check size={12} />
           </span>
           {item}
@@ -48,7 +48,7 @@ export function SobreMiView() {
             href={RAMIRO.linkedin}
             target="_blank"
             rel="me noopener noreferrer"
-            className="inline-flex items-center gap-1.5 self-start text-sm font-semibold text-foreground underline decoration-accent decoration-[3px] underline-offset-4 hover:text-accent-text"
+            className="inline-flex items-center gap-1.5 self-start text-sm font-semibold text-foreground underline decoration-accent decoration-2 underline-offset-4 hover:text-accent-text"
           >
             {a.linkedin}
             <ArrowRight size={15} />
@@ -61,7 +61,7 @@ export function SobreMiView() {
         {a.pillars.map((p, i) => (
           <Reveal key={p.title} delay={i * 0.06} className="h-full">
             <div className="card h-full">
-              <h2 className="font-display text-2xl font-extrabold uppercase leading-none text-foreground">
+              <h2 className="h-card text-foreground">
                 {p.title}
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-foreground-muted">
@@ -86,13 +86,13 @@ export function SobreMiView() {
 
       {/* stack técnico */}
       <div className="mt-16">
-        <p className="mb-4 font-display text-[12px] font-bold uppercase tracking-[0.08em] text-foreground">
+        <p className="mb-4 eyebrow">
           {a.stackLabel}
         </p>
         <div className="flex flex-wrap gap-2.5">
           {a.stack.map((tech, i) => (
             <Reveal as="span" key={tech} delay={i * 0.03}>
-              <span className="inline-flex items-center border border-border bg-white px-3 py-1.5 text-sm text-foreground-muted">
+              <span className="inline-flex items-center border border-border bg-card px-3 py-1.5 text-sm text-foreground-muted">
                 {tech}
               </span>
             </Reveal>

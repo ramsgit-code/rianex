@@ -34,10 +34,10 @@ function Field({
 }
 
 const inputClass =
-  "bg-background border border-border px-4 py-2.5 text-sm text-foreground placeholder:text-muted focus:outline-none focus:border-accent transition-colors";
+  "field";
 
 const selectClass =
-  "bg-background border border-border px-4 py-2.5 text-sm text-foreground focus:outline-none focus:border-accent transition-colors appearance-none";
+  "field appearance-none";
 
 /**
  * landing: slug del servicio cuando el formulario va dentro de una landing
@@ -253,7 +253,7 @@ export function DiagnosticForm({ landing }: { landing?: string } = {}) {
         </a>
         <p className="mt-4 text-xs text-muted">{f.success.note}</p>
         {chatToken && (
-          <div className="mx-auto mt-10 max-w-xl border-t-2 border-ink pt-8">
+          <div className="mx-auto mt-10 max-w-xl border-t border-border pt-8">
             {chatOpen ? (
               <ChatPrecualificacion token={chatToken} lang={lang} name={booking?.firstName ?? ""} />
             ) : (
@@ -282,9 +282,9 @@ export function DiagnosticForm({ landing }: { landing?: string } = {}) {
             {Math.round((step / TOTAL_STEPS) * 100)}%
           </span>
         </div>
-        <div className="h-1 rounded-full bg-border">
+        <div className="h-1 bg-border">
           <motion.div
-            className="h-1 rounded-full bg-accent"
+            className="h-1 bg-accent"
             animate={{ width: `${(step / TOTAL_STEPS) * 100}%` }}
             transition={{ duration: 0.3 }}
           />
@@ -434,8 +434,8 @@ export function DiagnosticForm({ landing }: { landing?: string } = {}) {
                         onClick={() => toggleObjetivo(opt)}
                         className={`border px-4 py-2.5 text-left text-sm transition-colors ${
                           objetivoValue.includes(opt)
-                            ? "border-accent bg-accent text-foreground"
-                            : "border-border text-foreground-muted hover:border-foreground-muted"
+                            ? "border-accent bg-accent font-semibold text-ink"
+                            : "border-foreground/40 text-foreground-muted hover:border-foreground"
                         }`}
                       >
                         {opt}

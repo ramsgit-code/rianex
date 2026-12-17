@@ -4,8 +4,8 @@ import { RootDocument } from "@/components/RootDocument";
 import { rootMetadata } from "@/lib/seo";
 
 export const viewport: Viewport = {
-  themeColor: "#FBFBF8",
-  colorScheme: "light",
+  themeColor: "#16181B",
+  colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
 };

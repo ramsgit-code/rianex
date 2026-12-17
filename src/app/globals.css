@@ -2,16 +2,97 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Planta Lean: hormigón claro, grafito y cinta amarilla de suelo. Plano:
-   sin degradados, sin sombras, sin cristal. El estado se marca (tachado,
-   banda, luz) y no solo con color. */
+/* Rianex sobria (dic-2026): una sola superficie grafito, titulares en
+   minúscula y a ancho normal, líneas finas y la cinta amarilla solo para lo que
+   importa. Plano: sin degradados, sin sombras, sin cristal. El estado se marca
+   (tachado, banda, luz) y no solo con color.
+
+   Los colores semánticos son variables: la web pública usa el tema grafito
+   (por defecto) y el panel /admin el claro (data-theme="light"). */
 
 :root {
-  --background: #ecedea;
-  --foreground: #16181b;
+  --c-background: 22 24 27; /* #16181B */
+  --c-surface: 29 32 36; /* #1D2024, panel un punto por encima del fondo */
+  --c-surface-2: 39 42 47; /* #272A2F */
+  --c-card: 22 24 27; /* las tarjetas no llevan relleno: solo línea */
+  --c-border: 56 58 61; /* #383A3D, la línea fina (hormigón al 15 %) */
+  --c-foreground: 236 237 234; /* #ECEDEA */
+  --c-foreground-muted: 188 190 187; /* #BCBEBB, 9:1 sobre el fondo */
+  --c-muted: 150 152 151; /* #969897, 6:1 sobre el fondo */
+  --c-accent-text: 255 194 14; /* el amarillo ya contrasta sobre grafito */
+  --c-go-text: 87 201 140; /* #57C98C */
+  --c-stop-text: 240 112 100; /* #F07064 */
+  --c-btn: 255 194 14;
+  --c-btn-fg: 22 24 27;
+  --c-btn-hover: 236 237 234;
+  --c-btn-hover-fg: 22 24 27;
+  --focus: #ecedea;
+  --scroll-track: #1d2024;
+  --scroll-thumb: #4b4e53;
   --tape: #ffc20e;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --c-background: 236 237 234; /* #ECEDEA */
+  --c-surface: 227 228 224; /* #E3E4E0 */
+  --c-surface-2: 216 218 212; /* #D8DAD4 */
+  --c-card: 255 255 255;
+  --c-border: 201 203 196; /* #C9CBC4 */
+  --c-foreground: 22 24 27; /* #16181B */
+  --c-foreground-muted: 62 65 71; /* #3E4147 */
+  --c-muted: 95 98 103; /* #5F6267 */
+  --c-accent-text: 122 86 0; /* #7A5600 */
+  --c-go-text: 22 115 63; /* #16733F */
+  --c-stop-text: 176 42 30; /* #B02A1E */
+  --c-btn: 22 24 27;
+  --c-btn-fg: 236 237 234;
+  --c-btn-hover: 255 194 14;
+  --c-btn-hover-fg: 22 24 27;
+  --focus: #16181b;
+  --scroll-track: #e3e4e0;
+  --scroll-thumb: #16181b;
   color-scheme: light;
+}
+
+/* Al imprimir, cualquier página sale en claro. */
+@media print {
+  :root {
+    --c-background: 255 255 255;
+    --c-surface: 243 244 241;
+    --c-surface-2: 232 233 229;
+    --c-card: 255 255 255;
+    --c-border: 201 203 196;
+    --c-foreground: 22 24 27;
+    --c-foreground-muted: 62 65 71;
+    --c-muted: 95 98 103;
+    --c-accent-text: 122 86 0;
+    --c-go-text: 22 115 63;
+    --c-stop-text: 176 42 30;
+    color-scheme: light;
+  }
+}
+
+/* Bloque amarillo (.on-tape junto a bg-accent): dentro, los semánticos se
+   leen en grafito y el botón principal pasa a ser el grafito. */
+.on-tape {
+  --c-background: 255 194 14;
+  --c-card: 255 194 14;
+  --c-surface: 242 180 0;
+  --c-border: 185 143 18; /* grafito al 30 % sobre el amarillo */
+  --c-foreground: 22 24 27;
+  --c-foreground-muted: 58 50 24; /* 8:1 sobre el amarillo */
+  --c-muted: 92 75 23; /* 5:1 sobre el amarillo */
+  --c-accent-text: 22 24 27;
+  --c-go-text: 22 24 27;
+  --c-stop-text: 22 24 27;
+  --c-btn: 22 24 27;
+  --c-btn-fg: 236 237 234;
+  --c-btn-hover: 236 237 234;
+  --c-btn-hover-fg: 22 24 27;
+  --focus: #16181b;
+  color: #16181b;
 }
 
 * {
@@ -29,16 +110,17 @@ html {
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: rgb(var(--c-background));
+  color: rgb(var(--c-foreground));
   font-family: var(--font-archivo), system-ui, sans-serif;
   font-stretch: 100%;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
-  caret-color: #16181b;
+  caret-color: var(--focus);
 }
 
-/* Los titulares van en Archivo condensada: el rótulo de planta. */
+/* Archivo condensada: solo para cifras y rótulos pequeños. Los titulares van
+   a ancho normal (clases .h-*). */
 .font-display {
   font-stretch: 72%;
 }
@@ -49,8 +131,13 @@ body {
 }
 
 :focus-visible {
-  outline: 3px solid #16181b;
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
+}
+
+/* Dentro de un bloque amarillo el foco claro no se ve: va en grafito. */
+.bg-accent :focus-visible {
+  outline-color: #16181b;
 }
 
 a {
@@ -62,14 +149,14 @@ a {
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #e3e4e0;
+  background: var(--scroll-track);
 }
 ::-webkit-scrollbar-thumb {
-  background: #16181b;
-  border: 3px solid #e3e4e0;
+  background: var(--scroll-thumb);
+  border: 3px solid var(--scroll-track);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #7a5600;
+  background: var(--tape);
 }
 
 .no-scrollbar {
@@ -106,23 +193,45 @@ a {
 
 @layer components {
   /* ---------- Botones: placas rectas, sin sombra ---------- */
+  /* Principal: amarillo sobre grafito (web) y grafito sobre claro (admin). */
   .btn-primary {
-    @apply relative inline-flex min-h-[3rem] items-center justify-center gap-2.5 bg-ink px-6 py-3
-           text-[15px] font-bold text-background transition-colors duration-200
-           hover:bg-accent hover:text-ink
-           active:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-50;
+    @apply relative inline-flex min-h-[3rem] items-center justify-center gap-2.5 px-6 py-3
+           text-[15px] font-bold transition-colors duration-200
+           disabled:cursor-not-allowed disabled:opacity-50;
+    background-color: rgb(var(--c-btn));
+    color: rgb(var(--c-btn-fg));
+  }
+  .btn-primary:hover:not(:disabled) {
+    background-color: rgb(var(--c-btn-hover));
+    color: rgb(var(--c-btn-hover-fg));
   }
 
+  /* Amarillo siempre (cabecera, héroe). */
   .btn-tape {
     @apply relative inline-flex min-h-[3rem] items-center justify-center gap-2.5 bg-accent px-6 py-3
            text-[15px] font-bold text-ink transition-colors duration-200
-           hover:bg-ink hover:text-accent;
+           hover:bg-paper hover:text-ink;
+  }
+
+  /* Grafito siempre: el botón que va DENTRO de un bloque amarillo. */
+  .btn-ink {
+    @apply relative inline-flex min-h-[3rem] items-center justify-center gap-2.5 bg-ink px-6 py-3
+           text-[15px] font-bold text-paper transition-colors duration-200
+           hover:bg-paper hover:text-ink;
   }
 
   .btn-secondary {
-    @apply inline-flex min-h-[3rem] items-center justify-center gap-2.5 border-2 border-ink
+    @apply inline-flex min-h-[3rem] items-center justify-center gap-2.5 border border-foreground/30
            bg-transparent px-6 py-3 text-[15px] font-semibold text-foreground
-           transition-colors duration-200 hover:bg-ink hover:text-background;
+           transition-colors duration-200 hover:border-accent-text hover:text-accent-text;
+  }
+
+  /* ---------- Campo de formulario ---------- */
+  /* Línea al 40 %: 3:1 sobre el fondo, lo mínimo para el borde de un control.
+     En móvil el texto va a 16 px para que iOS no haga zoom al enfocar. */
+  .field {
+    @apply w-full border border-foreground/40 bg-transparent px-4 py-2.5 text-base text-foreground
+           transition-colors placeholder:text-muted focus:border-accent focus:outline-none sm:text-sm;
   }
 
   /* ---------- Layout ---------- */
@@ -134,32 +243,54 @@ a {
     @apply relative mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20 md:py-24 lg:px-12;
   }
 
-  /* Cinta de suelo: separa estaciones (secciones) sin cajas. */
+  /* Separador entre bloques: antes una cinta amarilla de 6 px, ahora la
+     línea fina de toda la web. */
   .tape {
-    @apply h-1.5 w-full bg-accent;
+    @apply h-px w-full bg-border;
   }
 
   /* ---------- Rótulo pequeño (chip de sector, etiqueta de lista) ---------- */
   .tag {
-    @apply mb-3 inline-flex w-fit items-center bg-ink px-2 py-1 font-display text-[12px] font-bold
-           uppercase tracking-[0.08em] text-background;
+    @apply mb-3 inline-flex w-fit items-center border border-foreground/25 px-2 py-1 font-display text-[12px] font-bold
+           uppercase tracking-[0.1em] text-foreground-muted;
   }
 
-  /* ---------- Tarjeta kanban: blanca, plana, recta ---------- */
+  /* Rótulo sobre un titular: lo único en mayúsculas junto con las cifras. */
+  .eyebrow {
+    @apply font-display text-[13px] font-bold uppercase tracking-[0.14em] text-muted;
+  }
+
+  /* ---------- Tarjeta: sin relleno, línea fina, recta ---------- */
   .card {
-    @apply relative overflow-hidden border border-border bg-white p-6 transition-colors duration-200;
+    @apply relative overflow-hidden border border-border bg-card p-6 transition-colors duration-200;
   }
   .card:hover {
-    @apply border-ink;
+    @apply border-foreground/40;
   }
 
   .glass {
-    @apply border border-border bg-white;
+    @apply border border-border bg-card;
   }
 
-  /* ---------- Tipografía ---------- */
+  /* ---------- Titulares: minúscula, ancho normal, tamaño contenido ---------- */
+  .h-page {
+    @apply text-balance text-[clamp(2.25rem,5.2vw,4.25rem)] font-extrabold leading-[1.04] tracking-[-0.035em];
+  }
+  .h-section {
+    @apply text-balance text-[clamp(1.75rem,3.4vw,2.75rem)] font-bold leading-[1.08] tracking-[-0.03em];
+  }
+  .h-sub {
+    @apply text-balance text-[clamp(1.4rem,2.2vw,1.75rem)] font-bold leading-[1.15] tracking-[-0.025em];
+  }
+  .h-card {
+    @apply text-xl font-bold leading-snug tracking-[-0.02em];
+  }
+  .h-item {
+    @apply text-lg font-bold leading-snug tracking-[-0.015em];
+  }
+  /* compatibilidad: el titular de sección de antes */
   .section-title {
-    @apply text-balance font-display text-4xl font-extrabold uppercase leading-[0.95] tracking-[-0.01em] text-foreground md:text-6xl;
+    @apply text-balance text-[clamp(1.75rem,3.4vw,2.75rem)] font-bold leading-[1.08] tracking-[-0.03em] text-foreground;
   }
 
   /* resaltado: cinta amarilla bajo la frase, nunca degradado */
@@ -170,7 +301,7 @@ a {
   }
 
   .data-tag {
-    @apply inline-flex items-center gap-1.5 border border-border bg-white px-2 py-1
+    @apply inline-flex items-center gap-1.5 border border-border bg-card px-2 py-1
            font-mono text-[11px] font-medium tracking-tight text-foreground-muted;
   }
 }

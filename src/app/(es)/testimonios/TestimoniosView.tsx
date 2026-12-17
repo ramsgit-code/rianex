@@ -14,7 +14,7 @@ import { RIANEX_PERFILES } from "@/lib/seo";
 const SORTLIST = RIANEX_PERFILES.find((u) => u.includes("sortlist.com"))!;
 
 const inputClass =
-  "bg-background border border-border px-4 py-2.5 text-sm text-foreground placeholder:text-muted focus:outline-none focus:border-accent transition-colors";
+  "field";
 
 export function TestimoniosView({ items }: { items: TestimonialItem[] }) {
   const { c, lang } = useLang();
@@ -62,7 +62,7 @@ export function TestimoniosView({ items }: { items: TestimonialItem[] }) {
                   “{lang === "en" ? item.quoteEn ?? item.quote : item.quote}”
                 </blockquote>
                 <figcaption className="mt-5 flex items-center gap-3 border-t border-border pt-4">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-border bg-white text-sm font-semibold text-accent-text">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-border bg-card text-sm font-semibold text-accent-text">
                     {item.imageUrl ? (
                       /* eslint-disable-next-line @next/next/no-img-element */
                       <img
@@ -98,7 +98,7 @@ export function TestimoniosView({ items }: { items: TestimonialItem[] }) {
 
       {/* reseñas fuera de la web y casos: la pagina solo tenia dos opiniones */}
       <section className="mt-14 max-w-3xl">
-        <h2 className="font-display text-2xl font-extrabold uppercase leading-none text-foreground">
+        <h2 className="h-card text-foreground">
           {t.moreTitle}
         </h2>
         <p className="mt-3 text-[15px] leading-relaxed text-foreground-muted">{t.moreDesc}</p>
@@ -117,7 +117,7 @@ export function TestimoniosView({ items }: { items: TestimonialItem[] }) {
       {/* formulario */}
       <div className="mt-14 max-w-xl">
         <div className="card">
-          <h2 className="font-display text-2xl font-extrabold uppercase leading-none text-foreground">
+          <h2 className="h-card text-foreground">
             {t.formTitle}
           </h2>
 

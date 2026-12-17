@@ -83,7 +83,7 @@ export function ProcessBoard({
       onTouchStart={() => setPaused(true)}
       onTouchEnd={() => setPaused(false)}
     >
-      <div className="flex items-center justify-between border-b-[6px] border-accent pb-2 font-display text-[13px] font-bold uppercase tracking-[0.08em] text-foreground">
+      <div className="flex items-center justify-between border-b border-border pb-2 eyebrow">
         <span>{label}</span>
         {/* Sin aria-live: es un ejemplo ilustrativo y el contador cambia
             cada pocos segundos; anunciarlo en bucle satura al lector. */}
@@ -96,7 +96,7 @@ export function ProcessBoard({
       </div>
 
       <LayoutGroup>
-        <div className="grid grid-cols-3 border-l-[6px] border-ink">
+        <div className="grid grid-cols-3 border-l-[6px] border-border">
           {lanes.map((lane, li) => {
             const inLane = tasks
               .map((t, i) => ({ t, i }))
@@ -125,9 +125,9 @@ export function ProcessBoard({
                       layout={!reduce}
                       layoutId={reduce ? undefined : `task-${i}`}
                       transition={{ type: "spring", stiffness: 260, damping: 30 }}
-                      className="relative bg-white"
+                      className="relative bg-card"
                     >
-                      <span aria-hidden className={`block h-2 w-full transition-colors duration-500 ${BAND[stages[i]]}`} />
+                      <span aria-hidden className={`block h-0.5 w-full transition-colors duration-500 ${BAND[stages[i]]}`} />
                       <div className="p-2.5 sm:p-3">
                         <p
                           className={`text-[12.5px] font-semibold leading-snug text-foreground sm:text-sm ${

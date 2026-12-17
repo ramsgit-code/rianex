@@ -16,7 +16,7 @@ const link = "text-accent-text underline underline-offset-2";
 
 function H({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="mb-3 mt-10 font-display text-xl font-semibold tracking-tight text-foreground">
+    <h2 className="h-card mb-3 mt-10 text-foreground">
       {children}
     </h2>
   );

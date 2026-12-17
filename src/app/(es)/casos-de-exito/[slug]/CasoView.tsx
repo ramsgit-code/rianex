@@ -12,16 +12,17 @@ import { getPost } from "@/lib/blog";
 import { RAMIRO, SITE_URL } from "@/lib/seo";
 import { LASTMOD } from "@/lib/lastmod";
 import { PageSources } from "@/components/PageSources";
+import { Answer } from "@/components/ui/Answer";
 
 // Pagina de un caso de exito. Componente de servidor: la historia completa
 // (contexto, que se monto, resultado y cita del cliente) tiene que estar en el
 // HTML, que es lo que un asistente de IA cita como ejemplo.
 
 const LOGO_DIMENSIONS: Record<string, { width: number; height: number }> = {
-  "/logos/hospital-capilar-dark.png": { width: 396, height: 117 },
-  "/logos/eventos-barcelona-dark.png": { width: 435, height: 117 },
-  "/logos/growth4u-dark.png": { width: 339, height: 64 },
-  "/logos/tribeca-dark.png": { width: 800, height: 800 },
+  "/logos/hospital-capilar.png": { width: 396, height: 117 },
+  "/logos/eventos-barcelona.png": { width: 435, height: 117 },
+  "/logos/growth4u.png": { width: 339, height: 64 },
+  "/logos/tribeca.png": { width: 800, height: 800 },
 };
 
 const LABELS = {
@@ -61,7 +62,7 @@ const LABELS = {
 
 function SectionTitle({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="font-display text-4xl font-extrabold uppercase leading-[0.95] text-foreground">
+    <h2 className="h-section text-foreground">
       {children}
     </h2>
   );
@@ -132,7 +133,7 @@ export function CasoView({ slug, lang }: { slug: string; lang: Lang }) {
         // hasta el pie, y en móvil el del menú va escondido.
         cta={{ href: href("/diagnostico"), label: c.pageCta.button }}
       >
-        <div className="flex flex-col gap-14">
+        <div className="flex flex-col gap-14 sm:gap-20">
           <div className="-mt-4 flex flex-wrap items-center justify-between gap-4">
             <Link
               href={href("/casos-de-exito")}
@@ -155,12 +156,7 @@ export function CasoView({ slug, lang }: { slug: string; lang: Lang }) {
 
           {/* priority: en movil es lo mas grande del primer pantallazo (LCP). */}
           <Reveal priority>
-            <section className="bg-accent p-6 text-ink sm:p-8">
-              <p className="font-display text-[12px] font-bold uppercase tracking-[0.08em] text-foreground">
-                {t.answer}
-              </p>
-              <p className="mt-3 text-lg leading-relaxed text-foreground">{d.answer}</p>
-            </section>
+            <Answer label={t.answer}>{d.answer}</Answer>
           </Reveal>
 
           {/* Cifras clave y servicios arriba, antes de la historia: es lo que
@@ -168,12 +164,12 @@ export function CasoView({ slug, lang }: { slug: string; lang: Lang }) {
               de los resultados del caso, sin datos nuevos. */}
           <Reveal>
             <section aria-label={t.keyFigures}>
-              <p className="font-display text-[12px] font-bold uppercase tracking-[0.08em] text-foreground">
+              <p className="eyebrow">
                 {t.keyFigures}
               </p>
               <ul className="mt-3 grid gap-3 sm:grid-cols-3">
                 {d.results.slice(0, 3).map((r) => (
-                  <li key={r} className="flex gap-2 border-2 border-ink bg-white p-4 text-sm leading-snug text-foreground">
+                  <li key={r} className="flex gap-2 border border-border bg-card p-4 text-sm leading-snug text-foreground">
                     <Check size={16} aria-hidden className="mt-0.5 shrink-0 text-accent-text" />
                     <span>{r}</span>
                   </li>
@@ -186,7 +182,7 @@ export function CasoView({ slug, lang }: { slug: string; lang: Lang }) {
                     <Link
                       key={sv.slug}
                       href={href(`/servicios/${sv.slug}`)}
-                      className="border border-ink px-2 py-0.5 text-foreground hover:bg-accent"
+                      className="border border-foreground/25 px-2 py-0.5 text-foreground transition-colors hover:border-accent hover:text-accent"
                     >
                       {sv.title}
                     </Link>
@@ -205,7 +201,7 @@ export function CasoView({ slug, lang }: { slug: string; lang: Lang }) {
                   playsInline
                   preload="none"
                   poster={d.video.poster}
-                  className="mt-5 aspect-video w-full border border-border bg-white"
+                  className="mt-5 aspect-video w-full border border-border bg-card"
                 >
                   <source src={d.video.src} type="video/mp4" />
                 </video>
@@ -224,12 +220,12 @@ export function CasoView({ slug, lang }: { slug: string; lang: Lang }) {
                   ))}
                 </div>
               </div>
-              <div className="flex flex-col items-center justify-center border border-ink bg-white p-8 text-center">
-                <p className="font-display text-[12px] font-bold uppercase tracking-[0.08em] text-foreground">{t.results.replace("{c}", d.client)}</p>
-                <p className="mt-2 font-display text-6xl font-semibold tracking-tight text-accent-text">
+              <div className="flex flex-col justify-center border border-border p-8">
+                <p className="eyebrow">{t.results.replace("{c}", d.client)}</p>
+                <p className="mt-4 font-display text-6xl font-extrabold leading-none tabular-nums text-accent sm:text-7xl">
                   {ficha.metric}
                 </p>
-                <p className="mt-2 text-sm text-foreground-muted">{ficha.metricLabel}</p>
+                <p className="mt-3 text-[15px] leading-snug text-foreground-muted">{ficha.metricLabel}</p>
               </div>
             </section>
           </Reveal>
@@ -240,19 +236,19 @@ export function CasoView({ slug, lang }: { slug: string; lang: Lang }) {
               <ol className="mt-6 grid gap-5 sm:grid-cols-2">
                 {d.built.map((b, i) => (
                   <li key={b.title} className="card">
-                    <span className="font-mono text-xs text-accent-text">0{i + 1}</span>
-                    <h3 className="mt-2 font-display text-2xl font-extrabold uppercase leading-none text-foreground">{b.title}</h3>
+                    <span className="font-display text-[13px] font-bold tabular-nums tracking-[0.14em] text-accent-text">0{i + 1}</span>
+                    <h3 className="mt-2 h-card text-foreground">{b.title}</h3>
                     <p className="mt-1.5 text-sm leading-relaxed text-foreground-muted">{b.desc}</p>
                   </li>
                 ))}
               </ol>
               {ficha.stack.length > 0 && (
                 <div className="mt-5 flex flex-wrap items-center gap-1.5">
-                  <span className="mr-1 font-display text-[12px] font-bold uppercase tracking-[0.08em] text-foreground">{t.stack}</span>
+                  <span className="mr-1 eyebrow">{t.stack}</span>
                   {ficha.stack.map((tool) => (
                     <span
                       key={tool}
-                      className="rounded-full border border-border bg-white px-2.5 py-1 text-[11px] text-foreground-muted"
+                      className="border border-border px-2.5 py-1 text-[12px] text-foreground-muted"
                     >
                       {tool}
                     </span>
@@ -308,7 +304,7 @@ export function CasoView({ slug, lang }: { slug: string; lang: Lang }) {
               {sector && d.sector && (
                 <Link
                   href={href(`/soluciones/${d.sector}`)}
-                  className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-foreground underline decoration-accent decoration-[3px] underline-offset-4 hover:text-accent-text"
+                  className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-foreground underline decoration-accent decoration-2 underline-offset-4 hover:text-accent-text"
                 >
                   {t.sector}: {sector.h1}
                   <ArrowRight size={15} />

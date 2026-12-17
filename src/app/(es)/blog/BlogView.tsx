@@ -67,7 +67,7 @@ export function BlogView({ posts }: { posts: Post[] }) {
                 {b.searchLabel}
               </label>
               <div className="relative max-w-2xl">
-                <Search size={20} aria-hidden className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-ink" />
+                <Search size={20} aria-hidden className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted" />
                 <input
                   id="blog-buscar"
                   type="search"
@@ -76,14 +76,14 @@ export function BlogView({ posts }: { posts: Post[] }) {
                   placeholder={b.searchPlaceholder}
                   autoComplete="off"
                   enterKeyHint="search"
-                  className="min-h-[3.5rem] w-full border-2 border-ink bg-white pl-12 pr-14 text-base font-medium text-ink outline-none placeholder:font-normal placeholder:text-muted focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-ink [&::-webkit-search-cancel-button]:appearance-none"
+                  className="min-h-[3.5rem] w-full border border-foreground/30 bg-transparent pl-12 pr-14 text-base font-medium text-foreground outline-none placeholder:font-normal placeholder:text-muted focus-visible:border-accent focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent [&::-webkit-search-cancel-button]:appearance-none"
                 />
                 {query && (
                   <button
                     type="button"
                     onClick={() => setQuery("")}
                     aria-label={b.searchClear}
-                    className="absolute right-2 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center text-ink transition-colors hover:bg-accent"
+                    className="absolute right-2 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center text-foreground-muted transition-colors hover:text-accent"
                   >
                     <X size={18} aria-hidden />
                   </button>
@@ -95,7 +95,7 @@ export function BlogView({ posts }: { posts: Post[] }) {
             </form>
 
             {visibles.length === 0 ? (
-              <div className="border-2 border-ink bg-white p-6 sm:p-8">
+              <div className="border border-border p-6 sm:p-8">
                 <p className="measure text-lg leading-relaxed text-foreground">{b.searchNone}</p>
                 <button type="button" onClick={() => setQuery("")} className="btn-primary mt-6">
                   {b.searchAll}
@@ -112,7 +112,7 @@ export function BlogView({ posts }: { posts: Post[] }) {
                         animacion mientras se escribe en el buscador. */}
                     <Reveal priority={orden < 2} delay={(orden % 4) * 0.05} className="h-full">
                       <Link href={localize(`/blog/${post.slug}`)} className="card group flex h-full flex-col">
-                        <h2 className="font-display text-2xl font-extrabold uppercase leading-none text-foreground transition-colors group-hover:text-accent-text">
+                        <h2 className="h-card text-foreground transition-colors group-hover:text-accent-text">
                           {title}
                         </h2>
                         <p className="mb-4 mt-2 flex-1 text-sm leading-relaxed text-foreground-muted">{description}</p>
