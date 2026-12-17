@@ -95,7 +95,8 @@ export function BlogPostContent({ post }: { post: Post }) {
             <source src={post.video.src} type="video/mp4" />
           </video>
         )}
-        <div>{renderMarkdown(content, post.linkPolicy ?? "nofollow")}</div>
+        {/* break-words: una variable o una URL larga no ensancha la página en móvil. */}
+        <div className="break-words">{renderMarkdown(content, post.linkPolicy ?? "nofollow")}</div>
 
         {post.related && post.related.length > 0 && (
           <aside className="mt-16 border-t border-border pt-8">

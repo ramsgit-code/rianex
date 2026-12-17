@@ -7,6 +7,7 @@ import { CalculadoraAusencias } from "@/components/CalculadoraAusencias";
 import { localizePath, type Lang } from "@/lib/i18n";
 import { getPost } from "@/lib/blog";
 import { ORGANIZATION_ID, RAMIRO, SITE_URL } from "@/lib/seo";
+import { Preguntas } from "@/components/ui/Preguntas";
 
 // Calculadora de coste de ausencias (no-shows) en una clinica. La herramienta
 // es interactiva, pero la formula, los supuestos y las preguntas van en el
@@ -234,13 +235,8 @@ export function AusenciasView({ lang }: { lang: Lang }) {
           <Reveal>
             <section>
               <h2 className="h-section text-foreground">{t.faqTitle}</h2>
-              <div className="mt-6 flex flex-col divide-y divide-border border-y border-border">
-                {t.faqs.map((f) => (
-                  <div key={f.q} className="py-5">
-                    <h3 className="text-lg font-semibold text-foreground">{f.q}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-foreground-muted">{f.a}</p>
-                  </div>
-                ))}
+              <div className="mt-6">
+                <Preguntas items={t.faqs} />
               </div>
             </section>
           </Reveal>
