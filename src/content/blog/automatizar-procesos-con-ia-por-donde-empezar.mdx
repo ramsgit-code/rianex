@@ -1,63 +1,94 @@
 ---
-title: "Automatización de procesos con IA: qué es y por dónde empezar"
-seoTitle: "Automatización de procesos con IA: qué es y cómo empezar"
-description: "Qué es la automatización de procesos con IA, qué procesos se pueden automatizar en una pyme, cuál elegir primero, cuánto tarda y cuánto cuesta."
+title: "Automatización con IA: qué es, qué se puede automatizar y cómo empezar"
+seoTitle: "Automatización con IA: qué es, ejemplos y cómo empezar"
+description: "Qué es la automatización con IA, qué procesos se pueden automatizar en una empresa, cómo se hace paso a paso, con qué herramientas y cuánto cuesta."
 date: "2026-09-16"
-updated: "2026-11-30"
+updated: "2026-12-17"
 tags: ["automatización", "ia", "procesos", "pyme"]
 cluster: "automatizacion-ia"
 author: "Ramiro Pérez Rodero"
 draft: false
 ---
 
-Casi todas las empresas que nos llaman han intentado automatizar algo antes. [Un Zap](https://help.zapier.com/hc/en-us/articles/8496309697421-Create-Zaps "follow") que conectaba el formulario con una hoja de cálculo. Un chatbot que se instaló un martes y se desinstaló el jueves. Una automatización de correos que sigue enviando mensajes a gente que ya es cliente.
+La automatización con IA consiste en que un programa haga, cada vez que ocurre, un trabajo repetitivo que hoy hace una persona: contestar a un cliente, dar una cita, preparar una propuesta o pasar datos de un programa a otro. Se distingue de la automatización de toda la vida en que un modelo de IA lee y escribe lenguaje, así que también resuelve lo que llega desordenado, como un WhatsApp escrito a su manera, un correo de tres párrafos o un PDF sin formato.
 
-El patrón se repite: no falló la herramienta, falló la elección del proceso.
+En Rianex montamos estos sistemas para empresas y después los operamos cada mes. Esta guía reúne lo que hemos aprendido haciéndolo: qué se puede automatizar, cómo se hace paso a paso, con qué herramientas, cuánto cuesta y por qué proceso conviene empezar.
 
-Automatizar bien no empieza escogiendo software. Empieza decidiendo qué merece la pena automatizar, y eso es una pregunta de negocio, no de tecnología.
+## Qué es la automatización con IA y en qué se diferencia de la clásica
 
-## La respuesta corta
+Una automatización clásica funciona con reglas escritas de antemano. Si llega un formulario, crea el contacto, lo asigna a un comercial y manda el correo de bienvenida. Hace siempre lo mismo, y lo hace bien mientras la información venga en casillas.
 
-La automatización de procesos con IA consiste en que un proceso de la empresa se ejecute solo cada vez que ocurre, con reglas para mover los datos y disparar acciones, y con un modelo de IA solo en los pasos que necesitan leer o redactar texto libre. Para empezar, elige un proceso que cumpla cuatro condiciones a la vez: ocurre muchas veces, sigue reglas estables, cuesta tiempo medible y su fallo tiene consecuencias. En la mayoría de pymes ese proceso está entre que llega un contacto y alguien hace algo con él. Mide volumen, tiempo y fuga antes de tocar nada, centraliza, automatiza lo obvio y solo después mete IA. Un primer proceso bien acotado se implanta en cuatro a seis semanas.
+La automatización con inteligencia artificial añade un modelo de lenguaje en los pasos donde hay que entender o redactar. El modelo lee el mensaje, decide qué pide quien lo escribe y prepara la respuesta o el dato que necesita el paso siguiente. Todo lo demás siguen siendo reglas.
 
-No es solo nuestra experiencia. Cuando el equipo de economía de Anthropic preguntó a 58 empresas qué se habían construido con IA, 80 de las 100 herramientas que le describieron automatizaban un trabajo que hasta entonces se hacía a mano.
+| | Automatización clásica | Automatización con IA |
+|---|---|---|
+| Qué entiende | Datos en campos fijos: un formulario, una fila de una hoja de cálculo | Texto libre, audio y documentos |
+| Cómo decide | Con reglas escritas de antemano | Con reglas, y con un modelo donde la regla no llega |
+| Un ejemplo | Enviar un recordatorio 24 horas antes de la cita | Leer un correo y decidir si lo manda un cliente, un proveedor o un anunciante |
+| Dónde falla | En el caso que nadie había previsto | Cuando nadie revisa lo que decide el modelo |
+| Coste por uso | Casi cero | Cada llamada al modelo se paga |
 
-Si lo que te toca es decidir cómo meter IA en toda la empresa, y no solo en un proceso, empieza por [cómo implementar IA en tu empresa](/blog/como-implementar-ia-en-tu-empresa).
+En un proyecto bien planteado, la mayor parte del trabajo es automatización clásica y la IA se queda en dos o tres pasos. En el sistema comercial que montamos para [Eventos Barcelona](/casos-de-exito/eventos-barcelona) hay ocho pasos entre el correo que entra y el seguimiento de la propuesta, y el modelo decide en dos: si escribe un cliente, un artista o un proveedor, y si habla de un proyecto nuevo o de uno ya abierto.
 
-## Qué procesos se pueden automatizar con IA
+Poner un modelo donde bastaba una regla sale [más lento, más caro y menos predecible](https://www.anthropic.com/engineering/building-effective-agents "follow"), y cuando algo falla cuesta más encontrar por qué. Si una decisión se puede escribir como «si pasa esto, haz esto otro», la escribimos así y dejamos el modelo fuera.
 
-Casi cualquier proceso que se repite y recibe información desordenada (mensajes, correos, formularios con texto libre, documentos) se puede automatizar con IA. En una pyme, los más habituales son estos:
+## Qué se puede automatizar con IA en una empresa
 
-- **Ventas y captación**: responder al momento a cada contacto que llega, cualificarlo, agendar la llamada y hacer el seguimiento hasta que contesta.
-- **Propuestas y presupuestos**: generar la propuesta a partir de los datos de la llamada y avisar si el cliente no la abre.
-- **Atención al cliente**: clasificar los mensajes que entran, contestar las preguntas repetidas y pasar a una persona lo que pide criterio.
-- **Agenda**: confirmar, recordar y reprogramar citas sin que nadie llame.
-- **Administración**: leer facturas, albaranes o documentos y pasar los datos al sistema que toca.
-- **Dirección**: preparar el resumen semanal de lo que ha entrado, lo que se ha cerrado y lo que se ha perdido.
+Se puede automatizar lo que se repite mucho, sigue reglas que alguien sabría explicar y cuesta dinero cuando falla. En las empresas con las que trabajamos, casi todo cabe en cuatro trabajos:
 
-Los tenemos uno a uno, con qué hace la automatización y dónde entra la IA, en [veinte ejemplos de automatización de procesos por sector](/blog/ejemplos-automatizacion-procesos-con-ia). Que se pueda automatizar no significa que convenga empezar por ahí. Para elegir el primero sirven las cuatro condiciones de abajo.
+- **Atender y dar cita.** Contestar por WhatsApp, web o teléfono a cualquier hora, resolver las preguntas de siempre, cualificar a quien escribe y dejar la cita en la agenda. Lo que el agente no sabe resolver pasa a una persona con la conversación delante.
+- **Seguimiento comercial.** Responder al momento a cada contacto que llega, preparar la propuesta con los datos de la llamada, avisar si el cliente no la abre e insistir hasta que contesta.
+- **Operaciones y papeleo.** Leer facturas, albaranes o pedidos y pasar los datos al programa que toca, clasificar el correo que entra y preparar el informe semanal para dirección.
+- **Supervisar la IA que ya está en marcha.** Revisar qué hacen los agentes, cuánto gastan en modelos y qué decisiones necesitan el visto bueno de una persona.
 
-## Por qué el primer proyecto casi siempre se elige mal
+Lo que pide criterio en cada caso, como una queja compleja o una negociación, se queda en el equipo. Tenemos veinte procesos concretos, con lo que hace la automatización y dónde entra la IA en cada uno, en [ejemplos de automatización de procesos con IA por sector](/blog/ejemplos-automatizacion-procesos-con-ia).
 
-Cuando alguien decide automatizar, suele coger una de estas tres cosas: lo más visible, lo más molesto o lo más moderno.
+## Cuatro ejemplos reales de automatización con IA
 
-Lo más visible suele ser la web o el chat, porque se ve desde fuera. Lo más molesto suele ser esa tarea que alguien odia hacer los viernes. Y lo más moderno es lo que salió en LinkedIn esa semana.
+Los cuatro son sistemas que hemos montado. En cada uno separamos lo que hace la regla de lo que hace el modelo y damos la cifra que tenemos medida.
 
-Ninguno de los tres criterios tiene nada que ver con el retorno.
+| Proceso | Qué hacen las reglas | Qué hace la IA | Lo que se midió |
+|---|---|---|---|
+| Propuestas comerciales, en [Eventos Barcelona](/casos-de-exito/eventos-barcelona) | Al colgar la llamada, un formulario de tres a cinco minutos genera la propuesta en web y en PDF, la envía y la registra en el CRM | Nada: es una plantilla con reglas | De uno a tres días a unos 8 minutos |
+| El correo que entra, también en Eventos Barcelona | Limpian el correo, buscan o crean el contacto y abren la oportunidad en su pipeline | Un modelo en servidor propio decide si escribe un cliente, un artista o un proveedor | En siete semanas, 17 de las 50 oportunidades nuevas las creó el clasificador |
+| Atención y cita por WhatsApp, en [Hospital Capilar](/casos-de-exito/hospital-capilar), con Growth4U | Un quiz puntúa a cada lead, ocho workflows llevan el seguimiento y la cita se agenda en Koibox | Un bot contesta las dudas por WhatsApp a cualquier hora y vuelve a escribir a quien se quedó a medias | Unos 255 leads recibieron ese segundo mensaje en la primera tanda |
+| Campañas de Meta y Google Ads, en [Tribeca Media](/casos-de-exito/tribeca-media) | Dejan cada propuesta pendiente de aprobación durante 24 horas y registran quién la aprobó | Un agente detecta lo que deja de funcionar y propone pausar, bajar presupuesto o crear campañas | 0 cambios aplicados sin la aprobación de una persona |
 
-Un proceso merece automatizarse cuando cumple cuatro condiciones a la vez: ocurre muchas veces, sigue reglas estables, cuesta tiempo medible y su fallo tiene consecuencias. Si falla alguna de las cuatro, el proyecto se complica más de lo que rinde.
+El primero es el que más enseña. La propuesta de Eventos Barcelona tardaba entre uno y tres días en salir después de cada llamada, y para entonces el cliente ya había pedido presupuesto a otros. Ahora sale unos 8 minutos después de colgar, y en ese tramo no trabaja ningún modelo. Hay una plantilla con la marca de la empresa y reglas que envían, registran y recuerdan: si el cliente no abre la propuesta en 48 horas recibe un recordatorio, y si la abre y no contesta en 72, el aviso le llega al comercial. Lo contamos por dentro en [propuestas comerciales en 8 minutos](/blog/propuestas-comerciales-automaticas).
 
-## Las cuatro condiciones, una a una
+La IA entró después, en el buzón. Las solicitudes de clientes llegaban mezcladas con artistas, proveedores y publicidad, y alguien tenía que leerlo todo para saber cuáles eran clientes. Ese trabajo de leer y decidir es el que una regla no puede hacer.
 
-**Ocurre muchas veces.** Automatizar algo que pasa dos veces al mes no compensa casi nunca. El coste de construirlo y mantenerlo se come el ahorro. La frecuencia es lo primero que hay que mirar, y conviene medirla de verdad en lugar de estimarla: la percepción de cuánto se repite una tarea suele estar muy desviada.
+El agente de Tribeca Media está en el otro extremo. Actúa sobre cuentas de publicidad con dinero real, así que propone y espera: nada se ejecuta sin el visto bueno de una persona, las campañas nuevas nacen en pausa y una bajada de presupuesto se puede deshacer. Está en validación con un cliente piloto. Cómo diseñar esa aprobación para que sirva de algo está en [agentes de IA con aprobación humana](/blog/agentes-de-ia-con-aprobacion-humana).
 
-**Sigue reglas estables.** Si el proceso cambia cada vez según el criterio de quien lo hace, no está listo para automatizarse. Está listo para documentarse. Muchos proyectos que parecen de automatización son en realidad proyectos de definición: hasta que no se decide cuál es el criterio, no hay nada que programar.
+## Cómo se hace una automatización con IA, paso a paso
 
-**Cuesta tiempo medible.** No vale con que sea pesado. Tiene que consumir horas que se puedan contar. Si nadie sabe cuánto tiempo se va en ello, el proyecto no tendrá forma de demostrar que sirvió.
+El orden pesa más que la herramienta. Después de bastantes implantaciones, este es el que menos problemas nos da:
 
-**Su fallo tiene consecuencias.** Un lead que no recibe respuesta se pierde. Una factura que no se emite se cobra tarde. Una cita que no se confirma se convierte en un hueco vacío en la agenda. Cuando el fallo cuesta dinero, la automatización se paga sola.
+1. **Elegir un solo proceso.** El que más se repite y más cuesta cuando falla. Más abajo están las cuatro condiciones que usamos para elegirlo.
+2. **Medirlo antes de tocar nada.** Tres números: cuántas veces ocurre a la semana, cuánto se tarda en cada una y cuántas se pierden por el camino.
+3. **Centralizar.** Todo tiene que llegar a un sitio, que suele ser un CRM. Si los contactos viven en cuatro bandejas, ninguna automatización puede con ello.
+4. **Automatizar lo obvio con reglas.** Crear el registro, acusar recibo, asignar, recordar. Solo con esto desaparece la mayor parte de la fuga.
+5. **Meter la IA donde hay texto libre.** Clasificar, cualificar, redactar la respuesta. Siempre con una salida para que una persona intervenga cuando el caso se sale de lo previsto.
+6. **Medir después y dejar a alguien a cargo.** Los mismos tres números, un mes más tarde, y una persona que revise lo que hace el sistema. Un agente montado no se mantiene solo.
 
-Para comparar candidatos, ayuda ponerlos en una tabla y contestar sí o no a cada condición. El que tenga cuatro síes va primero; con tres, se puede plantear si la que falla se arregla antes; con dos o menos, todavía no.
+Invertir el orden es la causa más común de los proyectos que se quedan a medias. Un agente de IA encima de un proceso que nadie ha centralizado ni medido es un tejado sin paredes.
+
+El paso que casi todo el mundo se salta es el segundo. Sin los tres números de antes, cualquier mejora es una sensación, y las sensaciones no sobreviven al primer mes malo de ventas. El más incómodo de mirar es la fuga: en un proceso comercial sin sistema se pierde una parte de los contactos que entran y casi nadie sabe cuántos, porque nadie tiene una lista de quién queda pendiente. Cómo sacar cada número en una semana y sin herramientas está en [cómo medir un proceso antes de automatizarlo](/blog/medir-un-proceso-antes-de-automatizarlo).
+
+Si lo que te toca es decidir cómo meter IA en toda la empresa, más allá de un proceso, empieza por [cómo implementar IA en tu empresa](/blog/como-implementar-ia-en-tu-empresa).
+
+## Por qué proceso empezar
+
+Casi todas las empresas que nos llaman han intentado automatizar algo antes: [un Zap](https://help.zapier.com/hc/en-us/articles/8496309697421-Create-Zaps "follow") que conectaba el formulario con una hoja de cálculo, un chatbot que se instaló un martes y se desinstaló el jueves, una automatización de correos que sigue escribiendo a gente que ya es cliente. En casi todos los casos la herramienta funcionaba y lo que estaba mal elegido era el proceso.
+
+Quien decide automatizar suele escoger lo más visible, lo más molesto o lo más moderno: la web o el chat, porque se ven desde fuera; la tarea que alguien odia hacer los viernes; lo que salió en LinkedIn esa semana. Ninguno de esos criterios tiene que ver con el retorno. Un proceso merece automatizarse cuando cumple cuatro condiciones a la vez:
+
+- **Ocurre muchas veces.** Lo que pasa dos veces al mes casi nunca compensa, porque construirlo y mantenerlo se come el ahorro. Conviene contar las veces de verdad: la impresión de cuánto se repite una tarea suele estar muy desviada.
+- **Sigue reglas estables.** Si el proceso cambia según quién lo haga, antes de programar hay que decidir cuál es el criterio. Muchos proyectos que parecen de automatización empiezan siendo proyectos de definición.
+- **Cuesta tiempo medible.** Tiene que consumir horas que se puedan contar. Si nadie sabe cuánto tiempo se va en ello, el proyecto no podrá demostrar que sirvió.
+- **Su fallo tiene consecuencias.** Un lead sin respuesta se pierde, una factura sin emitir se cobra tarde y una cita sin confirmar deja un hueco en la agenda. Cuando el fallo cuesta dinero, la automatización se paga sola.
+
+Para comparar candidatos ayuda ponerlos en una tabla y contestar sí o no a cada condición. El que tenga cuatro síes va primero. Con tres, mira si la que falla se puede arreglar antes. Con dos o menos, todavía no toca.
 
 | Proceso candidato | ¿Ocurre muchas veces? | ¿Reglas estables? | ¿Tiempo medible? | ¿Su fallo cuesta dinero? |
 |---|---|---|---|---|
@@ -67,153 +98,93 @@ Para comparar candidatos, ayuda ponerlos en una tabla y contestar sí o no a cad
 | Informe mensual para dirección | No, una vez al mes | Sí | Poco | Rara vez |
 | Gestionar quejas complejas | Depende | No, cada caso es distinto | Difícil | Sí, pero pide criterio humano |
 
-## El sitio donde casi siempre está el primer proyecto
+En la mayoría de las empresas pequeñas y medianas, el proceso que cumple las cuatro está en el mismo sitio: entre que llega un contacto y que alguien hace algo con él. Llegan formularios, mensajes de WhatsApp, llamadas y correos, y alguien tiene que mirarlos, decidir si valen la pena, contestar, agendar y hacer seguimiento. Por eso el primer proyecto que proponemos casi siempre es ese, aunque luzca menos que un agente que lo hace todo. Cómo se concreta está en [cómo cualificar leads automáticamente](/blog/como-cualificar-leads-automaticamente) y, para las clínicas, en [cómo automatizar la recepción](/blog/automatizar-recepcion-clinica).
 
-En la mayoría de negocios pequeños y medianos, el proceso que cumple las cuatro condiciones está en el mismo sitio: entre que llega un contacto y que alguien hace algo con él.
+Para empezar mañana, coge el proceso por el que entra el dinero en tu negocio y escribe en una hoja cada paso desde que alguien muestra interés hasta que compra. Marca los que una persona hace a mano y, de esos, quédate con los que se repiten a diario y siguen reglas que sabrías explicar a alguien nuevo en cinco minutos. Ese es tu primer proyecto.
 
-Ahí se concentra casi todo. Llegan formularios, mensajes de WhatsApp, llamadas y correos. Alguien tiene que mirarlos, decidir si valen la pena, contestar, agendar y hacer seguimiento. Ocurre a diario, las reglas son estables si se definen, consume horas y cada fallo es una venta que no ocurre.
+## Qué herramientas se usan para automatizar con IA
 
-Por eso el primer proyecto que proponemos casi siempre es ese, y no el más llamativo. No porque sea el más interesante técnicamente, sino porque es donde el retorno es más rápido y más fácil de demostrar.
+Hacen falta cuatro piezas, y lo que funciona es la combinación. Preguntar cuál es la mejor IA para automatizar es como preguntar cuál es la mejor máquina de una línea de montaje.
 
-Si quieres ver cómo se concreta, lo desarrollamos en [cómo cualificar leads automáticamente](/blog/como-cualificar-leads-automaticamente), y para el caso de las clínicas, en [cómo automatizar la recepción de una clínica](/blog/automatizar-recepcion-clinica). Y si quieres ver más candidatos, tienes [veinte ejemplos de procesos que una pyme puede automatizar](/blog/ejemplos-automatizacion-procesos-con-ia), ordenados por departamento.
+| Pieza | Para qué sirve | Las que más usamos |
+|---|---|---|
+| CRM | Es el sitio donde vive la información: contactos, oportunidades y su estado | GoHighLevel y HubSpot |
+| Conector | Mueve los datos entre programas y dispara las acciones | n8n, Make y Zapier |
+| Modelo de lenguaje | Lee y redacta en los pasos con texto libre | Claude, los modelos de OpenAI o, si los datos no deben salir de la empresa, un modelo abierto en servidor propio |
+| Canal | Por donde habla el cliente | WhatsApp Business, teléfono con un agente de voz, correo y chat de la web |
 
-## Lo que dicen 58 empresas que ya lo han hecho
+El conector se elige por volumen y por quién lo va a mantener. Zapier es el que menos explicación necesita y cobra por tarea, así que los flujos largos se encarecen rápido. Make cobra por crédito y deja alojar los datos en la Unión Europea. n8n cobra por ejecución del flujo entero y se puede instalar en un servidor propio, a cambio de que alguien lo cuide. La comparación completa está en [n8n, Make o Zapier](/blog/n8n-vs-make-vs-zapier), y el repaso de todas las piezas, en [qué herramientas de IA usar en cada caso](/blog/herramientas-ia-para-automatizar-procesos). Si estás valorando un CRM, tienes [qué es GoHighLevel y cuándo compensa](/blog/que-es-gohighlevel).
 
-En noviembre de 2026, el equipo de economía de Anthropic publicó [un estudio con entrevistas a 58 empresas de Estados Unidos](https://www.anthropic.com/research/working-with-ai "follow") que usan sus modelos: despachos, gestorías, clínicas dentales, constructoras, una empresa de transporte, fabricantes. No es una muestra representativa, y las valoraciones son de los propios entrevistados, pero dos datos encajan con lo que vemos en las pymes de aquí.
-
-El primero es por dónde entra el valor. Las empresas le describieron 100 herramientas que se habían construido con IA, y 80 de ellas automatizaban trabajo que antes se hacía a mano. Las otras 20 sustituían un programa que compraban fuera. Nadie empezó por lo más llamativo: empezaron por lo que alguien copiaba, revisaba o preparaba a mano todas las semanas.
-
-El segundo es para qué sirvió. La mayoría habló de hacer más con el mismo equipo, no de recortar. Solo dos de las 58 habían eliminado un puesto por la IA, diez habían contratado más gente y en unos dos tercios se contrató menos de lo previsto. Dicho de otra forma: la automatización bien elegida sirve para crecer sin que la plantilla crezca al mismo ritmo.
-
-El estudio también cuenta dónde se atascaron, y es útil leerlo antes de empezar: el volumen de lo que la IA produce y alguien tiene que revisar, un uso muy desigual dentro del mismo equipo y la falta de contexto para mantener lo que se había construido. Las tres cosas se evitan con lo que explicamos abajo: medir antes, empezar por un proceso y dejar a alguien a cargo.
-
-## Un caso real: las propuestas de Eventos Barcelona
-
-Eventos Barcelona organiza eventos para empresas. Su cuello de botella estaba justo en ese tramo entre el contacto y la acción: después de cada llamada con un cliente, la propuesta tardaba entre uno y tres días en salir. Para entonces, el cliente ya había pedido presupuesto a otros proveedores.
-
-El proceso cumplía las cuatro condiciones:
-
-- **Ocurría muchas veces**: cada llamada comercial terminaba en una propuesta.
-- **Seguía reglas estables**: tipo de servicio, fechas, aforo, ciudad y margen. Lo que cambiaba eran los datos, no el criterio.
-- **Costaba tiempo medible**: días de calendario y horas de maquetación por propuesta.
-- **Su fallo tenía consecuencias**: en eventos, quien responde primero tiene ventaja real, y llegar tarde era perder el evento.
-
-Lo montamos en el orden de este artículo. Primero, todo en un sitio: [un pipeline de propuestas en GoHighLevel](https://help.gohighlevel.com/support/solutions/articles/155000001982-understanding-pipelines "follow") con su estado (enviada, abierta, en negociación, aceptada o rechazada). Después, lo obvio: al terminar la llamada, el comercial rellena un formulario de tres a cinco minutos y el sistema genera la propuesta en web y en PDF con la marca de la empresa, la envía en un minuto y la registra en el CRM. Por último, el seguimiento: si el cliente no la abre en 48 horas, recordatorio; si la abre y no contesta en 72, aviso al comercial.
-
-El resultado: la propuesta sale unos 8 minutos después de colgar, en lugar de uno a tres días. Lo importante no es el número, sino que se pudo medir porque se sabía cuánto se tardaba antes.
-
-Lo contamos entero en el [caso de Eventos Barcelona](/casos-de-exito/eventos-barcelona), y el sistema por dentro, en [propuestas comerciales en 8 minutos](/blog/propuestas-comerciales-automaticas). Si tu negocio trabaja con concursos públicos, el mismo enfoque aplica, con matices, a las [propuestas para licitaciones](/blog/propuestas-licitaciones-con-ia).
-
-## Qué medir antes de tocar nada
-
-Este paso se salta casi siempre y es el que decide si el proyecto se puede defender después.
-
-Antes de automatizar, hay que tener tres números del proceso actual:
-
-- **Volumen**: cuántas veces ocurre a la semana.
-- **Tiempo**: cuánto se tarda en cada una, de principio a fin.
-- **Fuga**: cuántas se pierden por el camino, y en qué punto.
-
-Con esos tres números, el retorno se calcula solo. Sin ellos, cualquier mejora será una sensación, y las sensaciones no sobreviven al primer mes malo.
-
-El tercero es el más incómodo de mirar y el más valioso. En un proceso comercial sin sistema se pierde una parte de los contactos que entran, y casi nadie sabe cuántos. No porque nadie quiera perderlos, sino porque nadie tiene una lista de quién queda pendiente.
-
-Cómo sacar cada número en una semana, sin herramientas y con un ejemplo hecho, lo explicamos en [cómo medir un proceso antes de automatizarlo](/blog/medir-un-proceso-antes-de-automatizarlo).
-
-## Qué papel juega la IA de verdad
-
-Conviene separar dos cosas que se mezclan constantemente: automatización y IA.
-
-**La automatización** mueve datos y dispara acciones según reglas. Si llega un formulario, crear el contacto, asignarlo, mandar el correo, programar el recordatorio. No necesita IA para nada, y de hecho es la mayor parte del trabajo en cualquier proyecto serio.
-
-**La IA** se usa donde hace falta criterio: leer un texto libre y entender qué pide, clasificar una solicitud que no encaja en una casilla, redactar una respuesta a medida, resumir una conversación larga.
-
-El error caro es usar IA donde bastaba una regla. Es [más lento, más caro, menos predecible](https://www.anthropic.com/engineering/building-effective-agents "follow") y más difícil de depurar. Si la decisión se puede escribir como un "si pasa esto, haz esto otro", escríbelo así.
-
-La IA aporta cuando el dato de entrada es desestructurado. Un mensaje de WhatsApp escrito a mano, un correo de tres párrafos, una descripción de un problema. Ahí una regla no llega y un modelo sí.
-
-Qué herramientas cubren cada parte (CRM, conectores como Zapier, [Make](https://developers.make.com/api-documentation/api-reference/scenarios "follow") o [n8n](https://docs.n8n.io/ "follow"), y modelos por API) lo repasamos en [qué herramientas usar en cada caso](/blog/herramientas-ia-para-automatizar-procesos).
-
-## El orden que funciona
-
-Después de bastantes implantaciones, el orden que menos problemas da es este:
-
-**Primero, centralizar.** Antes de automatizar nada, todo tiene que llegar a un sitio. Si los contactos viven en cuatro bandejas distintas, ninguna automatización va a poder con ello. Esta fase parece poco vistosa y es la que más cambia las cosas. Ese sitio suele ser un CRM; si estás valorando uno, tienes [qué es GoHighLevel y cuándo compensa](/blog/que-es-gohighlevel).
-
-**Segundo, automatizar lo obvio.** Las acciones que nadie discute: crear el registro, acusar recibo, asignar, recordar. Sin criterio, sin IA, sin sofisticación. Esto ya elimina la mayor parte de la fuga.
-
-**Tercero, meter criterio.** Cualificación, priorización, respuestas a medida. Aquí sí entra la IA, y entra sobre un proceso que ya funciona y que ya se mide.
-
-**Cuarto, ampliar.** Cuando el primero está estable y demostrado, el siguiente proceso. Nunca dos a la vez al principio.
-
-Invertir este orden es la causa más común de proyectos que se quedan a medias. Meter un agente de IA sobre un proceso que no está centralizado ni medido es construir el tejado antes que las paredes.
+El modelo es la única pieza que se paga por cada uso. Conviene registrar cada llamada con su coste desde el primer día y ponerle un tope, como explicamos en [coste de un agente de IA en producción](/blog/coste-agente-de-ia-en-produccion). Y si el sistema va a tratar datos de clientes o de pacientes, antes de elegir herramienta lee [RGPD y automatización con IA](/blog/rgpd-y-automatizacion-con-ia).
 
 ## Cuánto tarda y cuánto cuesta
 
-Un primer proceso bien acotado se implanta en cuatro a seis semanas, contando la fase de definición, que suele ser la más lenta porque obliga a decidir cosas que llevaban años sin decidirse.
+Un primer proceso bien acotado suele estar funcionando hacia la cuarta semana, y el proyecto entero va de cuatro a ocho según cuántas herramientas haya que conectar. La parte más lenta es la de definición, porque obliga a decidir cosas que llevaban años sin decidirse. Quien promete dos semanas probablemente cuenta solo el rato de configurar la herramienta y deja fuera el de averiguar qué tiene que hacer.
 
-Si alguien promete dos semanas, probablemente esté contando solo la parte de configurar la herramienta y dejando fuera la de averiguar qué tiene que hacer.
+En Rianex la primera consultoría, de 30 minutos, es gratuita. Si el caso encaja en una oferta cerrada, como la atención por WhatsApp de una clínica, la implantación parte de 2.500 € y la operación, de 390 € al mes. Un proyecto a medida va de 5.000 € a 25.000 € según cuántas herramientas haya que conectar y cuánta IA haga falta, y después se paga una cuota mensual por operarlo: revisar lo que hacen los agentes, corregir los fallos y contar cada mes el resultado. Los precios son sin IVA. Aparte van las licencias de las herramientas y el consumo del modelo, que dependen del volumen.
 
-En Rianex, el discovery arranca en 1.500 € y la implementación completa va de 5.000 € a 25.000 €, según cuántas herramientas haya que conectar y cuánta IA haga falta. Aparte van las licencias de las herramientas y el consumo del modelo de IA, que dependen del volumen. El desglose, con ejemplos y cómo calcular si te compensa, está en [cuánto cuesta un proyecto de automatización con IA](/blog/proyectos-de-ia-a-medida-ejemplos-plazos-precio).
+El desglose completo, con lo que no sale en el presupuesto del proveedor, está en [cuánto cuesta automatizar procesos con IA en una pyme](/blog/cuanto-cuesta-automatizar-procesos-ia-pyme). Los plazos, con ejemplos, en [proyectos de IA a medida](/blog/proyectos-de-ia-a-medida-ejemplos-plazos-precio).
 
-## Los tres errores que más caros salen
+## Los errores que más caros salen
 
-**Automatizar un proceso roto.** Una automatización no arregla un proceso mal diseñado, lo acelera. Si el proceso actual pierde clientes, automatizarlo los pierde más rápido y en mayor cantidad.
+**Automatizar un proceso roto.** Una automatización acelera el proceso que tiene debajo, esté bien o mal diseñado. Si hoy pierde clientes, automatizado los pierde más rápido y en mayor cantidad.
 
-**No dejar salida manual.** Todo sistema automático necesita una vía para que una persona intervenga cuando algo se sale de lo previsto. Sin esa vía, el primer caso raro rompe la confianza del equipo y a las tres semanas todos han vuelto a hacerlo a mano.
+**No dejar salida manual.** Todo sistema automático necesita una vía para que una persona intervenga cuando algo se sale de lo previsto. Sin ella, el primer caso raro rompe la confianza del equipo y a las tres semanas todos han vuelto a hacerlo a mano.
 
-**No medir después.** Si no se comparan los tres números de antes con los de después, el proyecto no se puede defender ni mejorar. Y el primer mes que las ventas bajen por cualquier motivo, la automatización cargará con la culpa.
+**Darle al modelo todo el flujo.** Cuantos más pasos encadena un agente por su cuenta, más se equivoca, y los errores se acumulan sin que nadie los vea. Por eso el modelo decide en pocos pasos y el resto son reglas.
 
-## Por dónde empezar mañana
+**No medir después.** Si no se comparan los tres números de antes con los de después, el proyecto no se puede defender ni mejorar. El primer mes que bajen las ventas por cualquier motivo, la automatización cargará con la culpa.
 
-Coge el proceso por el que entra el dinero en tu negocio. Escribe en una hoja cada paso desde que alguien muestra interés hasta que compra. Marca cuáles hace una persona a mano.
+## Lo que cuentan 58 empresas que ya lo han hecho
 
-De esos, marca los que se repiten a diario y siguen reglas que sabrías explicar a alguien nuevo en cinco minutos.
+En noviembre de 2026, el equipo de economía de Anthropic publicó [un estudio con entrevistas a 58 empresas de Estados Unidos](https://www.anthropic.com/research/working-with-ai "follow") que usan sus modelos: despachos, gestorías, clínicas dentales, constructoras, una empresa de transporte, fabricantes. La muestra es pequeña y las valoraciones son de los propios entrevistados, pero dos datos encajan con lo que vemos en las pymes de aquí. Las empresas describieron 100 herramientas que se habían construido con IA, y 80 automatizaban un trabajo que antes se hacía a mano. Y solo dos de las 58 habían eliminado un puesto por la IA, mientras que diez habían contratado más gente y en unos dos tercios se contrató menos de lo previsto.
 
-Ese es tu primer proyecto. No hace falta más análisis para empezar.
-
-Si prefieres que lo montemos nosotros, así trabajamos en [nuestro servicio de automatización para empresas](/servicios/automatizacion-procesos-ia): del diagnóstico al sistema funcionando.
+El estudio también cuenta dónde se atascaron: el volumen de lo que la IA produce y alguien tiene que revisar, un uso muy desigual dentro del mismo equipo y la falta de contexto para mantener lo que se había construido. Las tres cosas se evitan midiendo antes, empezando por un proceso y dejando a alguien a cargo.
 
 ## Preguntas frecuentes
 
-### ¿Qué es la automatización de procesos con IA?
+### ¿Qué es la automatización con IA?
 
-Es hacer que un proceso de la empresa se ejecute solo cada vez que ocurre: reglas que mueven los datos y disparan acciones, y un modelo de IA en los pasos que necesitan interpretar texto libre, como un mensaje, un correo o un documento. La mayor parte del trabajo es automatización clásica; la IA se usa donde una regla no llega.
+Es hacer que un programa se encargue, cada vez que ocurre, de un trabajo repetitivo que hoy hace una persona, como contestar a un cliente, dar una cita o preparar una propuesta. Combina reglas, que mueven los datos y disparan las acciones, con un modelo de IA en los pasos donde hay que leer o redactar texto libre. La mayor parte del trabajo es automatización clásica y la IA se usa donde una regla no llega.
 
-### ¿Qué procesos se pueden automatizar con IA?
+### ¿Qué se puede automatizar con IA?
 
-Los que se repiten y reciben información desordenada: responder y hacer seguimiento a los contactos, preparar propuestas, clasificar y contestar mensajes de clientes, confirmar citas, leer facturas o documentos y preparar resúmenes para dirección. Lo que pide criterio humano en cada caso, como una queja compleja, conviene dejarlo para después.
+Lo que se repite mucho, sigue reglas que alguien sabría explicar y cuesta dinero cuando falla: atender y dar cita por WhatsApp o teléfono, responder y hacer seguimiento a los contactos, preparar propuestas, clasificar el correo, leer facturas o documentos y preparar informes para dirección. Lo que pide criterio humano en cada caso, como una queja compleja, se queda en el equipo.
 
-### ¿Cómo se automatiza un proceso con IA?
+### ¿Cómo se hace una automatización con IA?
 
-En cuatro pasos y en este orden: centralizar la información en un sitio, normalmente un CRM; automatizar con reglas las acciones obvias (crear el registro, acusar recibo, asignar, recordar); meter IA solo en los pasos que necesitan leer o redactar texto; y medir antes y después para saber si ha servido.
+En seis pasos y en este orden: elegir un solo proceso, medirlo antes de tocar nada, centralizar la información en un sitio (normalmente un CRM), automatizar con reglas las acciones obvias, meter la IA solo en los pasos con texto libre y medir después con alguien a cargo del sistema.
 
 ### ¿Cuál es la mejor IA para automatizar procesos?
 
-No hay una sola. Lo que funciona es una combinación: un CRM donde vive la información, un conector como Zapier, Make o n8n que mueve los datos, y un modelo de lenguaje (de OpenAI, Anthropic o Google) que se llama solo en los pasos que lo necesitan. Lo comparamos en [qué herramientas usar en cada caso](/blog/herramientas-ia-para-automatizar-procesos).
+Ninguna por sí sola. Lo que funciona es una combinación de cuatro piezas: un CRM donde vive la información, un conector como n8n, Make o Zapier que mueve los datos, un modelo de lenguaje como Claude o los de OpenAI que se llama solo en los pasos que lo necesitan, y el canal por el que habla el cliente. Lo comparamos en [qué herramientas usar en cada caso](/blog/herramientas-ia-para-automatizar-procesos).
+
+### ¿En qué se diferencia de la automatización clásica?
+
+La automatización clásica sigue reglas escritas de antemano y necesita que la información llegue en campos fijos. La automatización con IA añade un modelo que entiende texto libre, audio y documentos, así que puede leer un correo o un WhatsApp y decidir qué hacer con él. A cambio, cada llamada al modelo se paga y alguien tiene que revisar lo que decide.
 
 ### ¿Cuánto cuesta una automatización con IA?
 
-En Rianex, el discovery arranca en 1.500 € y la implementación completa de un proceso va de 5.000 € a 25.000 €, más las licencias de las herramientas y el consumo del modelo de IA, que dependen del volumen. El detalle está en [el precio de un proyecto de IA a medida](/blog/proyectos-de-ia-a-medida-ejemplos-plazos-precio).
-
-### ¿Qué proceso conviene automatizar primero?
-
-El que ocurre muchas veces, sigue reglas estables, cuesta tiempo medible y cuyo fallo tiene consecuencias. En la mayoría de pymes es la respuesta y el seguimiento de los contactos que llegan, porque cada fallo es una venta que no ocurre.
+En Rianex, la primera consultoría es gratuita. Una oferta cerrada parte de 2.500 € de implantación y 390 € al mes de operación, y un proyecto a medida va de 5.000 € a 25.000 €, más la cuota mensual por operarlo, las licencias de las herramientas y el consumo del modelo. Los precios son sin IVA. El detalle está en [cuánto cuesta automatizar procesos con IA en una pyme](/blog/cuanto-cuesta-automatizar-procesos-ia-pyme).
 
 ### ¿Cuánto se tarda en automatizar el primer proceso?
 
-Entre cuatro y seis semanas para un proceso bien acotado, incluida la fase de definir cómo debe funcionar, que suele ser la más lenta.
+Un proceso bien acotado suele estar funcionando hacia la cuarta semana. El proyecto entero va de cuatro a ocho semanas, incluida la fase de definir cómo debe funcionar, que suele ser la más lenta.
+
+### ¿Qué proceso conviene automatizar primero?
+
+El que ocurre muchas veces, sigue reglas estables, cuesta tiempo medible y cuyo fallo tiene consecuencias. En la mayoría de las pymes es la respuesta y el seguimiento de los contactos que llegan, porque cada fallo es una venta que no ocurre.
 
 ### ¿Hace falta IA para automatizar un proceso?
 
-No siempre. Si todas las decisiones se pueden escribir como reglas, basta con automatización. La IA compensa cuando la información llega desordenada y hace falta criterio para leerla, clasificarla o responderla.
+No siempre. Si todas las decisiones se pueden escribir como reglas, basta con automatización clásica, que es más barata y más predecible. La IA compensa cuando la información llega desordenada y hace falta leerla, clasificarla o contestarla.
 
 ### ¿La automatización con IA sirve para reducir plantilla?
 
-En la práctica, casi nunca es lo que pasa. En el estudio de Anthropic con 58 empresas, solo dos habían eliminado un puesto por la IA; la mayoría la usaba para hacer más con el mismo equipo, y en unos dos tercios se contrató menos de lo previsto. Lo habitual es crecer sin que la plantilla crezca al mismo ritmo.
+En la práctica, casi nunca es lo que pasa. En el estudio de Anthropic con 58 empresas, solo dos habían eliminado un puesto por la IA. La mayoría la usaba para hacer más con el mismo equipo, y en unos dos tercios se contrató menos de lo previsto.
 
 ### ¿Qué hay que medir antes de automatizar?
 
 Tres números del proceso actual: cuántas veces ocurre a la semana, cuánto tiempo lleva cada una y cuántas se pierden por el camino. Sin ellos no hay forma de demostrar que la automatización ha servido.
 
-Si quieres que lo miremos juntos, el [diagnóstico](/diagnostico) son 30 minutos y sale de ahí una lista concreta de qué automatizar primero y en qué orden, con o sin nosotros.
+Si prefieres que lo montemos nosotros, así trabajamos en [nuestro servicio de automatización de procesos con IA](/servicios/automatizacion-procesos-ia). Y si antes quieres verlo sobre tu caso, la [consultoría gratuita](/diagnostico) son 30 minutos: elegimos un proceso, lo dibujamos contigo y te quedas el mapa de qué automatizar primero, lo hagas con nosotros o por tu cuenta.
