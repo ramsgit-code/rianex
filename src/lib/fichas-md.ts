@@ -164,7 +164,7 @@ function servicioMd(slug: string, lang: Lang): string | null {
   const c = content[lang];
 
   const tiers =
-    d.price === "advisory" ? [c.pricing.tiers[0], c.pricing.tiers[2]] : d.price === "tiers" ? c.pricing.tiers : [];
+    d.price === "advisory" ? c.pricing.tiers.slice(1) : d.price === "tiers" ? c.pricing.tiers : [];
   const precio = tiers.length
     ? `${lista(tiers.map((x) => `${x.name}: ${x.range}. ${x.desc}`))}\n\n${t.priceNote}`
     : (d.priceNote ?? "");

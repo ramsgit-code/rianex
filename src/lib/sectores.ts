@@ -802,7 +802,7 @@ export const SECTORES: Record<string, Sector> = {
         },
         {
           q: "¿Cuánto cuesta?",
-          a: "Contestar y cualificar los leads de los portales tiene precio cerrado: desde 2.500 € + IVA de implantación y 390 € al mes de operación, en 3 semanas. Si además hay que montar el CRM de la agencia y el resto del proceso, el discovery arranca en 1.500 €, la implementación completa va de 5.000 € a 25.000 € y la operación gestionada se paga con una cuota mensual. El precio exacto se confirma tras la consultoría gratuita, no antes.",
+          a: "Contestar y cualificar los leads de los portales tiene precio cerrado: desde 2.500 € + IVA de implantación y 390 € al mes de operación, en 3 semanas. Si además hay que montar el CRM de la agencia y el resto del proceso, la implementación completa va de 5.000 € a 25.000 € y la operación gestionada se paga con una cuota mensual. El precio exacto se confirma tras la consultoría gratuita, no antes.",
         },
       ],
     },
@@ -866,7 +866,7 @@ export const SECTORES: Record<string, Sector> = {
         },
         {
           q: "How much does it cost?",
-          a: "Answering and qualifying portal leads has a fixed price: from €2,500 + VAT to implement and €390 a month to run, in 3 weeks. If the agency's CRM and the rest of the process also need building, discovery starts at €1,500, a full build runs from €5,000 to €25,000, and managed operation is a monthly fee. The exact price is confirmed after the free consultation, not before.",
+          a: "Answering and qualifying portal leads has a fixed price: from €2,500 + VAT to implement and €390 a month to run, in 3 weeks. If the agency's CRM and the rest of the process also need building, a full build runs from €5,000 to €25,000, and managed operation is a monthly fee. The exact price is confirmed after the free consultation, not before.",
         },
       ],
     },
@@ -1019,7 +1019,7 @@ export const SECTORES: Record<string, Sector> = {
         "Software a medida para fabricantes, distribuidoras y logística: la aplicación que sustituye a la hoja de cálculo, conectada a tu ERP, y pedidos leídos con IA.",
       h1: "Software de operaciones y ERP a medida para industria y logística",
       answer:
-        "Rianex construye software de operaciones a medida para fabricantes, distribuidoras y operadores logísticos: la aplicación de pedidos, planificación, calidad o almacén que hoy vive en hojas de cálculo, conectada al ERP que ya tienes. Cuando un ERP estándar no encaja con tu forma de trabajar, hacemos un sistema de gestión propio por módulos, empezando por el proceso que más duele. Donde hay documentos que teclear, la IA los lee y una persona los valida. Se empieza con un discovery de pago que deja el proceso medido y el alcance con precio cerrado; después construimos y lo operamos cada mes. El método viene de planta: el fundador coordina la migración del ERP en la cadena de suministro de Nissan.",
+        "Rianex construye software de operaciones a medida para fabricantes, distribuidoras y operadores logísticos: la aplicación de pedidos, planificación, calidad o almacén que hoy vive en hojas de cálculo, conectada al ERP que ya tienes. Cuando un ERP estándar no encaja con tu forma de trabajar, hacemos un sistema de gestión propio por módulos, empezando por el proceso que más duele. Donde hay documentos que teclear, la IA los lee y una persona los valida. Se empieza midiendo el proceso y cerrando por escrito el alcance y el precio; después construimos y lo operamos cada mes. El método viene de planta: el fundador coordina la migración del ERP en la cadena de suministro de Nissan.",
       painsTitle: "Cuándo hace falta software propio",
       pains: [
         { title: "El ERP no llega a planta", desc: "El ERP lleva la contabilidad y el stock, pero la planificación, las incidencias y el seguimiento de proveedores viven en hojas y correos que no hablan con él." },
@@ -1042,8 +1042,8 @@ export const SECTORES: Record<string, Sector> = {
         lead: "Primero, la consultoría gratuita de 30 minutos, para ver si hay proyecto. Si lo hay, el orden es este.",
         items: [
           {
-            title: "Discovery de pago",
-            meta: "Desde 1.500 € + IVA",
+            title: "Medición y alcance",
+            meta: "Sin coste aparte",
             desc: "Medimos el proceso antes de tocarlo (cuántos pedidos, cuántos minutos, cuántos errores), revisamos cómo se puede conectar el ERP y entregamos por escrito el alcance por módulos, con precio cerrado.",
           },
           {
@@ -1103,7 +1103,7 @@ export const SECTORES: Record<string, Sector> = {
         },
         {
           q: "¿Por dónde se empieza?",
-          a: "Por el proceso que más horas consume o que más errores mete en el ERP, medido antes de tocarlo: cuántos pedidos, cuántos minutos y cuántos errores. En la consultoría gratuita de 30 minutos vemos cuál es y qué datos hacen falta; si hay proyecto, el discovery lo deja medido y con el alcance cerrado.",
+          a: "Por el proceso que más horas consume o que más errores mete en el ERP, medido antes de tocarlo: cuántos pedidos, cuántos minutos y cuántos errores. En la consultoría gratuita de 30 minutos vemos cuál es y qué datos hacen falta; si hay proyecto, lo primero es dejarlo medido y con el alcance y el precio cerrados por escrito.",
         },
       ],
     },
@@ -1113,7 +1113,7 @@ export const SECTORES: Record<string, Sector> = {
         "Custom software for manufacturers, distributors and logistics: the app that replaces the spreadsheet, connected to your ERP, and orders read with AI.",
       h1: "Custom operations software and ERP for manufacturing and logistics",
       answer:
-        "Rianex builds custom operations software for manufacturers, distributors and logistics operators: the order, planning, quality or warehouse app that lives in spreadsheets today, connected to the ERP you already have. When a standard ERP does not fit the way you work, we build your own management system in modules, starting with the process that hurts most. Where documents have to be keyed in, AI reads them and a person validates them. It starts with a paid discovery that leaves the process measured and the scope at a fixed price; then we build it and run it every month. The method comes from the plant floor: the founder coordinates the ERP migration in Nissan's supply chain.",
+        "Rianex builds custom operations software for manufacturers, distributors and logistics operators: the order, planning, quality or warehouse app that lives in spreadsheets today, connected to the ERP you already have. When a standard ERP does not fit the way you work, we build your own management system in modules, starting with the process that hurts most. Where documents have to be keyed in, AI reads them and a person validates them. It starts by measuring the process and agreeing the scope and the price in writing; then we build it and run it every month. The method comes from the plant floor: the founder coordinates the ERP migration in Nissan's supply chain.",
       painsTitle: "When you need your own software",
       pains: [
         { title: "The ERP does not reach the plant", desc: "The ERP handles accounting and stock, but planning, incidents and supplier follow-up live in sheets and emails that do not talk to it." },
@@ -1136,8 +1136,8 @@ export const SECTORES: Record<string, Sector> = {
         lead: "First, the free 30-minute consultation, to see whether there is a project. If there is, this is the order.",
         items: [
           {
-            title: "Paid discovery",
-            meta: "From €1,500 + VAT",
+            title: "Measurement and scope",
+            meta: "Not charged separately",
             desc: "We measure the process before touching it (how many orders, how many minutes, how many errors), review how the ERP can be connected and deliver in writing the scope in modules, at a fixed price.",
           },
           {
@@ -1197,7 +1197,7 @@ export const SECTORES: Record<string, Sector> = {
         },
         {
           q: "Where do we start?",
-          a: "With the process that takes the most hours or puts the most errors into the ERP, measured before we touch it: how many orders, how many minutes and how many errors. In the free 30-minute consultation we work out which one it is and what data is needed; if there is a project, the discovery leaves it measured and with the scope closed.",
+          a: "With the process that takes the most hours or puts the most errors into the ERP, measured before we touch it: how many orders, how many minutes and how many errors. In the free 30-minute consultation we work out which one it is and what data is needed; if there is a project, the first step is to leave it measured, with the scope and the price agreed in writing.",
         },
       ],
     },
