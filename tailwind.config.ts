@@ -5,30 +5,38 @@ const config: Config = {
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
+    // el cuerpo de los artículos se pinta desde src/lib/markdown.tsx
+    "./src/lib/**/*.{ts,tsx}",
   ],
   theme: {
     extend: {
       colors: {
-        // Planta Lean: suelo de hormigón claro, grafito, cinta amarilla de
-        // seguridad como estructura y luces andon (verde/rojo) solo para estado.
-        background: "#ECEDEA",
-        surface: "#E3E4E0",
-        "surface-2": "#D8DAD4",
+        // Dos clases de color. Los FIJOS no cambian nunca: `ink` (grafito),
+        // `paper` (hormigón claro) y `accent` (cinta amarilla). Los
+        // SEMÁNTICOS salen de variables CSS (globals.css) y dependen del tema:
+        // la web pública va en grafito y el panel /admin en claro
+        // (data-theme="light"). Para texto claro sobre un bloque grafito o
+        // amarillo se usa un fijo (`text-paper`, `text-ink`), no un semántico.
         ink: "#16181B",
-        border: "#C9CBC4",
-        accent: "#FFC20E", // cinta de suelo: fondos y bandas, nunca texto sobre claro
+        paper: "#ECEDEA",
+        accent: "#FFC20E", // cinta: botones, una fila destacada y el cierre
         "accent-hover": "#F2B400",
         "accent-soft": "#E0A800",
-        // ámbar oscuro para TEXTO/iconos sobre claro (el amarillo no llega a 4.5:1)
-        "accent-text": "#7A5600",
         go: "#1E9E5A", // andon verde: automatizado
-        "go-text": "#16733F",
         stop: "#D7392B", // andon rojo: manual / parado
-        muted: "#5F6267",
-        foreground: "#16181B",
-        "foreground-muted": "#3E4147",
-        contrast: "#16181B",
-        "contrast-foreground": "#ECEDEA",
+        background: "rgb(var(--c-background) / <alpha-value>)",
+        surface: "rgb(var(--c-surface) / <alpha-value>)",
+        "surface-2": "rgb(var(--c-surface-2) / <alpha-value>)",
+        card: "rgb(var(--c-card) / <alpha-value>)",
+        border: "rgb(var(--c-border) / <alpha-value>)",
+        foreground: "rgb(var(--c-foreground) / <alpha-value>)",
+        "foreground-muted": "rgb(var(--c-foreground-muted) / <alpha-value>)",
+        muted: "rgb(var(--c-muted) / <alpha-value>)",
+        // texto e iconos de acento: amarillo sobre grafito, ámbar oscuro sobre
+        // claro (el amarillo no llega a 4.5:1 sobre el hormigón)
+        "accent-text": "rgb(var(--c-accent-text) / <alpha-value>)",
+        "go-text": "rgb(var(--c-go-text) / <alpha-value>)",
+        "stop-text": "rgb(var(--c-stop-text) / <alpha-value>)",
       },
       fontFamily: {
         sans: ["var(--font-archivo)", "system-ui", "sans-serif"],

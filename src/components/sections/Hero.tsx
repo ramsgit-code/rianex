@@ -23,7 +23,7 @@ export function Hero() {
   return (
     <section className="relative pt-[4.5rem] sm:pt-20">
       <div className="mx-auto max-w-7xl px-5 pb-14 pt-12 sm:px-8 sm:pb-20 sm:pt-20 lg:px-12 lg:pt-24">
-        <p className="flex items-center gap-3 font-display text-[13px] font-bold uppercase tracking-[0.14em] text-background/70">
+        <p className="flex items-center gap-3 font-display text-[13px] font-bold uppercase tracking-[0.14em] text-paper/70">
           <span aria-hidden className="h-2.5 w-2.5 bg-accent" />
           {h.eyebrow}
         </p>
@@ -31,37 +31,37 @@ export function Hero() {
           <span className="block max-w-[18ch] text-balance">{h.title}</span>{" "}
           <span className="block text-accent">{h.highlight}</span>
         </h1>
-        <p className="mt-7 max-w-[40rem] text-pretty text-lg leading-relaxed text-background/75 sm:text-xl sm:leading-relaxed">
+        <p className="mt-7 max-w-[40rem] text-pretty text-lg leading-relaxed text-paper/75 sm:text-xl sm:leading-relaxed">
           {h.lead}
         </p>
 
         <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
-          <Link href={localize("/diagnostico")} className="btn-tape hover:bg-background hover:text-ink">
+          <Link href={localize("/diagnostico")} className="btn-tape">
             {h.cta}
             <ArrowRight size={17} aria-hidden />
           </Link>
           <Link
             href={localize("/casos-de-exito")}
-            className="inline-flex min-h-[3rem] items-center justify-center gap-2.5 border border-background/30 px-6 py-3 text-[15px] font-semibold transition-colors duration-200 hover:border-accent hover:text-accent"
+            className="inline-flex min-h-[3rem] items-center justify-center gap-2.5 border border-paper/30 px-6 py-3 text-[15px] font-semibold transition-colors duration-200 hover:border-accent hover:text-accent"
           >
             {h.secondary}
           </Link>
         </div>
-        <p className="mt-4 text-sm text-background/60">{h.note}</p>
+        <p className="mt-4 text-sm text-paper/60">{h.note}</p>
 
-        <div className="mt-14 border border-background/15 sm:mt-20">
+        <div className="mt-14 border border-paper/15 sm:mt-20">
           <ul className="grid grid-cols-2 lg:grid-cols-4">
             {h.proofs.map((p, i) => (
               <li
                 key={p.metric}
-                className={`border-background/15 ${i % 2 === 1 ? "border-l" : ""} ${i >= 2 ? "border-t lg:border-t-0" : ""} ${i === 2 ? "lg:border-l" : ""}`}
+                className={`border-paper/15 ${i % 2 === 1 ? "border-l" : ""} ${i >= 2 ? "border-t lg:border-t-0" : ""} ${i === 2 ? "lg:border-l" : ""}`}
               >
                 <Link href={localize(p.href)} className="group flex h-full flex-col p-5 sm:p-7">
                   <span aria-hidden className="h-0.5 w-7 bg-accent" />
                   <span className="mt-4 whitespace-nowrap font-display text-[clamp(2.25rem,4.6vw,3.75rem)] font-extrabold leading-none tabular-nums">
                     {p.metric}
                   </span>
-                  <span className="mt-3 text-sm leading-snug text-background/70">{p.label}</span>
+                  <span className="mt-3 text-sm leading-snug text-paper/70">{p.label}</span>
                   <span className="mt-auto flex items-center gap-1 pt-4 text-sm font-semibold group-hover:text-accent">
                     {p.client}
                     <ArrowUpRight size={14} aria-hidden />
@@ -70,8 +70,8 @@ export function Hero() {
               </li>
             ))}
           </ul>
-          <div className="flex flex-wrap items-center gap-x-10 gap-y-4 border-t border-background/15 px-5 py-5 sm:px-7">
-            <span className="font-display text-[12px] font-bold uppercase tracking-[0.14em] text-background/50">{h.logosLabel}</span>
+          <div className="flex flex-wrap items-center gap-x-10 gap-y-4 border-t border-paper/15 px-5 py-5 sm:px-7">
+            <span className="font-display text-[12px] font-bold uppercase tracking-[0.14em] text-paper/50">{h.logosLabel}</span>
             {clientLogos.map((logo) => (
               <a
                 key={logo.alt}

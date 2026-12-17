@@ -6,10 +6,12 @@ import { ImageResponse } from "next/og";
 
 const size = { width: 1200, height: 630 };
 
-const BACKGROUND = "#FBFBF8";
-const INK = "#12130F";
-const ACCENT = "#C7D400";
-const MUTED = "#54564C";
+// Los colores de la web: grafito, hormigón claro y cinta amarilla. (Hasta
+// dic-2026 la tarjeta llevaba la paleta de una versión anterior.)
+const BACKGROUND = "#16181B";
+const INK = "#ECEDEA";
+const ACCENT = "#FFC20E";
+const MUTED = "#969897";
 
 export function tarjetaSocial(titulo: string, etiqueta: string) {
   // Los titulares largos necesitan bajar de cuerpo o se salen del lienzo.
@@ -33,7 +35,6 @@ export function tarjetaSocial(titulo: string, etiqueta: string) {
             style={{
               width: 14,
               height: 14,
-              borderRadius: 999,
               background: ACCENT,
               display: "flex",
             }}
@@ -66,8 +67,8 @@ export function tarjetaSocial(titulo: string, etiqueta: string) {
           <div
             style={{
               marginTop: 28,
-              height: 10,
-              width: 150,
+              height: 6,
+              width: 110,
               background: ACCENT,
               display: "flex",
             }}

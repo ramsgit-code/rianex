@@ -46,10 +46,10 @@ export function NichoView({ slug }: { slug: string }) {
         <H2>{n.painsTitle}</H2>
         <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {n.pains.map((p) => (
-            <li key={p.title} className="flex flex-col border border-border bg-white">
-              <span aria-hidden className="block h-2 w-full bg-stop" />
+            <li key={p.title} className="flex flex-col border border-border bg-card">
+              <span aria-hidden className="block h-0.5 w-full bg-stop" />
               <div className="p-5">
-                <p className="font-display text-xl font-extrabold uppercase leading-[0.95] text-foreground">{p.title}</p>
+                <p className="h-item text-foreground">{p.title}</p>
                 <p className="mt-2 text-[15px] leading-relaxed text-foreground-muted">{p.desc}</p>
               </div>
             </li>
@@ -58,17 +58,17 @@ export function NichoView({ slug }: { slug: string }) {
       </section>
 
       {/* Qué automatizamos */}
-      <section className="bg-white">
+      <section className="bg-card">
         <div className="tape" />
         <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20 lg:px-12">
           <H2>{n.automationsTitle ?? "Qué automatizamos"}</H2>
           <ol className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {n.automations.map((a, i) => (
               <li key={a.title} className="flex flex-col border border-border bg-background">
-                <span aria-hidden className="block h-2 w-full bg-go" />
+                <span aria-hidden className="block h-0.5 w-full bg-go" />
                 <div className="p-5">
-                  <span className="font-mono text-xs text-accent-text">0{i + 1}</span>
-                  <p className="mt-1 font-display text-xl font-extrabold uppercase leading-[0.95] text-foreground">{a.title}</p>
+                  <span className="font-display text-[13px] font-bold tabular-nums tracking-[0.14em] text-accent-text">0{i + 1}</span>
+                  <p className="mt-1 h-item text-foreground">{a.title}</p>
                   <p className="mt-2 text-[15px] leading-relaxed text-foreground-muted">{a.desc}</p>
                 </div>
               </li>
@@ -82,7 +82,7 @@ export function NichoView({ slug }: { slug: string }) {
 
       {/* Lo que ve el gerente (control con cámaras) */}
       {n.panel && (
-        <section className="bg-white">
+        <section className="bg-card">
           <div className="tape" />
           <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20 lg:px-12">
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-10">
@@ -98,7 +98,7 @@ export function NichoView({ slug }: { slug: string }) {
                 width={1600}
                 height={900}
                 sizes="(min-width: 1280px) 1184px, 100vw"
-                className="w-full border border-ink"
+                className="w-full border border-border"
               />
               <figcaption className="mt-2 text-xs text-muted">{n.panel.caption}</figcaption>
             </figure>
@@ -108,7 +108,7 @@ export function NichoView({ slug }: { slug: string }) {
 
       {/* Lo delicado del sector (datos de salud en clínicas) */}
       {n.care && (
-        <section className={n.video && !n.panel ? "bg-white" : ""}>
+        <section className={n.video && !n.panel ? "bg-card" : ""}>
           <div className="tape" />
           <div className="mx-auto max-w-4xl px-5 py-14 sm:px-8 sm:py-16">
             <H2>{n.care.title}</H2>
@@ -135,7 +135,7 @@ export function NichoView({ slug }: { slug: string }) {
                 <li key={s.slug}>
                   <Link
                     href={`/servicios/${s.slug}`}
-                    className="group flex items-start justify-between gap-4 border border-border bg-white p-4 transition-colors hover:border-ink"
+                    className="group flex items-start justify-between gap-4 border border-border bg-card p-4 transition-colors hover:border-foreground/50"
                   >
                     <span>
                       <span className="block font-semibold text-foreground">{s.title}</span>

@@ -15,7 +15,7 @@ import { localizePath, type Lang } from "@/lib/i18n";
 // recuperado, no ahorro garantizado: por eso se separa ticket y margen.
 
 const inputClass =
-  "w-full bg-background border border-border px-4 py-2.5 text-sm text-foreground focus:outline-none focus:border-accent transition-colors";
+  "field";
 
 const T = {
   es: {
@@ -167,7 +167,7 @@ export function CalculadoraAusencias({ lang }: { lang: Lang }) {
     <div className="grid gap-8 lg:grid-cols-[1.2fr_1fr]">
       <div className="flex flex-col gap-8">
         <section className="card">
-          <h2 className="font-display text-2xl font-extrabold uppercase leading-none text-foreground">
+          <h2 className="h-card text-foreground">
             {t.agendaTitle}
           </h2>
           <div className="mt-5 grid gap-5 sm:grid-cols-2">
@@ -178,7 +178,7 @@ export function CalculadoraAusencias({ lang }: { lang: Lang }) {
           </div>
         </section>
         <section className="card">
-          <h2 className="font-display text-2xl font-extrabold uppercase leading-none text-foreground">
+          <h2 className="h-card text-foreground">
             {t.systemTitle}
           </h2>
           <div className="mt-5 grid gap-5 sm:grid-cols-2">
@@ -188,7 +188,7 @@ export function CalculadoraAusencias({ lang }: { lang: Lang }) {
           </div>
         </section>
         <section className="card">
-          <h2 className="font-display text-2xl font-extrabold uppercase leading-none text-foreground">
+          <h2 className="h-card text-foreground">
             {t.costTitle}
           </h2>
           <div className="mt-5 grid gap-5 sm:grid-cols-2">
@@ -198,9 +198,9 @@ export function CalculadoraAusencias({ lang }: { lang: Lang }) {
         </section>
       </div>
 
-      <section className="bg-ink p-6 text-background sm:p-8" aria-live="polite">
-        <span aria-hidden className="block h-2 w-full bg-go" />
-        <h2 className="mt-6 font-display text-2xl font-extrabold uppercase leading-none">
+      <section className="bg-surface p-6 sm:p-8" aria-live="polite">
+        <span aria-hidden className="block h-0.5 w-full bg-go" />
+        <h2 className="mt-6 h-card">
           {t.resultTitle}
         </h2>
         <dl className="mt-6 flex flex-col gap-4">
@@ -208,7 +208,7 @@ export function CalculadoraAusencias({ lang }: { lang: Lang }) {
             <dd className="font-display text-4xl font-extrabold leading-none tabular-nums text-accent">
               {eur.format(r.grossMonth)}
             </dd>
-            <dt className="mt-1 text-sm text-background/80">
+            <dt className="mt-1 text-sm text-foreground-muted">
               {t.grossMonth} ({num.format(r.lostSlots)} {t.lostSlots}; {eur.format(r.grossMonth * 12)}{" "}
               {t.grossYear})
             </dt>
@@ -217,33 +217,33 @@ export function CalculadoraAusencias({ lang }: { lang: Lang }) {
             <dd className="font-display text-4xl font-extrabold leading-none tabular-nums text-accent">
               {eur.format(r.recoveredMonth)}
             </dd>
-            <dt className="mt-1 text-sm text-background/80">{t.recoveredMonth}</dt>
+            <dt className="mt-1 text-sm text-foreground-muted">{t.recoveredMonth}</dt>
           </div>
           <div>
             <dd className="font-display text-4xl font-extrabold leading-none tabular-nums text-accent">
               {eur.format(r.recoveredMargin)}
             </dd>
-            <dt className="mt-1 text-sm text-background/80">{t.recoveredMargin}</dt>
+            <dt className="mt-1 text-sm text-foreground-muted">{t.recoveredMargin}</dt>
           </div>
           <div>
             <dd className="font-display text-4xl font-extrabold leading-none tabular-nums text-accent">
               {eur.format(r.netYear)}
             </dd>
-            <dt className="mt-1 text-sm text-background/80">{t.netYear}</dt>
+            <dt className="mt-1 text-sm text-foreground-muted">{t.netYear}</dt>
           </div>
           <div>
             <dd className="font-display text-4xl font-extrabold leading-none tabular-nums text-accent">
               {r.payback === null ? "—" : num.format(Math.ceil(r.payback))}
             </dd>
-            <dt className="mt-1 text-sm text-background/80">
+            <dt className="mt-1 text-sm text-foreground-muted">
               {r.payback === null ? t.never : t.payback}
             </dt>
           </div>
         </dl>
-        <h3 className="mt-8 font-display text-xl font-extrabold uppercase leading-none">
+        <h3 className="mt-8 h-item">
           {t.ctaTitle}
         </h3>
-        <p className="mt-2 text-sm leading-relaxed text-background/80">{t.ctaText}</p>
+        <p className="mt-2 text-sm leading-relaxed text-foreground-muted">{t.ctaText}</p>
         <Link href={localizePath("/diagnostico", lang)} className="btn-tape mt-5 inline-flex">
           {t.cta}
           <ArrowRight size={16} aria-hidden />

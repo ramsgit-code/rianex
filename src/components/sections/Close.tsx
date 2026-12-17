@@ -11,7 +11,7 @@ export function Close() {
   const k = portada[lang].close;
 
   return (
-    <section className="bg-accent text-ink">
+    <section className="on-tape bg-accent text-ink">
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-12 lg:items-end lg:px-12">
         <h2 className="text-balance text-[clamp(2.25rem,5.6vw,4.5rem)] font-extrabold leading-[1.02] tracking-[-0.035em] lg:col-span-7">
           {k.title}

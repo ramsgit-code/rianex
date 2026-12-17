@@ -20,12 +20,12 @@ export function Services() {
   const jobs = c.servicios.groups.filter((g) => !g.extra);
 
   return (
-    <section id="servicios" className="scroll-mt-20 border-t border-background/15">
+    <section id="servicios" className="scroll-mt-20 border-t border-paper/15">
       <div className={WRAP}>
         <SectionLabel n="01">{k.label}</SectionLabel>
         <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-end lg:gap-10">
           <h2 className={`${H2} lg:col-span-7`}>{k.title}</h2>
-          <p className="max-w-[34rem] text-pretty text-lg leading-relaxed text-background/70 lg:col-span-5">{k.lead}</p>
+          <p className="max-w-[34rem] text-pretty text-lg leading-relaxed text-paper/70 lg:col-span-5">{k.lead}</p>
         </div>
 
         <ol className="mt-12 sm:mt-16">
@@ -38,7 +38,7 @@ export function Services() {
                 key={job.id}
                 id={`r-${job.id}`}
                 className={`scroll-mt-20 ${
-                  top ? "-mx-5 bg-accent px-5 text-ink sm:-mx-8 sm:px-8 lg:-mx-10 lg:px-10" : "border-t border-background/15"
+                  top ? "-mx-5 bg-accent px-5 text-ink sm:-mx-8 sm:px-8 lg:-mx-10 lg:px-10" : "border-t border-paper/15"
                 }`}
               >
                 <div className={`grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-10 ${top ? "py-9 sm:py-11" : "py-8 sm:py-10"}`}>
@@ -54,7 +54,7 @@ export function Services() {
                     </h3>
                   </div>
                   <div className="lg:col-span-7">
-                    <p className={`max-w-[38rem] text-pretty text-lg leading-relaxed ${top ? "font-semibold" : "text-background/75"}`}>
+                    <p className={`max-w-[38rem] text-pretty text-lg leading-relaxed ${top ? "font-semibold" : "text-paper/75"}`}>
                       {job.result}
                     </p>
                     {top && <p className="mt-3 max-w-[38rem] text-pretty leading-relaxed text-ink/80">{k.featured.note}</p>}
@@ -66,7 +66,7 @@ export function Services() {
                             className={`inline-flex min-h-[2.5rem] items-center gap-1.5 border px-3.5 py-2 text-sm font-semibold transition-colors ${
                               top
                                 ? "border-ink/40 hover:border-ink hover:bg-ink hover:text-accent"
-                                : "border-background/25 text-background/90 hover:border-accent hover:text-accent"
+                                : "border-paper/25 text-paper/90 hover:border-accent hover:text-accent"
                             }`}
                           >
                             {p.label}
@@ -76,7 +76,7 @@ export function Services() {
                       ))}
                     </ul>
                     {top && (
-                      <Link href={localize("/diagnostico")} className="btn-primary mt-7 hover:bg-background hover:text-ink">
+                      <Link href={localize("/diagnostico")} className="btn-ink mt-7">
                         {k.featured.cta}
                         <ArrowRight size={17} aria-hidden />
                       </Link>
@@ -96,7 +96,7 @@ export function Services() {
             {k.all}
             <ArrowRight size={15} aria-hidden />
           </Link>
-          <p className="text-sm text-background/60">{c.servicios.workPrice}</p>
+          <p className="text-sm text-paper/60">{c.servicios.workPrice}</p>
         </div>
       </div>
     </section>

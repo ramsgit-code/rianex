@@ -5,11 +5,11 @@ export function SectionLabel({ n, children, tone = "dark" }: { n: string; childr
   return (
     <p
       className={`flex items-center gap-3 font-display text-[13px] font-bold uppercase tracking-[0.14em] ${
-        dark ? "text-background/60" : "text-ink/70"
+        dark ? "text-paper/60" : "text-ink/70"
       }`}
     >
       <span className={`tabular-nums ${dark ? "text-accent" : "text-ink"}`}>{n}</span>
-      <span aria-hidden className={`h-4 w-px ${dark ? "bg-background/30" : "bg-ink/40"}`} />
+      <span aria-hidden className={`h-4 w-px ${dark ? "bg-paper/30" : "bg-ink/40"}`} />
       {children}
     </p>
   );

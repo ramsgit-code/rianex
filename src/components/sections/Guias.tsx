@@ -78,8 +78,8 @@ export function Guias() {
         </div>
 
         <div className="lg:col-span-8">
-          <Link href={localize(DESTACADA.href)} className="group block border-2 border-ink bg-white p-6 transition-colors hover:bg-accent sm:p-8">
-            <p className="flex items-start justify-between gap-4 font-display text-2xl font-extrabold uppercase leading-tight text-foreground sm:text-3xl">
+          <Link href={localize(DESTACADA.href)} className="group block border border-border bg-card p-6 transition-colors hover:bg-accent sm:p-8">
+            <p className="flex items-start justify-between gap-4 h-sub text-foreground">
               {DESTACADA[lang].title}
               <ArrowUpRight size={24} aria-hidden className="mt-1 shrink-0" />
             </p>
@@ -88,10 +88,10 @@ export function Guias() {
             </p>
           </Link>
 
-          <ul className="mt-6 border-b-2 border-ink">
+          <ul className="mt-6 border-b border-border">
             {GUIAS.map((g, i) => (
               // En móvil, las cuatro primeras: el resto está en el blog.
-              <li key={g.href} className={`border-t-2 border-ink ${i >= 4 ? "hidden sm:block" : ""}`}>
+              <li key={g.href} className={`border-t border-border ${i >= 4 ? "hidden sm:block" : ""}`}>
                 <Link
                   href={localize(g.href)}
                   className="group flex items-center justify-between gap-4 py-4 text-[17px] font-semibold text-foreground transition-colors hover:text-accent-text"

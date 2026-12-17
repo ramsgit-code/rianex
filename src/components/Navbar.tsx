@@ -28,14 +28,14 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 border-b-[6px] border-accent bg-background transition-colors duration-300 ${
-        scrolled ? "bg-background/95 backdrop-blur-sm" : ""
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${
+        scrolled || open ? "border-border bg-background/95 backdrop-blur-sm" : "border-transparent bg-background"
       }`}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:h-[4.5rem] sm:px-8 lg:px-12">
         <Link href={localize("/")} className="flex items-center" aria-label="Rianex">
           <Image
-            src="/logos/rianex-mark-dark.png"
+            src="/logos/rianex-mark.png"
             alt="Rianex"
             width={1145}
             height={253}
@@ -55,7 +55,7 @@ export function Navbar() {
                 aria-current={active ? "page" : undefined}
                 className={`px-3 py-2 text-[15px] font-medium transition-colors ${
                   active
-                    ? "text-foreground underline decoration-accent decoration-[3px] underline-offset-[10px]"
+                    ? "text-foreground underline decoration-accent decoration-2 underline-offset-[10px]"
                     : "text-foreground-muted hover:text-foreground"
                 }`}
               >
@@ -70,7 +70,7 @@ export function Navbar() {
             hrefLang={otherLang}
             lang={otherLang}
             aria-label={`${c.nav.switchTo}: ${c.nav.switchLabel}`}
-            className="ml-2 inline-flex h-11 items-center gap-1.5 border-2 border-ink px-2.5 text-xs font-bold text-foreground transition-colors hover:bg-ink hover:text-background"
+            className="ml-2 inline-flex h-10 items-center gap-1.5 border border-foreground/30 px-2.5 text-xs font-bold text-foreground transition-colors hover:border-accent hover:text-accent"
           >
             <Languages size={14} aria-hidden />
             {c.nav.switchTo}
@@ -87,13 +87,13 @@ export function Navbar() {
             hrefLang={otherLang}
             lang={otherLang}
             aria-label={`${c.nav.switchTo}: ${c.nav.switchLabel}`}
-            className="inline-flex h-11 items-center gap-1 border-2 border-ink px-2 text-xs font-bold text-foreground"
+            className="inline-flex h-11 items-center gap-1 border border-foreground/30 px-2 text-xs font-bold text-foreground"
           >
             <Languages size={13} aria-hidden />
             {c.nav.switchTo}
           </Link>
           <button
-            className="inline-flex h-11 w-11 items-center justify-center bg-ink text-background"
+            className="inline-flex h-11 w-11 items-center justify-center border border-foreground/30 text-foreground"
             onClick={() => setOpen(!open)}
             aria-label={lang === "en" ? (open ? "Close menu" : "Open menu") : open ? "Cerrar menú" : "Abrir menú"}
             aria-expanded={open}
@@ -104,12 +104,12 @@ export function Navbar() {
       </div>
 
       {open && (
-        <div className="border-t-2 border-ink bg-background px-5 pb-6 pt-2 md:hidden">
+        <div className="border-t border-border px-5 pb-6 pt-2 md:hidden">
           {links.map((l) => (
             <Link
               key={l.href}
               href={localize(l.href)}
-              className="block border-b border-border py-4 font-display text-2xl font-extrabold uppercase text-foreground"
+              className="block border-b border-border py-4 text-2xl font-bold tracking-[-0.02em] text-foreground"
               onClick={() => setOpen(false)}
             >
               {l.label}

@@ -16,7 +16,7 @@ import { ORGANIZATION_ID, RAMIRO, SITE_URL } from "@/lib/seo";
 // formula del margen con ejemplo numerico, los errores frecuentes y las
 // preguntas van en el HTML del servidor: es lo que leen Google y los
 // asistentes de IA. El caso de Eventos Barcelona usa solo cifras del repo
-// (propuestas de 1-3 dias a 8 minutos; -85 % de tiempo de respuesta).
+// (propuestas de 1-3 dias a 8 minutos).
 
 export const PRESUPUESTO_EVENTOS_PATH = "/herramientas/plantilla-presupuesto-eventos";
 
@@ -157,7 +157,7 @@ const jsonLd = [
 
 function TituloSeccion({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="font-display text-4xl font-extrabold uppercase leading-[0.95] text-foreground">
+    <h2 className="h-section text-foreground">
       {children}
     </h2>
   );
@@ -187,7 +187,7 @@ export function PresupuestoEventosView() {
               <div className="mt-6 overflow-x-auto">
                 <table className="w-full min-w-[44rem] border-collapse text-left text-sm">
                   <thead>
-                    <tr className="border-b-2 border-ink">
+                    <tr className="border-b border-border">
                       <th scope="col" className="py-3 pr-4 font-bold text-foreground">Bloque</th>
                       <th scope="col" className="py-3 pr-4 font-bold text-foreground">Qué incluye</th>
                       <th scope="col" className="py-3 font-bold text-foreground">Error que evita</th>
@@ -241,7 +241,7 @@ export function PresupuestoEventosView() {
                 </p>
               </div>
               <div>
-                <h3 className="font-display text-2xl font-extrabold uppercase leading-none text-foreground">
+                <h3 className="h-card text-foreground">
                   El mismo 20 %, dos precios
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-foreground-muted">
@@ -250,7 +250,7 @@ export function PresupuestoEventosView() {
                 <div className="mt-4 overflow-x-auto">
                   <table className="w-full min-w-[26rem] border-collapse text-left text-sm">
                     <thead>
-                      <tr className="border-b-2 border-ink">
+                      <tr className="border-b border-border">
                         <th scope="col" className="py-2.5 pr-4 font-bold text-foreground">Cálculo</th>
                         <th scope="col" className="py-2.5 pr-4 text-right font-bold text-foreground">Precio</th>
                         <th scope="col" className="py-2.5 pr-4 text-right font-bold text-foreground">Tu margen</th>
@@ -282,7 +282,7 @@ export function PresupuestoEventosView() {
                   mes con ese tamaño, confundir las dos cuentas cuesta unos 9.600 € al año de margen
                   que creías estar ganando.
                 </p>
-                <h3 className="mt-8 font-display text-2xl font-extrabold uppercase leading-none text-foreground">
+                <h3 className="mt-8 h-card text-foreground">
                   IVA y descuento, sin asesoría fiscal
                 </h3>
                 <p className="mt-3 leading-relaxed text-foreground-muted">
@@ -299,7 +299,7 @@ export function PresupuestoEventosView() {
           <Reveal>
             <section>
               <TituloSeccion>Errores frecuentes al presupuestar un evento</TituloSeccion>
-              <ul className="mt-6 flex flex-col divide-y divide-border border-y-2 border-ink">
+              <ul className="mt-6 flex flex-col divide-y divide-border border-y border-border">
                 {ERRORES.map((error) => (
                   <li key={error} className="py-4 leading-relaxed text-foreground-muted">
                     {error}
@@ -310,27 +310,26 @@ export function PresupuestoEventosView() {
           </Reveal>
 
           <Reveal>
-            <section className="bg-ink p-6 text-background sm:p-10">
-              <span aria-hidden className="block h-2 w-full bg-accent" />
-              <h2 className="mt-6 font-display text-4xl font-extrabold uppercase leading-[0.95]">
+            <section className="bg-surface p-6 sm:p-10">
+              <span aria-hidden className="block h-0.5 w-full bg-accent" />
+              <h2 className="mt-6 h-section">
                 De la plantilla a la propuesta automática
               </h2>
-              <p className="mt-4 max-w-[65ch] leading-relaxed text-background/80">
+              <p className="mt-4 max-w-[65ch] leading-relaxed text-foreground-muted">
                 Esta plantilla resuelve un presupuesto cada vez, a mano. Es suficiente si presupuestas
                 unos pocos eventos al mes. El problema aparece cuando el equipo prepara propuestas a
                 diario: cada una tarda entre 1 y 3 días entre la llamada, el cálculo, la maquetación
                 y la revisión, cada comercial aplica el margen a su manera y el cliente recibe antes
                 la propuesta de un competidor.
               </p>
-              <p className="mt-4 max-w-[65ch] leading-relaxed text-background/80">
+              <p className="mt-4 max-w-[65ch] leading-relaxed text-foreground-muted">
                 Es el caso de{" "}
-                <strong className="text-background">Eventos Barcelona</strong>, una empresa
+                <strong className="text-foreground">Eventos Barcelona</strong>, una empresa
                 organizadora de eventos cliente de Rianex: el comercial rellena un formulario interno
                 de 3 a 5 minutos tras la llamada (tipo de evento, fechas, aforo, ciudad, margen
                 aplicable) y el sistema genera la propuesta web personalizada con PDF y la envía por
                 correo, con seguimiento en el CRM. Pasaron de tardar entre 1 y 3 días por propuesta a{" "}
-                <strong className="text-background">8 minutos</strong>, un 85 % menos de tiempo de
-                respuesta. La plantilla calcula el precio; el sistema automático además lo maqueta, lo
+                <strong className="text-foreground">8 minutos</strong>. La plantilla calcula el precio; el sistema automático además lo maqueta, lo
                 envía y lo sigue sin que nadie copie cifras.
               </p>
               <div className="mt-8 grid gap-4 md:grid-cols-3">
@@ -362,7 +361,7 @@ export function PresupuestoEventosView() {
                   </span>
                 </Link>
               </div>
-              <p className="mt-6 text-sm leading-relaxed text-background/80">
+              <p className="mt-6 text-sm leading-relaxed text-foreground-muted">
                 El servicio completo está descrito en el{" "}
                 <Link
                   href="/servicios/generador-de-propuestas"
@@ -385,7 +384,7 @@ export function PresupuestoEventosView() {
           <Reveal>
             <section>
               <TituloSeccion>Preguntas frecuentes</TituloSeccion>
-              <div className="mt-6 flex flex-col divide-y divide-ink border-y-2 border-ink">
+              <div className="mt-6 flex flex-col divide-y divide-border border-y border-border">
                 {FAQS.map((f) => (
                   <div key={f.q} className="py-5">
                     <h3 className="text-lg font-semibold text-foreground">{f.q}</h3>

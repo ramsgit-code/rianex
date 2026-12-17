@@ -29,11 +29,11 @@ export function PageShell({
         <Reveal priority>
           {/* el rótulo de sección (tag) ya no se pinta encima del titular: lo
               dice el propio H1 y el menú. Se conserva la prop por compatibilidad. */}
-          <h1 className="max-w-4xl text-balance font-display text-5xl font-extrabold uppercase leading-[0.92] tracking-[-0.01em] text-foreground md:text-7xl">
+          <h1 className="h-page max-w-[20ch] text-foreground">
             {title}
           </h1>
           {description && (
-            <p className="measure mt-6 text-pretty text-lg leading-relaxed text-foreground-muted sm:text-xl">
+            <p className="mt-6 max-w-[42rem] text-pretty text-lg leading-relaxed text-foreground-muted sm:text-xl sm:leading-relaxed">
               {description}
             </p>
           )}

@@ -80,7 +80,7 @@ const EJEMPLO_PARTIDAS: Omit<Partida, "id">[] = [
 ];
 
 const inputClass =
-  "w-full border border-border bg-background px-3 py-2.5 text-sm text-foreground focus:border-ink";
+  "field px-3";
 const labelClass = "block text-sm font-semibold text-foreground";
 const helpClass = "mt-1 block text-xs leading-relaxed text-foreground-muted";
 
@@ -351,12 +351,12 @@ export function PlantillaPresupuestoEventos() {
 
   const resumenFila = (label: string, valor: string, fuerte = false, key?: string) => (
     <div key={key} className="flex items-baseline justify-between gap-4">
-      <dt className="text-sm text-background/80">{label}</dt>
+      <dt className="text-sm text-foreground-muted">{label}</dt>
       <dd
         className={
           fuerte
             ? "font-display text-3xl font-extrabold leading-none tabular-nums text-accent"
-            : "font-semibold tabular-nums text-background"
+            : "font-semibold tabular-nums text-foreground"
         }
       >
         {valor}
@@ -378,7 +378,7 @@ export function PlantillaPresupuestoEventos() {
         }
       `}</style>
 
-      <p className="border-l-4 border-accent bg-white px-4 py-3 text-sm leading-relaxed text-foreground-muted">
+      <p className="border-l-2 border-accent bg-card px-4 py-3 text-sm leading-relaxed text-foreground-muted">
         {esEjemplo ? (
           <>
             <strong className="text-foreground">Ejemplo ilustrativo precargado.</strong> Las cifras son
@@ -396,7 +396,7 @@ export function PlantillaPresupuestoEventos() {
       <div className="grid items-start gap-8 lg:grid-cols-[1.35fr_1fr]">
         <div className="flex flex-col gap-8">
           <section className="card" aria-labelledby="titulo-datos">
-            <h2 id="titulo-datos" className="font-display text-2xl font-extrabold uppercase leading-none text-foreground">
+            <h2 id="titulo-datos" className="h-card text-foreground">
               1 · Datos del evento y del cliente
             </h2>
             <div className="mt-5 grid gap-5 sm:grid-cols-2">
@@ -412,7 +412,7 @@ export function PlantillaPresupuestoEventos() {
           </section>
 
           <section className="card" aria-labelledby="titulo-partidas">
-            <h2 id="titulo-partidas" className="font-display text-2xl font-extrabold uppercase leading-none text-foreground">
+            <h2 id="titulo-partidas" className="h-card text-foreground">
               2 · Partidas a coste
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-foreground-muted">
@@ -437,7 +437,7 @@ export function PlantillaPresupuestoEventos() {
                         value={l.concepto}
                         placeholder="Ej.: catering por asistente"
                         onChange={(e) => setPartida(l.id, { concepto: e.target.value })}
-                        className={`${inputClass} mt-1.5 bg-white`}
+                        className={`${inputClass} mt-1.5 bg-card`}
                       />
                     </div>
                     <div>
@@ -448,7 +448,7 @@ export function PlantillaPresupuestoEventos() {
                         id={`categoria-${l.id}`}
                         value={l.categoria}
                         onChange={(e) => setPartida(l.id, { categoria: e.target.value })}
-                        className={`${inputClass} mt-1.5 bg-white`}
+                        className={`${inputClass} mt-1.5 bg-card`}
                       >
                         {CATEGORIAS.map((c) => (
                           <option key={c} value={c}>
@@ -466,7 +466,7 @@ export function PlantillaPresupuestoEventos() {
                         value={l.iva}
                         disabled={modoIva === "global"}
                         onChange={(e) => setPartida(l.id, { iva: Number(e.target.value) as TipoIva })}
-                        className={`${inputClass} mt-1.5 bg-white disabled:opacity-50`}
+                        className={`${inputClass} mt-1.5 bg-card disabled:opacity-50`}
                       >
                         <option value={21}>21 %</option>
                         <option value={10}>10 %</option>
@@ -488,7 +488,7 @@ export function PlantillaPresupuestoEventos() {
                         value={l.cantidad === 0 ? "" : l.cantidad}
                         placeholder="0"
                         onChange={(e) => setPartida(l.id, { cantidad: parseNumero(e.target.value) })}
-                        className={`${inputClass} mt-1.5 bg-white`}
+                        className={`${inputClass} mt-1.5 bg-card`}
                       />
                     </div>
                     <div>
@@ -506,7 +506,7 @@ export function PlantillaPresupuestoEventos() {
                         onChange={(e) =>
                           setPartida(l.id, { costeUnitario: parseNumero(e.target.value) })
                         }
-                        className={`${inputClass} mt-1.5 bg-white`}
+                        className={`${inputClass} mt-1.5 bg-card`}
                       />
                     </div>
                   </div>
@@ -540,7 +540,7 @@ export function PlantillaPresupuestoEventos() {
           </section>
 
           <section className="card" aria-labelledby="titulo-margen">
-            <h2 id="titulo-margen" className="font-display text-2xl font-extrabold uppercase leading-none text-foreground">
+            <h2 id="titulo-margen" className="h-card text-foreground">
               3 · Margen, IVA y descuento
             </h2>
 
@@ -669,7 +669,7 @@ export function PlantillaPresupuestoEventos() {
           </section>
 
           <section className="card" aria-labelledby="titulo-condiciones">
-            <h2 id="titulo-condiciones" className="font-display text-2xl font-extrabold uppercase leading-none text-foreground">
+            <h2 id="titulo-condiciones" className="h-card text-foreground">
               4 · Condiciones
             </h2>
             <div className="mt-5 flex flex-col gap-5">
@@ -707,14 +707,14 @@ export function PlantillaPresupuestoEventos() {
         </div>
 
         <section
-          className="bg-ink p-6 text-background sm:p-8 lg:sticky lg:top-24"
+          className="bg-surface p-6 sm:p-8 lg:sticky lg:top-24"
           aria-labelledby="titulo-resumen"
         >
-          <span aria-hidden className={`block h-2 w-full ${r.margenEuros >= 0 ? "bg-go" : "bg-stop"}`} />
-          <h2 id="titulo-resumen" className="mt-6 font-display text-2xl font-extrabold uppercase leading-none">
+          <span aria-hidden className={`block h-0.5 w-full ${r.margenEuros >= 0 ? "bg-go" : "bg-stop"}`} />
+          <h2 id="titulo-resumen" className="mt-6 h-card">
             Resumen en vivo
           </h2>
-          <p className="mt-2 text-sm leading-relaxed text-background/80">
+          <p className="mt-2 text-sm leading-relaxed text-foreground-muted">
             Coste y margen son solo para ti: no aparecen en el presupuesto que copias o imprimes para
             el cliente.
           </p>
@@ -741,7 +741,7 @@ export function PlantillaPresupuestoEventos() {
                 `iva-${x.tipo}`
               )
             )}
-            <div className="border-t border-background/30 pt-4">
+            <div className="border-t border-border pt-4">
               {resumenFila("Total para el cliente", eur.format(r.total), true)}
             </div>
             {resumenFila(
@@ -758,26 +758,26 @@ export function PlantillaPresupuestoEventos() {
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex min-h-[3rem] w-full items-center justify-center gap-2.5 border-2 border-background px-6 py-3 text-[15px] font-semibold text-background transition-colors hover:bg-background hover:text-ink"
+              className="inline-flex min-h-[3rem] w-full items-center justify-center gap-2.5 border border-foreground/30 px-6 py-3 text-[15px] font-semibold text-foreground transition-colors hover:bg-paper hover:text-ink"
             >
               <Printer size={16} aria-hidden />
               Imprimir o guardar en PDF
             </button>
-            <p aria-live="polite" className="min-h-5 text-sm text-background/80">
+            <p aria-live="polite" className="min-h-5 text-sm text-foreground-muted">
               {estadoCopia}
             </p>
             <div className="flex flex-wrap gap-x-6 gap-y-2">
               <button
                 type="button"
                 onClick={empezarDeCero}
-                className="font-semibold text-background underline decoration-2 underline-offset-4"
+                className="font-semibold text-foreground underline decoration-2 underline-offset-4"
               >
                 Vaciar y empezar de cero
               </button>
               <button
                 type="button"
                 onClick={restaurarEjemplo}
-                className="inline-flex items-center gap-1.5 font-semibold text-background underline decoration-2 underline-offset-4"
+                className="inline-flex items-center gap-1.5 font-semibold text-foreground underline decoration-2 underline-offset-4"
               >
                 <RotateCcw size={14} aria-hidden />
                 Restaurar el ejemplo
@@ -785,10 +785,10 @@ export function PlantillaPresupuestoEventos() {
             </div>
           </div>
 
-          <h3 className="mt-10 font-display text-xl font-extrabold uppercase leading-none">
+          <h3 className="mt-10 h-item">
             ¿Presupuestas eventos cada semana?
           </h3>
-          <p className="mt-2 text-sm leading-relaxed text-background/80">
+          <p className="mt-2 text-sm leading-relaxed text-foreground-muted">
             Esta plantilla resuelve un presupuesto. Si tu equipo prepara propuestas a diario, el salto
             es generarlas desde un formulario con tus tarifas y tu margen, como en Eventos Barcelona:
             de 1–3 días a 8 minutos por propuesta.
@@ -801,7 +801,7 @@ export function PlantillaPresupuestoEventos() {
       </div>
 
       <section aria-labelledby="titulo-documento">
-        <h2 id="titulo-documento" className="font-display text-3xl font-extrabold uppercase leading-none text-foreground">
+        <h2 id="titulo-documento" className="h-sub text-foreground">
           El presupuesto que ve tu cliente
         </h2>
         <p className="mt-3 max-w-[65ch] text-sm leading-relaxed text-foreground-muted">
@@ -810,10 +810,12 @@ export function PlantillaPresupuestoEventos() {
           coste ni tu margen.
         </p>
 
-        <article id="presupuesto-documento" className="card mt-5">
-          <div className="flex flex-wrap items-start justify-between gap-4 border-b-2 border-ink pb-5">
+        {/* El documento del cliente es una hoja clara dentro de la página grafito:
+            es lo que se imprime y lo que recibe el cliente. */}
+        <article id="presupuesto-documento" data-theme="light" className="card mt-5 text-foreground">
+          <div className="flex flex-wrap items-start justify-between gap-4 border-b border-border pb-5">
             <div>
-              <p className="font-display text-3xl font-extrabold uppercase leading-none text-foreground">
+              <p className="h-sub text-foreground">
                 Presupuesto de evento
               </p>
               {esEjemplo && <p className="tag mt-3">Ejemplo ilustrativo</p>}
@@ -872,7 +874,7 @@ export function PlantillaPresupuestoEventos() {
             <table className="w-full min-w-[34rem] border-collapse text-sm">
               <caption className="sr-only">Partidas del presupuesto, importes sin IVA</caption>
               <thead>
-                <tr className="border-b-2 border-ink text-left">
+                <tr className="border-b border-border text-left">
                   <th scope="col" className="py-2 pr-4 font-bold text-foreground">Concepto</th>
                   <th scope="col" className="py-2 pr-4 text-right font-bold text-foreground">Cantidad</th>
                   <th scope="col" className="py-2 pr-4 text-right font-bold text-foreground">Precio unitario</th>
@@ -931,7 +933,7 @@ export function PlantillaPresupuestoEventos() {
                 <dd className="tabular-nums text-foreground">{eur.format(x.cuota)}</dd>
               </div>
             ))}
-            <div className="flex items-baseline justify-between gap-4 border-t-2 border-ink pt-3">
+            <div className="flex items-baseline justify-between gap-4 border-t border-border pt-3">
               <dt className="font-bold text-foreground">Total</dt>
               <dd className="font-display text-3xl font-extrabold leading-none tabular-nums text-foreground">
                 {eur.format(r.total)}
@@ -965,7 +967,7 @@ export function PlantillaPresupuestoEventos() {
             readOnly
             rows={14}
             value={textoPlano}
-            className="mt-1.5 w-full border border-border bg-white px-4 py-3 font-mono text-[13px] leading-relaxed text-foreground"
+            className="mt-1.5 w-full border border-border bg-card px-4 py-3 font-mono text-[13px] leading-relaxed text-foreground"
           />
         </div>
       </section>

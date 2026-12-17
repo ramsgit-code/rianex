@@ -16,6 +16,7 @@ import { OfertaPrecio } from "@/components/OfertaPrecio";
 import { LASTMOD } from "@/lib/lastmod";
 import { fuentesServicio } from "@/lib/fuentes";
 import { PageSources } from "@/components/PageSources";
+import { Answer } from "@/components/ui/Answer";
 
 // Pagina de un servicio. Componente de servidor a proposito: todo el texto
 // (respuesta directa, FAQ, metodo) tiene que estar en el HTML que leen los
@@ -99,7 +100,7 @@ const FLOW_BAR = ["bg-stop", "bg-accent", "bg-accent", "bg-go"];
 
 function SectionTitle({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="font-display text-4xl font-extrabold uppercase leading-[0.95] text-foreground">
+    <h2 className="h-section text-foreground">
       {children}
     </h2>
   );
@@ -107,7 +108,7 @@ function SectionTitle({ children }: { children: React.ReactNode }) {
 
 function SmallTitle({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="font-display text-[12px] font-bold uppercase tracking-[0.08em] text-foreground">
+    <h2 className="eyebrow">
       {children}
     </h2>
   );
@@ -247,7 +248,7 @@ export function ServicioView({ slug, lang }: { slug: string; lang: Lang }) {
         // hasta el pie, y en móvil el del menú va escondido.
         cta={{ href: href("/diagnostico"), label: c.pageCta.button }}
       >
-        <div className="flex flex-col gap-14">
+        <div className="flex flex-col gap-14 sm:gap-20">
           <Link
             href={href("/servicios")}
             className="-mt-4 inline-flex items-center gap-1.5 self-start text-sm text-foreground-muted hover:text-foreground"
@@ -260,14 +261,14 @@ export function ServicioView({ slug, lang }: { slug: string; lang: Lang }) {
           {job && (
             <Link
               href={`${href("/servicios")}#${job.id}`}
-              className="group -mt-6 block border-2 border-ink bg-white p-5 sm:p-6"
+              className="group -mt-6 block border border-border p-5 transition-colors hover:border-accent sm:p-6"
             >
-              <span className="font-display text-[12px] font-bold uppercase tracking-[0.08em] text-accent-text">
+              <span className="eyebrow">
                 {c.servicios.partOf}: {job.title}
               </span>
-              <span className="mt-2 flex items-start justify-between gap-4 font-display text-2xl font-extrabold uppercase leading-[0.95] text-foreground group-hover:text-accent-text sm:text-3xl">
+              <span className="h-sub mt-2 flex items-start justify-between gap-4 text-foreground group-hover:text-accent">
                 {job.result}
-                <ArrowUpRight size={20} aria-hidden className="mt-1 shrink-0" />
+                <ArrowUpRight size={20} aria-hidden className="mt-1 shrink-0 text-muted group-hover:text-accent" />
               </span>
             </Link>
           )}
@@ -275,12 +276,7 @@ export function ServicioView({ slug, lang }: { slug: string; lang: Lang }) {
           {/* Respuesta directa: lo primero que extrae un buscador o un asistente. */}
           {/* priority: en movil es lo mas grande del primer pantallazo (LCP). */}
           <Reveal priority>
-            <section className="bg-accent p-6 text-ink sm:p-8">
-              <p className="font-display text-[12px] font-bold uppercase tracking-[0.08em] text-foreground">
-                {t.answer}
-              </p>
-              <p className="mt-3 text-lg leading-relaxed text-foreground">{d.answer}</p>
-            </section>
+            <Answer label={t.answer}>{d.answer}</Answer>
           </Reveal>
 
           {/* Video (si lo hay) y lo que consigue el cliente */}
@@ -294,7 +290,7 @@ export function ServicioView({ slug, lang }: { slug: string; lang: Lang }) {
                     playsInline
                     preload="none"
                     poster={video.poster}
-                    className="mt-3 aspect-video w-full border border-ink bg-ink"
+                    className="mt-3 aspect-video w-full border border-border bg-ink"
                   >
                     <source src={video.src} type="video/mp4" />
                   </video>
@@ -304,13 +300,13 @@ export function ServicioView({ slug, lang }: { slug: string; lang: Lang }) {
                     </p>
                   )}
                 </div>
-                <div className="border-2 border-ink bg-white p-6 sm:p-7">
+                <div className="border border-border bg-card p-6 sm:p-7">
                   <SmallTitle>{t.outcomes}</SmallTitle>
                   <div className="mt-5">{outcomesList}</div>
                 </div>
               </section>
             ) : (
-              <section className="border-2 border-ink bg-white p-6 sm:p-8">
+              <section className="border border-border bg-card p-6 sm:p-8">
                 <SmallTitle>{t.outcomes}</SmallTitle>
                 <div className="mt-5">{outcomesList}</div>
               </section>
@@ -326,11 +322,11 @@ export function ServicioView({ slug, lang }: { slug: string; lang: Lang }) {
               </div>
               <ol className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 {d.flow.map((f, i) => (
-                  <li key={f.label} className="relative flex flex-col border border-border bg-white">
-                    <span aria-hidden className={`block h-2 w-full ${FLOW_BAR[i] ?? "bg-accent"}`} />
+                  <li key={f.label} className="relative flex flex-col border border-border bg-card">
+                    <span aria-hidden className={`block h-0.5 w-full ${FLOW_BAR[i] ?? "bg-accent"}`} />
                     <div className="flex flex-1 flex-col p-5">
-                      <p className="font-display text-[13px] font-bold uppercase tracking-[0.08em] text-foreground">
-                        <span className="font-mono text-xs font-medium text-accent-text">0{i + 1}</span>{" "}
+                      <p className="font-display text-[13px] font-bold uppercase tracking-[0.1em] text-foreground">
+                        <span className="tabular-nums text-accent-text">0{i + 1}</span>{" "}
                         {f.label}
                       </p>
                       <p className="mt-2 text-[15px] leading-relaxed text-foreground-muted">{f.text}</p>
@@ -339,7 +335,7 @@ export function ServicioView({ slug, lang }: { slug: string; lang: Lang }) {
                       <ArrowRight
                         size={18}
                         aria-hidden
-                        className="absolute -right-[15px] top-1/2 z-10 hidden -translate-y-1/2 bg-background text-ink lg:block"
+                        className="absolute -right-[15px] top-1/2 z-10 hidden -translate-y-1/2 bg-background text-muted lg:block"
                       />
                     )}
                   </li>
@@ -355,10 +351,10 @@ export function ServicioView({ slug, lang }: { slug: string; lang: Lang }) {
                 <SectionTitle>{t.uses}</SectionTitle>
                 <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                   {d.uses.map((u) => (
-                    <li key={u.title} className="flex flex-col border border-border bg-white">
-                      <span aria-hidden className={`block h-2 w-full ${u.href ? "bg-go" : "bg-border"}`} />
+                    <li key={u.title} className="flex flex-col border border-border bg-card">
+                      <span aria-hidden className={`block h-0.5 w-full ${u.href ? "bg-go" : "bg-border"}`} />
                       <div className="flex flex-1 flex-col p-5">
-                        <p className="font-display text-xl font-extrabold uppercase leading-[0.95] text-foreground">
+                        <p className="h-item text-foreground">
                           {u.title}
                         </p>
                         <p className="mt-2 text-[15px] leading-relaxed text-foreground-muted">{u.desc}</p>
@@ -410,7 +406,7 @@ export function ServicioView({ slug, lang }: { slug: string; lang: Lang }) {
           <Reveal>
             <section className="grid gap-5 md:grid-cols-2">
               <div className="card">
-                <h2 className="font-display text-2xl font-extrabold uppercase leading-none text-foreground">{t.fit}</h2>
+                <h2 className="h-card text-foreground">{t.fit}</h2>
                 <ul className="mt-4 flex flex-col gap-3">
                   {d.fit.map((x) => (
                     <li key={x} className="flex items-start gap-2.5 text-sm leading-relaxed text-foreground-muted">
@@ -421,7 +417,7 @@ export function ServicioView({ slug, lang }: { slug: string; lang: Lang }) {
                 </ul>
               </div>
               <div className="card">
-                <h2 className="font-display text-2xl font-extrabold uppercase leading-none text-foreground">{t.notFit}</h2>
+                <h2 className="h-card text-foreground">{t.notFit}</h2>
                 <ul className="mt-4 flex flex-col gap-3">
                   {d.notFit.map((x) => (
                     <li key={x} className="flex items-start gap-2.5 text-sm leading-relaxed text-foreground-muted">
@@ -440,8 +436,8 @@ export function ServicioView({ slug, lang }: { slug: string; lang: Lang }) {
               <ol className="mt-6 grid gap-5 sm:grid-cols-2">
                 {d.steps.map((step, i) => (
                   <li key={step.title} className="card">
-                    <span className="font-mono text-xs text-accent-text">0{i + 1}</span>
-                    <h3 className="mt-2 font-display text-2xl font-extrabold uppercase leading-none text-foreground">
+                    <span className="font-display text-[13px] font-bold tabular-nums tracking-[0.14em] text-accent-text">0{i + 1}</span>
+                    <h3 className="h-card mt-2 text-foreground">
                       {step.title}
                     </h3>
                     <p className="mt-1.5 text-sm leading-relaxed text-foreground-muted">{step.desc}</p>
@@ -454,17 +450,17 @@ export function ServicioView({ slug, lang }: { slug: string; lang: Lang }) {
           <Reveal>
             <section className="grid gap-5 md:grid-cols-[1fr_1.6fr]">
               <div className="card">
-                <h2 className="font-display text-2xl font-extrabold uppercase leading-none text-foreground">{t.timeline}</h2>
+                <h2 className="h-card text-foreground">{t.timeline}</h2>
                 <p className="mt-3 text-sm leading-relaxed text-foreground-muted">{d.timeline}</p>
               </div>
               <div className="card">
-                <h2 className="font-display text-2xl font-extrabold uppercase leading-none text-foreground">{t.price}</h2>
+                <h2 className="h-card text-foreground">{t.price}</h2>
                 {tiers.length > 0 ? (
                   <>
                     <dl className={`mt-3 grid gap-3 ${tiers.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
                       {tiers.map((tier) => (
                         <div key={tier.name}>
-                          <dt className="font-display text-[12px] font-bold uppercase tracking-[0.08em] text-foreground">{tier.name}</dt>
+                          <dt className="eyebrow">{tier.name}</dt>
                           <dd className="mt-1 font-semibold text-foreground">{tier.range}</dd>
                         </div>
                       ))}
@@ -491,7 +487,7 @@ export function ServicioView({ slug, lang }: { slug: string; lang: Lang }) {
           {/* Mantenimiento mensual: lo que incluye el retainer, en las fichas de agentes y automatizaciones. */}
           {mant && (
             <Reveal>
-              <section className="border-2 border-ink bg-white p-6 sm:p-8">
+              <section className="border border-border bg-card p-6 sm:p-8">
                 <span className="data-tag">{mant.tag}</span>
                 <div className="mt-4">
                   <SectionTitle>{mant.title}</SectionTitle>
@@ -514,7 +510,7 @@ export function ServicioView({ slug, lang }: { slug: string; lang: Lang }) {
                   <p className="text-sm leading-relaxed text-foreground">{mant.price}</p>
                   <Link
                     href={mant.link.href}
-                    className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold underline decoration-accent decoration-[3px] underline-offset-4 hover:text-accent-text"
+                    className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold underline decoration-accent decoration-2 underline-offset-4 hover:text-accent-text"
                   >
                     {mant.link.label}
                     <ArrowRight size={15} aria-hidden />
@@ -527,53 +523,53 @@ export function ServicioView({ slug, lang }: { slug: string; lang: Lang }) {
           {/* Casos reales. Hospital Capilar lleva "Con Growth4U" en su etiqueta. */}
           {casos.length > 0 && (
             <Reveal>
-              <section className="-mx-5 bg-ink px-5 py-10 text-background sm:mx-0 sm:px-8 sm:py-10">
-                <h2 className="font-display text-4xl font-extrabold uppercase leading-[0.95]">{t.cases}</h2>
-                <ul className="mt-8 flex flex-col gap-px bg-background/15">
+              <section>
+                <h2 className="h-section text-foreground">{t.cases}</h2>
+                <ul className="mt-8 flex flex-col divide-y divide-border border-y border-border">
                   {casos.map(({ ficha, slug: cs, hasVideo }) => (
-                    <li key={cs} className="bg-ink py-7 first:pt-0">
-                      <p className="font-display text-[12px] font-bold uppercase tracking-[0.08em] text-background/60">
+                    <li key={cs} className="py-8">
+                      <p className="eyebrow">
                         {ficha.sector}
                       </p>
                       <div className="mt-2 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                         <div>
-                          <h3 className="font-display text-3xl font-extrabold uppercase leading-none">{ficha.client}</h3>
+                          <h3 className="h-sub text-foreground">{ficha.client}</h3>
                           <p className="mt-1 text-sm font-medium text-accent">{ficha.tag}</p>
                         </div>
                         <p className="sm:text-right">
                           <span className="block font-display text-4xl font-extrabold tabular-nums text-accent">{ficha.metric}</span>
-                          <span className="block max-w-[26ch] text-sm text-background/70">{ficha.metricLabel}</span>
+                          <span className="block max-w-[26ch] text-sm text-foreground-muted">{ficha.metricLabel}</span>
                         </p>
                       </div>
                       {d.caseFocus?.[ficha.client as CaseClient] ? (
                         <div className="mt-5">
-                          <h4 className="font-display text-[12px] font-bold uppercase tracking-[0.08em] text-background">{t.focus}</h4>
-                          <p className="measure mt-1.5 text-sm leading-relaxed text-background/75">
+                          <h4 className="eyebrow">{t.focus}</h4>
+                          <p className="measure mt-1.5 text-sm leading-relaxed text-foreground-muted">
                             {d.caseFocus[ficha.client as CaseClient]}
                           </p>
                         </div>
                       ) : (
                         <div className="mt-5 grid gap-5 md:grid-cols-2">
                           <div>
-                            <h4 className="font-display text-[12px] font-bold uppercase tracking-[0.08em] text-background">{t.challenge}</h4>
-                            <p className="mt-1.5 text-sm leading-relaxed text-background/75">{ficha.challenge}</p>
+                            <h4 className="eyebrow">{t.challenge}</h4>
+                            <p className="mt-1.5 text-sm leading-relaxed text-foreground-muted">{ficha.challenge}</p>
                           </div>
                           <div>
-                            <h4 className="font-display text-[12px] font-bold uppercase tracking-[0.08em] text-background">{t.solution}</h4>
-                            <p className="mt-1.5 text-sm leading-relaxed text-background/75">{ficha.solution}</p>
+                            <h4 className="eyebrow">{t.solution}</h4>
+                            <p className="mt-1.5 text-sm leading-relaxed text-foreground-muted">{ficha.solution}</p>
                           </div>
                         </div>
                       )}
                       <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
                         <Link
                           href={href(`/casos-de-exito/${cs}`)}
-                          className="inline-flex items-center gap-1.5 text-sm font-semibold underline decoration-accent decoration-[3px] underline-offset-4 hover:text-accent"
+                          className="inline-flex items-center gap-1.5 text-sm font-semibold underline decoration-accent decoration-2 underline-offset-4 hover:text-accent"
                         >
                           {t.readCase}
                           <ArrowRight size={15} />
                         </Link>
                         {hasVideo && (
-                          <span className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-[0.06em] text-background/70">
+                          <span className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-[0.06em] text-foreground-muted">
                             <Play size={11} aria-hidden className="fill-current" />
                             {t.caseVideo}
                           </span>
@@ -589,7 +585,7 @@ export function ServicioView({ slug, lang }: { slug: string; lang: Lang }) {
           <Reveal>
             <section>
               <SectionTitle>{t.faq}</SectionTitle>
-              <div className="mt-6 flex flex-col divide-y divide-ink border-y-2 border-ink">
+              <div className="mt-6 flex flex-col divide-y divide-border border-y border-border">
                 {d.faqs.map((f) => (
                   <div key={f.q} className="py-5">
                     <h3 className="text-lg font-semibold text-foreground">{f.q}</h3>
@@ -621,13 +617,13 @@ export function ServicioView({ slug, lang }: { slug: string; lang: Lang }) {
           )}
 
           <nav aria-label={t.others}>
-            <h2 className="font-display text-[12px] font-bold uppercase tracking-[0.08em] text-foreground">{t.others}</h2>
+            <h2 className="eyebrow">{t.others}</h2>
             <ul className="mt-3 flex flex-wrap gap-2">
               {otros.map((o) => (
                 <li key={o.slug}>
                   <Link
                     href={href(`/servicios/${o.slug}`)}
-                    className="inline-flex items-center gap-1 border border-border bg-white px-3.5 py-1.5 text-sm font-semibold text-foreground hover:border-ink hover:bg-accent"
+                    className="inline-flex items-center gap-1.5 border border-foreground/25 px-3.5 py-1.5 text-sm font-semibold text-foreground transition-colors hover:border-accent hover:text-accent"
                   >
                     {o.title}
                     {SERVICIO_VIDEO[o.slug] && <Play size={11} aria-hidden className="fill-current text-muted" />}

@@ -36,7 +36,7 @@ export function OfertaPrecio({ ofertas, lang }: { ofertas: Oferta[]; lang: Lang 
 
   return (
     <section>
-      <h2 className="font-display text-4xl font-extrabold uppercase leading-[0.95] text-foreground">
+      <h2 className="h-section text-foreground">
         {t.title}
       </h2>
       {ofertas.length > 0 ? (
@@ -51,7 +51,7 @@ export function OfertaPrecio({ ofertas, lang }: { ofertas: Oferta[]; lang: Lang 
                 <p className="mt-1 text-sm text-foreground-muted">
                   {t.timeline}: {o[lang].timeline}. {o[lang].forWho}
                 </p>
-                <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-foreground underline decoration-accent decoration-[3px] underline-offset-4 group-hover:text-accent-text">
+                <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-foreground underline decoration-accent decoration-2 underline-offset-4 group-hover:text-accent-text">
                   {t.see}
                   <ArrowRight size={15} aria-hidden />
                 </span>
@@ -64,7 +64,7 @@ export function OfertaPrecio({ ofertas, lang }: { ofertas: Oferta[]; lang: Lang 
           <p className="text-sm leading-relaxed text-foreground-muted">{t.general}</p>
           <Link
             href={href("/ofertas")}
-            className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-foreground underline decoration-accent decoration-[3px] underline-offset-4 hover:text-accent-text"
+            className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-foreground underline decoration-accent decoration-2 underline-offset-4 hover:text-accent-text"
           >
             {t.generalLink}
             <ArrowRight size={15} aria-hidden />

@@ -24,7 +24,7 @@ export function PageSources({
     <footer className="border-t border-border pt-6 text-sm text-foreground-muted">
       {sources.length > 0 && (
         <>
-          <h2 className="font-display text-[12px] font-bold uppercase tracking-[0.08em] text-foreground">
+          <h2 className="eyebrow">
             {t.sources}
           </h2>
           <ul className="mt-3 flex list-disc flex-col gap-1.5 pl-5">

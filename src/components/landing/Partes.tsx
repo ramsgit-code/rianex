@@ -35,7 +35,7 @@ const CONSULTORIA = [
 
 export function H2({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
-    <h2 className={`text-balance font-display text-4xl font-extrabold uppercase leading-[0.95] md:text-5xl ${className}`}>
+    <h2 className={`h-section ${className}`}>
       {children}
     </h2>
   );
@@ -52,12 +52,12 @@ export function CtaButton({ className = "" }: { className?: string }) {
 
 export function LandingHeader() {
   return (
-    <header className="border-b-[6px] border-accent bg-background">
+    <header className="border-b border-border bg-background">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-12">
         {/* La marca vuelve a la home: desde nov-2026 se llega aquí también desde la web. */}
         <Link href="/" aria-label="Rianex, inicio">
           <Image
-            src="/logos/rianex-mark-dark.png"
+            src="/logos/rianex-mark.png"
             alt="Rianex"
             width={1145}
             height={253}
@@ -92,7 +92,7 @@ export function Hero({
   return (
     <section className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-5 pb-14 pt-10 sm:px-8 sm:pt-14 lg:grid-cols-12 lg:gap-12 lg:px-12">
       <div className="lg:col-span-6">
-        <h1 className="text-balance font-display text-[clamp(2.6rem,9vw,4.5rem)] font-extrabold uppercase leading-[0.9] tracking-[-0.01em] text-foreground">
+        <h1 className="h-page text-foreground">
           {h1}
         </h1>
         <p className="measure mt-6 text-pretty text-lg leading-relaxed text-foreground-muted">{lead}</p>
@@ -117,7 +117,7 @@ export function Hero({
               playsInline
               preload="none"
               poster={video.poster}
-              className="aspect-video w-full border border-ink bg-ink"
+              className="aspect-video w-full border border-border bg-ink"
             >
               <source src={video.src} type="video/mp4" />
             </video>
@@ -127,9 +127,9 @@ export function Hero({
             </p>
           </>
         ) : (
-          <div className="border-2 border-ink bg-background p-5 sm:p-6">
+          <div className="border border-border bg-background p-5 sm:p-6">
             <div className="flex items-center justify-between gap-3">
-              <p className="font-display text-xl font-extrabold uppercase">Así funciona</p>
+              <p className="h-item">Así funciona</p>
               <span className="data-tag">Ejemplo ilustrativo</span>
             </div>
             <div className="mt-4">
@@ -146,10 +146,10 @@ export function FlowList({ flow }: { flow: FlowStep[] }) {
   return (
     <ol className="flex flex-col gap-3">
       {flow.map((f, i) => (
-        <li key={f.label} className="flex border border-border bg-white">
+        <li key={f.label} className="flex border border-border bg-card">
           <span aria-hidden className={`w-2 shrink-0 ${FLOW_BAR[i] ?? "bg-accent"}`} />
           <div className="px-4 py-3">
-            <p className="font-display text-[13px] font-bold uppercase tracking-[0.08em] text-foreground">
+            <p className="eyebrow">
               <span className="font-mono text-xs font-medium text-accent-text">0{i + 1}</span> {f.label}
             </p>
             <p className="mt-1 text-[15px] leading-relaxed text-foreground-muted">{f.text}</p>
@@ -163,7 +163,7 @@ export function FlowList({ flow }: { flow: FlowStep[] }) {
 /** El ejemplo en horizontal, para cuando el titular lleva vídeo. */
 export function FlowSection({ flow, white = true }: { flow: FlowStep[]; white?: boolean }) {
   return (
-    <section className={white ? "bg-white" : ""}>
+    <section className={white ? "bg-card" : ""}>
       <div className="tape" />
       <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20 lg:px-12">
         <div className="flex flex-wrap items-end justify-between gap-3">
@@ -173,9 +173,9 @@ export function FlowSection({ flow, white = true }: { flow: FlowStep[]; white?: 
         <ol className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {flow.map((f, i) => (
             <li key={f.label} className="flex flex-col border border-border bg-background">
-              <span aria-hidden className={`block h-2 w-full ${FLOW_BAR[i] ?? "bg-accent"}`} />
+              <span aria-hidden className={`block h-0.5 w-full ${FLOW_BAR[i] ?? "bg-accent"}`} />
               <div className="p-5">
-                <p className="font-display text-[13px] font-bold uppercase tracking-[0.08em] text-foreground">
+                <p className="eyebrow">
                   <span className="font-mono text-xs font-medium text-accent-text">0{i + 1}</span> {f.label}
                 </p>
                 <p className="mt-2 text-[15px] leading-relaxed text-foreground-muted">{f.text}</p>
@@ -207,22 +207,22 @@ export function casosDe(clients: CaseClient[], focus?: Partial<Record<CaseClient
 }
 
 /**
- * Banda grafito de prueba: las cifras de los casos y los logos. Sin casos,
+ * Banda de prueba entre dos líneas finas: las cifras de los casos y los logos. Sin casos,
  * una frase (si se da) o el resultado de Eventos Barcelona.
  */
 export function ProofBand({ casos, line }: { casos: CasoLanding[]; line?: string }) {
   const proof = home.es.hero;
   return (
-    <section className="bg-ink text-background">
+    <section className="border-y border-border">
       <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 py-7 sm:px-8 lg:flex-row lg:items-center lg:gap-12 lg:px-12">
         {casos.length > 0 ? (
           <dl className="flex flex-col gap-5 sm:flex-row sm:gap-10">
             {casos.slice(0, 2).map(({ ficha }) => (
               <div key={ficha.client} className="flex items-baseline gap-3">
                 <dt className="font-display text-4xl font-extrabold tabular-nums text-accent">{ficha.metric}</dt>
-                <dd className="max-w-[18rem] text-sm leading-snug text-background/80">
+                <dd className="max-w-[18rem] text-sm leading-snug text-foreground-muted">
                   {ficha.metricLabel}{" "}
-                  <span className="font-semibold text-background">
+                  <span className="font-semibold text-foreground">
                     · {ficha.client}
                     {ficha.client === "Hospital Capilar" ? " (con Growth4U)" : ""}
                   </span>
@@ -231,20 +231,20 @@ export function ProofBand({ casos, line }: { casos: CasoLanding[]; line?: string
             ))}
           </dl>
         ) : line ? (
-          <p className="max-w-xl text-[15px] leading-relaxed text-background/85">{line}</p>
+          <p className="max-w-xl text-[15px] leading-relaxed text-foreground-muted">{line}</p>
         ) : (
           <dl className="flex flex-col gap-5 sm:flex-row sm:gap-10">
             {proof.proof.slice(0, 2).map((p) => (
               <div key={p.metric} className="flex items-baseline gap-3">
                 <dt className="font-display text-4xl font-extrabold tabular-nums text-accent">{p.metric}</dt>
-                <dd className="max-w-[16rem] text-sm leading-snug text-background/80">
-                  {p.label} <span className="font-semibold text-background">· {p.client}</span>
+                <dd className="max-w-[16rem] text-sm leading-snug text-foreground-muted">
+                  {p.label} <span className="font-semibold text-foreground">· {p.client}</span>
                 </dd>
               </div>
             ))}
           </dl>
         )}
-        <div className="flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-background/15 pt-5 lg:ml-auto lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-border pt-5 lg:ml-auto lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
           {LOGOS_CLAROS.map((logo) => (
             <Image
               key={logo.alt}
@@ -265,24 +265,24 @@ export function ProofBand({ casos, line }: { casos: CasoLanding[]; line?: string
 export function CasesSection({ casos }: { casos: CasoLanding[] }) {
   if (casos.length === 0) return null;
   return (
-    <section className="bg-ink text-background">
+    <section className="border-t border-border">
       <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20 lg:px-12">
         <H2>{casos.length > 1 ? "Casos reales" : "Caso real"}</H2>
-        <ul className={`mt-8 grid grid-cols-1 gap-px bg-background/15 ${casos.length > 1 ? "lg:grid-cols-2" : "max-w-3xl"}`}>
+        <ul className={`mt-8 grid grid-cols-1 divide-y divide-border border-y border-border lg:divide-x lg:divide-y-0 ${casos.length > 1 ? "lg:grid-cols-2" : "max-w-3xl"}`}>
           {casos.map(({ ficha, slug, focus }) => (
-            <li key={slug} className="flex flex-col bg-ink py-6 lg:px-6 lg:first:pl-0">
-              <p className="font-display text-[12px] font-bold uppercase tracking-[0.08em] text-background/60">{ficha.sector}</p>
-              <p className="mt-2 font-display text-3xl font-extrabold uppercase leading-none">{ficha.client}</p>
+            <li key={slug} className="flex flex-col py-7 lg:px-7 lg:first:pl-0">
+              <p className="eyebrow">{ficha.sector}</p>
+              <p className="h-sub mt-2 text-foreground">{ficha.client}</p>
               <p className="mt-1 text-sm font-medium text-accent">{ficha.tag}</p>
-              <p className="mt-4 text-[15px] leading-relaxed text-background/80">{focus ?? ficha.solution}</p>
+              <p className="mt-4 text-[15px] leading-relaxed text-foreground-muted">{focus ?? ficha.solution}</p>
               <p className="mt-5">
                 <span className="font-display text-4xl font-extrabold tabular-nums text-accent">{ficha.metric}</span>{" "}
-                <span className="text-sm text-background/70">{ficha.metricLabel}</span>
+                <span className="text-sm text-foreground-muted">{ficha.metricLabel}</span>
               </p>
               {CASOS[slug] && (
                 <Link
                   href={`/casos-de-exito/${slug}`}
-                  className="mt-4 inline-flex items-center gap-1.5 self-start text-sm font-semibold underline decoration-accent decoration-[3px] underline-offset-4 hover:text-accent"
+                  className="mt-4 inline-flex items-center gap-1.5 self-start text-sm font-semibold underline decoration-accent decoration-2 underline-offset-4 hover:text-accent"
                 >
                   Leer el caso completo
                   <ArrowRight size={15} aria-hidden />
@@ -312,7 +312,7 @@ export function StartSteps({ timeline, operated = true }: { timeline: string; op
   return (
     <ol className="mt-7 flex flex-col">
       {steps.map((s, i) => (
-        <li key={s.t} className="grid grid-cols-[2.5rem_1fr] gap-3 border-t-2 border-ink py-4 last:border-b-2">
+        <li key={s.t} className="grid grid-cols-[2.5rem_1fr] gap-3 border-t border-border py-4 last:border-b">
           <span className="font-display text-3xl font-extrabold leading-none text-accent-text">{i + 1}</span>
           <div>
             <p className="font-semibold text-foreground">{s.t}</p>
@@ -342,13 +342,13 @@ export function FormSection({ landing }: { landing: string }) {
               </li>
             ))}
           </ul>
-          <div className="mt-9 flex items-center gap-4 border-t-2 border-ink pt-6">
+          <div className="mt-9 flex items-center gap-4 border-t border-border pt-6">
             <Image
               src={RAMIRO.photo}
               alt={RAMIRO.name}
               width={200}
               height={200}
-              className="h-16 w-16 border border-ink object-cover"
+              className="h-16 w-16 border border-border object-cover"
             />
             <p className="text-sm leading-relaxed text-foreground-muted">
               <span className="block font-semibold text-foreground">Te atiende {RAMIRO.name}</span>
@@ -366,11 +366,11 @@ export function FormSection({ landing }: { landing: string }) {
 
 export function FaqSection({ faqs }: { faqs: Faq[] }) {
   return (
-    <section className="bg-white">
+    <section className="bg-card">
       <div className="tape" />
       <div className="mx-auto max-w-4xl px-5 py-14 sm:px-8 sm:py-20">
         <H2>Preguntas frecuentes</H2>
-        <div className="mt-8 flex flex-col divide-y divide-ink border-y-2 border-ink">
+        <div className="mt-8 flex flex-col divide-y divide-border border-y border-border">
           {faqs.map((f) => (
             <div key={f.q} className="py-5">
               <h3 className="text-lg font-semibold text-foreground">{f.q}</h3>
@@ -385,9 +385,9 @@ export function FaqSection({ faqs }: { faqs: Faq[] }) {
 
 export function CloseSection() {
   return (
-    <section className="bg-accent text-ink">
+    <section className="on-tape bg-accent text-ink">
       <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 py-14 sm:px-8 lg:flex-row lg:items-center lg:justify-between lg:px-12">
-        <p className="text-balance font-display text-[clamp(2.25rem,6vw,4rem)] font-extrabold uppercase leading-[0.9]">
+        <p className="h-section">
           ¿Lo vemos en 30 minutos?
         </p>
         <CtaButton />
@@ -398,7 +398,7 @@ export function CloseSection() {
 
 export function LandingFooter() {
   return (
-    <footer className="bg-ink text-background/60">
+    <footer className="border-t border-border text-muted">
       <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-6 text-xs sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12">
         <p>© {new Date().getFullYear()} Rianex · AI Workflow & Business Automation · hola@rianex.es</p>
         <div className="flex flex-wrap gap-x-5 gap-y-2">

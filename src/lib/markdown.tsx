@@ -21,9 +21,11 @@ import { LINK_POLICIES, type LinkPolicy } from "@/lib/blog-schema";
 
 const BASE_REL = "noopener noreferrer";
 
-// Enlaces del cuerpo de un articulo: ambar oscuro y subrayado. El amarillo de
-// la cinta (text-accent) sobre el fondo claro daba un contraste de 1,37:1.
-const LINK = "font-medium text-accent-text underline underline-offset-2 hover:text-foreground";
+// Enlaces del cuerpo de un articulo: texto claro con subrayado amarillo, como
+// en el resto de la web. El cuerpo va a 17 px con interlineado amplio: sobre
+// grafito un texto de 14 px cansa en una lectura larga.
+const LINK = "font-medium text-foreground underline decoration-accent decoration-2 underline-offset-4 hover:text-accent";
+const BODY = "text-[17px] leading-[1.75] text-foreground-muted";
 
 export function relParaPolitica(politica: LinkPolicy): string {
   switch (politica) {
@@ -121,7 +123,7 @@ export function renderMarkdown(
   const flush = () => {
     if (list.length) {
       out.push(
-        <ul key={`ul-${key++}`} className="my-3 flex flex-col gap-2">
+        <ul key={`ul-${key++}`} className="my-6 flex flex-col gap-3">
           {list}
         </ul>
       );
@@ -131,7 +133,7 @@ export function renderMarkdown(
       out.push(
         <ol
           key={`ol-${key++}`}
-          className="my-3 flex list-decimal flex-col gap-2 pl-5 text-sm leading-relaxed text-foreground-muted marker:font-semibold marker:text-accent-text"
+          className={`my-6 flex list-decimal flex-col gap-3 pl-6 marker:font-semibold marker:text-accent-text ${BODY}`}
         >
           {ordered}
         </ol>
@@ -142,19 +144,19 @@ export function renderMarkdown(
       // Tabla GFM: primera fila cabecera, segunda el separador |---|.
       const [head, , ...rows] = table;
       out.push(
-        <div key={`tb-${key++}`} className="my-5 overflow-x-auto border border-border">
-          <table className="w-full min-w-[32rem] border-collapse text-left text-sm">
-            <thead className="bg-white">
+        <div key={`tb-${key++}`} className="my-8 overflow-x-auto border border-border">
+          <table className="w-full min-w-[32rem] border-collapse text-left text-[15px]">
+            <thead className="bg-surface">
               <tr>
                 {head.map((cell, i) =>
                   // Una esquina vacia no es una cabecera: como <td> no deja
                   // celdas sin titulo para un lector de pantalla.
                   cell.trim() ? (
-                    <th key={i} scope="col" className="px-3 py-2 font-semibold text-foreground">
+                    <th key={i} scope="col" className="px-4 py-3 font-semibold text-foreground">
                       {renderInline(cell, porDefecto)}
                     </th>
                   ) : (
-                    <td key={i} className="px-3 py-2" />
+                    <td key={i} className="px-4 py-3" />
                   )
                 )}
               </tr>
@@ -165,11 +167,11 @@ export function renderMarkdown(
                   {row.map((cell, i) =>
                     // Con la esquina vacia, la primera columna titula cada fila.
                     i === 0 && !head[0]?.trim() ? (
-                      <th key={i} scope="row" className="px-3 py-2 text-left align-top font-semibold leading-relaxed text-foreground">
+                      <th key={i} scope="row" className="px-4 py-3 text-left align-top font-semibold leading-relaxed text-foreground">
                         {renderInline(cell, porDefecto)}
                       </th>
                     ) : (
-                      <td key={i} className="px-3 py-2 align-top leading-relaxed text-foreground-muted">
+                      <td key={i} className="px-4 py-3 align-top leading-relaxed text-foreground-muted">
                         {renderInline(cell, porDefecto)}
                       </td>
                     )
@@ -188,14 +190,14 @@ export function renderMarkdown(
     if (line.startsWith("## ")) {
       flush();
       out.push(
-        <h2 key={key++} className="mb-3 mt-8 text-xl font-semibold text-foreground">
+        <h2 key={key++} className="h-sub mb-4 mt-14 text-foreground">
           {renderInline(line.slice(3), porDefecto)}
         </h2>
       );
     } else if (line.startsWith("### ")) {
       flush();
       out.push(
-        <h3 key={key++} className="mb-2 mt-6 text-lg font-medium text-foreground">
+        <h3 key={key++} className="h-card mb-3 mt-9 text-foreground">
           {renderInline(line.slice(4), porDefecto)}
         </h3>
       );
@@ -217,9 +219,9 @@ export function renderMarkdown(
       list.push(
         <li
           key={key++}
-          className="flex items-start gap-2.5 text-sm leading-relaxed text-foreground-muted"
+          className={`flex items-start gap-3.5 ${BODY}`}
         >
-          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+          <span aria-hidden className="mt-[0.72em] h-1.5 w-1.5 shrink-0 bg-accent" />
           <span>{renderInline(line.slice(2), porDefecto)}</span>
         </li>
       );
@@ -228,7 +230,7 @@ export function renderMarkdown(
     } else {
       flush();
       out.push(
-        <p key={key++} className="mb-3 text-sm leading-relaxed text-foreground-muted">
+        <p key={key++} className={`mb-5 ${BODY}`}>
           {renderInline(line, porDefecto)}
         </p>
       );

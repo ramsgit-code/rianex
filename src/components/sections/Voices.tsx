@@ -17,7 +17,7 @@ export function Voices({ items }: { items: TestimonialItem[] }) {
   if (two.length === 0) return null;
 
   return (
-    <section id="casos" className="scroll-mt-20 border-t border-background/15">
+    <section id="casos" className="scroll-mt-20 border-t border-paper/15">
       <div className={WRAP}>
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -43,8 +43,8 @@ export function Voices({ items }: { items: TestimonialItem[] }) {
                   <blockquote className="text-pretty text-xl leading-relaxed sm:text-2xl sm:leading-relaxed">
                     «{quote}»
                   </blockquote>
-                  <figcaption className="mt-6 text-sm text-background/70">
-                    <span className="font-semibold text-background">{t.name}</span>
+                  <figcaption className="mt-6 text-sm text-paper/70">
+                    <span className="font-semibold text-paper">{t.name}</span>
                     {(role || t.company) && <span> · {[role, t.company].filter(Boolean).join(", ")}</span>}
                   </figcaption>
                 </figure>

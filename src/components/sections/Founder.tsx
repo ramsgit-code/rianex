@@ -18,7 +18,7 @@ export function Founder() {
   const links = [{ href: "/sobre-mi", label: f.cta }, ...(f.local ? [f.local] : [])];
 
   return (
-    <section className="border-t border-background/15">
+    <section className="border-t border-paper/15">
       <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20 lg:px-12">
         <SectionLabel n="04">{f.label}</SectionLabel>
         <div className="mt-8 grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
@@ -33,11 +33,11 @@ export function Founder() {
             />
             <div>
               <h2 className="text-2xl font-bold leading-tight tracking-[-0.02em] sm:text-3xl">{f.name}</h2>
-              <p className="mt-2 text-sm text-background/65">{f.role}</p>
+              <p className="mt-2 text-sm text-paper/65">{f.role}</p>
             </div>
           </div>
           <div className="lg:col-span-7">
-            <p className="max-w-[40rem] text-pretty text-lg leading-relaxed text-background/80">{f.text}</p>
+            <p className="max-w-[40rem] text-pretty text-lg leading-relaxed text-paper/80">{f.text}</p>
             <p className="mt-5 flex flex-col gap-x-7 gap-y-2 text-[15px] sm:flex-row sm:flex-wrap">
               {links.map((l) => (
                 <Link

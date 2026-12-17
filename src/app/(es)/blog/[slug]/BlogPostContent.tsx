@@ -40,8 +40,8 @@ export function BlogPostContent({ post }: { post: Post }) {
   const { title, content } = post;
 
   return (
-    <article className="pt-36 pb-16 md:pt-40">
-      <div className="section">
+    <article className="pb-16 pt-24 sm:pt-28 md:pt-32">
+      <div className="mx-auto max-w-[46rem] px-5 py-14 sm:px-6 sm:py-16">
         <nav aria-label={en ? "Breadcrumb" : "Migas de pan"} className="text-sm text-muted">
           <Link href={localize("/")} className="hover:text-foreground">
             {en ? "Home" : "Inicio"}
@@ -51,8 +51,8 @@ export function BlogPostContent({ post }: { post: Post }) {
             Blog
           </Link>
         </nav>
-        <div className="mt-6 mb-8">
-          <h1 className="section-title">{title}</h1>
+        <div className="mb-10 mt-6 border-b border-border pb-8">
+          <h1 className="text-balance text-[clamp(2rem,4.4vw,3.25rem)] font-extrabold leading-[1.06] tracking-[-0.03em] text-foreground">{title}</h1>
           {/* Firma y fechas a la vista: quién lo escribe y cuándo se revisó. */}
           <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-foreground-muted">
             {post.author && (
@@ -64,7 +64,7 @@ export function BlogPostContent({ post }: { post: Post }) {
                   height={28}
                   // Primera imagen del articulo y encima del pliegue: sin lazy.
                   loading="eager"
-                  className="h-7 w-7 rounded-full border border-border object-cover"
+                  className="h-7 w-7 rounded-full object-cover"
                 />
                 {post.author.name}
               </Link>
@@ -90,7 +90,7 @@ export function BlogPostContent({ post }: { post: Post }) {
             playsInline
             preload="none"
             poster={post.video.poster}
-            className="mb-10 aspect-video w-full border border-border bg-white"
+            className="mb-10 aspect-video w-full border border-border bg-card"
           >
             <source src={post.video.src} type="video/mp4" />
           </video>
@@ -98,11 +98,11 @@ export function BlogPostContent({ post }: { post: Post }) {
         <div>{renderMarkdown(content, post.linkPolicy ?? "nofollow")}</div>
 
         {post.related && post.related.length > 0 && (
-          <aside className="mt-16 border-t-2 border-ink pt-8">
-            <h2 className="font-display text-2xl font-extrabold uppercase text-foreground">
+          <aside className="mt-16 border-t border-border pt-8">
+            <h2 className="h-card text-foreground">
               {en ? "Keep reading" : "Sigue leyendo"}
               {post.clusterLabel && (
-                <span className="mt-1 block font-sans text-sm font-medium normal-case text-muted">
+                <span className="mt-1 block text-sm font-medium tracking-normal text-muted">
                   {post.clusterLabel}
                 </span>
               )}
@@ -111,7 +111,7 @@ export function BlogPostContent({ post }: { post: Post }) {
               {post.related.map((r) => (
                 <li key={r.slug}>
                   <Link href={localize(`/blog/${r.slug}`)} className="group block">
-                    <span className="font-semibold text-foreground group-hover:underline">{r.title}</span>
+                    <span className="font-semibold text-foreground group-hover:text-accent">{r.title}</span>
                     <span className="mt-2 block text-sm text-foreground-muted">{r.description}</span>
                   </Link>
                 </li>

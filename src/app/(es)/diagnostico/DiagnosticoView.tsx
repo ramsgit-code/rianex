@@ -18,7 +18,7 @@ export function DiagnosticoView() {
               key={item}
               className="flex items-start gap-3 text-sm text-foreground-muted"
             >
-              <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-ink bg-accent text-accent-text">
+              <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center bg-accent text-ink">
                 <Check size={12} />
               </span>
               {item}
@@ -33,7 +33,7 @@ export function DiagnosticoView() {
       {/* Que pasa en la consultoria y preguntas frecuentes. Antes la pagina
           solo tenia las cuatro lineas de arriba y el formulario (83 palabras). */}
       <section className="mt-20">
-        <h2 className="font-display text-4xl font-extrabold uppercase leading-[0.95] text-foreground">
+        <h2 className="h-section text-foreground">
           {d.howTitle}
         </h2>
         <ol className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
@@ -48,10 +48,10 @@ export function DiagnosticoView() {
       </section>
 
       <section className="mt-16">
-        <h2 className="font-display text-4xl font-extrabold uppercase leading-[0.95] text-foreground">
+        <h2 className="h-section text-foreground">
           {d.faqTitle}
         </h2>
-        <div className="mt-6 flex flex-col divide-y divide-ink border-y-2 border-ink">
+        <div className="mt-6 flex flex-col divide-y divide-border border-y border-border">
           {d.faq.map((f) => (
             <div key={f.q} className="py-5">
               <h3 className="text-lg font-semibold text-foreground">{f.q}</h3>

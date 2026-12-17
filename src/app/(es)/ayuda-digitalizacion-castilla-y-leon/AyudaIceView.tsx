@@ -82,7 +82,7 @@ const jsonLd = [
 
 function TituloSeccion({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="font-display text-4xl font-extrabold uppercase leading-[0.95] text-foreground">{children}</h2>
+    <h2 className="h-section text-foreground">{children}</h2>
   );
 }
 
@@ -113,7 +113,7 @@ export function AyudaIceView() {
               <div className="mt-6 overflow-x-auto">
                 <table className="w-full min-w-[22rem] max-w-xl border-collapse text-left text-sm">
                   <thead>
-                    <tr className="border-b-2 border-ink">
+                    <tr className="border-b border-border">
                       <th scope="col" className="py-3 pr-4 font-bold text-foreground">Coste del proyecto, sin IVA</th>
                       <th scope="col" className="py-3 text-right font-bold text-foreground">Ayuda</th>
                     </tr>
@@ -195,32 +195,32 @@ export function AyudaIceView() {
           </Reveal>
 
           <Reveal>
-            <section className="bg-ink p-6 text-background sm:p-10">
-              <span aria-hidden className="block h-2 w-full bg-accent" />
-              <h2 className="mt-6 font-display text-4xl font-extrabold uppercase leading-[0.95]">
+            <section className="bg-surface p-6 sm:p-10">
+              <span aria-hidden className="block h-0.5 w-full bg-accent" />
+              <h2 className="mt-6 h-section">
                 Lo que hacemos en dos semanas
               </h2>
-              <p className="mt-4 max-w-[65ch] leading-relaxed text-background/80">
+              <p className="mt-4 max-w-[65ch] leading-relaxed text-foreground-muted">
                 Lo hemos preparado como oferta cerrada desde 2.500 € + IVA, el importe con el que la ayuda llega a su
                 máximo de 1.800 €. Incluye un CRM (GoHighLevel o HubSpot) con tu proceso de venta real y los
                 contactos ya importados, la automatización de una tarea que hoy se hace a mano, como el alta de un
                 cliente o el aviso cuando alguien pide presupuesto, y una mañana de formación para quien lo va a usar
                 cada día.
               </p>
-              <p className="mt-4 max-w-[65ch] leading-relaxed text-background/80">
+              <p className="mt-4 max-w-[65ch] leading-relaxed text-foreground-muted">
                 El presupuesto y la factura salen desglosados con los conceptos que piden las bases (software,
                 consultoría de implantación y formación), y al terminar te dejamos la documentación del proyecto lista
                 para la solicitud. Para facturar y cobrar dentro de 2026 hay que firmar antes del 18 de diciembre.
                 Estamos en Ávila.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Link href={OFERTA} className="inline-flex items-center justify-center gap-2 bg-accent px-5 py-3 font-semibold text-ink hover:bg-background">
+                <Link href={OFERTA} className="inline-flex items-center justify-center gap-2 bg-accent px-5 py-3 font-semibold text-ink hover:bg-paper">
                   Ver la oferta
                   <ArrowRight size={16} aria-hidden />
                 </Link>
                 <Link
                   href="/diagnostico"
-                  className="inline-flex items-center justify-center gap-2 border-2 border-background px-5 py-3 font-semibold text-background hover:bg-background hover:text-ink"
+                  className="inline-flex items-center justify-center gap-2 border border-foreground/30 px-5 py-3 font-semibold text-foreground hover:bg-paper hover:text-ink"
                 >
                   Comprobar si encajo
                   <ArrowRight size={16} aria-hidden />
@@ -232,7 +232,7 @@ export function AyudaIceView() {
           <Reveal>
             <section>
               <TituloSeccion>Preguntas frecuentes</TituloSeccion>
-              <div className="mt-6 flex flex-col divide-y divide-ink border-y-2 border-ink">
+              <div className="mt-6 flex flex-col divide-y divide-border border-y border-border">
                 {FAQS.map((f) => (
                   <div key={f.q} className="py-5">
                     <h3 className="text-lg font-semibold text-foreground">{f.q}</h3>

@@ -204,7 +204,7 @@ export async function HomeView({ lang }: { lang: Lang }) {
       {/* Portada sobria (16-dic-2026): un solo fondo grafito de arriba abajo,
           secciones numeradas y una idea por bloque. Solo el cierre va en
           amarillo. Los textos están en src/lib/portada.ts. */}
-      <div className="bg-ink text-background">
+      <div className="bg-ink text-paper">
         <Hero />
         <Services />
         <WhatWeDo />

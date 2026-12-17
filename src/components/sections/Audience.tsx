@@ -29,13 +29,13 @@ function Chips({ items, localize }: { items: Chip[]; localize: (p: string) => st
           {it.href ? (
             <Link
               href={localize(it.href)}
-              className="inline-flex items-center gap-1 border-2 border-ink bg-white px-3 py-1.5 text-sm font-semibold text-foreground transition-colors hover:bg-accent"
+              className="inline-flex items-center gap-1 border border-border bg-card px-3 py-1.5 text-sm font-semibold text-foreground transition-colors hover:bg-accent"
             >
               {it.name}
               <ArrowUpRight size={14} aria-hidden />
             </Link>
           ) : (
-            <span className="inline-flex border border-border bg-white px-3 py-1.5 text-sm font-medium text-foreground">
+            <span className="inline-flex border border-border bg-card px-3 py-1.5 text-sm font-medium text-foreground">
               {it.name}
             </span>
           )}
@@ -62,7 +62,7 @@ export function Audience() {
         </div>
 
         {/* Sectores destacados: qué duele (rojo) y qué automatizamos (verde) */}
-        <h3 className="mt-10 font-display text-[13px] font-bold uppercase tracking-[0.08em] text-foreground sm:mt-14">
+        <h3 className="mt-10 eyebrow sm:mt-14">
           {a.sectorsTitle}
         </h3>
         {/* Las dos primeras (con casos propios) van más anchas. El resto va de
@@ -72,12 +72,12 @@ export function Audience() {
           {a.sectors.map((sec, i) => (
             <li
               key={sec.name}
-              className={`${RAIL_ITEM} flex flex-col border-2 border-ink bg-white ${i < 2 || (a.sectors.length - 2) % 3 !== 0 ? "lg:col-span-3" : "lg:col-span-2"}`}
+              className={`${RAIL_ITEM} flex flex-col border border-border bg-card ${i < 2 || (a.sectors.length - 2) % 3 !== 0 ? "lg:col-span-3" : "lg:col-span-2"}`}
             >
               <div className="flex flex-1 flex-col p-5 sm:p-6">
-                <p className="font-display text-xl font-extrabold uppercase leading-[0.95] text-foreground sm:text-2xl sm:leading-[0.95]">{sec.name}</p>
+                <p className="h-card text-foreground">{sec.name}</p>
                 {sec.note && (
-                  <span className="mt-2 w-fit bg-ink px-1.5 py-0.5 font-display text-[11px] font-bold uppercase tracking-[0.06em] text-background">
+                  <span className="mt-2 w-fit bg-ink px-1.5 py-0.5 font-display text-[11px] font-bold uppercase tracking-[0.06em] text-foreground">
                     {sec.note}
                   </span>
                 )}
@@ -92,7 +92,7 @@ export function Audience() {
               </div>
               <Link
                 href={localize(sec.href)}
-                className="group flex items-center justify-between gap-2 border-t-2 border-ink px-5 py-3 text-sm sm:px-6 font-semibold text-foreground transition-colors hover:bg-accent"
+                className="group flex items-center justify-between gap-2 border-t border-border px-5 py-3 text-sm sm:px-6 font-semibold text-foreground transition-colors hover:bg-accent"
               >
                 {sec.link}
                 <ArrowUpRight
@@ -105,7 +105,7 @@ export function Audience() {
           ))}
         </ul>
         <div className="mt-5 flex flex-col gap-1 sm:flex-row sm:items-start sm:gap-4">
-          <h3 className="shrink-0 pt-[9px] font-display text-[13px] font-bold uppercase tracking-[0.08em] text-foreground">
+          <h3 className="shrink-0 pt-[9px] eyebrow">
             {a.alsoTitle}
           </h3>
           <Chips items={a.also} localize={localize} />
@@ -114,21 +114,21 @@ export function Audience() {
         {/* Quién nos llama y encaje */}
         <div className="mt-10 grid grid-cols-1 gap-8 sm:mt-14 sm:gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <h3 className="font-display text-[13px] font-bold uppercase tracking-[0.08em] text-foreground">
+            <h3 className="eyebrow">
               {a.profilesTitle}
             </h3>
             <ul className={`mt-4 ${RAIL} sm:grid-cols-2 sm:gap-4`}>
               {a.profiles.map((p, i) => (
                 <li key={p.name} className={`${RAIL_ITEM} card`}>
-                  <span className="font-mono text-xs text-accent-text">0{i + 1}</span>
-                  <p className="mt-2 font-display text-xl font-extrabold uppercase leading-[0.95] text-foreground">{p.name}</p>
+                  <span className="font-display text-[13px] font-bold tabular-nums tracking-[0.14em] text-accent-text">0{i + 1}</span>
+                  <p className="mt-2 h-item text-foreground">{p.name}</p>
                   <p className="mt-2 text-[15px] leading-relaxed text-foreground-muted">{p.line}</p>
                 </li>
               ))}
             </ul>
           </div>
-          <div className="self-start border-2 border-ink bg-white p-5 sm:p-8 lg:col-span-5 lg:mt-[34px]">
-            <p className="font-display text-2xl font-extrabold uppercase leading-tight">{a.fitTitle}</p>
+          <div className="self-start border border-border bg-card p-5 sm:p-8 lg:col-span-5 lg:mt-[34px]">
+            <p className="h-card">{a.fitTitle}</p>
             <ul className="mt-5 flex flex-col gap-3">
               {a.fit.map((t) => (
                 <li key={t} className="flex items-start gap-2.5 text-[16px] text-foreground">
@@ -141,17 +141,17 @@ export function Audience() {
         </div>
 
         {/* Empresas reales */}
-        <h3 className="mt-12 font-display text-[13px] font-bold uppercase tracking-[0.08em] text-foreground sm:mt-14">
+        <h3 className="mt-12 eyebrow sm:mt-14">
           {a.clientsTitle}
         </h3>
         <ul className={`mt-4 ${RAIL} sm:grid-cols-1 sm:gap-px sm:border sm:border-border sm:bg-border md:grid-cols-3`}>
           {clients.map((cl) => {
             const size = LOGO_SIZE[cl.slug] ?? { w: 400, h: 120, cls: "h-8" };
             return (
-              <li key={cl.slug} className={`${RAIL_ITEM} border border-border bg-white sm:border-0`}>
+              <li key={cl.slug} className={`${RAIL_ITEM} border border-border bg-card sm:border-0`}>
                 <Link
                   href={localize(`/casos-de-exito/${cl.slug}`)}
-                  className="group flex h-full flex-col p-6 transition-colors hover:bg-background"
+                  className="group flex h-full flex-col p-6 transition-colors hover:bg-paper"
                 >
                   <span className="flex h-12 items-center">
                     <Image
@@ -163,12 +163,12 @@ export function Audience() {
                       className={`${size.cls} w-auto max-w-[180px] object-contain`}
                     />
                   </span>
-                  <span className="mt-4 font-display text-[12px] font-bold uppercase tracking-[0.08em] text-muted">
+                  <span className="mt-4 eyebrow">
                     {cl.sector}
                   </span>
                   {/* Sin la cifra: la da la banda de casos, justo debajo. */}
                   <span className="mt-1 font-semibold text-foreground">{cl.tag}</span>
-                  <span className="mt-auto inline-flex items-center gap-1 self-start pt-5 text-sm font-semibold underline decoration-accent decoration-[3px] underline-offset-4">
+                  <span className="mt-auto inline-flex items-center gap-1 self-start pt-5 text-sm font-semibold underline decoration-accent decoration-2 underline-offset-4">
                     {a.clientCta}
                     <ArrowUpRight size={14} aria-hidden />
                   </span>
@@ -181,7 +181,7 @@ export function Audience() {
         {/* Llamada a la consultoría */}
         <div className="mt-10 flex flex-col gap-5 bg-accent p-6 text-ink sm:mt-12 sm:gap-6 sm:p-10 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <p className="font-display text-3xl font-extrabold uppercase leading-[0.95] sm:text-5xl">{a.cta.title}</p>
+            <p className="h-section">{a.cta.title}</p>
             <p className="measure mt-3 text-pretty text-base leading-relaxed text-ink/85 sm:text-lg sm:leading-relaxed">{a.cta.text}</p>
           </div>
           <div className="flex shrink-0 flex-col items-start gap-2">
