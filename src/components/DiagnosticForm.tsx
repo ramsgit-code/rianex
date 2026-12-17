@@ -176,8 +176,9 @@ export function DiagnosticForm({ landing }: { landing?: string } = {}) {
         body: JSON.stringify({ ...data, origen: leerOrigen(landing) }),
       });
       if (!res.ok) {
-        const err = await res.json().catch(() => ({}));
-        setSubmitError(err.error ?? f.errors.sendFail);
+        // El servidor responde en inglés y para nosotros ("Database
+        // unavailable"); al visitante se le enseña siempre el texto del idioma.
+        setSubmitError(f.errors.sendFail);
         return;
       }
       const result = await res.json().catch(() => ({}));

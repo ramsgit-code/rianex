@@ -30,6 +30,7 @@ export interface GHLContactPayload {
   lastName?: string;
   email: string;
   phone: string;
+  companyName?: string;
   website?: string;
   source?: string;
   tags?: string[];
@@ -69,11 +70,47 @@ async function ghlFetch(path: string, options: RequestInit) {
   return JSON.parse(body);
 }
 
+// Etiquetas del contacto que /contacts/upsert va a actualizar, buscándolo con
+// su mismo criterio: primero por email y, si no, por teléfono. Devuelve null si
+// no existe o si la consulta falla (entonces el upsert se comporta como antes).
+async function existingTags(email: string, phone: string): Promise<string[] | null> {
+  const buscar = async (q: Record<string, string>) => {
+    const params = new URLSearchParams({ locationId: GHL_LOCATION_ID, ...q });
+    const json = await ghlFetch(`/contacts/search/duplicate?${params.toString()}`, { method: "GET" });
+    return json?.contact ?? null;
+  };
+  try {
+    const numero = phone.replace(/[^\d+]/g, "");
+    const contact =
+      (await buscar({ email })) ?? (numero.startsWith("+") ? await buscar({ number: numero }) : null);
+    return contact && Array.isArray(contact.tags) ? (contact.tags as string[]) : null;
+  } catch (err) {
+    console.error("[ghl] no se pudieron leer las etiquetas del contacto", err);
+    return null;
+  }
+}
+
 // Upsert: crea o ACTUALIZA el contacto haciendo match por email/teléfono.
 // Evita duplicados aunque el contacto ya exista (p. ej. de la captura parcial).
-export async function upsertContact(payload: GHLContactPayload) {
+//
+// Ojo con las etiquetas: /contacts/upsert SUSTITUYE todas las del contacto por
+// las que recibe. Si el contacto ya estaba en el CRM (un cliente, alguien con
+// una propuesta, un lead de la prospección), perdería las suyas al rellenar el
+// formulario. Por eso antes se leen las que tiene y se mandan todas juntas.
+// `sustituye` son las etiquetas de estado a las que la nueva reemplaza
+// ("lead-incompleto" y "lead-completo" no conviven).
+export async function upsertContact(payload: GHLContactPayload, sustituye: string[] = []) {
   if (!GHL_API_KEY || !GHL_LOCATION_ID) {
     throw new Error("GHL env vars missing: GHL_API_KEY or GHL_LOCATION_ID not set");
+  }
+
+  let tags = payload.tags;
+  if (tags?.length) {
+    const previas = await existingTags(payload.email, payload.phone);
+    if (previas) {
+      const fuera = new Set(sustituye);
+      tags = Array.from(new Set([...previas.filter((t) => !fuera.has(t)), ...tags]));
+    }
   }
 
   const res = await fetch(`${GHL_BASE_URL}/contacts/upsert`, {
@@ -83,7 +120,7 @@ export async function upsertContact(payload: GHLContactPayload) {
       "Content-Type": "application/json",
       Version: "2021-07-28",
     },
-    body: JSON.stringify({ locationId: GHL_LOCATION_ID, ...payload }),
+    body: JSON.stringify({ locationId: GHL_LOCATION_ID, ...payload, tags }),
   });
 
   const body = await res.text();
