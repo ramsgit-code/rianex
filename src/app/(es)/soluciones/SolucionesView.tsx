@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { useLang } from "@/components/LanguageProvider";
 import { PageShell } from "@/components/layout/PageShell";
 import { Label } from "@/components/ui/Label";
+import { Preguntas } from "@/components/ui/Preguntas";
 
 export function SolucionesView() {
   const { c, localize } = useLang();
@@ -47,13 +48,8 @@ export function SolucionesView() {
         <h2 className="h-section text-foreground">
           {s.faqTitle}
         </h2>
-        <div className="mt-6 flex flex-col divide-y divide-border border-y border-border">
-          {s.faq.map((f) => (
-            <div key={f.q} className="py-5">
-              <h3 className="text-lg font-semibold text-foreground">{f.q}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-foreground-muted">{f.a}</p>
-            </div>
-          ))}
+        <div className="mt-6">
+          <Preguntas items={s.faq} />
         </div>
       </section>
 

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Minus, Play } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Minus, Play, Plus } from "lucide-react";
 import { PageShell } from "@/components/layout/PageShell";
 import { Reveal } from "@/components/Reveal";
 import { JsonLd } from "@/components/JsonLd";
@@ -17,6 +17,7 @@ import { LASTMOD } from "@/lib/lastmod";
 import { fuentesServicio } from "@/lib/fuentes";
 import { PageSources } from "@/components/PageSources";
 import { Answer } from "@/components/ui/Answer";
+import { ListaPlegada, Preguntas } from "@/components/ui/Preguntas";
 
 // Pagina de un servicio. Componente de servidor a proposito: todo el texto
 // (respuesta directa, FAQ, metodo) tiene que estar en el HTML que leen los
@@ -28,6 +29,12 @@ import { Answer } from "@/components/ui/Answer";
 // mantenimiento mensual (solo agentes y automatizaciones) → casos reales → FAQ
 // → guias → otros servicios. La llamada a la consultoria
 // la pone el pie de la pagina.
+//
+// 17-dic: la ficha media el doble que la portada en movil. Lo que se repite o
+// alarga va plegado en <details> (respuestas de la FAQ, lo que incluye la
+// operacion gestionada, las guias a partir de la cuarta y los servicios que no
+// son del mismo trabajo): sigue en el HTML, pero no se ensena todo a la vez. El
+// precio va en un solo bloque y los casos, en resumen con enlace a su pagina.
 
 const LABELS = {
   es: {
@@ -52,14 +59,15 @@ const LABELS = {
     price: "¿Cuánto cuesta?",
     priceNote: "El precio exacto se confirma en la consultoría gratuita, no antes.",
     cases: "Casos reales",
-    challenge: "Reto",
-    solution: "Solución",
     focus: "Qué hicimos en este caso",
     readCase: "Leer el caso completo",
     caseVideo: "Con vídeo del caso",
     faq: "Preguntas frecuentes",
     guides: "Guías relacionadas",
+    moreGuides: "Ver todas las guías",
     others: "Otros servicios",
+    siblings: "Más piezas de",
+    allServices: "Ver todos los servicios",
   },
   en: {
     home: "Home",
@@ -83,14 +91,15 @@ const LABELS = {
     price: "How much does it cost?",
     priceNote: "The exact price is confirmed in the free consultation, not before.",
     cases: "Real cases",
-    challenge: "Challenge",
-    solution: "Solution",
     focus: "What we did in this case",
     readCase: "Read the full case study",
     caseVideo: "Case video available",
     faq: "Frequently asked questions",
     guides: "Related guides",
+    moreGuides: "See all guides",
     others: "Other services",
+    siblings: "More pieces of",
+    allServices: "See all services",
   },
 } as const;
 
@@ -135,6 +144,22 @@ export function ServicioView({ slug, lang }: { slug: string; lang: Lang }) {
     .filter((x) => x !== null);
   const posts = d.posts.map((s) => getPost(s, lang) ?? getPost(s)).filter((p) => p !== null);
   const otros = c.servicios.items.filter((i) => i.slug !== slug);
+  // A la vista, las otras piezas del mismo trabajo (o del grupo extra); el resto, plegado.
+  const grupo = c.servicios.groups.find((g) => g.slugs.includes(slug));
+  const hermanos = grupo ? otros.filter((o) => grupo.slugs.includes(o.slug)) : [];
+  const otrosVisibles = hermanos.length > 0 ? hermanos : otros;
+  const otrosPlegados = hermanos.length > 0 ? otros.filter((o) => !grupo!.slugs.includes(o.slug)) : [];
+  const chip = (o: (typeof otros)[number]) => (
+    <li key={o.slug}>
+      <Link
+        href={href(`/servicios/${o.slug}`)}
+        className="inline-flex items-center gap-1.5 border border-foreground/25 px-3.5 py-1.5 text-sm font-semibold text-foreground transition-colors hover:border-accent hover:text-accent"
+      >
+        {o.title}
+        {SERVICIO_VIDEO[o.slug] && <Play size={11} aria-hidden className="fill-current text-muted" />}
+      </Link>
+    </li>
+  );
   const mant = d.maintenance ? MANTENIMIENTO[lang] : null;
   const tiers =
     d.price === "advisory"
@@ -433,9 +458,9 @@ export function ServicioView({ slug, lang }: { slug: string; lang: Lang }) {
           <Reveal>
             <section>
               <SectionTitle>{t.method}</SectionTitle>
-              <ol className="mt-6 grid gap-5 sm:grid-cols-2">
+              <ol className="mt-6 grid gap-x-10 border-t border-border sm:grid-cols-2">
                 {d.steps.map((step, i) => (
-                  <li key={step.title} className="card">
+                  <li key={step.title} className="border-b border-border py-5">
                     <span className="font-display text-[13px] font-bold tabular-nums tracking-[0.14em] text-accent-text">0{i + 1}</span>
                     <h3 className="h-card mt-2 text-foreground">
                       {step.title}
@@ -470,6 +495,7 @@ export function ServicioView({ slug, lang }: { slug: string; lang: Lang }) {
                 ) : (
                   <p className="mt-3 text-sm leading-relaxed text-foreground-muted">{d.priceNote}</p>
                 )}
+                {ofertas.length > 0 && <OfertaPrecio ofertas={ofertas} lang={lang} compact />}
                 <Link href={href("/diagnostico")} className="btn-primary mt-6">
                   {c.pageCta.button}
                   <ArrowRight size={16} aria-hidden />
@@ -477,12 +503,6 @@ export function ServicioView({ slug, lang }: { slug: string; lang: Lang }) {
               </div>
             </section>
           </Reveal>
-
-          {ofertas.length > 0 && (
-            <Reveal>
-              <OfertaPrecio ofertas={ofertas} lang={lang} />
-            </Reveal>
-          )}
 
           {/* Mantenimiento mensual: lo que incluye el retainer, en las fichas de agentes y automatizaciones. */}
           {mant && (
@@ -493,20 +513,21 @@ export function ServicioView({ slug, lang }: { slug: string; lang: Lang }) {
                   <SectionTitle>{mant.title}</SectionTitle>
                 </div>
                 <p className="measure mt-4 leading-relaxed text-foreground-muted">{mant.lead}</p>
-                <ul className="mt-6 grid gap-5 sm:grid-cols-2">
+                <div className="mt-6 border-b border-border">
                   {mant.items.map((item) => (
-                    <li key={item.title} className="flex items-start gap-3">
-                      <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center bg-go text-white">
-                        <Check size={14} aria-hidden />
-                      </span>
-                      <div>
-                        <h3 className="font-semibold leading-snug text-foreground">{item.title}</h3>
-                        <p className="mt-1 text-sm leading-relaxed text-foreground-muted">{item.desc}</p>
-                      </div>
-                    </li>
+                    <details key={item.title} className="group border-t border-border [&_summary::-webkit-details-marker]:hidden">
+                      <summary className="flex cursor-pointer list-none items-start gap-3 py-3.5 text-foreground transition-colors hover:text-accent-text">
+                        <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center bg-go text-white">
+                          <Check size={14} aria-hidden />
+                        </span>
+                        <h3 className="flex-1 font-semibold leading-snug">{item.title}</h3>
+                        <Plus size={20} aria-hidden className="mt-0.5 shrink-0 text-accent transition-transform duration-300 group-open:rotate-45" />
+                      </summary>
+                      <p className="measure pb-4 pl-9 text-sm leading-relaxed text-foreground-muted">{item.desc}</p>
+                    </details>
                   ))}
-                </ul>
-                <div className="mt-6 flex flex-col gap-3 border-t border-border pt-5 sm:flex-row sm:items-center sm:justify-between">
+                </div>
+                <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <p className="text-sm leading-relaxed text-foreground">{mant.price}</p>
                   <Link
                     href={mant.link.href}
@@ -525,9 +546,9 @@ export function ServicioView({ slug, lang }: { slug: string; lang: Lang }) {
             <Reveal>
               <section>
                 <h2 className="h-section text-foreground">{t.cases}</h2>
-                <ul className="mt-8 flex flex-col divide-y divide-border border-y border-border">
+                <ul className="mt-6 flex flex-col divide-y divide-border border-y border-border">
                   {casos.map(({ ficha, slug: cs, hasVideo }) => (
-                    <li key={cs} className="py-8">
+                    <li key={cs} className="py-6">
                       <p className="eyebrow">
                         {ficha.sector}
                       </p>
@@ -541,26 +562,15 @@ export function ServicioView({ slug, lang }: { slug: string; lang: Lang }) {
                           <span className="block max-w-[26ch] text-sm text-foreground-muted">{ficha.metricLabel}</span>
                         </p>
                       </div>
-                      {d.caseFocus?.[ficha.client as CaseClient] ? (
+                      {d.caseFocus?.[ficha.client as CaseClient] && (
                         <div className="mt-5">
                           <h4 className="eyebrow">{t.focus}</h4>
                           <p className="measure mt-1.5 text-sm leading-relaxed text-foreground-muted">
                             {d.caseFocus[ficha.client as CaseClient]}
                           </p>
                         </div>
-                      ) : (
-                        <div className="mt-5 grid gap-5 md:grid-cols-2">
-                          <div>
-                            <h4 className="eyebrow">{t.challenge}</h4>
-                            <p className="mt-1.5 text-sm leading-relaxed text-foreground-muted">{ficha.challenge}</p>
-                          </div>
-                          <div>
-                            <h4 className="eyebrow">{t.solution}</h4>
-                            <p className="mt-1.5 text-sm leading-relaxed text-foreground-muted">{ficha.solution}</p>
-                          </div>
-                        </div>
                       )}
-                      <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
+                      <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
                         <Link
                           href={href(`/casos-de-exito/${cs}`)}
                           className="inline-flex items-center gap-1.5 text-sm font-semibold underline decoration-accent decoration-2 underline-offset-4 hover:text-accent"
@@ -585,13 +595,8 @@ export function ServicioView({ slug, lang }: { slug: string; lang: Lang }) {
           <Reveal>
             <section>
               <SectionTitle>{t.faq}</SectionTitle>
-              <div className="mt-6 flex flex-col divide-y divide-border border-y border-border">
-                {d.faqs.map((f) => (
-                  <div key={f.q} className="py-5">
-                    <h3 className="text-lg font-semibold text-foreground">{f.q}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-foreground-muted">{f.a}</p>
-                  </div>
-                ))}
+              <div className="mt-6">
+                <Preguntas items={d.faqs} />
               </div>
             </section>
           </Reveal>
@@ -600,37 +605,38 @@ export function ServicioView({ slug, lang }: { slug: string; lang: Lang }) {
             <Reveal>
               <section>
                 <SectionTitle>{t.guides}</SectionTitle>
-                <ul className="mt-5 grid gap-4 md:grid-cols-2">
-                  {posts.map((p) => (
+                <ListaPlegada
+                  className="mt-6"
+                  items={posts}
+                  visibles={4}
+                  more={t.moreGuides}
+                  render={(p) => (
                     <li key={p.slug}>
-                      <Link href={`${lang === "en" ? "/en" : ""}/blog/${p.slug}`} className="card group block h-full">
-                        <h3 className="font-semibold text-foreground group-hover:text-accent-text">
-                          {p.title}
-                        </h3>
-                        <p className="mt-1.5 text-sm leading-relaxed text-foreground-muted">{p.description}</p>
+                      <Link
+                        href={`${lang === "en" ? "/en" : ""}/blog/${p.slug}`}
+                        className="group flex items-start justify-between gap-4 py-4 font-semibold text-foreground hover:text-accent-text"
+                      >
+                        <h3>{p.title}</h3>
+                        <ArrowRight size={16} aria-hidden className="mt-1 shrink-0 text-muted group-hover:text-accent-text" />
                       </Link>
                     </li>
-                  ))}
-                </ul>
+                  )}
+                />
               </section>
             </Reveal>
           )}
 
           <nav aria-label={t.others}>
-            <h2 className="eyebrow">{t.others}</h2>
-            <ul className="mt-3 flex flex-wrap gap-2">
-              {otros.map((o) => (
-                <li key={o.slug}>
-                  <Link
-                    href={href(`/servicios/${o.slug}`)}
-                    className="inline-flex items-center gap-1.5 border border-foreground/25 px-3.5 py-1.5 text-sm font-semibold text-foreground transition-colors hover:border-accent hover:text-accent"
-                  >
-                    {o.title}
-                    {SERVICIO_VIDEO[o.slug] && <Play size={11} aria-hidden className="fill-current text-muted" />}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <h2 className="eyebrow">{job && hermanos.length > 0 ? `${t.siblings} ${job.title}` : t.others}</h2>
+            <ul className="mt-3 flex flex-wrap gap-2">{otrosVisibles.map(chip)}</ul>
+            {otrosPlegados.length > 0 && (
+              <details className="[&>summary::-webkit-details-marker]:hidden">
+                <summary className="mt-4 inline-flex cursor-pointer list-none items-center gap-2 text-sm font-semibold text-foreground underline decoration-accent decoration-2 underline-offset-4 hover:text-accent-text">
+                  {t.allServices}
+                </summary>
+                <ul className="mt-4 flex flex-wrap gap-2">{otrosPlegados.map(chip)}</ul>
+              </details>
+            )}
           </nav>
 
           <PageSources lang={lang} updated={LASTMOD.servicios} sources={fuentes} />

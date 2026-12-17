@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, Check } from "lucide-react";
 import { DiagnosticForm } from "@/components/DiagnosticForm";
+import { Preguntas } from "@/components/ui/Preguntas";
 import { content } from "@/lib/content";
 import { home } from "@/lib/home";
 import { RAMIRO } from "@/lib/seo";
@@ -370,13 +371,8 @@ export function FaqSection({ faqs }: { faqs: Faq[] }) {
       <div className="tape" />
       <div className="mx-auto max-w-4xl px-5 py-14 sm:px-8 sm:py-20">
         <H2>Preguntas frecuentes</H2>
-        <div className="mt-8 flex flex-col divide-y divide-border border-y border-border">
-          {faqs.map((f) => (
-            <div key={f.q} className="py-5">
-              <h3 className="text-lg font-semibold text-foreground">{f.q}</h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-foreground-muted">{f.a}</p>
-            </div>
-          ))}
+        <div className="mt-8">
+          <Preguntas items={faqs} />
         </div>
       </div>
     </section>

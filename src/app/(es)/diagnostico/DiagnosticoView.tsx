@@ -4,6 +4,7 @@ import { Check } from "lucide-react";
 import { useLang } from "@/components/LanguageProvider";
 import { PageShell } from "@/components/layout/PageShell";
 import { DiagnosticForm } from "@/components/DiagnosticForm";
+import { Preguntas } from "@/components/ui/Preguntas";
 
 export function DiagnosticoView() {
   const { c } = useLang();
@@ -51,13 +52,8 @@ export function DiagnosticoView() {
         <h2 className="h-section text-foreground">
           {d.faqTitle}
         </h2>
-        <div className="mt-6 flex flex-col divide-y divide-border border-y border-border">
-          {d.faq.map((f) => (
-            <div key={f.q} className="py-5">
-              <h3 className="text-lg font-semibold text-foreground">{f.q}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-foreground-muted">{f.a}</p>
-            </div>
-          ))}
+        <div className="mt-6">
+          <Preguntas items={d.faq} />
         </div>
       </section>
     </PageShell>

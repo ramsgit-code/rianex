@@ -634,6 +634,33 @@ Por orden de impacto:
 
 ## Hecho
 
+- **Fichas de servicio y páginas de sector, con menos información a la
+  vista (17-dic)**. Ramiro: «¿podrías mejorar aún más la web?». La
+  auditoría de ese día (191 URL del sitemap, Lighthouse en móvil) dio la
+  parte técnica por buena: 100 en accesibilidad, buenas prácticas y SEO y
+  93 a 98 en rendimiento en portada, /servicios, una ficha, la guía pilar
+  y /diagnostico; sin títulos ni descripciones duplicados y sin enlaces
+  internos rotos. Lo que quedaba era el «veo mucha información» en las
+  páginas de dentro: una ficha medía 13.358 px en móvil frente a los 8.248
+  de la portada. Cambios de plantilla, sin reescribir textos: preguntas
+  frecuentes en acordeón (`ui/Preguntas.tsx`) en fichas, sectores,
+  landings, /diagnostico y /soluciones; guías relacionadas en lista de
+  títulos, cuatro a la vista y el resto tras «Ver todas las guías»; el
+  precio de la ficha en un solo bloque (la oferta cerrada va dentro de
+  «¿Cuánto cuesta?», antes había dos titulares «¿Cuánto cuesta?»
+  seguidos); lo que incluye la operación gestionada, plegado; los casos,
+  en resumen con enlace (el reto y la solución completos quedan en la
+  página del caso); «Otros servicios» enseña las piezas del mismo trabajo
+  y pliega el resto; pasos, dolores, ofertas y servicios pasan de tarjetas
+  a filas con línea. Todo lo plegado va en `<details>` y sigue en el HTML:
+  mismos enlaces internos y mismo JSON-LD que antes (comprobado ficha a
+  ficha contra producción). La ficha de automatización de procesos baja a
+  8.911 px en móvil (un 33 % menos) y la de agencias de 12.285 a 10.913.
+  De paso, el plazo de /servicios/automatizacion-procesos-ia decía «4 a 6
+  semanas» y ahora dice lo que el resto de la web: entre 4 y 8, con el
+  primer proceso en la semana 4. Medir el 7 y el 21 de enero que las
+  fichas no pierden posición (las respuestas plegadas siguen contando
+  como contenido, pero es un cambio de las 36 fichas a la vez).
 - **Asesoramiento en IA: la hoja de ruta va dentro de la primera cuota
   (17-dic)**. Ramiro: «la hoja de ruta va dentro de la primera cuota».
   Cierra el hueco que dejó quitar el discovery de pago. En
