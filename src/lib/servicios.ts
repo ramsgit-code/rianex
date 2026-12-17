@@ -133,7 +133,7 @@ export const SERVICIOS: Record<string, Servicio> = {
         { title: "Medir y ampliar", desc: "Comparar volumen, tiempo y fuga con los de antes, y pasar al siguiente proceso. Nunca dos a la vez al principio." },
       ],
       timeline:
-        "Un primer proceso bien acotado se implanta en 4 a 6 semanas, contando la fase de definición, que suele ser la más lenta.",
+        "Entre 4 y 8 semanas, contando la fase de definición, que suele ser la más lenta. Un primer proceso bien acotado suele estar en marcha en la semana 4.",
       outcomes: [
         "Horas a la semana devueltas al equipo",
         "Datos que pasan entre herramientas sin copiar y pegar",
@@ -187,7 +187,7 @@ export const SERVICIOS: Record<string, Servicio> = {
         { title: "Measure and expand", desc: "Compare volume, time and leakage with the baseline, then move to the next process. Never two at once at the start." },
       ],
       timeline:
-        "A well-scoped first process goes live in 4 to 6 weeks, including the definition phase, which is usually the slowest.",
+        "Between 4 and 8 weeks, including the definition phase, which is usually the slowest. A well-scoped first process is usually live by week 4.",
       outcomes: [
         "Hours a week back for the team",
         "Data that moves between tools without copy and paste",

@@ -88,6 +88,17 @@ Orden: Hero (H1, una frase, dos botones y un panel con cuatro cifras de casos y 
 - Blog: artículo en una columna de 46rem, título grande, firma y fechas sobre una línea, cuerpo a 17 px.
 - `Reveal` anima a estado final en 0 s con `prefers-reduced-motion`: el contenido nunca se queda oculto.
 
+Lo que se repite o alarga va plegado (17-dic), con el mismo criterio que la
+portada: las preguntas frecuentes en acordeón (`ui/Preguntas.tsx`), las guías
+relacionadas en lista de títulos con el resto tras «Ver todas las guías»
+(`ListaPlegada`), y en las fichas de servicio lo que incluye la operación
+gestionada y los servicios que no son del mismo trabajo. Todo va en `<details>`,
+así que sigue en el HTML. Listas de pasos, dolores, ofertas y servicios: filas
+con línea fina, no tarjetas. Los casos se citan en resumen (cifra, una frase y
+enlace); el reto y la solución completos viven en la página del caso. El precio
+de una ficha va en un solo bloque «¿Cuánto cuesta?», con la oferta cerrada
+dentro. No volver a abrirlo todo ni a tarjetas con descripción.
+
 ## Landings de campaña (`/l/<nicho>` y `/l/<servicio>`)
 
 - Sin menú, pie ni chat (`PublicLayout` las detecta por la ruta): cabecera con la marca y un solo botón, pie legal mínimo.

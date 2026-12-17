@@ -10,6 +10,7 @@ import { getPost } from "@/lib/blog";
 import { ORGANIZATION_ID, RAMIRO, SITE_URL } from "@/lib/seo";
 import { OFERTAS_POR_SECTOR, ofertasDe } from "@/lib/oferta-enlaces";
 import { OfertaPrecio, faqCoste } from "@/components/OfertaPrecio";
+import { ListaPlegada, Preguntas } from "@/components/ui/Preguntas";
 import { LASTMOD } from "@/lib/lastmod";
 import { fuentesSector } from "@/lib/fuentes";
 import { PageSources } from "@/components/PageSources";
@@ -28,8 +29,6 @@ const LABELS = {
     afterText:
       "Por una cuota mensual revisamos lo que hacen los agentes, corregimos los fallos, controlamos lo que cuesta la IA y cada mes te contamos el resultado contra lo que medimos al empezar. Tu equipo no tiene que aprender ni vigilar ninguna herramienta. Si un día lo dejas, te llevas el sistema documentado.",
     caseLabel: "Caso real",
-    challenge: "Reto",
-    solution: "Solución",
     readCase: "Leer el caso completo",
     faq: "Preguntas frecuentes",
     services: "¿Qué servicios lo resuelven?",
@@ -44,8 +43,6 @@ const LABELS = {
     afterText:
       "For a monthly fee we review what the agents do, fix failures, keep the AI bill under control and report every month on the result against what we measured at the start. Your team does not have to learn or watch over any tool. If you ever leave, you take the documented system with you.",
     caseLabel: "Real case",
-    challenge: "Challenge",
-    solution: "Solution",
     readCase: "Read the full case study",
     faq: "Frequently asked questions",
     services: "Which services solve it?",
@@ -261,9 +258,9 @@ export function SectorView({ slug, lang }: { slug: string; lang: Lang }) {
           <Reveal>
             <section>
               <SectionTitle>{d.painsTitle}</SectionTitle>
-              <div className="mt-6 grid gap-5 sm:grid-cols-2">
+              <div className="mt-6 grid gap-x-10 border-t border-border sm:grid-cols-2">
                 {d.pains.map((p) => (
-                  <div key={p.title} className="card">
+                  <div key={p.title} className="border-b border-border py-5">
                     <h3 className="h-card text-foreground">{p.title}</h3>
                     <p className="mt-1.5 text-sm leading-relaxed text-foreground-muted">{p.desc}</p>
                   </div>
@@ -275,9 +272,9 @@ export function SectorView({ slug, lang }: { slug: string; lang: Lang }) {
           <Reveal>
             <section>
               <SectionTitle>{d.automationsTitle}</SectionTitle>
-              <ol className="mt-6 flex flex-col gap-4">
+              <ol className="mt-6 flex flex-col divide-y divide-border border-y border-border">
                 {d.automations.map((a, i) => (
-                  <li key={a.title} className="card flex gap-4">
+                  <li key={a.title} className="flex gap-4 py-5">
                     <span className="font-display text-[13px] font-bold tabular-nums tracking-[0.14em] text-accent-text">0{i + 1}</span>
                     <div>
                       <h3 className="font-semibold text-foreground">{a.title}</h3>
@@ -392,19 +389,10 @@ export function SectorView({ slug, lang }: { slug: string; lang: Lang }) {
                   {caso.client}: <span className="text-accent-text">{caso.metric}</span>{" "}
                   {caso.metricLabel}
                 </h2>
-                <div className="mt-5 grid gap-6 md:grid-cols-2">
-                  <div>
-                    <h3 className="eyebrow">{t.challenge}</h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-foreground-muted">{caso.challenge}</p>
-                  </div>
-                  <div>
-                    <h3 className="eyebrow">{t.solution}</h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-foreground-muted">{caso.solution}</p>
-                  </div>
-                </div>
+                <p className="measure mt-3 text-sm leading-relaxed text-foreground-muted">{caso.solution}</p>
                 <Link
                   href={href(`/casos-de-exito/${caso.slug}`)}
-                  className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-foreground underline decoration-accent decoration-2 underline-offset-4 hover:text-accent-text"
+                  className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-foreground underline decoration-accent decoration-2 underline-offset-4 hover:text-accent-text"
                 >
                   {t.readCase}
                   <ArrowRight size={15} />
@@ -420,13 +408,8 @@ export function SectorView({ slug, lang }: { slug: string; lang: Lang }) {
           <Reveal>
             <section>
               <SectionTitle>{t.faq}</SectionTitle>
-              <div className="mt-6 flex flex-col divide-y divide-border border-y border-border">
-                {faqs.map((f) => (
-                  <div key={f.q} className="py-5">
-                    <h3 className="text-lg font-semibold text-foreground">{f.q}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-foreground-muted">{f.a}</p>
-                  </div>
-                ))}
+              <div className="mt-6">
+                <Preguntas items={faqs} />
               </div>
             </section>
           </Reveal>
@@ -434,14 +417,15 @@ export function SectorView({ slug, lang }: { slug: string; lang: Lang }) {
           <Reveal>
             <section>
               <SectionTitle>{t.services}</SectionTitle>
-              <ul className="mt-5 grid gap-4 md:grid-cols-3">
+              <ul className="mt-6 grid gap-x-10 border-t border-border md:grid-cols-2">
                 {servicios.map((s) => (
-                  <li key={s.slug}>
-                    <Link href={href(`/servicios/${s.slug}`)} className="card group block h-full">
-                      <h3 className="font-semibold text-foreground group-hover:text-accent-text">
-                        {s.title}
-                      </h3>
-                      <p className="mt-1.5 text-sm leading-relaxed text-foreground-muted">{s.tagline}</p>
+                  <li key={s.slug} className="border-b border-border">
+                    <Link href={href(`/servicios/${s.slug}`)} className="group flex h-full items-start justify-between gap-4 py-4">
+                      <div>
+                        <h3 className="font-semibold text-foreground group-hover:text-accent-text">{s.title}</h3>
+                        <p className="mt-0.5 text-sm leading-relaxed text-foreground-muted">{s.tagline}</p>
+                      </div>
+                      <ArrowRight size={16} aria-hidden className="mt-1 shrink-0 text-muted group-hover:text-accent-text" />
                     </Link>
                   </li>
                 ))}
@@ -453,18 +437,23 @@ export function SectorView({ slug, lang }: { slug: string; lang: Lang }) {
             <Reveal>
               <section>
                 <SectionTitle>{t.guides}</SectionTitle>
-                <ul className="mt-5 grid gap-4 md:grid-cols-2">
-                  {posts.map((p) => (
+                <ListaPlegada
+                  className="mt-6"
+                  items={posts}
+                  visibles={4}
+                  more={lang === "es" ? "Ver todas las guías" : "See all guides"}
+                  render={(p) => (
                     <li key={p.slug}>
-                      <Link href={`${lang === "en" ? "/en" : ""}/blog/${p.slug}`} className="card group block h-full">
-                        <h3 className="font-semibold text-foreground group-hover:text-accent-text">
-                          {p.title}
-                        </h3>
-                        <p className="mt-1.5 text-sm leading-relaxed text-foreground-muted">{p.description}</p>
+                      <Link
+                        href={`${lang === "en" ? "/en" : ""}/blog/${p.slug}`}
+                        className="group flex items-start justify-between gap-4 py-4 font-semibold text-foreground hover:text-accent-text"
+                      >
+                        <h3>{p.title}</h3>
+                        <ArrowRight size={16} aria-hidden className="mt-1 shrink-0 text-muted group-hover:text-accent-text" />
                       </Link>
                     </li>
-                  ))}
-                </ul>
+                  )}
+                />
               </section>
             </Reveal>
           )}
