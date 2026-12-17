@@ -30,8 +30,10 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
       variantes con intención de compra («agencia de automatización con IA»,
       posición 5 con 3 impresiones; «automatización con IA para empresas»).
       Para el término general hacen falta dos cosas que no son de portada:
-      la guía (ver «Código») y enlaces de otros sitios, que es lo que hoy
-      falta (ver «Cómo te encuentra hoy una empresa»). Medir el 21-ene.
+      la guía, rehecha el 17-dic (ver «Hecho»), y enlaces de otros sitios,
+      que es lo que hoy falta (ver «Cómo te encuentra hoy una empresa»).
+      Medir el 21-ene: posición de la guía para «automatización con ia» y
+      «automatización de procesos con ia».
 - [ ] **Cómo te encuentra hoy una empresa (medido el 16-dic)**. Datos de
       Search Console, 17-nov a 14-dic: 18 clics, 7.780 impresiones, posición
       media 63. La marca «rianex» se buscó 3 veces en 28 días. Ninguna
@@ -510,14 +512,6 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
 
 ## Código
 
-- [ ] **Guía pilar de «automatización con IA» (16-dic)**. La guía
-      /blog/automatizar-procesos-con-ia-por-donde-empezar es la página que
-      Google ya asocia al término (3.445 impresiones en 28 días, posición
-      74,5) y la portada la enlaza desde «Cómo trabajamos». Para subir hay
-      que rehacerla como respuesta a lo que pregunta la gente en ese
-      resultado: qué es la automatización con IA, cómo se hace, qué se puede
-      automatizar y qué herramientas se usan, con la definición en las dos
-      primeras frases y ejemplos de casos propios. No cambiar la URL.
 - [ ] **Medir el trabajo del 12 y 13-dic hacia el 7 y el 21 de enero de
       2027** (PR #124–#128), junto a las mediciones de los cambios del 10 y
       el 11-dic. Posiciones en Search Console de las diez oportunidades de
@@ -647,6 +641,31 @@ Por orden de impacto:
 
 ## Hecho
 
+- **Guía pilar de «automatización con IA», rehecha (17-dic)**. Ramiro:
+  «rehaz la guía». `/blog/automatizar-procesos-con-ia-por-donde-empezar`,
+  misma URL, en castellano e inglés. Antes abría con una anécdota y dejaba
+  la definición para el segundo bloque; ahora la definición son las dos
+  primeras frases y los encabezados son las preguntas de ese resultado de
+  Google: qué es y en qué se diferencia de la automatización clásica (con
+  tabla), qué se puede automatizar en una empresa (los cuatro trabajos),
+  cuatro ejemplos reales separando lo que hacen las reglas de lo que hace
+  la IA (propuestas y correo de Eventos Barcelona, Hospital Capilar con
+  Growth4U, Tribeca Media), cómo se hace en seis pasos, por qué proceso
+  empezar, qué herramientas se usan (tabla de cuatro piezas), cuánto tarda
+  y cuánto cuesta, errores y el estudio de Anthropic. Título nuevo:
+  «Automatización con IA: qué es, qué se puede automatizar y cómo empezar»
+  (antes «Automatización de procesos con IA: qué es y por dónde empezar»).
+  11 preguntas frecuentes en el FAQPage, entre ellas la diferencia con la
+  automatización clásica, que no estaba. Todas las cifras salen de las
+  fichas de caso ya publicadas. Precio: consultoría gratuita, oferta
+  cerrada desde 2.500 € + 390 €/mes y proyecto a medida de 5.000 a
+  25.000 €; el «discovery desde 1.500 €» ya no aparece en la guía, a la
+  espera de lo que decida Ramiro (ver «Para Ramiro»). Plazo alineado con el
+  resto de la web: primer proceso hacia la semana 4, de 4 a 8 en total
+  (antes decía de 4 a 6). Pasado por el detector de tono
+  (`~/rizzo/scripts/revisar_texto.py`): la versión anterior tenía 5 avisos,
+  esta ninguno. Punto de partida para medir el 21-ene: 3.445 impresiones en
+  28 días y posición 74,5 la URL; «automatización con ia» en la 70,8.
 - **El estilo sobrio de la portada, en toda la web (17-dic)**. Ramiro, al
   ver la portada: «lleva el estilo al resto de la web». Todas las páginas
   públicas pasan a fondo grafito, titulares en minúscula y a ancho normal,
