@@ -138,7 +138,7 @@ export function ServicioView({ slug, lang }: { slug: string; lang: Lang }) {
   const mant = d.maintenance ? MANTENIMIENTO[lang] : null;
   const tiers =
     d.price === "advisory"
-      ? [c.pricing.tiers[0], c.pricing.tiers[2]]
+      ? c.pricing.tiers.slice(1)
       : d.price === "tiers"
         ? c.pricing.tiers
         : [];
@@ -457,7 +457,7 @@ export function ServicioView({ slug, lang }: { slug: string; lang: Lang }) {
                 <h2 className="h-card text-foreground">{t.price}</h2>
                 {tiers.length > 0 ? (
                   <>
-                    <dl className={`mt-3 grid gap-3 ${tiers.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
+                    <dl className={`mt-3 grid gap-3 ${tiers.length > 1 ? "sm:grid-cols-2" : ""}`}>
                       {tiers.map((tier) => (
                         <div key={tier.name}>
                           <dt className="eyebrow">{tier.name}</dt>

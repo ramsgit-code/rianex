@@ -240,14 +240,9 @@ export const content = {
         "Rangos de referencia del sector. El alcance exacto —y el precio— se confirma en la consultoría gratuita, no antes.",
       tiers: [
         {
-          name: "Discovery",
-          range: "1.500 € – 15.000 €",
-          desc: "Diagnóstico, arquitectura y diseño del sistema antes de construir nada.",
-        },
-        {
           name: "Implementación",
           range: "5.000 € – 25.000 €",
-          desc: "Construcción y despliegue del sistema completo en producción.",
+          desc: "Diseño, construcción y despliegue del sistema completo en producción, a precio cerrado.",
         },
         {
           name: "Operación gestionada",
@@ -276,7 +271,7 @@ export const content = {
         },
         {
           q: "¿Cuánto cuesta?",
-          a: "Depende del alcance: el discovery arranca en 1.500 €, la implantación completa va de 5.000 € a 25.000 € y la operación gestionada se paga con una cuota mensual, publicada en cada oferta cerrada y de 1.000 € a 5.000 € al mes en los proyectos grandes. El precio exacto se confirma por escrito tras el diagnóstico.",
+          a: "Depende del alcance: la consultoría de 30 minutos es gratuita, la implantación completa va de 5.000 € a 25.000 € y la operación gestionada se paga con una cuota mensual, publicada en cada oferta cerrada y de 1.000 € a 5.000 € al mes en los proyectos grandes. El precio exacto se confirma por escrito tras el diagnóstico.",
         },
         {
           q: "¿Cuánto tarda en estar en producción?",
@@ -989,7 +984,7 @@ export const content = {
       faq: [
         {
           q: "¿Cuánto cuesta el mapa?",
-          a: "Nada, y no compromete a nada. Si después seguimos, la implantación va a precio cerrado por escrito, la mitad al empezar y la otra mitad a la entrega, y después hay una cuota mensual por operarlo. Las ofertas publicadas parten de 1.500 € + IVA; un proyecto a medida va de 5.000 € a 25.000 € y empieza con un discovery de pago desde 1.500 €. El precio exacto depende del alcance y se confirma en la consultoría, no antes.",
+          a: "Nada, y no compromete a nada. Si después seguimos, la implantación va a precio cerrado por escrito, la mitad al empezar y la otra mitad a la entrega, y después hay una cuota mensual por operarlo. Las ofertas publicadas parten de 1.500 € + IVA; un proyecto a medida va de 5.000 € a 25.000 €. El precio exacto depende del alcance y se confirma en la consultoría, no antes.",
         },
         {
           q: "¿Qué me llevo si no trabajamos juntos?",
@@ -1252,14 +1247,9 @@ export const content = {
         "Industry reference ranges. The exact scope — and price — gets confirmed on the free consultation, not before.",
       tiers: [
         {
-          name: "Discovery",
-          range: "€1,500 – €15,000",
-          desc: "Diagnosis, architecture and system design before we build anything.",
-        },
-        {
           name: "Implementation",
           range: "€5,000 – €25,000",
-          desc: "Building and deploying the full system in production.",
+          desc: "Designing, building and deploying the full system in production, at a fixed price.",
         },
         {
           name: "Managed operation",
@@ -1288,7 +1278,7 @@ export const content = {
         },
         {
           q: "How much does it cost?",
-          a: "It depends on scope: discovery starts at €1,500, full implementation runs €5,000–€25,000, and managed operation is a monthly fee, published on each fixed-price offer and €1,000–€5,000 a month on larger projects. The exact price is confirmed in writing after the diagnosis.",
+          a: "It depends on scope: the 30-minute consultation is free, full implementation runs €5,000–€25,000, and managed operation is a monthly fee, published on each fixed-price offer and €1,000–€5,000 a month on larger projects. The exact price is confirmed in writing after the diagnosis.",
         },
         {
           q: "How long until it's live?",
@@ -1994,7 +1984,7 @@ export const content = {
       faq: [
         {
           q: "How much does the map cost?",
-          a: "Nothing, and it commits you to nothing. If we carry on afterwards, implementation has a fixed price in writing, half at the start and half on delivery, followed by a monthly fee for running it. Published offers start at €1,500 + VAT; a custom project ranges from €5,000 to €25,000 and starts with a paid discovery from €1,500. The exact price depends on the scope and is confirmed in the consultation, not before.",
+          a: "Nothing, and it commits you to nothing. If we carry on afterwards, implementation has a fixed price in writing, half at the start and half on delivery, followed by a monthly fee for running it. Published offers start at €1,500 + VAT; a custom project ranges from €5,000 to €25,000. The exact price depends on the scope and is confirmed in the consultation, not before.",
         },
         {
           q: "What do I keep if we don't work together?",

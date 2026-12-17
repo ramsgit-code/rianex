@@ -71,8 +71,8 @@ export type ServicioDetalle = {
 
 /**
  * Como se enseña la inversion en la ficha:
- * - "tiers": los tres rangos de pricing (discovery, implementacion, retainer).
- * - "advisory": solo discovery y retainer (asesoramiento).
+ * - "tiers": los dos rangos de pricing (implementacion y operacion gestionada).
+ * - "advisory": solo la operacion gestionada (asesoramiento).
  * - "quote": sin rangos, con el texto de priceNote (kit y formacion).
  */
 export type PriceKind = "tiers" | "advisory" | "quote";
@@ -90,9 +90,9 @@ type Servicio = {
 };
 
 const PRECIO_ES =
-  "Depende del alcance: el discovery arranca en 1.500 €, la implementación completa va de 5.000 € a 25.000 € y después la operación gestionada, en la que operamos y mejoramos el sistema, se paga con una cuota mensual. El precio exacto se confirma tras la consultoría gratuita, no antes.";
+  "Depende del alcance: la implementación completa va de 5.000 € a 25.000 € y después la operación gestionada, en la que operamos y mejoramos el sistema, se paga con una cuota mensual. El precio exacto se confirma por escrito tras la consultoría gratuita de 30 minutos, no antes.";
 const PRECIO_EN =
-  "It depends on scope: discovery starts at €1,500, a full build runs from €5,000 to €25,000, and after that managed operation, where we run and improve the system, is a monthly fee. The exact price is confirmed after the free consultation, not before.";
+  "It depends on scope: a full build runs from €5,000 to €25,000, and after that managed operation, where we run and improve the system, is a monthly fee. The exact price is confirmed in writing after the free 30-minute consultation, not before.";
 
 export const SERVICIOS: Record<string, Servicio> = {
   "automatizacion-procesos-ia": {
@@ -1703,7 +1703,7 @@ export const SERVICIOS: Record<string, Servicio> = {
         },
         {
           q: "¿Cuánto cuesta?",
-          a: "La medición y el mapa del flujo se hacen como un discovery, desde 1.500 €. El rediseño es una implantación y su precio depende de cuántos flujos y pasos cambien. El precio exacto se confirma tras la consultoría gratuita, no antes.",
+          a: "La medición tiene precio publicado: la auditoría del gasto en IA, desde 1.500 € + IVA, en una o dos semanas. El rediseño es una implantación y su precio depende de cuántos flujos y pasos cambien. El precio exacto se confirma tras la consultoría gratuita, no antes.",
         },
       ],
     },
@@ -1796,7 +1796,7 @@ export const SERVICIOS: Record<string, Servicio> = {
         },
         {
           q: "How much does it cost?",
-          a: "Measuring and mapping the workflow is done as a discovery, starting at €1,500. The redesign is an implementation and its price depends on how many workflows and steps change. The exact price is confirmed after the free consultation, not before.",
+          a: "The measurement has a published price: the AI spend audit, from €1,500 + VAT, in one to two weeks. The redesign is an implementation and its price depends on how many workflows and steps change. The exact price is confirmed after the free consultation, not before.",
         },
       ],
     },
@@ -2456,7 +2456,7 @@ export const SERVICIOS: Record<string, Servicio> = {
         },
         {
           q: "¿Cuánto cuesta?",
-          a: "El mapa de procesos y la hoja de ruta son un discovery, que arranca en 1.500 €. El seguimiento mensual va de 1.000 € a 5.000 € al mes según el alcance. El precio exacto se confirma tras la consultoría gratuita.",
+          a: "El seguimiento mensual va de 1.000 € a 5.000 € al mes según el alcance. El precio exacto, con el mapa y la hoja de ruta del arranque, se confirma por escrito tras la consultoría gratuita.",
         },
       ],
     },
@@ -2512,7 +2512,7 @@ export const SERVICIOS: Record<string, Servicio> = {
         },
         {
           q: "How much does it cost?",
-          a: "The process map and roadmap are a discovery, starting at €1,500. Monthly follow-up runs from €1,000 to €5,000 a month depending on scope. The exact price is confirmed after the free consultation.",
+          a: "Monthly follow-up runs from €1,000 to €5,000 a month depending on scope. The exact price, including the initial process map and roadmap, is confirmed in writing after the free consultation.",
         },
       ],
     },

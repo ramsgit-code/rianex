@@ -69,10 +69,11 @@ salen modelos mejores. Si el cliente deja el servicio, se lleva el sistema
 documentado.
 
 Precio publicado: ofertas cerradas desde 1.500 € + IVA con alcance y plazo,
-la mayoría con implantación y cuota mensual de operación; discovery desde
-1.500 €, implantación completa de 5.000 € a 25.000 € según el alcance, y
-operación gestionada de 1.000 € a 5.000 € al mes en proyectos grandes. El
-precio exacto se confirma por escrito antes de empezar.
+la mayoría con implantación y cuota mensual de operación; implantación
+completa de 5.000 € a 25.000 € según el alcance, y operación gestionada de
+1.000 € a 5.000 € al mes en proyectos grandes. La consultoría inicial de 30
+minutos es gratuita y no se cobra un diagnóstico previo. El precio exacto se
+confirma por escrito antes de empezar.
 
 ## Quién está detrás
 Ramiro Pérez Rodero, ingeniero industrial. Coordina la migración del ERP en la

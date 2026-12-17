@@ -215,7 +215,7 @@ const es: HomeCopy = {
       },
       {
         name: "2 · Diseño",
-        desc: "Si seguimos, el discovery deja por escrito la arquitectura, las integraciones con tu CRM, correo y calendario, el objetivo medible y el precio cerrado antes de construir nada.",
+        desc: "Si seguimos, dejamos por escrito la arquitectura, las integraciones con tu CRM, correo y calendario, el objetivo medible y el precio cerrado antes de construir nada.",
       },
       {
         name: "3 · Implantación",
@@ -241,7 +241,7 @@ const es: HomeCopy = {
     ],
     priceTitle: "Cuánto cuesta",
     priceText:
-      "La primera consultoría es gratuita y sin compromiso. Si después hay proyecto, el discovery (diagnóstico, arquitectura y diseño) va de 1.500 € a 15.000 € + IVA según el alcance, y la implantación completa de 5.000 € a 25.000 € + IVA. Después, operar, vigilar y mejorar el sistema se paga con una cuota mensual, publicada en cada oferta cerrada y de 1.000 € a 5.000 € al mes en los proyectos grandes. Algunos trabajos cerrados —auditorías de IA, respuesta a leads, recepción por WhatsApp— tienen precio de partida publicado desde 1.500 € + IVA en la página de ofertas. El precio exacto se confirma por escrito tras la consultoría, no antes.",
+      "La primera consultoría es gratuita y sin compromiso. Si después hay proyecto, el diseño no se cobra aparte y la implantación completa va de 5.000 € a 25.000 € + IVA según el alcance. Después, operar, vigilar y mejorar el sistema se paga con una cuota mensual, publicada en cada oferta cerrada y de 1.000 € a 5.000 € al mes en los proyectos grandes. Algunos trabajos cerrados —auditorías de IA, respuesta a leads, recepción por WhatsApp— tienen precio de partida publicado desde 1.500 € + IVA en la página de ofertas. El precio exacto se confirma por escrito tras la consultoría, no antes.",
     faq: [
       {
         q: "¿Hacéis consultoría de IA presencial en Ávila?",
@@ -249,7 +249,7 @@ const es: HomeCopy = {
       },
       {
         q: "¿Cuánto cuesta una consultoría de IA?",
-        a: "La primera sesión de 30 minutos es gratuita: revisamos un proceso y te quedas el mapa por escrito. Si después quieres el diseño completo, el discovery va de 1.500 € a 15.000 € + IVA y la implantación de 5.000 € a 25.000 € + IVA, con el precio exacto confirmado por escrito antes de empezar. Hay trabajos cerrados con precio publicado desde 1.500 € + IVA en /ofertas.",
+        a: "La primera sesión de 30 minutos es gratuita: revisamos un proceso y te quedas el mapa por escrito. Si después hay proyecto, el diseño no se cobra aparte y la implantación va de 5.000 € a 25.000 € + IVA, con el precio exacto confirmado por escrito antes de empezar. Hay trabajos cerrados con precio publicado desde 1.500 € + IVA en /ofertas.",
       },
       {
         q: "¿Trabajáis solo en Ávila?",

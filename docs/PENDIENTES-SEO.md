@@ -13,14 +13,14 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
 
 ## Para Ramiro (requieren login o una decisión)
 
-- [ ] **Discovery de pago: ¿sigue existiendo? (16-dic)**. La portada cuenta
-      tres pasos (consultoría gratuita, implantación, operación) y ninguno es
-      un discovery de pago, pero sigue publicado «discovery desde 1.500 €» en
-      unos diez artículos, en llms.txt, en la calculadora de ROI y en el
-      chat. La pregunta de precio de /diagnostico dice ahora que es como
-      empieza un proyecto a medida, que es lo que ya decían los artículos. Si
-      no quieres cobrar discovery, se quita de todos esos sitios; si sí, se
-      queda como está.
+- [ ] **Asesoramiento en IA: ¿cómo se cobra la hoja de ruta? (17-dic)**.
+      Al quitar el discovery de pago, la ficha /servicios/asesoramiento-ia
+      se queda sin precio para el mapa de procesos y la hoja de ruta del
+      arranque, que antes eran «un discovery desde 1.500 €». Ahora dice que
+      el seguimiento va de 1.000 € a 5.000 € al mes y que el precio exacto,
+      con el mapa y la hoja de ruta, se cierra por escrito tras la
+      consultoría. Falta decidir si la hoja de ruta va dentro de la primera
+      cuota o se presupuesta aparte, y escribirlo.
 - [ ] **«Automatización con IA»: lo que la portada no puede hacer sola
       (16-dic)**. Ramiro quiere posicionar en «automatización con IA». La
       portada ya apunta ahí (título, H1, preguntas), pero el término general
@@ -69,12 +69,11 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
       de cada mes (con el visto bueno de Xavi para las cifras) y usar el
       trabajo de evaluación de modelos como método, si el contrato deja
       decirlo.
-- [ ] **Página de industria: el discovery y el ERP por módulos (16-dic)**. La
-      página nueva de industria dice que se empieza con un discovery de pago
-      desde 1.500 € + IVA (es la misma decisión de arriba: si lo quitas, se
-      quita también de ahí, está en un solo bloque, «Cómo se empieza») y que
-      hacemos «un sistema de gestión propio por módulos» cuando un ERP
-      estándar no encaja. Dice también, dos veces, que todavía no hay caso
+- [ ] **Página de industria: el ERP por módulos (16-dic)**. La página
+      nueva de industria dice que hacemos «un sistema de gestión propio por
+      módulos» cuando un ERP estándar no encaja (el discovery de pago se
+      quitó el 17-dic; el primer paso es ahora «Medición y alcance», sin
+      coste aparte). Dice también, dos veces, que todavía no hay caso
       de cliente industrial. Cuando haya uno que se pueda contar, se cambia
       el bloque «De dónde viene el método» por el caso.
 
@@ -229,8 +228,8 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
       correo de aviso del portal (y conexión por API si el software
       inmobiliario la tiene), informe semanal automático al propietario,
       plazo de 4 a 8 semanas («el primer agente suele estar atendiendo en la
-      semana 4»), precios generales (discovery desde 1.500 €, implantación
-      5.000-25.000 €), recordatorio al reservar y el día antes, lista de
+      semana 4»), precios generales (implantación 5.000-25.000 €; el
+      discovery se quitó el 17-dic), recordatorio al reservar y el día antes, lista de
       espera, mensajes de recuperación y petición de reseñas. La de negocios
       con cita lleva un bloque «A tener en cuenta» (el agente dice que es una
       IA, no se nombra el tratamiento si hay datos de salud, hace falta la
@@ -342,8 +341,9 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
 
 - [ ] **IA selectiva: validar plazo y precio (25-nov-2026).** La ficha
       `/servicios/ia-selectiva` dice que la medición y el mapa del flujo
-      llevan 1-2 semanas y el rediseño 2-4 más, y que la medición se cobra
-      como un discovery (desde 1.500 €) y el rediseño como una implantación.
+      llevan 1-2 semanas y el rediseño 2-4 más, y que la medición es la
+      auditoría del gasto en IA (desde 1.500 €, oferta ya publicada; antes
+      decía «discovery») y el rediseño una implantación.
       Lo supuse yo con los precios ya publicados: confírmalo o dime qué
       cambiar. La landing `/l/ia-selectiva` está lista para una campaña o
       para el enlace de los mensajes de prospección a empresas que ya usan IA.
@@ -430,8 +430,9 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
 - [ ] **Validar los servicios nuevos (nov-2026)**: Kit IA, Formación en IA y
       Asesoramiento en IA (`src/lib/servicios.ts` y `src/lib/content.ts`).
       Revisar sobre todo: plazos (Kit 2-3 semanas, taller 1-2 semanas de
-      preparación, hoja de ruta 2-4 semanas), que el asesoramiento use los
-      rangos de discovery (desde 1.500 €) y retainer (1.000-5.000 €/mes), que
+      preparación, hoja de ruta 2-4 semanas), que el asesoramiento use el
+      rango de retainer (1.000-5.000 €/mes; el discovery se quitó el 17-dic,
+      ver arriba cómo se cobra la hoja de ruta), que
       Kit y formación salgan sin precio ("te lo damos en la consultoría") y que
       la formación diga que eres "profesor de Industria 4.0 en un máster
       universitario" (sale de la base del bot; si prefieres no decirlo, se
@@ -641,6 +642,29 @@ Por orden de impacto:
 
 ## Hecho
 
+- **Discovery de pago, fuera de toda la web (17-dic)**. Ramiro: «quita el
+  discovery de pago de toda la web». Ya no aparece como fase ni como
+  precio en ningún sitio, en castellano ni en inglés. Lo que se cuenta
+  ahora: consultoría gratuita de 30 minutos, implantación a precio cerrado
+  (5.000 a 25.000 € a medida; ofertas cerradas desde 2.500 € + 390 €/mes) y
+  operación mensual; el diseño es la primera fase de la implantación y no
+  se cobra aparte, con alcance, plazo y precio por escrito antes de
+  empezar. Dónde estaba: los tramos de precio de las fichas de servicio
+  (de tres a dos; asesoramiento enseña solo la operación), la pregunta
+  «¿Cuánto cuesta?» de la portada, de las fichas, de las landings de nicho
+  y de /diagnostico, el bloque de precio sin oferta (`OfertaPrecio`), las
+  páginas de inmobiliarias e industria (el paso «Discovery de pago» pasa a
+  «Medición y alcance», sin coste aparte), /consultoria-ia-avila, el
+  prompt del chat y llms.txt. En el blog, siete artículos: el de precio de
+  una auditoría (el diagnóstico de quien aún no ha automatizado pasa a
+  0 €; las tres auditorías con precio publicado se quedan), el de cuánto
+  cuesta automatizar (sin la fila de discovery; los escenarios B y C bajan
+  a 5.000 €/17.000 € y 39.000 €), el de proyectos a medida (la fase se
+  llama «Definición» y va dentro de la implementación), y una frase en
+  reporting de agencia, cómo implementar IA, los veinte ejemplos y GTM
+  engineering. No se tocan las auditorías ni las ofertas «desde 1.500 €»,
+  que son trabajos con entregable propio. IA selectiva: la medición remite
+  a la auditoría del gasto en IA, desde 1.500 €, que ya estaba publicada.
 - **Guía pilar de «automatización con IA», rehecha (17-dic)**. Ramiro:
   «rehaz la guía». `/blog/automatizar-procesos-con-ia-por-donde-empezar`,
   misma URL, en castellano e inglés. Antes abría con una anécdota y dejaba
@@ -659,8 +683,7 @@ Por orden de impacto:
   automatización clásica, que no estaba. Todas las cifras salen de las
   fichas de caso ya publicadas. Precio: consultoría gratuita, oferta
   cerrada desde 2.500 € + 390 €/mes y proyecto a medida de 5.000 a
-  25.000 €; el «discovery desde 1.500 €» ya no aparece en la guía, a la
-  espera de lo que decida Ramiro (ver «Para Ramiro»). Plazo alineado con el
+  25.000 €; el «discovery desde 1.500 €» ya no aparece en la guía. Plazo alineado con el
   resto de la web: primer proceso hacia la semana 4, de 4 a 8 en total
   (antes decía de 4 a 6). Pasado por el detector de tono
   (`~/rizzo/scripts/revisar_texto.py`): la versión anterior tenía 5 avisos,
