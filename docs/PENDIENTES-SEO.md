@@ -660,11 +660,13 @@ Por orden de impacto:
   - **El chat de precualificación da error** («No he podido responder»):
     la clave de la API de Claude de la web no tiene saldo. Vuelve solo al
     recargar.
-  - **Los dos correos salen de workflows de GHL** («New lead») y hay que
-    editarlos allí: la confirmación sigue hablando de «diagnóstico» y de
-    «proceso comercial», y el aviso interno solo dice «Empresa:» y llega
-    vacío aunque el contacto ya tenga la empresa (su plantilla lee otro
-    campo).
+  - **Los dos correos salen de la automatización «New lead» de GHL** y se
+    editan allí: la confirmación hablaba de «diagnóstico» y de «proceso
+    comercial», y el aviso interno solo decía «Empresa:», vacío. Reescritos
+    el 17-dic en `docs/correos-crm/` (confirmación con la llamada y el mapa;
+    aviso con todos los datos del formulario y enlace a la ficha). **Falta
+    pegarlos en el editor de la automatización**: hace falta sesión en el
+    CRM de Rianex.
   - Para probar el formulario sin contar una conversión, cortar las
     llamadas a Google Analytics en el navegador de la prueba.
 

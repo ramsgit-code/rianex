@@ -1,0 +1,40 @@
+# Correos del CRM al entrar un lead por la web
+
+Los dos correos que salen cuando alguien completa el formulario de la
+consultoría (`/diagnostico` y las landings `/l/…`). No los manda la web: los
+manda la automatización **«New lead»** de GoHighLevel, que se dispara al
+crearse la oportunidad en el pipeline «CRM», etapa «New Lead». Su contenido no
+se puede leer ni cambiar por la API: se edita en el editor de la automatización,
+en la vista de código de cada acción de correo. Esta carpeta es la copia de
+referencia; si se cambia allí, se cambia aquí.
+
+| Correo | A quién | Asunto | Fichero |
+|---|---|---|---|
+| Confirmación | Al lead | `Hemos recibido tu solicitud · Rianex` | `confirmacion-consultoria.html` |
+| Aviso interno | A Ramiro (su correo de usuario del CRM) | `Lead nuevo en la web: {{contact.name}} · {{contact.company_name}}` | `aviso-lead-nuevo.html` |
+
+Remitente de los dos: `Rianex <hola@rianex.es>`.
+
+## Qué hay que saber
+
+- **Campos.** `{{contact.…}}` sale del contacto y `{{opportunity.…}}` de la
+  oportunidad, con las mismas claves que `OPP_FIELDS` en `src/lib/ghl.ts`. Los
+  de la oportunidad funcionan porque la automatización se dispara con ella
+  (comprobado el 17-dic-2026: crear una oportunidad sin tocar etiquetas manda
+  los dos correos).
+- **Valores tal cual.** El aviso enseña las claves del formulario (`b2b`,
+  `6-20`, `1-3meses`, `3000-7000`), no sus textos largos.
+- **Baja.** La confirmación lleva su propia línea de baja en castellano con
+  `{{email.unsubscribe_link}}`. Sin ella, GoHighLevel añade al final una en
+  inglés.
+- **Textos.** La confirmación repite lo que dice la página de la consultoría
+  (`content.ts`, bloque `diagnostico`): llamada de 30 minutos y el mapa por
+  escrito. Si cambia la página, cambia el correo.
+- **Un solo idioma.** Quien rellena el formulario en inglés recibe también
+  este correo en castellano.
+
+## Cómo probar un cambio
+
+Enviar el formulario con el correo de pruebas y leer en el CRM el correo que
+salió (`/conversations/messages/email/<id>`). Ver `docs/PENDIENTES-SEO.md`,
+«Prueba real del formulario de la consultoría».
