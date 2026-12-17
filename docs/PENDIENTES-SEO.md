@@ -13,14 +13,6 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
 
 ## Para Ramiro (requieren login o una decisión)
 
-- [ ] **Asesoramiento en IA: ¿cómo se cobra la hoja de ruta? (17-dic)**.
-      Al quitar el discovery de pago, la ficha /servicios/asesoramiento-ia
-      se queda sin precio para el mapa de procesos y la hoja de ruta del
-      arranque, que antes eran «un discovery desde 1.500 €». Ahora dice que
-      el seguimiento va de 1.000 € a 5.000 € al mes y que el precio exacto,
-      con el mapa y la hoja de ruta, se cierra por escrito tras la
-      consultoría. Falta decidir si la hoja de ruta va dentro de la primera
-      cuota o se presupuesta aparte, y escribirlo.
 - [ ] **«Automatización con IA»: lo que la portada no puede hacer sola
       (16-dic)**. Ramiro quiere posicionar en «automatización con IA». La
       portada ya apunta ahí (título, H1, preguntas), pero el término general
@@ -431,8 +423,8 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
       Asesoramiento en IA (`src/lib/servicios.ts` y `src/lib/content.ts`).
       Revisar sobre todo: plazos (Kit 2-3 semanas, taller 1-2 semanas de
       preparación, hoja de ruta 2-4 semanas), que el asesoramiento use el
-      rango de retainer (1.000-5.000 €/mes; el discovery se quitó el 17-dic,
-      ver arriba cómo se cobra la hoja de ruta), que
+      rango de retainer (1.000-5.000 €/mes; el discovery se quitó el 17-dic y la
+      hoja de ruta va dentro de la primera cuota), que
       Kit y formación salgan sin precio ("te lo damos en la consultoría") y que
       la formación diga que eres "profesor de Industria 4.0 en un máster
       universitario" (sale de la base del bot; si prefieres no decirlo, se
@@ -642,6 +634,16 @@ Por orden de impacto:
 
 ## Hecho
 
+- **Asesoramiento en IA: la hoja de ruta va dentro de la primera cuota
+  (17-dic)**. Ramiro: «la hoja de ruta va dentro de la primera cuota».
+  Cierra el hueco que dejó quitar el discovery de pago. En
+  /servicios/asesoramiento-ia, en castellano e inglés, lo dicen tres
+  sitios: «¿Cuánto tarda?», la nota del bloque de precio y la pregunta
+  «¿Cuánto cuesta?» (el mapa de procesos y la hoja de ruta del arranque
+  van dentro de la primera cuota y no se cobran aparte; el seguimiento
+  sigue en 1.000 a 5.000 € al mes). El bloque de precio con tramos admite
+  ahora una nota propia del servicio (`priceNote`), que sustituye a la
+  genérica; solo la usa asesoramiento.
 - **Discovery de pago, fuera de toda la web (17-dic)**. Ramiro: «quita el
   discovery de pago de toda la web». Ya no aparece como fase ni como
   precio en ningún sitio, en castellano ni en inglés. Lo que se cuenta
