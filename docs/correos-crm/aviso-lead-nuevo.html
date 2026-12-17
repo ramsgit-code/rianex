@@ -1,0 +1,43 @@
+<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#16181B;max-width:640px;">
+
+  <p style="margin:0 0 18px;">Ha entrado una solicitud de consultoría por el formulario de la web.</p>
+
+  <p style="margin:0 0 6px;font-size:13px;font-weight:700;color:#5F6267;">Quién es</p>
+  <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-size:15px;line-height:1.5;margin:0 0 20px;">
+    <tr><td style="width:150px;padding:3px 14px 3px 0;color:#5F6267;vertical-align:top;">Nombre</td><td style="padding:3px 0;vertical-align:top;"><strong>{{contact.name}}</strong></td></tr>
+    <tr><td style="width:150px;padding:3px 14px 3px 0;color:#5F6267;vertical-align:top;">Empresa</td><td style="padding:3px 0;vertical-align:top;"><strong>{{contact.company_name}}</strong></td></tr>
+    <tr><td style="width:150px;padding:3px 14px 3px 0;color:#5F6267;vertical-align:top;">Correo</td><td style="padding:3px 0;vertical-align:top;"><a href="mailto:{{contact.email}}" style="color:#16181B;">{{contact.email}}</a></td></tr>
+    <tr><td style="width:150px;padding:3px 14px 3px 0;color:#5F6267;vertical-align:top;">Teléfono</td><td style="padding:3px 0;vertical-align:top;"><a href="tel:{{contact.phone}}" style="color:#16181B;">{{contact.phone}}</a></td></tr>
+    <tr><td style="width:150px;padding:3px 14px 3px 0;color:#5F6267;vertical-align:top;">Web</td><td style="padding:3px 0;vertical-align:top;">{{contact.website}}</td></tr>
+    <tr><td style="width:150px;padding:3px 14px 3px 0;color:#5F6267;vertical-align:top;">País</td><td style="padding:3px 0;vertical-align:top;">{{opportunity.pais}}</td></tr>
+    <tr><td style="width:150px;padding:3px 14px 3px 0;color:#5F6267;vertical-align:top;">Cómo nos conoció</td><td style="padding:3px 0;vertical-align:top;">{{opportunity.como_conociste}}</td></tr>
+  </table>
+
+  <p style="margin:0 0 6px;font-size:13px;font-weight:700;color:#5F6267;">Qué cuenta</p>
+  <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-size:15px;line-height:1.5;margin:0 0 20px;">
+    <tr><td style="width:150px;padding:3px 14px 3px 0;color:#5F6267;vertical-align:top;">Problema</td><td style="padding:3px 0;vertical-align:top;">{{opportunity.problema_principal}}</td></tr>
+    <tr><td style="width:150px;padding:3px 14px 3px 0;color:#5F6267;vertical-align:top;">Objetivo</td><td style="padding:3px 0;vertical-align:top;">{{opportunity.objetivos}}</td></tr>
+    <tr><td style="width:150px;padding:3px 14px 3px 0;color:#5F6267;vertical-align:top;">Notas</td><td style="padding:3px 0;vertical-align:top;">{{opportunity.notas}}</td></tr>
+  </table>
+
+  <p style="margin:0 0 6px;font-size:13px;font-weight:700;color:#5F6267;">Cómo trabaja hoy</p>
+  <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-size:15px;line-height:1.5;margin:0 0 20px;">
+    <tr><td style="width:150px;padding:3px 14px 3px 0;color:#5F6267;vertical-align:top;">Sector</td><td style="padding:3px 0;vertical-align:top;">{{opportunity.sector}}</td></tr>
+    <tr><td style="width:150px;padding:3px 14px 3px 0;color:#5F6267;vertical-align:top;">Vende a</td><td style="padding:3px 0;vertical-align:top;">{{opportunity.tipo_negocio}}</td></tr>
+    <tr><td style="width:150px;padding:3px 14px 3px 0;color:#5F6267;vertical-align:top;">Equipo</td><td style="padding:3px 0;vertical-align:top;">{{opportunity.tamano_equipo}}</td></tr>
+    <tr><td style="width:150px;padding:3px 14px 3px 0;color:#5F6267;vertical-align:top;">Leads al mes</td><td style="padding:3px 0;vertical-align:top;">{{opportunity.volumen_leads}}</td></tr>
+    <tr><td style="width:150px;padding:3px 14px 3px 0;color:#5F6267;vertical-align:top;">CRM</td><td style="padding:3px 0;vertical-align:top;">{{opportunity.crm_actual}}</td></tr>
+    <tr><td style="width:150px;padding:3px 14px 3px 0;color:#5F6267;vertical-align:top;">WhatsApp</td><td style="padding:3px 0;vertical-align:top;">{{opportunity.usa_whatsapp}}</td></tr>
+    <tr><td style="width:150px;padding:3px 14px 3px 0;color:#5F6267;vertical-align:top;">Tiempo por propuesta</td><td style="padding:3px 0;vertical-align:top;">{{opportunity.tiempo_propuesta}}</td></tr>
+  </table>
+
+  <p style="margin:0 0 6px;font-size:13px;font-weight:700;color:#5F6267;">Urgencia y presupuesto</p>
+  <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-size:15px;line-height:1.5;margin:0 0 22px;">
+    <tr><td style="width:150px;padding:3px 14px 3px 0;color:#5F6267;vertical-align:top;">Urgencia</td><td style="padding:3px 0;vertical-align:top;">{{opportunity.urgencia}}</td></tr>
+    <tr><td style="width:150px;padding:3px 14px 3px 0;color:#5F6267;vertical-align:top;">Presupuesto (€)</td><td style="padding:3px 0;vertical-align:top;">{{opportunity.presupuesto}}</td></tr>
+    <tr><td style="width:150px;padding:3px 14px 3px 0;color:#5F6267;vertical-align:top;">Puntuación</td><td style="padding:3px 0;vertical-align:top;">{{opportunity.lead_score}} sobre 100 · {{opportunity.lead_tier}}</td></tr>
+  </table>
+
+  <p style="margin:0;"><a href="https://app.gohighlevel.com/v2/location/f2LG29gI4raLxPivF8my/contacts/detail/{{contact.id}}" style="color:#16181B;font-weight:700;text-decoration:underline;">Abrir su ficha en el CRM</a></p>
+
+</div>
