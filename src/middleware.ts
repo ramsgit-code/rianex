@@ -45,8 +45,7 @@ function prefiereMarkdown(req: NextRequest): boolean {
 
 // Va en src/middleware.ts porque la app vive en src/: Next solo lee el
 // middleware de ahí. El middleware.ts que había en la raíz (redirigir /admin al
-// login) no llegó a ejecutarse nunca; el panel y /api/admin ya comprueban la
-// sesión por su cuenta (layout del panel y cada ruta), así que se quitó.
+// login) no llegó a ejecutarse nunca; el panel de admin se quitó el 18-dic-2026.
 export function middleware(req: NextRequest) {
   const destino = prefiereMarkdown(req) ? rutaMarkdown(req.nextUrl.pathname) : null;
   if (!destino) return NextResponse.next();

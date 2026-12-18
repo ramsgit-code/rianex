@@ -13,7 +13,6 @@ import { randomBytes } from "crypto";
 import { readFileSync, writeFileSync, existsSync } from "fs";
 import { join } from "path";
 import { execSync } from "child_process";
-import bcrypt from "bcryptjs";
 
 config({ path: join(process.cwd(), ".env.local") });
 
@@ -118,31 +117,15 @@ async function main() {
   }
 
   const databaseUrl = buildDatabaseUrl(REF, password, region);
-  const nextAuthSecret =
-    process.env.NEXTAUTH_SECRET ?? randomBytes(32).toString("base64");
-  const adminPassword =
-    process.env.ADMIN_PASSWORD_PLAIN ?? randomBytes(12).toString("base64url");
-  const adminHash =
-    process.env.ADMIN_PASSWORD_HASH ?? (await bcrypt.hash(adminPassword, 12));
 
   mergeEnvLocal({
     NEXT_PUBLIC_SUPABASE_URL: `https://${REF}.supabase.co`,
     SUPABASE_PROJECT_REF: REF,
     DATABASE_URL: databaseUrl,
-    NEXTAUTH_SECRET: nextAuthSecret,
-    NEXTAUTH_URL: process.env.NEXTAUTH_URL ?? "http://localhost:3000",
-    ADMIN_EMAIL: process.env.ADMIN_EMAIL ?? "admin@ramiroperez.com",
-    ADMIN_PASSWORD_HASH: adminHash,
   });
 
   console.log("\n.env.local actualizado.");
   console.log("Dashboard:", `https://supabase.com/dashboard/project/${REF}`);
-
-  if (!process.env.ADMIN_PASSWORD_HASH) {
-    console.log("\n--- Admin login ---");
-    console.log("Email:    admin@ramiroperez.com");
-    console.log("Password:", adminPassword);
-  }
 
   if (TOKEN) {
     console.log("\n--- Guarda esta password de DB (por si la necesitas) ---");

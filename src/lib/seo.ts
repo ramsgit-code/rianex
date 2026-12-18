@@ -133,14 +133,14 @@ export const PAGES: Record<string, Record<Lang, PageCopy>> = {
   },
   "/testimonios": {
     es: {
-      title: "Testimonios y opiniones de clientes",
+      title: "Opiniones de clientes de Rianex",
       description:
-        "Opiniones reales de clientes con procesos automatizados con IA en producción: clínicas, empresas de eventos y agencias.",
+        "Reseñas de clientes de Rianex en Sortlist: Tribeca Media, Growth4U y Eventos Barcelona, con el proyecto de automatización con IA de cada uno.",
     },
     en: {
-      title: "Client testimonials and reviews",
+      title: "Rianex client reviews",
       description:
-        "Real feedback from clients running AI-automated processes in production: clinics, event companies and agencies.",
+        "Rianex client reviews on Sortlist: Tribeca Media, Growth4U and Eventos Barcelona, each with the AI automation project we did.",
     },
   },
   "/sobre-mi": {

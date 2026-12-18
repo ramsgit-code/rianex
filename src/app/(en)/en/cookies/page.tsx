@@ -32,7 +32,7 @@ export default function CookiePolicyPage() {
     <PageShell tag="Legal" title="Cookie policy">
       <div className="max-w-2xl">
         <p className="mb-6 text-sm text-muted">
-          Last updated: September 2026. This is a translation of the{" "}
+          Last updated: December 2026. This is a translation of the{" "}
           <a href="/cookies" hrefLang="es" className={link}>
             Spanish policy
           </a>
@@ -53,13 +53,7 @@ export default function CookiePolicyPage() {
           essential for the site to work and do not require consent.
         </P>
         <P>
-          <strong className="text-foreground">First-party analytics.</strong> We record the pages
-          visited and a random session identifier, which is deleted when you close the tab, to
-          learn which content works. It is not matched with your contact details or shared with
-          third parties for advertising. It is only enabled if you accept.
-        </P>
-        <P>
-          <strong className="text-foreground">Third-party analytics.</strong> If you accept, we
+          <strong className="text-foreground">Analytics.</strong> If you accept, we
           use Google Analytics (Google Ireland Ltd.) to know how many people visit the site and
           which pages they view. It sets the cookies _ga and _ga_&lt;ID&gt;, which last up to 2
           years. It runs in consent mode (Consent Mode v2): until you accept, it stores no
@@ -72,7 +66,7 @@ export default function CookiePolicyPage() {
           conversation. See that provider&rsquo;s policy for details.
         </P>
         <P>
-          If you reject, none of the three is enabled: the site keeps working with the technical
+          If you reject, neither is enabled: the site keeps working with the technical
           cookies only.
         </P>
 

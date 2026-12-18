@@ -196,30 +196,16 @@ export const content = {
 
     testimonials: {
       tag: "Testimonios",
-      title: "Lo que dicen los clientes",
-      addCta: "Deja tu testimonio",
-      pageTitle: "Testimonios",
+      pageTitle: "Lo que dicen los clientes",
       pageDesc:
-        "Opiniones reales de clientes con sistema activo. ¿Trabajaste con nosotros? Cuéntalo.",
-      moreTitle: "Más reseñas y casos con cifras",
+        "Reseñas de clientes publicadas en Sortlist, una plataforma independiente para elegir agencia. Cada una con el proyecto que hicimos.",
+      project: "Proyecto:",
+      stars: "{n} de 5 estrellas",
+      moreTitle: "Dónde comprobarlo",
       moreDesc:
-        "Las reseñas de nuestros clientes también están en nuestro perfil de Sortlist, una plataforma independiente para elegir agencia. En los casos de éxito está el detalle de cada proyecto: qué había antes, qué montamos y qué cambió.",
+        "Las reseñas están en nuestro perfil de Sortlist, donde las escribieron los propios clientes. En los casos de éxito está el detalle de cada proyecto: qué había antes, qué montamos y qué cambió.",
       moreSortlist: "Ver las reseñas en Sortlist",
       moreCases: "Ver los casos de éxito",
-      formTitle: "Deja tu testimonio",
-      nameLabel: "Tu nombre *",
-      companyLabel: "Empresa",
-      roleLabel: "Cargo",
-      quoteLabel: "Tu testimonio *",
-      namePh: "Nombre y apellido",
-      companyPh: "Tu empresa",
-      rolePh: "Tu cargo",
-      quotePh: "Cuéntanos qué montamos y qué resultado tuviste...",
-      submit: "Enviar testimonio",
-      sending: "Enviando...",
-      success: "¡Gracias! Lo revisaremos antes de publicarlo.",
-      error: "No se pudo enviar. Inténtalo de nuevo.",
-      empty: "Aún no hay testimonios publicados.",
     },
 
     process: {
@@ -1203,30 +1189,16 @@ export const content = {
 
     testimonials: {
       tag: "Testimonials",
-      title: "What clients say",
-      addCta: "Leave a testimonial",
-      pageTitle: "Testimonials",
+      pageTitle: "What clients say",
       pageDesc:
-        "Real feedback from clients with a live system. Worked with us? Share it.",
-      moreTitle: "More reviews and cases with numbers",
+        "Client reviews published on Sortlist, an independent platform for choosing an agency. Each one with the project we did.",
+      project: "Project:",
+      stars: "{n} out of 5 stars",
+      moreTitle: "Where to check them",
       moreDesc:
-        "Our clients' reviews are also on our Sortlist profile, an independent platform for choosing an agency. The case studies cover each project in detail: what was there before, what we built and what changed.",
+        "The reviews are on our Sortlist profile, written by the clients themselves (in Spanish; here they are translated). The case studies cover each project in detail: what was there before, what we built and what changed.",
       moreSortlist: "Read the reviews on Sortlist",
       moreCases: "See the case studies",
-      formTitle: "Leave a testimonial",
-      nameLabel: "Your name *",
-      companyLabel: "Company",
-      roleLabel: "Role",
-      quoteLabel: "Your testimonial *",
-      namePh: "First and last name",
-      companyPh: "Your company",
-      rolePh: "Your role",
-      quotePh: "Tell us what we built and the result you got...",
-      submit: "Send testimonial",
-      sending: "Sending...",
-      success: "Thanks! We'll review it before publishing.",
-      error: "Couldn't send. Please try again.",
-      empty: "No testimonials published yet.",
     },
 
     process: {

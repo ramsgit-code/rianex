@@ -174,7 +174,8 @@ const es: PortadaCopy = {
   voices: {
     label: "Clientes",
     title: "Lo cuentan ellos.",
-    cta: "Ver todos los casos",
+    // {nota} y {n} salen de src/lib/resenas.ts
+    cta: "{nota} de 5 en Sortlist · {n} reseñas",
   },
   founder: {
     label: "Quién está detrás",
@@ -302,7 +303,7 @@ const en: PortadaCopy = {
   voices: {
     label: "Clients",
     title: "In their words.",
-    cta: "See all cases",
+    cta: "{nota} out of 5 on Sortlist · {n} reviews",
   },
   founder: {
     label: "Who is behind it",

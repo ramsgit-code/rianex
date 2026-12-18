@@ -11,7 +11,6 @@ import { config } from "dotenv";
 import { randomBytes } from "crypto";
 import { writeFileSync, readFileSync, existsSync } from "fs";
 import { join } from "path";
-import bcrypt from "bcryptjs";
 
 config({ path: join(process.cwd(), ".env.local") });
 
@@ -112,24 +111,14 @@ async function main() {
   const project = await waitForActive(created.ref);
 
   const databaseUrl = poolerUrl(project.ref, dbPassword, project.region);
-  const nextAuthSecret = randomBytes(32).toString("base64");
-  const adminPassword = randomBytes(12).toString("base64url");
-  const adminHash = await bcrypt.hash(adminPassword, 12);
 
   mergeEnvLocal({
     DATABASE_URL: databaseUrl,
-    NEXTAUTH_SECRET: nextAuthSecret,
-    NEXTAUTH_URL: "http://localhost:3000",
-    ADMIN_EMAIL: "admin@ramiroperez.com",
-    ADMIN_PASSWORD_HASH: adminHash,
   });
 
   console.log("\n--- Proyecto creado ---");
   console.log("Dashboard:", `https://supabase.com/dashboard/project/${project.ref}`);
   console.log("DATABASE_URL: configurada en .env.local");
-  console.log("\n--- Admin (guarda esto) ---");
-  console.log("Email:    admin@ramiroperez.com");
-  console.log("Password:", adminPassword);
   console.log("\nSiguiente paso:");
   console.log("  npx prisma db push");
   console.log("  npm run dev");

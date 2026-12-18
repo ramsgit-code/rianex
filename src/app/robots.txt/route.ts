@@ -31,7 +31,7 @@ const AI_BOTS = [
   "CCBot",
 ];
 
-const DISALLOW = ["/api/", "/admin/", "/md/"];
+const DISALLOW = ["/api/", "/md/"];
 const CONTENT_SIGNAL = "search=yes, ai-input=yes, ai-train=yes";
 
 const grupo = (userAgent: string) =>

@@ -12,12 +12,6 @@ import { LanguageProvider } from "@/components/LanguageProvider";
 
 export function PublicLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePath();
-  const isAdmin = pathname.startsWith("/admin");
-
-  if (isAdmin) {
-    return <>{children}</>;
-  }
-
   // Landings de campaña (/l/<servicio>): sin menú, pie ni chat, para que la
   // única salida sea el formulario. La propia página pinta su cabecera y pie.
   if (pathname.startsWith("/l/")) {

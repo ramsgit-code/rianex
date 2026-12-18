@@ -7,8 +7,6 @@ import { Voices } from "@/components/sections/Voices";
 import { Founder } from "@/components/sections/Founder";
 import { JsonLd } from "@/components/JsonLd";
 import { localizePath } from "@/lib/i18n";
-import { prisma } from "@/lib/prisma";
-import { testimoniosPublicos } from "@/lib/testimonios";
 import { content } from "@/lib/content";
 import { ORGANIZATION_ID, PERSON_ID, RAMIRO, RIANEX_PERFILES } from "@/lib/seo";
 import type { Lang } from "@/lib/i18n";
@@ -177,25 +175,8 @@ const faqJsonLd = (lang: Lang) => ({
   })),
 });
 
-async function getTestimonials() {
-  try {
-    return await prisma.testimonial.findMany({
-      where: testimoniosPublicos,
-      orderBy: { createdAt: "desc" },
-      take: 6,
-      select: { id: true, name: true, company: true, role: true, quote: true, roleEn: true, quoteEn: true, imageUrl: true },
-    });
-  } catch {
-    return [];
-  }
-}
-
-
-
 /** La home en un idioma: la usan / y /en, cada una con su JSON-LD. */
-export async function HomeView({ lang }: { lang: Lang }) {
-  const testimonials = await getTestimonials();
-
+export function HomeView({ lang }: { lang: Lang }) {
   return (
     <>
       <JsonLd data={businessJsonLd(lang)} />
@@ -208,7 +189,7 @@ export async function HomeView({ lang }: { lang: Lang }) {
         <Hero />
         <Services />
         <WhatWeDo />
-        <Voices items={testimonials} />
+        <Voices />
         <Founder />
         <Faq />
       </div>

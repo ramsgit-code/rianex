@@ -85,7 +85,7 @@ async function hitRedis(key: string, max: number): Promise<boolean> {
 /**
  * Devuelve una respuesta 429 si la IP ha superado `maxPerMinute` en el ultimo
  * minuto, o null si puede seguir. `bucket` separa contadores por endpoint para
- * que el formulario y el tracker no compartan cupo.
+ * que el formulario y el MCP no compartan cupo.
  */
 export async function rateLimit(
   req: NextRequest,
