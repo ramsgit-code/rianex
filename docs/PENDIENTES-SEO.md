@@ -112,15 +112,17 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
       agencia, comprobar con avisos reales suyos qué campos trae el aviso y
       si el formulario recoge permiso para WhatsApp.
 
-- [ ] **Quitar la oferta del ICE el 1 de enero de 2027 (14-dic)**.
-      `primer-crm-ayuda-ice-castilla-y-leon` en `src/lib/ofertas.ts` solo vale
-      para proyectos pagados en 2026 (convocatoria del BOCYL de 28-10-2026,
-      BDNS 937837). El 1-ene se quita y el recuento vuelve a «diez»
-      (OfertasView, OfertaPrecio y llms.txt). Ese día también hay que
-      reescribir /ayuda-digitalizacion-castilla-y-leon (tramos, fechas y el
-      bloque de la oferta) para la siguiente convocatoria o dejar solo lo que
-      siga valiendo, y quitar su línea de llms.txt si ya no aplica. Si el ICE saca otra convocatoria,
-      se adapta en vez de quitarla. Precio de 2.500 € del radar, por validar.
+- [ ] **Revisar /ayuda-digitalizacion-castilla-y-leon el 16 de febrero de
+      2027 (18-dic)**. La oferta del ICE ya no está (ver «Hecho»). La página
+      explica la convocatoria de 2026 para quien tenga el proyecto hecho y
+      pagado en el año y dice que un proyecto nuevo ya no entra. El 15-feb
+      cierra el plazo de solicitud: ese día la página deja de servir tal
+      cual. Si el ICE ha sacado otra convocatoria, se ponen sus tramos y
+      fechas y se recupera la oferta (está en el historial, PR #130; el
+      precio de 2.500 € quedó sin validar). Si no, se deja como explicación
+      de cómo funciona la ayuda sin fechas vivas, o se retira con una
+      redirección a /servicios/implementacion-crm-gohighlevel y se quita su
+      línea de llms.txt y del sitemap.
 
 - [ ] **Testimonio de Xavi en el caso de EB (14-dic)**. Dice «el sistema que
       montó Ramiro en GoHighLevel» y «hemos cerrado eventos que antes se nos
@@ -633,6 +635,20 @@ Por orden de impacto:
 - [ ] **Textos legales con `noindex`** (prioridad baja).
 
 ## Hecho
+
+- **Oferta del ICE fuera de /ofertas (18-dic)**. Ramiro: «sí, quita la
+  tarjeta del ICE». La oferta pedía firmar antes del 18 de diciembre para
+  llegar a pagar el proyecto en 2026, así que desde ese día el texto era
+  viejo; se adelanta lo que estaba previsto para el 1 de enero.
+  `primer-crm-ayuda-ice-castilla-y-leon` sale de `src/lib/ofertas.ts` y el
+  recuento vuelve a «diez» (OfertasView, OfertaPrecio y llms.txt).
+  /ayuda-digitalizacion-castilla-y-leon se queda, sin oferta: dice arriba
+  que la convocatoria de 2026 solo cubre proyectos hechos y pagados en el
+  año, que quien lo tenga puede pedir la ayuda hasta el 15 de febrero y que
+  un proyecto que empiece ahora ya no entra. Pregunta nueva «¿Todavía puedo
+  pedir la ayuda?» y el bloque oscuro pasa a «Si ibas a empezar ahora», con
+  la consultoría y la implantación de CRM. Tramos, fechas y condiciones no
+  cambian. LASTMOD de `ofertas` al 18-dic.
 
 - **Prueba real del formulario de la consultoría (17-dic)**. Ramiro:
   «prueba el formulario de la consultoría con el correo de pruebas». Dos

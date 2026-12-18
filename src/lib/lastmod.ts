@@ -18,7 +18,7 @@ export const LASTMOD = {
   home: "2026-12-17",
   servicios: "2026-12-17",
   soluciones: "2026-12-17",
-  ofertas: "2026-12-16",
+  ofertas: "2026-12-18",
   casos: "2026-12-16",
   diagnostico: "2026-12-17",
   testimonios: "2026-11-25",

@@ -11,12 +11,16 @@ import { SITE_URL } from "@/lib/seo";
 //
 // Datos comprobados en el extracto del BOCYL de 28-10-2026 (BDNS 937837) y
 // en las bases (Orden EYH/575/2026). La convocatoria solo cubre gasto pagado
-// en 2026: el 1-ene-2027 hay que reescribir la pagina para la siguiente
-// convocatoria (o dejar solo lo que sigue valiendo) y quitar la oferta
-// primer-crm-ayuda-ice-castilla-y-leon de ofertas.ts.
+// en 2026 y la solicitud cierra el 15-feb-2027.
+//
+// 18-dic-2026: la oferta primer-crm-ayuda-ice-castilla-y-leon se retiro de
+// ofertas.ts (habia que firmar antes del 18-dic para llegar a pagar en 2026).
+// La pagina sigue explicando la ayuda a quien ya hizo el proyecto en 2026 y
+// dice que uno nuevo ya no entra. Si el ICE saca otra convocatoria, se
+// actualizan tramos y fechas y se vuelve a poner la oferta; si no, revisarla
+// cuando cierre la solicitud (16-feb-2027).
 
 export const AYUDA_ICE_PATH = "/ayuda-digitalizacion-castilla-y-leon";
-const OFERTA = "/ofertas#primer-crm-ayuda-ice-castilla-y-leon";
 
 export const AYUDA_ICE_COPY = {
   seoTitle: "Ayuda de digitalización del ICE en Castilla y León",
@@ -24,7 +28,7 @@ export const AYUDA_ICE_COPY = {
     "El ICE paga hasta 1.800 € del primer CRM o automatización de microempresas de Castilla y León: cuánto paga, plazos, quién puede pedirla y qué cubre.",
   h1: "Ayuda del ICE para digitalizar tu empresa en Castilla y León",
   description:
-    "Si tu empresa está en Castilla y León y tiene menos de 10 personas, el ICE paga hasta 1.800 € de tu primer CRM o de la automatización de una tarea que hoy se hace a mano, siempre que el proyecto esté hecho y pagado antes del 31 de diciembre. Te decimos si encajas, preparamos el presupuesto con los conceptos que cubren las bases y te dejamos la documentación lista para que lo solicites tú hasta el 15 de febrero.",
+    "El ICE paga hasta 1.800 € del primer CRM o de la primera automatización de una empresa de Castilla y León con menos de 10 personas. La convocatoria de 2026 solo cubre proyectos hechos y pagados dentro del año: si el tuyo lo está, puedes pedir la ayuda hasta el 15 de febrero de 2027. Un proyecto que empiece ahora ya no entra, así que aquí te contamos cómo funciona por si el ICE vuelve a convocarla.",
 };
 
 const TRAMOS: { proyecto: string; ayuda: string }[] = [
@@ -35,8 +39,12 @@ const TRAMOS: { proyecto: string; ayuda: string }[] = [
 
 const FAQS: { q: string; a: string }[] = [
   {
+    q: "¿Todavía puedo pedir la ayuda?",
+    a: "Sí, si el proyecto está hecho, facturado y pagado dentro de 2026. La solicitud se presenta hasta el 15 de febrero de 2027 y se concede por orden de llegada mientras quede presupuesto. Si todavía no has empezado, ya no entra en esta convocatoria.",
+  },
+  {
     q: "¿Quién presenta la solicitud?",
-    a: "La empresa o el autónomo que recibe la ayuda, no el proveedor. Nosotros preparamos el presupuesto y la factura con los conceptos que piden las bases y te damos la documentación del proyecto, pero la solicitud la firmas tú.",
+    a: "La empresa o el autónomo que recibe la ayuda, no el proveedor. El proveedor entrega el presupuesto y la factura con los conceptos que piden las bases, y la solicitud la firmas tú.",
   },
   {
     q: "¿Cuándo se cobra la ayuda?",
@@ -48,7 +56,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "¿Y si ya tengo un CRM?",
-    a: "La ayuda es para las primeras herramientas digitales de la empresa, así que un segundo CRM no encaja. Puede encajar otra herramienta que todavía no tengas. Lo comprobamos antes de presupuestar, no después.",
+    a: "La ayuda es para las primeras herramientas digitales de la empresa, así que un segundo CRM no encaja. Puede encajar otra herramienta que todavía no tengas. Conviene comprobarlo antes de contar con la ayuda.",
   },
   {
     q: "¿Qué pasa si se acaba el dinero de la convocatoria?",
@@ -56,7 +64,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "¿Y si llego tarde a esta convocatoria?",
-    a: "Lo que se pague a partir del 1 de enero de 2027 ya no entra en esta. La ayuda de digitalización de pymes del ICE, que cubre una parte mayor del proyecto, está cerrada y se espera una nueva convocatoria sin fecha. Si nos escribes, te avisamos cuando salga.",
+    a: "Lo que se pague a partir del 1 de enero de 2027 ya no entra en esta. La otra ayuda de digitalización del ICE, que cubre una parte mayor del proyecto, está cerrada y se espera una nueva convocatoria sin fecha. Si nos escribes, te avisamos cuando salga.",
   },
 ];
 
@@ -100,7 +108,7 @@ export function AyudaIceView() {
         tag="Ayuda del ICE"
         title={t.h1}
         description={t.description}
-        cta={{ href: "/diagnostico", label: "Comprobar si encajo" }}
+        cta={{ href: "/diagnostico", label: "Pide el mapa de tu proceso" }}
       >
         <div className="flex flex-col gap-16">
           <Reveal>
@@ -174,10 +182,10 @@ export function AyudaIceView() {
                   entra.
                 </p>
                 <p className="mt-4 leading-relaxed text-foreground-muted">
-                  Antes de presupuestar comprobamos tres cosas: que tu actividad no esté entre las excluidas
-                  (programación, consultoría informática, proceso de datos, edición de software y otras parecidas),
-                  que no cobraste la ayuda de digitalización básica de 2024 y que el proveedor no sea una empresa
-                  vinculada a la tuya.
+                  Hay tres cosas que comprobar antes de contar con ella: que tu actividad no esté entre las
+                  excluidas (programación, consultoría informática, proceso de datos, edición de software y otras
+                  parecidas), que no cobraste la ayuda de digitalización básica de 2024 y que el proveedor no sea
+                  una empresa vinculada a la tuya.
                 </p>
               </div>
               <div>
@@ -198,31 +206,29 @@ export function AyudaIceView() {
             <section className="bg-surface p-6 sm:p-10">
               <span aria-hidden className="block h-0.5 w-full bg-accent" />
               <h2 className="mt-6 h-section">
-                Lo que hacemos en dos semanas
+                Si ibas a empezar ahora
               </h2>
               <p className="mt-4 max-w-[65ch] leading-relaxed text-foreground-muted">
-                Lo hemos preparado como oferta cerrada desde 2.500 € + IVA, el importe con el que la ayuda llega a su
-                máximo de 1.800 €. Incluye un CRM (GoHighLevel o HubSpot) con tu proceso de venta real y los
-                contactos ya importados, la automatización de una tarea que hoy se hace a mano, como el alta de un
-                cliente o el aviso cuando alguien pide presupuesto, y una mañana de formación para quien lo va a usar
-                cada día.
+                Para esta convocatoria ya no da tiempo. Un proyecto que empiece hoy no puede estar hecho, facturado y
+                pagado antes del 31 de diciembre, y por eso hemos retirado la oferta que preparamos para ella. Si el
+                ICE vuelve a convocar la ayuda, lo contaremos en esta página.
               </p>
               <p className="mt-4 max-w-[65ch] leading-relaxed text-foreground-muted">
-                El presupuesto y la factura salen desglosados con los conceptos que piden las bases (software,
-                consultoría de implantación y formación), y al terminar te dejamos la documentación del proyecto lista
-                para la solicitud. Para facturar y cobrar dentro de 2026 hay que firmar antes del 18 de diciembre.
-                Estamos en Ávila.
+                El trabajo lo seguimos haciendo sin la ayuda: un CRM (GoHighLevel o HubSpot) con tu proceso de venta
+                real y los contactos importados, la automatización de una tarea que hoy se hace a mano y la formación
+                de quien lo va a usar cada día. En la consultoría gratuita dibujamos el proceso contigo y te damos el
+                precio cerrado por escrito. Estamos en Ávila.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Link href={OFERTA} className="inline-flex items-center justify-center gap-2 bg-accent px-5 py-3 font-semibold text-ink hover:bg-paper">
-                  Ver la oferta
+                <Link href="/diagnostico" className="inline-flex items-center justify-center gap-2 bg-accent px-5 py-3 font-semibold text-ink hover:bg-paper">
+                  Pide el mapa de tu proceso
                   <ArrowRight size={16} aria-hidden />
                 </Link>
                 <Link
-                  href="/diagnostico"
+                  href="/servicios/implementacion-crm-gohighlevel"
                   className="inline-flex items-center justify-center gap-2 border border-foreground/30 px-5 py-3 font-semibold text-foreground hover:bg-paper hover:text-ink"
                 >
-                  Comprobar si encajo
+                  Ver la implantación de CRM
                   <ArrowRight size={16} aria-hidden />
                 </Link>
               </div>
