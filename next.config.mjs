@@ -66,6 +66,9 @@ const nextConfig = {
         ]),
         { source: "/ofertas.md", destination: "/md/es/fichas/ofertas/index" },
         { source: "/en/ofertas.md", destination: "/md/en/fichas/ofertas/index" },
+        // La portada: /index.md y /en/index.md.
+        { source: "/index.md", destination: "/md/es/fichas/portada/index" },
+        { source: "/en/index.md", destination: "/md/en/fichas/portada/index" },
       ],
     };
   },

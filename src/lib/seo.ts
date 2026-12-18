@@ -177,12 +177,14 @@ export function pageMetadata(path: keyof typeof PAGES, lang: Lang): Metadata {
 
 /**
  * Fichas con version Markdown para asistentes de IA (src/lib/fichas-md.ts):
- * servicios, sectores, casos y /ofertas. Se anuncia como los articulos, con
+ * servicios, sectores, casos, /ofertas y la portada. Se anuncia como los articulos, con
  * <link rel="alternate" type="text/markdown">.
  */
 const CON_MARKDOWN = /^\/(?:ofertas|(?:servicios|soluciones|casos-de-exito)\/[^/]+)$/;
 
 function markdownAlternate(alt: Metadata["alternates"], path: string, url: string): Metadata["alternates"] {
+  // La portada no puede añadir «.md» a su URL: la suya es /index.md (y /en/index.md).
+  if (path === "/") return { ...alt, types: { ...alt?.types, "text/markdown": `${url.replace(/\/$/, "")}/index.md` } };
   if (!CON_MARKDOWN.test(path)) return alt;
   return { ...alt, types: { ...alt?.types, "text/markdown": `${url}.md` } };
 }

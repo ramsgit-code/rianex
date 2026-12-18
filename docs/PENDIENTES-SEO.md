@@ -636,6 +636,35 @@ Por orden de impacto:
 
 ## Hecho
 
+- **La web, lista para agentes de IA (18-dic)**. Ramiro preguntó si tenía
+  sentido una web sin capa visual para agentes; la respuesta fue que no
+  hace falta otra web, sino completar la que hay y dejar que un agente pueda
+  actuar, no solo leer. Cambios:
+  - Portada en Markdown en `/index.md` y `/en/index.md` (de `portada.ts` y
+    `content.ts`, en `src/lib/fichas-md.ts`), anunciada con
+    `<link rel="alternate" type="text/markdown">`.
+  - Negociación por cabecera: las páginas con versión Markdown (portada,
+    artículos, fichas, sectores, casos y /ofertas) la devuelven en su misma
+    URL si la petición prefiere `Accept: text/markdown`
+    (`src/middleware.ts`, con `Vary: Accept`). El `middleware.ts` de la
+    raíz no se ejecutaba nunca (con `src/` Next solo lee
+    `src/middleware.ts`); protegía /admin, que ya se protege en su layout y
+    en cada ruta de /api/admin, así que se quitó.
+  - `llms.txt` sin fecha escrita a mano: «Actualizado» sale de lo último de
+    `LASTMOD` y de los artículos. Anuncia la portada en Markdown, la
+    negociación y el MCP.
+  - Servidor MCP en `/mcp` (`src/app/mcp/route.ts`, Streamable HTTP sin
+    estado ni autenticación) con `consultar_servicios`,
+    `ver_huecos_consultoria` (API de huecos libres del calendario de la
+    consultoría; si falla, da el enlace de reserva) y `pedir_consultoria`
+    (mismo camino que el formulario: base de datos, contacto con
+    `lead-completo` y `origen-agente-ia`, oportunidad en el pipeline, así
+    que salta «New lead»; límite por IP y una solicitud por correo cada
+    24 h). Descripción en `/.well-known/mcp.json`.
+  - Pendiente: medir si algún agente lo usa (logs de Vercel de `/mcp` y
+    contactos con `origen-agente-ia`) el 21 de enero, con la medición de
+    marca.
+
 - **Oferta del ICE fuera de /ofertas (18-dic)**. Ramiro: «sí, quita la
   tarjeta del ICE». La oferta pedía firmar antes del 18 de diciembre para
   llegar a pagar el proyecto en 2026, así que desde ese día el texto era

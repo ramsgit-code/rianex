@@ -9,6 +9,7 @@ import { fuentesSector, fuentesServicio } from "@/lib/fuentes";
 import { LASTMOD } from "@/lib/lastmod";
 import { getPost } from "@/lib/blog";
 import { PAGES, SITE_URL } from "@/lib/seo";
+import { portada } from "@/lib/portada";
 
 // Version Markdown de las fichas comerciales (servicios, sectores, casos y
 // /ofertas), para asistentes y agentes de IA. Es la misma idea que la de los
@@ -22,9 +23,9 @@ import { PAGES, SITE_URL } from "@/lib/seo";
 // mantener. Solo el contenido: sin video, sin navegacion y sin "otros
 // servicios".
 
-export type Seccion = "servicios" | "soluciones" | "casos-de-exito" | "ofertas";
+export type Seccion = "servicios" | "soluciones" | "casos-de-exito" | "ofertas" | "portada";
 
-/** Las ofertas son una sola pagina: su "slug" en la ruta interna es este. */
+/** Las ofertas y la portada son una sola pagina: su "slug" en la ruta interna es este. */
 export const OFERTAS_SLUG = "index";
 
 export function markdownParams(): { lang: Lang; seccion: Seccion; slug: string }[] {
@@ -34,11 +35,13 @@ export function markdownParams(): { lang: Lang; seccion: Seccion; slug: string }
     ...SECTOR_SLUGS.map((slug) => ({ lang, seccion: "soluciones" as const, slug })),
     ...CASO_SLUGS.map((slug) => ({ lang, seccion: "casos-de-exito" as const, slug })),
     { lang, seccion: "ofertas" as const, slug: OFERTAS_SLUG },
+    { lang, seccion: "portada" as const, slug: OFERTAS_SLUG },
   ]);
 }
 
 /** Ruta sin idioma de la pagina HTML de una ficha. */
 export function fichaPath(seccion: Seccion, slug: string) {
+  if (seccion === "portada") return "/";
   return seccion === "ofertas" ? "/ofertas" : `/${seccion}/${slug}`;
 }
 
@@ -144,7 +147,7 @@ function servicioTitulo(slug: string, lang: Lang) {
   return content[lang].servicios.items.find((i) => i.slug === slug)?.title ?? slug;
 }
 
-function faqs(items: { q: string; a: string }[]) {
+function faqs(items: readonly { q: string; a: string }[]) {
   return items.map((f) => `### ${f.q}\n\n${f.a}`).join("\n\n");
 }
 
@@ -317,6 +320,94 @@ function ofertasMd(lang: Lang): string {
   ].join("\n\n");
 }
 
+// La portada en Markdown (/index.md): lo que dice la home (portada.ts), los
+// cuatro trabajos (content.ts), las preguntas y, al final, por dónde seguir
+// leyendo y cómo pedir la consultoría, también desde un agente (MCP).
+const P = {
+  es: {
+    proofs: "Resultados en casos publicados",
+    jobs: "Los cuatro trabajos",
+    pieces: "Con qué lo hacemos",
+    more: "Para seguir",
+    links: [
+      ["/servicios", "Servicios"],
+      ["/ofertas", "Ofertas con precio cerrado"],
+      ["/casos-de-exito", "Casos de éxito"],
+      ["/sobre-mi", "Quién está detrás"],
+      ["/blog", "Blog"],
+    ],
+    agents: "Para agentes de IA",
+    agentsText: (mcp: string, llms: string) =>
+      `Resumen de toda la web en ${llms}. Hay un servidor MCP en ${mcp} (Streamable HTTP, sin autenticación) con tres herramientas: consultar servicios, ofertas y precios, ver huecos libres para la consultoría y pedirla en nombre de una persona que lo haya aceptado.`,
+  },
+  en: {
+    proofs: "Results in published cases",
+    jobs: "The four jobs",
+    pieces: "What we use",
+    more: "Read next",
+    links: [
+      ["/servicios", "Services"],
+      ["/ofertas", "Fixed-price offers"],
+      ["/casos-de-exito", "Case studies"],
+      ["/sobre-mi", "Who is behind it"],
+      ["/blog", "Blog"],
+    ],
+    agents: "For AI agents",
+    agentsText: (mcp: string, llms: string) =>
+      `Summary of the whole site at ${llms}. There is an MCP server at ${mcp} (Streamable HTTP, no authentication) with three tools: look up services, offers and prices, see free slots for the consultation, and request it on behalf of a person who has agreed to it.`,
+  },
+} as const;
+
+function portadaMd(lang: Lang): string {
+  const k = portada[lang];
+  const c = content[lang];
+  const p = P[lang];
+  const pagina = PAGES["/"][lang];
+  const trabajos = c.servicios.groups
+    .filter((g) => !g.extra)
+    .map((g, i) => {
+      const piezas = (k.jobs.pieces[g.id] ?? []).map((x) => `[${x.label}](${enlace(x.href, lang)})`);
+      return [
+        `### ${String(i + 1).padStart(2, "0")}. ${g.title}`,
+        g.result,
+        g.desc,
+        g.outcome,
+        piezas.length ? `${p.pieces}: ${piezas.join(", ")}.` : "",
+        g.id === "responsable" ? `${k.jobs.featured.badge}. ${k.jobs.featured.note}` : "",
+      ]
+        .filter(Boolean)
+        .join("\n\n");
+    })
+    .join("\n\n");
+
+  const partes = [
+    cabecera(pagina.title, pagina.description, fichaUrl("portada", OFERTAS_SLUG, lang), LASTMOD.home, lang),
+    `**${k.hero.title} ${k.hero.highlight}**\n\n${k.hero.lead}`,
+    seccion(
+      p.proofs,
+      lista(k.hero.proofs.map((x) => `${x.metric} ${x.label} ([${x.client}](${enlace(x.href, lang)}))`))
+    ),
+    seccion(p.jobs, `${k.jobs.lead}\n\n${trabajos}`),
+    seccion(
+      k.steps.title,
+      `${k.steps.items.map((s, i) => `${i + 1}. ${s.name} (${s.chip}): ${s.desc}`).join("\n")}\n\n${k.steps.toolsLabel}: ${k.steps.tools}.`
+    ),
+    seccion(k.founder.label, `${k.founder.name}, ${k.founder.role}.\n\n${k.founder.text}`),
+    seccion(L[lang].faq, faqs(c.faq.items)),
+    seccion(
+      p.more,
+      lista([
+        ...p.links.map(([href, label]) => `[${label}](${enlace(href, lang)})`),
+        ...k.steps.links.map((x) => `[${x.label}](${enlace(x.href, lang)})`),
+      ])
+    ),
+    seccion(p.agents, p.agentsText(`${SITE_URL}/mcp`, `${SITE_URL}/llms.txt`)),
+    pie(lang),
+  ];
+  return partes.filter(Boolean).join("\n\n");
+}
+
+
 /** Markdown de una ficha, o null si no existe. */
 export function fichaMarkdown(lang: Lang, sec: string, slug: string): string | null {
   const md =
@@ -328,6 +419,8 @@ export function fichaMarkdown(lang: Lang, sec: string, slug: string): string | n
           ? casoMd(slug, lang)
           : sec === "ofertas" && slug === OFERTAS_SLUG
             ? ofertasMd(lang)
-            : null;
+            : sec === "portada" && slug === OFERTAS_SLUG
+              ? portadaMd(lang)
+              : null;
   return md ? `${absolutos(md).trim()}\n` : null;
 }
