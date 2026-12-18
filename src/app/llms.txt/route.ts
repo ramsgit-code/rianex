@@ -95,7 +95,7 @@ Clientes de la agencia Growth4U en los que trabajamos dentro de su equipo; no
 son clientes directos de Rianex. Hospital Capilar (cualificación, WhatsApp
 24/7 y citas en Koibox), Monzo (Monzo lidera su entrada en España; lista de
 asesorías y gestorías, 535 móviles validados para el SDR y resumen antes de
-cada cita), Kintai (contactos con móvil del 9% al 26% en un día), Teros
+cada cita), Kintai (financiación para pymes y autónomos; contactos con móvil del 9% al 26% en un día), Teros
 (listas verificadas y una tarea de llamada en HubSpot por cada invitación
 aceptada en LinkedIn), Hulahoop (atribución automática de leads y UTM en
 1.252 mensajes de LinkedIn) y Dozen (campañas de Meta y Google Ads para un
