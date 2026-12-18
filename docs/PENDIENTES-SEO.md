@@ -512,9 +512,9 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
       y Viday como apoyo puntual dentro del caso de Growth4U. Antes de
       moverlo en LinkedIn o en propuestas: (1) confirmar que Growth4U y cada
       cliente están de acuerdo en salir con nombre, sobre todo Monzo; (2)
-      revisar dos descripciones que escribí sin fuente firme: Kintai como
-      «empresa española que vende a otras empresas» y lo de Paymatico
-      (captación en GoHighLevel). Las cifras salen de ~/Documents/GROWTH4U y
+      confirmar lo de Paymatico (captación en GoHighLevel), que en las notas
+      solo constaba como tarea. Kintai ya va como fintech de Barcelona de
+      financiación para pymes y autónomos (kintai.com, 18-dic). Las cifras salen de ~/Documents/GROWTH4U y
       del inventario del 25-nov; no hay ninguna de ventas ni reuniones.
 
 ## Código

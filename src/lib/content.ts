@@ -211,7 +211,7 @@ export const content = {
           slug: "kintai",
           // Sin logo: es cliente de Growth4U; los logos son solo de clientes propios.
           logo: "",
-          sector: "Empresa B2B · España",
+          sector: "Financiación para pymes · Barcelona",
           tag: "Con Growth4U · Listas B2B y outbound",
           challenge:
             "Una lista de 584 empresas en la que 183 no tenían contacto y solo el 9 % de los contactos tenía móvil.",
@@ -1279,7 +1279,7 @@ export const content = {
           slug: "kintai",
           // Sin logo: es cliente de Growth4U; los logos son solo de clientes propios.
           logo: "",
-          sector: "B2B · Spain",
+          sector: "SME financing · Barcelona",
           tag: "With Growth4U · B2B lists and outbound",
           challenge:
             "A list of 584 companies where 183 had no contact and only 9% of contacts had a mobile.",
