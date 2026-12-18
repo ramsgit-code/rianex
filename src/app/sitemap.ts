@@ -56,7 +56,9 @@ const day = (iso: string) => new Date(`${iso}T00:00:00Z`);
  * enlaces internos, era la unica forma de descubrirla.
  */
 function bilingual(path: string, lastModified: Date, priority?: number): MetadataRoute.Sitemap {
-  const es = `${BASE_URL}${path === "/" ? "" : path}`;
+  // La portada va con la barra final: es la forma que Google toma como
+  // canonica, y sin ella no asociaba la portada a este sitemap.
+  const es = `${BASE_URL}${path === "/" ? "/" : path}`;
   const en = `${BASE_URL}/en${path === "/" ? "" : path}`;
   const base = {
     lastModified,

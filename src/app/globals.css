@@ -178,6 +178,70 @@ a {
   }
 }
 
+/* ---------- Aparicion al entrar en pantalla (componente Reveal) ----------
+   Solo se esconde cuando el script en linea de RootDocument ha arrancado
+   (data-reveal-on en <html>): sin JavaScript el contenido se ve entero. El
+   mismo script pone data-in cuando el bloque entra en pantalla. */
+:root[data-reveal-on] [data-reveal] {
+  opacity: 0;
+  transform: translateY(var(--reveal-y, 24px));
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s);
+}
+:root[data-reveal-on] [data-reveal][data-in] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-reveal-on] [data-reveal] {
+    transform: none;
+    transition-delay: 0s;
+  }
+}
+
+@media print {
+  :root[data-reveal-on] [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Barra de progreso de scroll (componente ScrollProgress). */
+.scroll-progress {
+  transform: scaleX(0);
+}
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    animation: scroll-progress linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+@keyframes scroll-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Entrada del aviso de cookies. */
+.cookie-in {
+  animation: cookie-in 0.2s ease-out both;
+}
+@keyframes cookie-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /* Aviso de cookies: tarjeta pequena abajo que no bloquea. Mientras esta
    abierto le reservamos su altura al final de la pagina para que no tape el
    pie. */

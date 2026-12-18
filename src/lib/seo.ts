@@ -40,6 +40,7 @@ export const RIANEX_PERFILES = [
   "https://techbehemoths.com/company/rianex",
   "https://www.designrush.com/agency/profile/rianex",
   "https://www.europages.es/es/company/rianex-22440279",
+  "https://theaiagentindex.com/agencies/rianex",
 ];
 const BRAND = "Rianex";
 /** Largo maximo de un title antes de que Google lo corte en la SERP. */
@@ -50,6 +51,8 @@ export const TITLE_MAX = 60;
  * de la busqueda, y suele añadir el nombre del sitio por su cuenta.
  */
 export function withBrand(title: string): string {
+  // La portada ya lleva la marca delante: que no salga dos veces.
+  if (title.includes(BRAND)) return title;
   const branded = `${title} | ${BRAND}`;
   return branded.length <= TITLE_MAX ? branded : title;
 }
@@ -61,14 +64,17 @@ type PageCopy = { title: string; description: string };
 export const PAGES: Record<string, Record<Lang, PageCopy>> = {
   "/": {
     es: {
-      title: "Agencia de automatización con IA para empresas",
+      // La marca va delante (18-dic-2026): buscando «rianex» en Google salian
+      // antes LinkedIn y los directorios que la web, y el nombre no aparecia
+      // en el primer pantallazo de la portada. No devolverla al final.
+      title: "Rianex: agencia de automatización con IA para empresas",
       description:
-        "Automatización con IA para empresas: montamos los agentes que atienden, siguen cada venta y sacan el papeleo, y los operamos cada mes. Consultoría gratuita.",
+        "Rianex es una agencia de automatización con IA: montamos los agentes que atienden, siguen cada venta y sacan el papeleo, y los operamos. Consultoría gratis.",
     },
     en: {
-      title: "AI Automation Agency for Businesses",
+      title: "Rianex: AI Automation Agency for Businesses",
       description:
-        "AI automation for businesses: we build the agents that answer customers, follow up sales and handle paperwork, then run them every month. Free consultation.",
+        "Rianex is an AI automation agency: we build the agents that answer customers, follow up sales and handle paperwork, then run them. Free consultation.",
     },
   },
   "/servicios": {
@@ -239,7 +245,7 @@ export function rootMetadata(lang: Lang): Metadata {
     ...home,
     metadataBase: new URL(SITE_URL),
     title: {
-      default: `${PAGES["/"][lang].title} | ${BRAND}`,
+      default: withBrand(PAGES["/"][lang].title),
       template: `%s | ${BRAND}`,
     },
     // Sin canonical: una pagina que no declare el suyo heredaria el de la

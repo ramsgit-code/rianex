@@ -13,6 +13,25 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
 
 ## Para Ramiro (requieren login o una decisión)
 
+- [ ] **Buscar «rianex» en Google no saca la web la primera (18-dic)**. La
+      portada está indexada y es la primera para «rianex.es», «rianex
+      agencia» y «rianex automatización con ia». Para «rianex» a secas, en una
+      búsqueda en frío salían antes LinkedIn, TechBehemoths, Europages,
+      Sortlist y una RIANEX SRL rumana; con `&filter=0` la web es la primera,
+      así que Google la estaba agrupando con los directorios, que copian su
+      descripción. Search Console, 3 meses: «rianex» 7 impresiones, 0 clics,
+      posición 1,7, y solo 1 impresión desde España. Enlaces externos: 23,
+      casi todos de Europages, ninguno con el texto «Rianex». Hay otra
+      empresa del sector con el mismo nombre en Reino Unido (rianexai.co.uk).
+      Lo que es de la web está hecho (ver «Hecho»). Lo que falta es de fuera:
+      1. Perfil de Empresa en Google (el panel de la derecha al buscar la
+         marca). Es lo que más pesa y necesita la verificación de Ramiro.
+      2. Enlaces con el nombre: que la página de LinkedIn, Sortlist, Clutch y
+         los perfiles personales enlacen a rianex.es con el texto «Rianex».
+      3. Que la marca se busque: firma de correo, posts y propuestas con
+         «rianex.es» escrito.
+      Medir el 21-ene: impresiones y posición de «rianex» en España.
+
 - [ ] **«Automatización con IA»: lo que la portada no puede hacer sola
       (16-dic)**. Ramiro quiere posicionar en «automatización con IA». La
       portada ya apunta ahí (título, H1, preguntas), pero el término general
@@ -637,6 +656,37 @@ Por orden de impacto:
 - [ ] **Textos legales con `noindex`** (prioridad baja).
 
 ## Hecho
+
+- **Marca, velocidad y tareas concretas en la portada (18-dic)**. Ramiro:
+  «cuando busco en google rianex no sale» y si la web podía mejorar en
+  diseño, rapidez y en que se entienda qué se puede automatizar.
+  - Marca: el title de la portada lleva la marca delante («Rianex: agencia de
+    automatización con IA para empresas», también en inglés), la descripción
+    empieza por «Rianex es una agencia…» y el primer párrafo del hero dice «En
+    Rianex montamos…» (antes el nombre no salía como texto hasta media
+    página). `withBrand` ya no añade « | Rianex» a un título que la lleva.
+    En `RIANEX_PERFILES` entra theaiagentindex.com (enlaza a la web). El canal
+    de YouTube «Rianex» (@rianex6266) que sale en Google NO es nuestro: no
+    añadirlo. La portada sale en el sitemap con barra final, que es la
+    canónica que elige Google (la inspección decía «sin sitemap de
+    referencia»).
+  - Velocidad: `motion` fuera de lo que se carga en todas las páginas.
+    `Reveal` es HTML con `data-reveal` más un script en línea en
+    `RootDocument` (IntersectionObserver) y CSS en `globals.css`;
+    `ScrollProgress` y la entrada del aviso de cookies son CSS. Borrados
+    `MotionProvider`, `motion-features` y `ProcessBoard`, que no se usaban.
+    `motion` solo queda en `DiagnosticForm`. gtag.js se pide con la primera
+    interacción o 3,5 s después de `load` (la cola con el consentimiento y el
+    `config` sigue en el head): se deja de contar a quien se va antes de 3,5 s
+    sin tocar nada. No volver a poner el `<script async>` en el head ni a
+    importar `motion` en un componente del layout.
+  - Portada: en «Qué automatizamos» cada trabajo lista tareas concretas
+    («Contestar WhatsApp y teléfono a cualquier hora») en vez de chips con el
+    nombre del servicio. El nombre sigue en `label` (MCP y /index.md); la
+    tarea va en `task`, en `src/lib/portada.ts`.
+  - Comprobado en local: barrido de las 203 URL a 390 px (768 bloques, ninguno
+    oculto, sin desbordes ni errores), sin JavaScript, con movimiento
+    reducido, navegación de cliente y buscador del blog.
 
 - **Casos de Growth4U sin costes (18-dic)**. Fuera también el «coste por
   acierto medido» del caso de Growth4U, de Kintai y de la página de agencias

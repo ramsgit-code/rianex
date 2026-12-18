@@ -26,7 +26,12 @@ import type { Lang } from "@/lib/i18n";
 // FAQPage. home.ts conserva lo que usan otras páginas (Ávila, landings).
 // ──────────────────────────────────────────────────────────────────────────
 
-type Enlace = { href: string; label: string };
+/**
+ * `label` es el nombre del servicio (lo usan el MCP y la portada en Markdown).
+ * `task` es la tarea concreta que se ve en la portada: que se entienda que se
+ * automatiza sin conocer el nombre del servicio.
+ */
+type Enlace = { href: string; label: string; task?: string };
 
 export type PortadaCopy = {
   hero: {
@@ -78,7 +83,7 @@ const es: PortadaCopy = {
     eyebrow: "Agencia de automatización con IA",
     title: "Automatización con\u00a0IA para\u00a0empresas.",
     highlight: "Nosotros hacemos el trabajo.",
-    lead: "Montamos los agentes de IA que atienden a tus clientes, siguen cada oportunidad y sacan el papeleo. Después los operamos nosotros, mes a mes.",
+    lead: "En Rianex montamos los agentes de IA que atienden a tus clientes, siguen cada oportunidad y sacan el papeleo. Después los operamos nosotros, mes a mes.",
     cta: "Reservar la consultoría gratuita",
     secondary: "Ver casos reales",
     note: "30 minutos · Sin coste ni compromiso",
@@ -116,23 +121,23 @@ const es: PortadaCopy = {
     lead: "Tú eliges el resultado. Nosotros montamos el sistema, lo operamos y respondemos de que funcione.",
     pieces: {
       atender: [
-        { href: "/servicios/agente-ia-whatsapp", label: "Agentes de IA para WhatsApp y voz" },
-        { href: "/servicios/embudo-de-captacion", label: "Embudo de captación" },
-        { href: "/servicios/creacion-de-webs", label: "Creación de webs" },
+        { href: "/servicios/agente-ia-whatsapp", label: "Agentes de IA para WhatsApp y voz", task: "Contestar WhatsApp y teléfono a cualquier hora" },
+        { href: "/servicios/embudo-de-captacion", label: "Embudo de captación", task: "Puntuar los leads de tus anuncios y dar cita a los que encajan" },
+        { href: "/servicios/creacion-de-webs", label: "Creación de webs", task: "Hacer la web y conectar sus formularios al CRM" },
       ],
       seguimiento: [
-        { href: "/servicios/outbound-b2b", label: "Outbound B2B" },
-        { href: "/servicios/generador-de-propuestas", label: "Generador de propuestas" },
-        { href: "/servicios/implementacion-crm-gohighlevel", label: "Implantación de CRM" },
+        { href: "/servicios/outbound-b2b", label: "Outbound B2B", task: "Buscar empresas que encajan y escribirles por email y LinkedIn" },
+        { href: "/servicios/generador-de-propuestas", label: "Generador de propuestas", task: "Sacar la propuesta el mismo día de la llamada" },
+        { href: "/servicios/implementacion-crm-gohighlevel", label: "Implantación de CRM", task: "Tener cada oportunidad y su siguiente paso en un solo CRM" },
       ],
       operaciones: [
-        { href: "/servicios/automatizacion-procesos-ia", label: "Automatización de procesos con IA" },
-        { href: "/servicios/desarrollo-software-a-medida", label: "Software a medida" },
-        { href: "/servicios/integracion-gohighlevel-hubspot", label: "Integraciones" },
+        { href: "/servicios/automatizacion-procesos-ia", label: "Automatización de procesos con IA", task: "Copiar datos, contestar lo mismo y perseguir pendientes" },
+        { href: "/servicios/desarrollo-software-a-medida", label: "Software a medida", task: "Convertir la hoja de cálculo crítica en una aplicación" },
+        { href: "/servicios/integracion-gohighlevel-hubspot", label: "Integraciones", task: "Conectar el CRM con la web, la agenda y la facturación" },
       ],
       responsable: [
-        { href: "/servicios/asesoramiento-ia", label: "Asesoramiento en IA" },
-        { href: "/servicios/ia-selectiva", label: "IA selectiva" },
+        { href: "/servicios/asesoramiento-ia", label: "Asesoramiento en IA", task: "Decidir qué automatizar y en qué orden" },
+        { href: "/servicios/ia-selectiva", label: "IA selectiva", task: "Medir lo que cuesta tu IA y pasar a reglas lo que no la necesita" },
       ],
     },
     featured: {
@@ -207,7 +212,7 @@ const en: PortadaCopy = {
     eyebrow: "AI automation agency",
     title: "AI automation for\u00a0businesses.",
     highlight: "We do the work.",
-    lead: "We build the AI agents that answer your customers, follow up every opportunity and handle the paperwork. Then we run them for you, month after month.",
+    lead: "At Rianex we build the AI agents that answer your customers, follow up every opportunity and handle the paperwork. Then we run them for you, month after month.",
     cta: "Book the free consultation",
     secondary: "See real cases",
     note: "30 minutes · No cost, no commitment",
@@ -245,23 +250,23 @@ const en: PortadaCopy = {
     lead: "You choose the result. We build the system, run it and answer for it working.",
     pieces: {
       atender: [
-        { href: "/servicios/agente-ia-whatsapp", label: "AI agents for WhatsApp and voice" },
-        { href: "/servicios/embudo-de-captacion", label: "Lead capture funnel" },
-        { href: "/servicios/creacion-de-webs", label: "Websites" },
+        { href: "/servicios/agente-ia-whatsapp", label: "AI agents for WhatsApp and voice", task: "Answer WhatsApp and phone calls at any hour" },
+        { href: "/servicios/embudo-de-captacion", label: "Lead capture funnel", task: "Score the leads from your ads and book the ones that fit" },
+        { href: "/servicios/creacion-de-webs", label: "Websites", task: "Build the website and connect its forms to the CRM" },
       ],
       seguimiento: [
-        { href: "/servicios/outbound-b2b", label: "B2B outbound" },
-        { href: "/servicios/generador-de-propuestas", label: "Proposal generator" },
-        { href: "/servicios/implementacion-crm-gohighlevel", label: "CRM implementation" },
+        { href: "/servicios/outbound-b2b", label: "B2B outbound", task: "Find companies that fit and write to them by email and LinkedIn" },
+        { href: "/servicios/generador-de-propuestas", label: "Proposal generator", task: "Send the proposal the same day as the call" },
+        { href: "/servicios/implementacion-crm-gohighlevel", label: "CRM implementation", task: "Keep every opportunity and its next step in one CRM" },
       ],
       operaciones: [
-        { href: "/servicios/automatizacion-procesos-ia", label: "AI process automation" },
-        { href: "/servicios/desarrollo-software-a-medida", label: "Custom software" },
-        { href: "/servicios/integracion-gohighlevel-hubspot", label: "Integrations" },
+        { href: "/servicios/automatizacion-procesos-ia", label: "AI process automation", task: "Copy data, answer the usual questions and chase pending items" },
+        { href: "/servicios/desarrollo-software-a-medida", label: "Custom software", task: "Turn the critical spreadsheet into an application" },
+        { href: "/servicios/integracion-gohighlevel-hubspot", label: "Integrations", task: "Connect the CRM to the website, calendar and invoicing" },
       ],
       responsable: [
-        { href: "/servicios/asesoramiento-ia", label: "AI advisory" },
-        { href: "/servicios/ia-selectiva", label: "Selective AI" },
+        { href: "/servicios/asesoramiento-ia", label: "AI advisory", task: "Decide what to automate and in what order" },
+        { href: "/servicios/ia-selectiva", label: "Selective AI", task: "Measure what your AI costs and move to rules what does not need it" },
       ],
     },
     featured: {
