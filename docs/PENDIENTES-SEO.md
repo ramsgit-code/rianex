@@ -638,6 +638,10 @@ Por orden de impacto:
 
 ## Hecho
 
+- **Casos de Growth4U sin costes (18-dic)**. Fuera también el «coste por
+  acierto medido» del caso de Growth4U, de Kintai y de la página de agencias
+  (ES y EN). No hablar de costes en los clientes de Growth4U.
+
 - **Kintai sin costes (18-dic)**. Fuera los «0,17 $ por móvil» y «3 $ en
   total» de la ficha de Kintai, del caso de Growth4U y de la oferta de
   enriquecimiento (ES y EN). No publicar costes de clientes de Growth4U.

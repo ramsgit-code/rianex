@@ -288,14 +288,14 @@ export const CASOS: Record<string, Caso> = {
     es: {
       seoTitle: "Caso Growth4U: plataforma de agentes de IA y outbound",
       metaDescription:
-        "Para Growth4U: piezas de su plataforma de agentes de IA, funnel en GoHighLevel, listas B2B con coste por acierto y outbound en LinkedIn para sus clientes.",
+        "Para Growth4U: piezas de su plataforma de agentes de IA, funnel en GoHighLevel, listas B2B verificadas y outbound en LinkedIn para sus clientes.",
       h1: "Growth4U: piezas de su plataforma de agentes de IA, su proceso comercial y el outbound de sus clientes",
       answer:
         "Growth4U es una agencia de growth de Madrid que trabaja con una plataforma propia de agentes de IA. Con su equipo técnico construimos piezas de esa plataforma: la conexión de los agentes con el CRM y las reuniones, el cobro de APIs de terceros con el saldo de cada marca, la biblioteca de documentos y la producción de vídeo que encarga un agente. Además montamos su funnel en GoHighLevel y hemos trabajado en ocho de sus clientes, de Monzo a Hospital Capilar: cada uno tiene su caso en esta web.",
       context: [
         "La agencia trabaja con una plataforma propia de agentes de IA que hace el onboarding de clientes, el contenido y las métricas. Cada pieza nueva tiene que poder usarla un agente sin ver más datos de los necesarios ni gastar sin control.",
         "La captación de la propia agencia era manual, sin cualificación ni seguimiento sistemático, y en el CRM no se sabía de dónde venía cada contacto.",
-        "Sus clientes B2B necesitaban listas de empresas con el decisor, su email y su teléfono comprobados, y no había una forma estable de conseguirlos ni de saber cuánto costaba cada acierto.",
+        "Sus clientes B2B necesitaban listas de empresas con el decisor, su email y su teléfono comprobados, y no había una forma estable de conseguirlos.",
       ],
       built: [
         { title: "Agentes conectados al CRM", desc: "Integraciones por MCP para que los agentes lean el CRM y las reuniones de cada cliente con permisos ajustados a lo que necesitan, y no a todo." },
@@ -304,7 +304,7 @@ export const CASOS: Record<string, Caso> = {
         { title: "Vídeo que encarga un agente", desc: "Un servicio que convierte piezas HTML animadas en vídeo y las herramientas para que el agente de vídeo lo encargue sin nadie en medio. El navegador que renderiza no tiene salida a internet." },
         { title: "Funnel en GoHighLevel", desc: "14 workflows, 15 plantillas de WhatsApp y 10 correos, con scoring y seguimiento automático." },
         { title: "Auditoría de atribución", desc: "En 622 contactos no había ningún campo de origen y el 37% tenía el origen vacío. Propuesta de siete campos y atribución automática con un control diario." },
-        { title: "Enriquecimiento de listas B2B", desc: "Decisores, emails y móviles cruzando varias fuentes (Clay, Treg, ColdIQ, ContactOut, el BORME y verificación de teléfonos), con el coste por acierto medido en cada paso." },
+        { title: "Enriquecimiento de listas B2B", desc: "Decisores, emails y móviles cruzando varias fuentes (Clay, Treg, ColdIQ, ContactOut, el BORME y verificación de teléfonos), con cada dato verificado antes de usarlo." },
         { title: "LinkedIn y llamadas en caliente", desc: "Campañas en LinkedIn con Valley y, cuando alguien acepta la invitación, una tarea de llamada para el comercial en HubSpot." },
         { title: "Clientes de la agencia", desc: "Trabajo dentro del equipo de Growth4U para Hospital Capilar, Monzo, Kintai, Teros, Hulahoop y Dozen (cada uno con su caso), y apoyo puntual a Paymatico, en su captación en GoHighLevel, y a Viday, al conectar su CRM y Meta Ads a la plataforma de agentes." },
       ],
@@ -323,14 +323,14 @@ export const CASOS: Record<string, Caso> = {
     en: {
       seoTitle: "Growth4U case: AI agent platform and outbound",
       metaDescription:
-        "For Growth4U: parts of its AI agent platform, a GoHighLevel funnel, B2B lists with cost per hit and LinkedIn outbound for its clients.",
+        "For Growth4U: parts of its AI agent platform, a GoHighLevel funnel, verified B2B lists and LinkedIn outbound for its clients.",
       h1: "Growth4U: parts of its AI agent platform, its sales process and its clients' outbound",
       answer:
         "Growth4U is a growth agency in Madrid that works with its own AI agent platform. Together with its tech team we built parts of that platform: connecting the agents to the CRM and meetings, charging third-party APIs to each brand's balance, the document library and video production ordered by an agent. We also built its GoHighLevel funnel and have worked on eight of its clients, from Monzo to Hospital Capilar: each one has its own case on this site.",
       context: [
         "The agency works with its own AI agent platform that handles client onboarding, content and metrics. Every new part has to be usable by an agent without seeing more data than it needs or spending without control.",
         "The agency's own lead capture was manual, with no qualification or systematic follow-up, and the CRM did not show where each contact came from.",
-        "Its B2B clients needed lists of companies with the decision-maker, their email and phone checked, and there was no reliable way to get them or to know what each hit cost.",
+        "Its B2B clients needed lists of companies with the decision-maker, their email and phone checked, and there was no reliable way to get them.",
       ],
       built: [
         { title: "Agents connected to the CRM", desc: "MCP integrations so agents can read each client's CRM and meetings with permissions scoped to what they need, not to everything." },
@@ -339,7 +339,7 @@ export const CASOS: Record<string, Caso> = {
         { title: "Video ordered by an agent", desc: "A service that turns animated HTML pieces into video, and the tools for the video agent to order it with nobody in between. The rendering browser has no internet access." },
         { title: "GoHighLevel funnel", desc: "14 workflows, 15 WhatsApp templates and 10 emails, with scoring and automatic follow-up." },
         { title: "Attribution audit", desc: "Across 622 contacts there was no source field at all and 37% had an empty source. A proposal of seven fields and automatic attribution with a daily check." },
-        { title: "B2B list enrichment", desc: "Decision-makers, emails and mobiles by crossing several sources (Clay, Treg, ColdIQ, ContactOut, the Spanish company register and phone verification), with the cost per hit measured at each step." },
+        { title: "B2B list enrichment", desc: "Decision-makers, emails and mobiles by crossing several sources (Clay, Treg, ColdIQ, ContactOut, the Spanish company register and phone verification), with every data point verified before use." },
         { title: "LinkedIn and warm calls", desc: "LinkedIn campaigns with Valley and, when someone accepts the invitation, a call task for the salesperson in HubSpot." },
         { title: "The agency's clients", desc: "Work inside the Growth4U team for Hospital Capilar, Monzo, Kintai, Teros, Hulahoop and Dozen (each with its own case), and occasional support for Paymatico, on its lead capture in GoHighLevel, and for Viday, connecting its CRM and Meta Ads to the agent platform." },
       ],
