@@ -6,7 +6,7 @@ import { Preguntas } from "@/components/ui/Preguntas";
 import { content } from "@/lib/content";
 import { home } from "@/lib/home";
 import { RAMIRO } from "@/lib/seo";
-import { casoSlug, CASOS } from "@/lib/casos";
+import { casoSlug, CASOS, CON_GROWTH4U } from "@/lib/casos";
 import type { CaseClient } from "@/lib/servicios";
 
 // Piezas comunes de las landings de campaña (/l/<slug>), por servicio y por
@@ -225,7 +225,7 @@ export function ProofBand({ casos, line }: { casos: CasoLanding[]; line?: string
                   {ficha.metricLabel}{" "}
                   <span className="font-semibold text-foreground">
                     · {ficha.client}
-                    {ficha.client === "Hospital Capilar" ? " (con Growth4U)" : ""}
+                    {CON_GROWTH4U.includes(ficha.client) ? " (con Growth4U)" : ""}
                   </span>
                 </dd>
               </div>

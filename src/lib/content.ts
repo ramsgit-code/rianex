@@ -174,8 +174,8 @@ export const content = {
           solution:
             "Con su equipo técnico construimos piezas de la plataforma: agentes conectados al CRM con permisos ajustados, cobro de APIs con el saldo de cada marca, la biblioteca de documentos y vídeo que encarga un agente. Y montamos su funnel en GoHighLevel y el outbound de sus clientes.",
           stack: ["MCP", "TypeScript", "PostgreSQL", "GoHighLevel", "Clay", "Valley"],
-          metric: "26%",
-          metricLabel: "de contactos con móvil en una lista B2B, en un día; antes, el 9%",
+          metric: "8",
+          metricLabel: "clientes de la agencia en los que hemos trabajado, de un banco a una clínica",
         },
         {
           client: "Hospital Capilar",
@@ -190,6 +190,81 @@ export const content = {
           stack: ["GoHighLevel", "WhatsApp", "Koibox"],
           metric: "24/7",
           metricLabel: "WhatsApp y citas directas en Koibox",
+        },
+        {
+          client: "Monzo",
+          slug: "monzo",
+          // Sin logo: es cliente de Growth4U; los logos son solo de clientes propios.
+          logo: "",
+          sector: "Banca · España",
+          tag: "Con Growth4U · Captación de asesorías y gestorías",
+          challenge:
+            "Monzo abre en España y Growth4U le ayuda a llegar a asesorías y gestorías. No había una lista de despachos, el equipo entraba a las citas sin contexto y la base casi no tenía móviles para el SDR.",
+          solution:
+            "Montamos la lista de despachos para LinkedIn, sacamos y validamos los móviles para las llamadas y automatizamos un resumen de la persona y del despacho que llega a Slack antes de cada cita.",
+          stack: ["Google Maps", "Treg", "Valley", "GoHighLevel", "Unipile", "Claude", "Slack"],
+          metric: "535",
+          metricLabel: "móviles validados en una sola sesión para que llame el SDR",
+        },
+        {
+          client: "Kintai",
+          slug: "kintai",
+          // Sin logo: es cliente de Growth4U; los logos son solo de clientes propios.
+          logo: "",
+          sector: "Empresa B2B · España",
+          tag: "Con Growth4U · Listas B2B y outbound",
+          challenge:
+            "Una lista de 584 empresas en la que 183 no tenían contacto y solo el 9 % de los contactos tenía móvil.",
+          solution:
+            "Completamos decisores, emails y móviles cruzando varias fuentes, verificamos cada dato, medimos el coste de cada acierto y cruzamos la lista con HubSpot y LinkedIn sin duplicados.",
+          stack: ["Clay", "Treg", "ColdIQ", "Twilio", "HubSpot", "Valley"],
+          metric: "×3",
+          metricLabel: "contactos con móvil en un día: del 9 % al 26 %",
+        },
+        {
+          client: "Teros",
+          slug: "teros",
+          // Sin logo: es cliente de Growth4U; los logos son solo de clientes propios.
+          logo: "",
+          sector: "Software · Agentes de IA",
+          tag: "Con Growth4U · Prospección B2B y llamadas en caliente",
+          challenge:
+            "Empezaban a prospectar agencias y empresas B2B sin listas verificadas, y el comercial no se enteraba a tiempo de quién aceptaba la invitación en LinkedIn.",
+          solution:
+            "Listas con email, móvil y centralita verificados, una tarea de llamada en HubSpot por cada invitación aceptada y la medición por creador de su lanzamiento.",
+          stack: ["ContactOut", "Treg", "HubSpot", "Valley", "PostHog"],
+          metric: "63 %",
+          metricLabel: "de los contactos con email de trabajo en la primera semana",
+        },
+        {
+          client: "Hulahoop",
+          slug: "hulahoop",
+          // Sin logo: es cliente de Growth4U; los logos son solo de clientes propios.
+          logo: "",
+          sector: "Fintech · Barcelona",
+          tag: "Con Growth4U · Atribución de leads y outbound medido",
+          challenge:
+            "Los leads entraban en GoHighLevel sin canal ni fuente, y miles de mensajes de LinkedIn llevaban enlaces que no se podían medir.",
+          solution:
+            "Atribución automática con un control diario, UTM en los mensajes pendientes de 17 campañas sin tocarlos a mano y una comparativa de proveedores de datos por nicho.",
+          stack: ["GoHighLevel", "Valley", "Python", "Clay", "Treg", "ColdIQ"],
+          metric: "1.252",
+          metricLabel: "mensajes de LinkedIn con su enlace medido, sin tocarlos a mano",
+        },
+        {
+          client: "Dozen",
+          slug: "dozen",
+          // Sin logo: es cliente de Growth4U; los logos son solo de clientes propios.
+          logo: "",
+          sector: "Inversión · Producto regulado",
+          tag: "Con Growth4U · Campañas de Meta y Google Ads",
+          challenge:
+            "Un producto de inversión en el que cada anuncio pasa por legal, con poco plazo para salir en Meta y en Google.",
+          solution:
+            "La campaña de Meta montada por código y en pausa hasta el visto bueno, y Google Ads listo para importar con los textos aprobados y el aviso de riesgo en cada anuncio.",
+          stack: ["Meta Ads API", "Google Ads Editor", "Python"],
+          metric: "0",
+          metricLabel: "anuncios publicados sin el visto bueno de legal",
         },
       ],
     },
@@ -395,7 +470,7 @@ export const content = {
         {
           id: "operaciones",
           result: "El papeleo sale solo y tu equipo recupera sus horas.",
-          proof: { metric: "17 de 50", label: "oportunidades entraron solas en el CRM en 7 semanas: las creó la IA que lee el correo, sin que nadie las tecleara", client: "Eventos Barcelona", href: "/casos-de-exito/eventos-barcelona" },
+          proof: { metric: "17", label: "oportunidades de venta que la IA sacó sola del correo en 7 semanas, sin que nadie las tecleara", client: "Eventos Barcelona", href: "/casos-de-exito/eventos-barcelona" },
           extra: false,
           title: "Operaciones y papeleo",
           desc: "Que el trabajo de oficina salga solo. Correos clasificados, pedidos y albaranes registrados, documentos preparados y datos que pasan entre el CRM, el ERP y las hojas de cálculo sin copiarlos a mano. Cuando la herramienta que hace falta no existe, la desarrollamos.",
@@ -843,7 +918,7 @@ export const content = {
       tag: "Casos de éxito",
       title: "Sistemas que funcionan hoy",
       description:
-        "Agencias de marketing, empresas de eventos y clínicas: el cuello de botella que tenían, lo que montamos y lo que cambió, con cifras. Y cómo controlamos lo que hace la IA.",
+        "Agencias de marketing, eventos, clínicas, banca, fintech y software: el cuello de botella que tenían, lo que montamos y lo que cambió, con cifras. Y cómo controlamos lo que hace la IA.",
       stackLabel: "Stack implementado",
       control: {
         title: "Cómo controlamos lo que hace la IA",
@@ -1167,8 +1242,8 @@ export const content = {
           solution:
             "Together with its tech team we built parts of the platform: agents connected to the CRM with scoped permissions, API charging from each brand's balance, the document library and video ordered by an agent. We also built its GoHighLevel funnel and its clients' outbound.",
           stack: ["MCP", "TypeScript", "PostgreSQL", "GoHighLevel", "Clay", "Valley"],
-          metric: "26%",
-          metricLabel: "of contacts with a mobile number on a B2B list, in one day; before, 9%",
+          metric: "8",
+          metricLabel: "of the agency's clients we have worked on, from a bank to a clinic",
         },
         {
           client: "Hospital Capilar",
@@ -1183,6 +1258,81 @@ export const content = {
           stack: ["GoHighLevel", "WhatsApp", "Koibox"],
           metric: "24/7",
           metricLabel: "WhatsApp and bookings straight into Koibox",
+        },
+        {
+          client: "Monzo",
+          slug: "monzo",
+          // Sin logo: es cliente de Growth4U; los logos son solo de clientes propios.
+          logo: "",
+          sector: "Banking · Spain",
+          tag: "With Growth4U · Reaching accountancy firms",
+          challenge:
+            "Monzo is opening in Spain and Growth4U helps it reach accountancy and tax advisory firms. There was no list of firms, the team joined meetings without context and the database had almost no mobiles for the SDR.",
+          solution:
+            "We built the list of firms for LinkedIn, found and validated the mobiles for the calls, and automated a brief on the person and the firm that reaches Slack before every meeting.",
+          stack: ["Google Maps", "Treg", "Valley", "GoHighLevel", "Unipile", "Claude", "Slack"],
+          metric: "535",
+          metricLabel: "mobiles validated in a single session for the SDR to call",
+        },
+        {
+          client: "Kintai",
+          slug: "kintai",
+          // Sin logo: es cliente de Growth4U; los logos son solo de clientes propios.
+          logo: "",
+          sector: "B2B · Spain",
+          tag: "With Growth4U · B2B lists and outbound",
+          challenge:
+            "A list of 584 companies where 183 had no contact and only 9% of contacts had a mobile.",
+          solution:
+            "We filled in decision-makers, emails and mobiles by crossing several sources, verified every data point, measured the cost of each hit and matched the list with HubSpot and LinkedIn with no duplicates.",
+          stack: ["Clay", "Treg", "ColdIQ", "Twilio", "HubSpot", "Valley"],
+          metric: "×3",
+          metricLabel: "contacts with a mobile in one day: from 9% to 26%",
+        },
+        {
+          client: "Teros",
+          slug: "teros",
+          // Sin logo: es cliente de Growth4U; los logos son solo de clientes propios.
+          logo: "",
+          sector: "Software · AI agents",
+          tag: "With Growth4U · B2B prospecting and warm calls",
+          challenge:
+            "They were starting to prospect agencies and B2B companies without verified lists, and the salesperson did not find out in time who accepted the LinkedIn invitation.",
+          solution:
+            "Lists with verified email, mobile and switchboard, a HubSpot call task for every accepted invitation, and per-creator tracking of their launch.",
+          stack: ["ContactOut", "Treg", "HubSpot", "Valley", "PostHog"],
+          metric: "63%",
+          metricLabel: "of contacts with a work email in the first week",
+        },
+        {
+          client: "Hulahoop",
+          slug: "hulahoop",
+          // Sin logo: es cliente de Growth4U; los logos son solo de clientes propios.
+          logo: "",
+          sector: "Fintech · Barcelona",
+          tag: "With Growth4U · Lead attribution and measured outbound",
+          challenge:
+            "Leads entered GoHighLevel with no channel or source, and thousands of LinkedIn messages carried links that could not be measured.",
+          solution:
+            "Automatic attribution with a daily check, UTMs in the pending messages of 17 campaigns without editing them by hand, and a comparison of data providers per niche.",
+          stack: ["GoHighLevel", "Valley", "Python", "Clay", "Treg", "ColdIQ"],
+          metric: "1,252",
+          metricLabel: "LinkedIn messages with a measured link, without editing them by hand",
+        },
+        {
+          client: "Dozen",
+          slug: "dozen",
+          // Sin logo: es cliente de Growth4U; los logos son solo de clientes propios.
+          logo: "",
+          sector: "Investment · Regulated product",
+          tag: "With Growth4U · Meta and Google Ads campaigns",
+          challenge:
+            "An investment product where every ad goes through legal, with little time to launch on Meta and Google.",
+          solution:
+            "The Meta campaign built by code and paused until sign-off, and Google Ads ready to import with the approved copy and the risk warning in every ad.",
+          stack: ["Meta Ads API", "Google Ads Editor", "Python"],
+          metric: "0",
+          metricLabel: "ads published without legal sign-off",
         },
       ],
     },
@@ -1382,7 +1532,7 @@ export const content = {
         {
           id: "operaciones",
           result: "Paperwork gets done on its own and your team gets its hours back.",
-          proof: { metric: "17 of 50", label: "opportunities reached the CRM on their own in 7 weeks: the AI that reads the inbox created them, with nobody typing them in", client: "Eventos Barcelona", href: "/casos-de-exito/eventos-barcelona" },
+          proof: { metric: "17", label: "sales opportunities the AI pulled from the inbox on its own in 7 weeks, with nobody typing them in", client: "Eventos Barcelona", href: "/casos-de-exito/eventos-barcelona" },
           extra: false,
           title: "Operations and paperwork",
           desc: "Office work gets done on its own. Emails sorted, orders and delivery notes recorded, documents prepared and data moving between the CRM, the ERP and spreadsheets without copying it by hand. When the tool you need does not exist, we build it.",
@@ -1829,7 +1979,7 @@ export const content = {
       tag: "Case studies",
       title: "Systems that work today",
       description:
-        "Marketing agencies, event companies and clinics: the bottleneck they had, what we built and what changed, in numbers. And how we keep the AI under control.",
+        "Marketing agencies, events, clinics, banking, fintech and software: the bottleneck they had, what we built and what changed, in numbers. And how we keep the AI under control.",
       stackLabel: "Stack we built",
       control: {
         title: "How we keep the AI under control",

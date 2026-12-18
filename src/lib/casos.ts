@@ -9,8 +9,9 @@ import type { CaseClient } from "@/lib/servicios";
 // (~/Documents/rianex web/inventario-2026-11-25). Cada cifra sale de un
 // documento; el -32% de Hospital Capilar y el -85% de Eventos Barcelona se
 // quitaron porque no habia documento que los respaldara.
-// Sin precios, sin los clientes de Tribeca, EB o Growth4U (salvo Hospital
-// Capilar, ya publico) y sin detalles de seguridad.
+// Sin precios, sin los clientes de Tribeca o EB y sin detalles de seguridad.
+// Los clientes de Growth4U en los que ha trabajado Ramiro van con nombre
+// desde el 18-dic-2026, siempre «con Growth4U» (ver el bloque del final).
 
 type Item = { title: string; desc: string };
 
@@ -268,7 +269,7 @@ export const CASOS: Record<string, Caso> = {
         "Para Growth4U: piezas de su plataforma de agentes de IA, funnel en GoHighLevel, listas B2B con coste por acierto y outbound en LinkedIn para sus clientes.",
       h1: "Growth4U: piezas de su plataforma de agentes de IA, su proceso comercial y el outbound de sus clientes",
       answer:
-        "Growth4U es una agencia de growth de Madrid que trabaja con una plataforma propia de agentes de IA. Con su equipo técnico construimos piezas de esa plataforma: la conexión de los agentes con el CRM y las reuniones, el cobro de APIs de terceros con el saldo de cada marca, la biblioteca de documentos y la producción de vídeo que encarga un agente. Además montamos su funnel en GoHighLevel y llevamos el outbound de varios de sus clientes B2B, con listas enriquecidas y el coste de cada contacto medido.",
+        "Growth4U es una agencia de growth de Madrid que trabaja con una plataforma propia de agentes de IA. Con su equipo técnico construimos piezas de esa plataforma: la conexión de los agentes con el CRM y las reuniones, el cobro de APIs de terceros con el saldo de cada marca, la biblioteca de documentos y la producción de vídeo que encarga un agente. Además montamos su funnel en GoHighLevel y hemos trabajado en ocho de sus clientes, de Monzo a Hospital Capilar: cada uno tiene su caso en esta web.",
       context: [
         "La agencia trabaja con una plataforma propia de agentes de IA que hace el onboarding de clientes, el contenido y las métricas. Cada pieza nueva tiene que poder usarla un agente sin ver más datos de los necesarios ni gastar sin control.",
         "La captación de la propia agencia era manual, sin cualificación ni seguimiento sistemático, y en el CRM no se sabía de dónde venía cada contacto.",
@@ -283,12 +284,13 @@ export const CASOS: Record<string, Caso> = {
         { title: "Auditoría de atribución", desc: "En 622 contactos no había ningún campo de origen y el 37% tenía el origen vacío. Propuesta de siete campos y atribución automática con un control diario." },
         { title: "Enriquecimiento de listas B2B", desc: "Decisores, emails y móviles cruzando varias fuentes (Clay, Treg, ColdIQ, ContactOut, el BORME y verificación de teléfonos), con el coste por acierto medido en cada paso." },
         { title: "LinkedIn y llamadas en caliente", desc: "Campañas en LinkedIn con Valley y, cuando alguien acepta la invitación, una tarea de llamada para el comercial en HubSpot." },
+        { title: "Clientes de la agencia", desc: "Trabajo dentro del equipo de Growth4U para Hospital Capilar, Monzo, Kintai, Teros, Hulahoop y Dozen (cada uno con su caso), y apoyo puntual a Paymatico, en su captación en GoHighLevel, y a Viday, al conectar su CRM y Meta Ads a la plataforma de agentes." },
       ],
       results: [
         "El primer vídeo que encargó el agente, sin nadie en medio, se renderizó en 86 segundos y lo aprobó el agente revisor.",
         "La migración de la biblioteca se hizo en algo más de una semana, con tres previstas.",
-        "En una lista de 584 empresas, los contactos con móvil pasaron del 9% al 26% en un día, a unos 0,17 $ por contacto.",
-        "En otra, email de trabajo para el 63% de los contactos y 144 emails válidos de 167 verificados.",
+        "En la lista de 584 empresas de Kintai, los contactos con móvil pasaron del 9% al 26% en un día, a unos 0,17 $ por contacto.",
+        "En la de Teros, email de trabajo para el 63% de los contactos y 144 emails válidos de 167 verificados.",
       ],
       quote: {
         text: "Necesitábamos un funnel de captación serio, con cualificación e IA, no un formulario más. Ramiro montó todo el proceso comercial en automático: captar, puntuar y hacer seguimiento. Ahora el equipo solo habla con leads que valen la pena.",
@@ -302,7 +304,7 @@ export const CASOS: Record<string, Caso> = {
         "For Growth4U: parts of its AI agent platform, a GoHighLevel funnel, B2B lists with cost per hit and LinkedIn outbound for its clients.",
       h1: "Growth4U: parts of its AI agent platform, its sales process and its clients' outbound",
       answer:
-        "Growth4U is a growth agency in Madrid that works with its own AI agent platform. Together with its tech team we built parts of that platform: connecting the agents to the CRM and meetings, charging third-party APIs to each brand's balance, the document library and video production ordered by an agent. We also built its GoHighLevel funnel and run the outbound for several of its B2B clients, with enriched lists and the cost of each contact measured.",
+        "Growth4U is a growth agency in Madrid that works with its own AI agent platform. Together with its tech team we built parts of that platform: connecting the agents to the CRM and meetings, charging third-party APIs to each brand's balance, the document library and video production ordered by an agent. We also built its GoHighLevel funnel and have worked on eight of its clients, from Monzo to Hospital Capilar: each one has its own case on this site.",
       context: [
         "The agency works with its own AI agent platform that handles client onboarding, content and metrics. Every new part has to be usable by an agent without seeing more data than it needs or spending without control.",
         "The agency's own lead capture was manual, with no qualification or systematic follow-up, and the CRM did not show where each contact came from.",
@@ -317,18 +319,298 @@ export const CASOS: Record<string, Caso> = {
         { title: "Attribution audit", desc: "Across 622 contacts there was no source field at all and 37% had an empty source. A proposal of seven fields and automatic attribution with a daily check." },
         { title: "B2B list enrichment", desc: "Decision-makers, emails and mobiles by crossing several sources (Clay, Treg, ColdIQ, ContactOut, the Spanish company register and phone verification), with the cost per hit measured at each step." },
         { title: "LinkedIn and warm calls", desc: "LinkedIn campaigns with Valley and, when someone accepts the invitation, a call task for the salesperson in HubSpot." },
+        { title: "The agency's clients", desc: "Work inside the Growth4U team for Hospital Capilar, Monzo, Kintai, Teros, Hulahoop and Dozen (each with its own case), and occasional support for Paymatico, on its lead capture in GoHighLevel, and for Viday, connecting its CRM and Meta Ads to the agent platform." },
       ],
       results: [
         "The first video the agent ordered, with nobody in between, rendered in 86 seconds and was approved by the reviewer agent.",
         "The library migration took just over a week, against three planned.",
-        "On a list of 584 companies, contacts with a mobile went from 9% to 26% in one day, at about $0.17 per contact.",
-        "On another, a work email for 63% of contacts and 144 valid emails out of 167 verified.",
+        "On Kintai's list of 584 companies, contacts with a mobile went from 9% to 26% in one day, at about $0.17 per contact.",
+        "On Teros', a work email for 63% of contacts and 144 valid emails out of 167 verified.",
       ],
       quote: {
         text: "We needed a serious lead generation funnel, with qualification and AI, not just another form. Ramiro automated the entire sales process: capturing, scoring and following up. Now the team only talks to leads worth their time.",
         author: "Philippe",
         role: "Growth Manager · Growth4U",
       },
+    },
+  },
+  // ── Clientes de Growth4U (18-dic-2026) ───────────────────────────────────
+  // Ramiro pidió el 18-dic meter en casos todos los clientes de Growth4U en
+  // los que ha trabajado, con lo que hizo en cada uno. Van siempre «con
+  // Growth4U», como Hospital Capilar, y solo con cifras que están en sus
+  // documentos (~/Documents/GROWTH4U y el inventario del 25-nov). Sin
+  // presupuestos, precios de G4U, datos personales ni nombres internos.
+  // Monzo: Monzo lidera y Growth4U ayuda; nunca atribuirse sus resultados.
+
+  monzo: {
+    client: "Monzo",
+    services: ["outbound-b2b", "outbound-linkedin", "automatizacion-procesos-ia", "cold-calling"],
+    posts: ["prospeccion-b2b-outbound-con-ia", "clay-treg-coldiq-enriquecimiento-prospeccion-b2b"],
+    es: {
+      seoTitle: "Monzo con Growth4U: captación de asesorías y gestorías",
+      metaDescription:
+        "Con Growth4U, para Monzo en España: listas de asesorías y gestorías para LinkedIn, móviles validados para el SDR y un resumen automático antes de cada cita.",
+      h1: "Monzo, con Growth4U: listas de despachos, móviles para el SDR y resumen antes de cada cita",
+      answer:
+        "Monzo, el banco digital británico, está abriendo en España. Monzo lidera la entrada y Growth4U le ayuda a llegar a asesorías y gestorías. En ese proyecto montamos la lista de despachos para las campañas de LinkedIn, sacamos los móviles que necesitaba el SDR para llamar y automatizamos un resumen de cada persona y de su despacho que llega al equipo antes de la cita.",
+      context: [
+        "Para llegar a asesorías y gestorías hacía falta una lista de despachos de toda España que no existía, con su web, su patrón de correo y la persona a la que escribir.",
+        "Cuando un despacho reservaba una cita, el equipo entraba a la llamada sin saber quién era la persona ni cómo era su despacho.",
+        "El SDR iba a empezar a llamar y la base de despachos casi no tenía móviles.",
+      ],
+      built: [
+        { title: "Lista de despachos", desc: "Despachos sacados de Google Maps, clasificados para quedarse solo con asesorías y gestorías, con el patrón de correo de cada uno verificado. Se entregaron en tres tandas listas para cargar en LinkedIn: 500, 440 y 60." },
+        { title: "Resumen antes de cada cita", desc: "Cada vez que un despacho reserva, el equipo recibe en Slack el aviso con la ficha y, en el mismo hilo, un resumen de la persona y del despacho sacado de LinkedIn. El modelo de IA nunca ve el teléfono ni el correo del contacto." },
+        { title: "Móviles para el SDR", desc: "Enriquecimiento de la base de gestorías con varios proveedores y validación de cada número, para que el SDR llame desde su herramienta de llamadas." },
+      ],
+      results: [
+        "1.000 despachos en tres tandas listas para las campañas de LinkedIn.",
+        "535 móviles españoles validados en una sola sesión, cuando se pedían 400 esa semana.",
+        "Cada cita llega con un resumen de la persona y del despacho, sin que nadie lo prepare a mano.",
+      ],
+    },
+    en: {
+      seoTitle: "Monzo with Growth4U: reaching accountancy firms in Spain",
+      metaDescription:
+        "With Growth4U, for Monzo in Spain: lists of accountancy firms for LinkedIn, validated mobiles for the SDR and an automatic brief before every meeting.",
+      h1: "Monzo, with Growth4U: firm lists, mobiles for the SDR and a brief before every meeting",
+      answer:
+        "Monzo, the British digital bank, is opening in Spain. Monzo leads the launch and Growth4U helps it reach accountancy and tax advisory firms. In that project we built the list of firms for the LinkedIn campaigns, found the mobiles the SDR needed to call, and automated a brief on each person and their firm that reaches the team before the meeting.",
+      context: [
+        "Reaching accountancy and tax advisory firms needed a list of firms across Spain that did not exist, with their website, their email pattern and the person to write to.",
+        "When a firm booked a meeting, the team joined the call without knowing who the person was or what their firm was like.",
+        "The SDR was about to start calling and the firm database had almost no mobiles.",
+      ],
+      built: [
+        { title: "List of firms", desc: "Firms taken from Google Maps, classified to keep only accountancy and tax advisory firms, with each one's email pattern verified. Delivered in three batches ready to load into LinkedIn: 500, 440 and 60." },
+        { title: "Brief before every meeting", desc: "Every time a firm books, the team gets the alert in Slack with the record and, in the same thread, a brief on the person and the firm taken from LinkedIn. The AI model never sees the contact's phone or email." },
+        { title: "Mobiles for the SDR", desc: "Enrichment of the firm database with several providers and validation of every number, so the SDR can call from the calling tool." },
+      ],
+      results: [
+        "1,000 firms in three batches ready for the LinkedIn campaigns.",
+        "535 validated Spanish mobiles in a single session, when 400 were needed that week.",
+        "Every meeting arrives with a brief on the person and the firm, with nobody preparing it by hand.",
+      ],
+    },
+  },
+
+  kintai: {
+    client: "Kintai",
+    services: ["outbound-b2b", "outbound-linkedin", "integracion-gohighlevel-hubspot"],
+    posts: ["clay-treg-coldiq-enriquecimiento-prospeccion-b2b", "prospeccion-b2b-outbound-con-ia"],
+    es: {
+      seoTitle: "Kintai con Growth4U: lista B2B con decisor, email y móvil",
+      metaDescription:
+        "Con Growth4U, para Kintai: 584 empresas con su decisor, email verificado y móvil, el triple de móviles en un día y la lista cruzada con HubSpot y LinkedIn.",
+      h1: "Kintai, con Growth4U: decisores, emails y móviles verificados para su prospección B2B",
+      answer:
+        "Kintai, una empresa española que vende a otras empresas, necesitaba prospectar con una lista de empresas en la que faltaban decisores, emails y teléfonos. En un proyecto con Growth4U, completamos y verificamos 584 empresas cruzando varias fuentes, con el coste de cada acierto medido, y dejamos la lista lista para enviar: cruzada con HubSpot, sin duplicados y con las personas que no hay que contactar fuera.",
+      context: [
+        "La lista de partida tenía 584 empresas y 759 contactos, pero 183 empresas no tenían a nadie con quien hablar.",
+        "Solo el 9 % de los contactos tenía móvil, y muchos correos no estaban verificados: enviar así quemaba el dominio.",
+        "Los contactos tenían que entrar en HubSpot y en las campañas de LinkedIn sin pisar a los que ya estaban.",
+      ],
+      built: [
+        { title: "Decisores", desc: "Por varias vías y midiendo cada una: Clay encontró el decisor en 43 de 69 empresas (62 %) y la lectura del Registro Mercantil con IA, en 76 de 101 (75 %)." },
+        { title: "Email en cascada con doble verificación", desc: "Varios proveedores en orden, y cada correo verificado dos veces antes de darlo por bueno." },
+        { title: "Móviles verificados", desc: "Varios proveedores de teléfono y una comprobación de cada número para quedarse solo con móviles españoles reales." },
+        { title: "Lista lista para enviar", desc: "Cada contacto clasificado en enviar, revisar o no subir, con una regla de limpieza de nombres y las listas de no contactar." },
+        { title: "Cruce con HubSpot y LinkedIn", desc: "Los contactos de las campañas de LinkedIn cruzados con HubSpot: 668 nuevos, 61 que ya estaban y 33 dudosos para revisar a mano. Y los interesados de LinkedIn, en una lista para llamar." },
+      ],
+      results: [
+        "Contactos con móvil del 9 % al 26 % en un día, a unos 0,17 $ por móvil.",
+        "325 emails válidos para contactos que no tenían ninguno, por unos 3 $ en total.",
+        "668 contactos nuevos listos para HubSpot sin duplicar los 61 que ya existían.",
+      ],
+    },
+    en: {
+      seoTitle: "Kintai with Growth4U: B2B list with decision-maker and mobile",
+      metaDescription:
+        "With Growth4U, for Kintai: 584 companies with their decision-maker, verified email and mobile, three times more mobiles in a day, matched with HubSpot.",
+      h1: "Kintai, with Growth4U: verified decision-makers, emails and mobiles for B2B prospecting",
+      answer:
+        "Kintai, a Spanish company that sells to other businesses, needed to prospect from a company list that was missing decision-makers, emails and phones. In a project with Growth4U, we completed and verified 584 companies by crossing several sources, measuring the cost of each hit, and left the list ready to send: matched with HubSpot, with no duplicates and with the people who must not be contacted taken out.",
+      context: [
+        "The starting list had 584 companies and 759 contacts, but 183 companies had nobody to talk to.",
+        "Only 9% of contacts had a mobile, and many emails were unverified: sending like that would burn the domain.",
+        "Contacts had to go into HubSpot and the LinkedIn campaigns without overwriting the ones already there.",
+      ],
+      built: [
+        { title: "Decision-makers", desc: "Several routes, each one measured: Clay found the decision-maker in 43 of 69 companies (62%) and reading the Spanish company register with AI, in 76 of 101 (75%)." },
+        { title: "Cascading email with double verification", desc: "Several providers in order, and every email verified twice before it counts." },
+        { title: "Verified mobiles", desc: "Several phone providers and a check of every number to keep only real Spanish mobiles." },
+        { title: "A list ready to send", desc: "Every contact classified as send, review or do not upload, with a name clean-up rule and the do-not-contact lists." },
+        { title: "Matched with HubSpot and LinkedIn", desc: "Contacts from the LinkedIn campaigns matched against HubSpot: 668 new, 61 already there and 33 doubtful ones to review by hand. And the interested people from LinkedIn, in a list to call." },
+      ],
+      results: [
+        "Contacts with a mobile from 9% to 26% in one day, at about $0.17 per mobile.",
+        "325 valid emails for contacts that had none, for about $3 in total.",
+        "668 new contacts ready for HubSpot without duplicating the 61 that already existed.",
+      ],
+    },
+  },
+
+  teros: {
+    client: "Teros",
+    services: ["outbound-b2b", "outbound-linkedin", "cold-calling", "integracion-gohighlevel-hubspot"],
+    posts: ["clay-treg-coldiq-enriquecimiento-prospeccion-b2b", "prospeccion-b2b-outbound-con-ia"],
+    es: {
+      seoTitle: "Teros con Growth4U: prospección B2B y llamadas en caliente",
+      metaDescription:
+        "Con Growth4U, para Teros: listas B2B con email y móvil verificados, una tarea de llamada en HubSpot cuando alguien acepta en LinkedIn y medición por creador.",
+      h1: "Teros, con Growth4U: listas verificadas, llamadas en caliente desde LinkedIn y medición del lanzamiento",
+      answer:
+        "Teros, una plataforma española de agentes de IA para empresas, empezó a prospectar agencias y empresas de servicios B2B. En un proyecto con Growth4U, montamos sus listas con el decisor, el email y el móvil verificados, conectamos LinkedIn con HubSpot para que cada invitación aceptada se convierta en una llamada del comercial, y medimos por creador el lanzamiento que hicieron con creadores de contenido.",
+      context: [
+        "Para prospectar hacían falta empresas con su decisor y una forma de contactarle, y los perfiles de LinkedIn no siempre estaban al día.",
+        "Cuando alguien aceptaba la invitación en LinkedIn, el comercial no se enteraba a tiempo de que era el momento de llamar.",
+        "En el lanzamiento con creadores de contenido querían saber qué traía cada creador.",
+      ],
+      built: [
+        { title: "Listas verificadas", desc: "Primera semana: 400 empresas, más 253 que llegaron de LinkedIn, con email de trabajo, móvil, centralita y verificación de cada correo." },
+        { title: "Revisión de decisores", desc: "Una muestra de decisores comprobada a mano antes de cargarlos: 4 de 6 perfiles de LinkedIn estaban desactualizados, así que ahora solo se escribe a un decisor si hay una prueba de que sigue en el puesto." },
+        { title: "Llamadas en caliente", desc: "Cada día, la aceptación de la invitación de LinkedIn pasa a un campo de HubSpot que alimenta un segmento y un workflow, y el comercial recibe la tarea de llamar." },
+        { title: "HubSpot conectado a la web", desc: "Una app de HubSpot para llevar el formulario y el calendario de la página de contacto al pipeline de ventas." },
+        { title: "Medición del lanzamiento", desc: "Un enlace con UTM por creador (26 comprobados uno a uno), un panel con visitas y copias del comando de instalación por creador y un resumen diario en el canal del cliente." },
+      ],
+      results: [
+        "Email de trabajo para el 63 % de los contactos en la primera semana, y 144 válidos de 167 verificados.",
+        "Centralita para 223 de 250 empresas.",
+        "Cada invitación aceptada en LinkedIn se convierte en una tarea de llamada en HubSpot, sin que nadie la cree a mano.",
+      ],
+    },
+    en: {
+      seoTitle: "Teros with Growth4U: B2B prospecting and warm calls",
+      metaDescription:
+        "With Growth4U, for Teros: B2B lists with verified email and mobile, a HubSpot call task when someone accepts on LinkedIn, and per-creator launch tracking.",
+      h1: "Teros, with Growth4U: verified lists, warm calls from LinkedIn and launch tracking",
+      answer:
+        "Teros, a Spanish platform of AI agents for businesses, started prospecting agencies and B2B service companies. In a project with Growth4U, we built its lists with verified decision-maker, email and mobile, connected LinkedIn to HubSpot so that every accepted invitation becomes a call from the salesperson, and measured creator by creator the launch they ran with content creators.",
+      context: [
+        "Prospecting needed companies with their decision-maker and a way to reach them, and LinkedIn profiles were not always up to date.",
+        "When someone accepted the LinkedIn invitation, the salesperson did not find out in time that it was the moment to call.",
+        "For the launch with content creators they wanted to know what each creator brought in.",
+      ],
+      built: [
+        { title: "Verified lists", desc: "First week: 400 companies, plus 253 that came from LinkedIn, with work email, mobile, switchboard and every email verified." },
+        { title: "Decision-maker review", desc: "A sample of decision-makers checked by hand before loading them: 4 of 6 LinkedIn profiles were out of date, so now we only write to a decision-maker if there is proof they are still in the role." },
+        { title: "Warm calls", desc: "Every day, the LinkedIn invitation acceptance moves to a HubSpot field that feeds a segment and a workflow, and the salesperson gets the task to call." },
+        { title: "HubSpot connected to the website", desc: "A HubSpot app that takes the contact page's form and calendar into the sales pipeline." },
+        { title: "Launch tracking", desc: "A UTM link per creator (26 checked one by one), a dashboard with visits and copies of the install command per creator, and a daily summary in the client's channel." },
+      ],
+      results: [
+        "A work email for 63% of contacts in the first week, and 144 valid out of 167 verified.",
+        "A switchboard number for 223 of 250 companies.",
+        "Every accepted LinkedIn invitation becomes a call task in HubSpot, with nobody creating it by hand.",
+      ],
+    },
+  },
+
+  hulahoop: {
+    client: "Hulahoop",
+    services: ["integracion-gohighlevel-hubspot", "outbound-linkedin", "outbound-b2b", "email-marketing"],
+    posts: ["clay-treg-coldiq-enriquecimiento-prospeccion-b2b", "prospeccion-b2b-outbound-con-ia"],
+    es: {
+      seoTitle: "Hulahoop con Growth4U: atribución de leads y outbound medido",
+      metaDescription:
+        "Con Growth4U, para Hulahoop: cada lead entra en GoHighLevel con su canal y su fuente, 1.252 mensajes de LinkedIn con UTM y una comparativa de proveedores.",
+      h1: "Hulahoop, con Growth4U: atribución automática de leads, outbound medido y CRM en GoHighLevel",
+      answer:
+        "Hulahoop, una fintech de Barcelona del sector del entretenimiento, captaba leads por varios canales sin saber de cuál venía cada uno. En un proyecto con Growth4U, montamos la atribución automática en GoHighLevel con un control diario, pusimos UTM a los enlaces de 1.252 mensajes pendientes de sus campañas de LinkedIn sin tocarlos a mano y comparamos proveedores de datos para sus nuevos nichos.",
+      context: [
+        "Los leads entraban en GoHighLevel sin canal ni fuente, así que no se sabía qué campaña traía clientes.",
+        "Las campañas de LinkedIn tenían miles de mensajes programados con enlaces sin UTM: lo que llegaba desde ahí no se podía medir.",
+        "Para abrir nichos nuevos había que elegir proveedor de datos sin saber cuál encontraba más decisores.",
+      ],
+      built: [
+        { title: "Atribución automática", desc: "Cada lead nuevo recibe en GoHighLevel su canal y su fuente, y una revisión diaria avisa en el canal del cliente si alguno se queda sin origen." },
+        { title: "UTM en las campañas de LinkedIn", desc: "Revisión de 3.878 mensajes sin enviar de 17 campañas: 1.371 llevaban un enlace que había que cambiar. Se cambiaron por código, releyendo cada mensaje antes y después y con opción de deshacer." },
+        { title: "Comprobación independiente", desc: "Una revisión aparte del cambio dio 1.380 de 1.381 comprobaciones correctas antes de darlo por bueno." },
+        { title: "Comparativa de proveedores de datos", desc: "Una muestra de 150 contactos por nicho (directores financieros, farmacias, clínicas dentales y estéticas, desarrolladores) pasada por Clay, Treg y ColdIQ para ver cuál encuentra más decisores." },
+        { title: "CRM y correo", desc: "Plantillas de correo con foto y firma, dominio y DNS de envío en la subcuenta, y flujos de alta por socio." },
+      ],
+      results: [
+        "Cada lead entra con su canal y su fuente, con un control diario.",
+        "1.252 mensajes de LinkedIn con su enlace medido, sin tocarlos a mano.",
+        "Una comparativa con una muestra real para elegir el proveedor de datos de cada nicho.",
+      ],
+    },
+    en: {
+      seoTitle: "Hulahoop with Growth4U: lead attribution and measured outbound",
+      metaDescription:
+        "With Growth4U, for Hulahoop: every lead enters GoHighLevel with its channel and source, 1,252 LinkedIn messages with UTMs and a data provider comparison.",
+      h1: "Hulahoop, with Growth4U: automatic lead attribution, measured outbound and CRM in GoHighLevel",
+      answer:
+        "Hulahoop, a Barcelona fintech in the entertainment sector, was getting leads from several channels without knowing which one each came from. In a project with Growth4U, we set up automatic attribution in GoHighLevel with a daily check, added UTMs to the links of 1,252 pending messages in its LinkedIn campaigns without editing them by hand, and compared data providers for its new niches.",
+      context: [
+        "Leads entered GoHighLevel with no channel or source, so nobody knew which campaign brought clients.",
+        "The LinkedIn campaigns had thousands of scheduled messages with links without UTMs: whatever came from there could not be measured.",
+        "Opening new niches meant choosing a data provider without knowing which one found more decision-makers.",
+      ],
+      built: [
+        { title: "Automatic attribution", desc: "Every new lead gets its channel and source in GoHighLevel, and a daily review alerts the client's channel if any is left without a source." },
+        { title: "UTMs in the LinkedIn campaigns", desc: "A review of 3,878 unsent messages across 17 campaigns: 1,371 carried a link that had to change. They were changed by code, rereading every message before and after, with an undo option." },
+        { title: "Independent check", desc: "A separate review of the change passed 1,380 of 1,381 checks before it was signed off." },
+        { title: "Data provider comparison", desc: "A sample of 150 contacts per niche (finance directors, pharmacies, dental and aesthetic clinics, developers) run through Clay, Treg and ColdIQ to see which finds more decision-makers." },
+        { title: "CRM and email", desc: "Email templates with photo and signature, sending domain and DNS in the sub-account, and onboarding flows per partner." },
+      ],
+      results: [
+        "Every lead comes in with its channel and source, with a daily check.",
+        "1,252 LinkedIn messages with a measured link, without editing them by hand.",
+        "A comparison on a real sample to choose the data provider for each niche.",
+      ],
+    },
+  },
+
+  dozen: {
+    client: "Dozen",
+    services: ["embudo-de-captacion", "automatizacion-procesos-ia"],
+    posts: ["agentes-de-ia-con-aprobacion-humana"],
+    es: {
+      seoTitle: "Dozen con Growth4U: campañas de Meta y Google Ads con control",
+      metaDescription:
+        "Con Growth4U, para Dozen: campaña de Meta montada por código y en pausa hasta el visto bueno, y campañas de Google Ads con el aviso de riesgo en cada anuncio.",
+      h1: "Dozen, con Growth4U: campañas de Meta y Google Ads para un producto regulado, sin publicar nada sin visto bueno",
+      answer:
+        "Dozen es una plataforma de inversión en empresas no cotizadas, un producto regulado en el que cada anuncio pasa por su equipo legal. En un proyecto con Growth4U, montamos por código la campaña de Meta de uno de sus productos, entera en pausa hasta el visto bueno, y preparamos las campañas de Google Ads con los textos aprobados por legal y el aviso de riesgo fijado en todos los anuncios.",
+      context: [
+        "En inversión, cada texto de anuncio tiene que aprobarlo legal, y un cambio a mano en el administrador de anuncios puede saltarse esa revisión.",
+        "La campaña de Meta tenía que salir con vídeos, públicos, conjuntos y un formulario de registro aprobado, en pocos días.",
+        "Google Ads necesitaba textos nuevos, más cortos que los de Meta, sin perder el aviso de riesgo.",
+      ],
+      built: [
+        { title: "Campaña de Meta por código", desc: "Vídeos, públicos, campaña, conjuntos, creatividades y anuncios creados por la API de Meta, todo en pausa. Activar es un paso aparte que solo se ejecuta con el visto bueno escrito, y repetir un paso no duplica nada." },
+        { title: "Google Ads listo para importar", desc: "Tres campañas de búsqueda con 59 palabras clave, 58 negativas por campaña y un anuncio adaptable por grupo, generadas por código que comprueba longitudes y palabras prohibidas." },
+        { title: "Textos para legal", desc: "Los anuncios de Google salen de los de Meta ya aprobados, recortados a la longitud de Google, y se entregan en una página para que legal los revise antes de publicar." },
+      ],
+      results: [
+        "Ningún anuncio sale sin el visto bueno de legal y de la agencia.",
+        "El aviso de riesgo, fijado en todos los anuncios de Google para que salga siempre.",
+        "La campaña de Meta se puede rehacer o revisar entera sin tocar el administrador de anuncios a mano.",
+      ],
+    },
+    en: {
+      seoTitle: "Dozen with Growth4U: Meta and Google Ads with sign-off",
+      metaDescription:
+        "With Growth4U, for Dozen: a Meta campaign built by code and paused until sign-off, and Google Ads campaigns with the risk warning pinned in every ad.",
+      h1: "Dozen, with Growth4U: Meta and Google Ads campaigns for a regulated product, with nothing live without sign-off",
+      answer:
+        "Dozen is a platform for investing in unlisted companies, a regulated product where every ad goes through its legal team. In a project with Growth4U, we built one of its products' Meta campaign by code, fully paused until sign-off, and prepared the Google Ads campaigns with the copy approved by legal and the risk warning pinned in every ad.",
+      context: [
+        "In investment, every ad copy has to be approved by legal, and a manual change in the ads manager can skip that review.",
+        "The Meta campaign had to go out with videos, audiences, ad sets and an approved sign-up form, within a few days.",
+        "Google Ads needed new copy, shorter than Meta's, without losing the risk warning.",
+      ],
+      built: [
+        { title: "Meta campaign by code", desc: "Videos, audiences, campaign, ad sets, creatives and ads created through the Meta API, all paused. Activating is a separate step that only runs with written sign-off, and repeating a step duplicates nothing." },
+        { title: "Google Ads ready to import", desc: "Three search campaigns with 59 keywords, 58 negatives per campaign and one responsive ad per group, generated by code that checks lengths and banned words." },
+        { title: "Copy for legal", desc: "The Google ads come from the already approved Meta ads, cut to Google's length, and are delivered on a page for legal to review before publishing." },
+      ],
+      results: [
+        "No ad goes live without sign-off from legal and the agency.",
+        "The risk warning pinned in every Google ad so it always shows.",
+        "The Meta campaign can be rebuilt or reviewed in full without touching the ads manager by hand.",
+      ],
     },
   },
 };
@@ -340,6 +622,12 @@ export function getCaso(slug: string, lang: Lang) {
   if (!c) return null;
   return { ...c[lang], client: c.client, sector: c.sector, services: c.services, posts: c.posts, video: c.video };
 }
+
+/**
+ * Clientes de Growth4U en los que Ramiro ha trabajado dentro de su equipo.
+ * No son clientes directos de Rianex: en la web van siempre «con Growth4U».
+ */
+export const CON_GROWTH4U: readonly string[] = ["Hospital Capilar", "Monzo", "Kintai", "Teros", "Hulahoop", "Dozen"];
 
 /** Slug de la pagina de un cliente, para enlazar desde otras paginas. */
 export function casoSlug(client: string) {
