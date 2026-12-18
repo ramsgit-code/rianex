@@ -74,7 +74,11 @@ avisa a Ramiro y manda este correo. Uno solo, sin más insistencia. El correo
 va escrito dentro de la acción «Email» (sin plantilla, editor tiptap), igual
 que el aviso. El enlace «seguir aquí» abre `/diagnostico?email=…`, que deja el
 correo puesto; el formulario no recuerda el resto de lo que escribió.
-Pegado en GHL el 18-dic-2026 (versión 7). El aviso interno de esta
+Pegado en GHL el 18-dic-2026 (versión 7); con la firma HTML de hola@, como
+la bienvenida, en la versión 8. Como su editor es tiptap, cada `<p>` lleva su
+estilo (margen, Helvetica 15 px) y el texto de la firma va en un `<p>` propio:
+si no, el editor pone Verdana 16 px y quita los márgenes. Los enlaces salen
+con el color por defecto del lector, porque tiptap quita el `style` de `<a>`. El aviso interno de esta
 automatización («Nuevo lead incompleto - Rianex», nombre y correo) no se ha
 tocado.
 
