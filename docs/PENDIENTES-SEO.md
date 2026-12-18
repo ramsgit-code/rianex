@@ -657,6 +657,10 @@ Por orden de impacto:
 
 ## Hecho
 
+- **Dozen con sus 30 registros (18-dic)**. La campaña de Meta trajo 30
+  registros entre el 11-dic y su cierre; ahora es la cifra de su tarjeta, del
+  resumen, de los resultados y de llms.txt (ES y EN). Sin coste por registro.
+
 - **Marca, velocidad y tareas concretas en la portada (18-dic)**. Ramiro:
   «cuando busco en google rianex no sale» y si la web podía mejorar en
   diseño, rapidez y en que se entienda qué se puede automatizar.

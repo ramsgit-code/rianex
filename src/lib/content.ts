@@ -263,8 +263,8 @@ export const content = {
           solution:
             "La campaña de Meta montada por código, lanzada tras el visto bueno y seguida cada día, y Google Ads listo para importar con los textos aprobados y el aviso de riesgo en cada anuncio.",
           stack: ["Meta Ads API", "Google Ads Editor", "Python"],
-          metric: "0",
-          metricLabel: "anuncios publicados sin el visto bueno de legal",
+          metric: "30",
+          metricLabel: "registros con la campaña de Meta, lanzada tras el visto bueno de legal",
         },
       ],
     },
@@ -1326,8 +1326,8 @@ export const content = {
           solution:
             "The Meta campaign built by code, launched after sign-off and followed daily, and Google Ads ready to import with the approved copy and the risk warning in every ad.",
           stack: ["Meta Ads API", "Google Ads Editor", "Python"],
-          metric: "0",
-          metricLabel: "ads published without legal sign-off",
+          metric: "30",
+          metricLabel: "sign-ups from the Meta campaign, launched after legal sign-off",
         },
       ],
     },

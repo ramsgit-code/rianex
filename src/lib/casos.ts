@@ -687,10 +687,10 @@ export const CASOS: Record<string, Caso> = {
     es: {
       seoTitle: "Dozen con Growth4U: campañas de Meta y Google Ads con control",
       metaDescription:
-        "Con Growth4U, para Dozen: campaña de Meta montada por código y en pausa hasta el visto bueno, y campañas de Google Ads con el aviso de riesgo en cada anuncio.",
+        "Con Growth4U, para Dozen: campaña de Meta montada por código y lanzada tras el visto bueno de legal, con 30 registros, y campañas de Google Ads con el aviso de riesgo en cada anuncio.",
       h1: "Dozen, con Growth4U: campañas de Meta y Google Ads para un producto regulado, sin publicar nada sin visto bueno",
       answer:
-        "Dozen es una plataforma de inversión en empresas no cotizadas, un producto regulado en el que cada anuncio pasa por su equipo legal. En un proyecto con Growth4U, montamos por código la campaña de Meta de uno de sus productos, en pausa hasta el visto bueno, la lanzamos y la seguimos cada día hasta cerrarla, y preparamos las campañas de Google Ads con los textos aprobados por legal y el aviso de riesgo fijado en todos los anuncios.",
+        "Dozen es una plataforma de inversión en empresas no cotizadas, un producto regulado en el que cada anuncio pasa por su equipo legal. En un proyecto con Growth4U, montamos por código la campaña de Meta de uno de sus productos, en pausa hasta el visto bueno, la lanzamos y la seguimos cada día hasta cerrarla con 30 registros, y preparamos las campañas de Google Ads con los textos aprobados por legal y el aviso de riesgo fijado en todos los anuncios.",
       context: [
         "En inversión, cada texto de anuncio tiene que aprobarlo legal, y un cambio a mano en el administrador de anuncios puede saltarse esa revisión.",
         "La campaña de Meta tenía que salir con vídeos, públicos, conjuntos y un formulario de registro aprobado, en pocos días.",
@@ -702,6 +702,7 @@ export const CASOS: Record<string, Caso> = {
         { title: "Textos para legal", desc: "Los anuncios de Google salen de los de Meta ya aprobados, recortados a la longitud de Google, y se entregan en una página para que legal los revise antes de publicar." },
       ],
       results: [
+        "30 registros con la campaña de Meta, desde que se lanzó el 11 de diciembre hasta que se cerró.",
         "Ningún anuncio sale sin el visto bueno de legal y de la agencia.",
         "El aviso de riesgo, fijado en todos los anuncios de Google para que salga siempre.",
         "La campaña de Meta se puede rehacer o revisar entera sin tocar el administrador de anuncios a mano.",
@@ -710,16 +711,16 @@ export const CASOS: Record<string, Caso> = {
         { date: "2026-11", title: "Medición de la landing", desc: "Comprobado con un envío de prueba que el píxel de Meta recibe el registro y que el aviso de cookies bloquea todo hasta aceptar, y localizado el evento del formulario para medir en Google." },
         { date: "2026-11", title: "Formulario de registro en Meta", desc: "Formulario nativo creado por API con los textos aprobados por legal y las mismas opciones que la landing, probado con un contacto que entró en el CRM." },
         { date: "2026-12", title: "Campañas de Google Ads", desc: "Tres campañas de búsqueda preparadas para Google Ads Editor con 59 palabras clave, 58 negativas por campaña y el aviso de riesgo fijado, más una página para que legal revisara los textos." },
-        { date: "2026-12", title: "Campaña de Meta Ads", desc: "Montada por API con dos conjuntos y seis anuncios sobre tres reels, activada con el visto bueno, seguida cada día con ajustes y cerrada con los registros entregados en una hoja compartida." },
+        { date: "2026-12", title: "Campaña de Meta Ads", desc: "Montada por API con dos conjuntos y seis anuncios sobre tres reels, activada con el visto bueno, seguida cada día con ajustes y cerrada con 30 registros, entregados en una hoja compartida." },
       ],
     },
     en: {
       seoTitle: "Dozen with Growth4U: Meta and Google Ads with sign-off",
       metaDescription:
-        "With Growth4U, for Dozen: a Meta campaign built by code and paused until sign-off, and Google Ads campaigns with the risk warning pinned in every ad.",
+        "With Growth4U, for Dozen: a Meta campaign built by code and launched after legal sign-off, with 30 sign-ups, and Google Ads campaigns with the risk warning pinned in every ad.",
       h1: "Dozen, with Growth4U: Meta and Google Ads campaigns for a regulated product, with nothing live without sign-off",
       answer:
-        "Dozen is a platform for investing in unlisted companies, a regulated product where every ad goes through its legal team. In a project with Growth4U, we built one of its products' Meta campaign by code, paused until sign-off, launched it and followed it daily until it closed, and prepared the Google Ads campaigns with the copy approved by legal and the risk warning pinned in every ad.",
+        "Dozen is a platform for investing in unlisted companies, a regulated product where every ad goes through its legal team. In a project with Growth4U, we built one of its products' Meta campaign by code, paused until sign-off, launched it and followed it daily until it closed with 30 sign-ups, and prepared the Google Ads campaigns with the copy approved by legal and the risk warning pinned in every ad.",
       context: [
         "In investment, every ad copy has to be approved by legal, and a manual change in the ads manager can skip that review.",
         "The Meta campaign had to go out with videos, audiences, ad sets and an approved sign-up form, within a few days.",
@@ -731,6 +732,7 @@ export const CASOS: Record<string, Caso> = {
         { title: "Copy for legal", desc: "The Google ads come from the already approved Meta ads, cut to Google's length, and are delivered on a page for legal to review before publishing." },
       ],
       results: [
+        "30 sign-ups from the Meta campaign, from its launch on 11 December until it closed.",
         "No ad goes live without sign-off from legal and the agency.",
         "The risk warning pinned in every Google ad so it always shows.",
         "The Meta campaign can be rebuilt or reviewed in full without touching the ads manager by hand.",
@@ -739,7 +741,7 @@ export const CASOS: Record<string, Caso> = {
         { date: "2026-11", title: "Landing page tracking", desc: "Checked with a test submission that the Meta pixel receives the sign-up and that the cookie banner blocks everything until accepted, and found the form event to measure in Google." },
         { date: "2026-11", title: "Sign-up form on Meta", desc: "A native form created through the API with the copy approved by legal and the same options as the landing page, tested with a contact that reached the CRM." },
         { date: "2026-12", title: "Google Ads campaigns", desc: "Three search campaigns prepared for Google Ads Editor with 59 keywords, 58 negatives per campaign and the risk warning pinned, plus a page for legal to review the copy." },
-        { date: "2026-12", title: "Meta Ads campaign", desc: "Built through the API with two ad sets and six ads on three reels, switched on after sign-off, followed daily with adjustments and closed with the sign-ups delivered in a shared sheet." },
+        { date: "2026-12", title: "Meta Ads campaign", desc: "Built through the API with two ad sets and six ads on three reels, switched on after sign-off, followed daily with adjustments and closed with 30 sign-ups, delivered in a shared sheet." },
       ],
     },
   },

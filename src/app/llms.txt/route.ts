@@ -99,7 +99,8 @@ cada cita), Kintai (financiación para pymes y autónomos; contactos con móvil 
 (listas verificadas y una tarea de llamada en HubSpot por cada invitación
 aceptada en LinkedIn), Hulahoop (atribución automática de leads y UTM en
 1.252 mensajes de LinkedIn) y Dozen (campañas de Meta y Google Ads para un
-producto de inversión, sin nada publicado sin visto bueno de legal).`;
+producto de inversión, sin nada publicado sin visto bueno de legal; la de Meta
+trajo 30 registros).`;
 
 export async function GET() {
   const posts = getAllPosts();
