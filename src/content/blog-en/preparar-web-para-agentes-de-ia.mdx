@@ -1,0 +1,121 @@
+---
+title: "How to make a website ready for AI agents: what I did on mine"
+seoTitle: "How to make your website ready for AI agents (MCP)"
+description: "Why you don't need a separate website for AI agents, and what I did on rianex.es: Markdown for every page, a self-updating llms.txt and an MCP server."
+date: "2026-12-18"
+tags: ["ai agents", "mcp", "llms.txt", "markdown", "website", "geo"]
+cluster: "agentes-ia"
+author: "Ramiro Pérez Rodero"
+linkPolicy: "follow"
+draft: false
+---
+
+A while ago I considered building a second Rianex website with no design, made only for AI agents: the assistants that read pages, compare providers and, more and more often, do things on behalf of the people using them. I thought it over and did something else instead. I prepared the same website so an agent can read it without noise and can also request the consultation without opening a browser.
+
+I'm writing it up because it's what I would recommend to any company asking itself the same question, and because I built it with the same pieces I use in client projects.
+
+## The short answer
+
+You don't need a separate website for AI agents. A second site duplicates the content, goes stale as soon as you change the first one, and nobody links to it. What does help is a clean-text version (Markdown) of every page, an index of the site for language models (llms.txt) and, if visitors can do something there, such as book, ask for a quote or check availability, an MCP server so the agent can do it directly.
+
+## What an agent needs from a website
+
+A person sees the page. An agent gets the HTML, with menus, scripts, styles, the cookie notice and the footer, and has to work out where the content is. It works, but it wastes context and sometimes picks the wrong block.
+
+An agent needs three things, from least to most:
+
+- **Getting in.** `robots.txt` must not block AI assistants' crawlers, and the content must be in the HTML, not painted later with JavaScript.
+- **Reading without noise.** The same content in Markdown, without the visual layer.
+- **Acting.** If the website is for more than reading, the agent should be able to do it with structured data instead of filling in a form designed for people.
+
+## What I already had
+
+The site already let AI assistants' crawlers in (GPTBot, ClaudeBot, PerplexityBot and the rest) and had an [llms.txt](https://llmstxt.org/) with a summary of the site: what Rianex does, the four jobs, the fixed-price offers and the blog index grouped by topic.
+
+It also had a Markdown version of almost everything. Every article, service, sector, case study and the offers page can be read as clean text by adding `.md` to the address. For example, [the WhatsApp AI agents page](/en/servicios/agente-ia-whatsapp.md) or [the offers](/en/ofertas.md). Those versions come from the same data that renders the page, so there is no second text to maintain.
+
+## What I added
+
+### The home page in Markdown
+
+It was the one missing. It now lives at [rianex.es/en/index.md](/en/index.md): what we do, the results from published case studies, the four jobs, how we work, the FAQ and, at the end, how to request the consultation from an agent too. The page announces it in its header so an agent knows it exists without guessing.
+
+### The same address, in Markdown when the agent asks for it
+
+Some agents don't add `.md` to anything: they request the normal page and say in the request which format they prefer (the `Accept` header). Now, if a request prefers Markdown, the home page, articles, service pages and offers return it at the same address. Browsers never ask for it, so nothing changes for people.
+
+### An llms.txt that doesn't go stale
+
+The llms.txt was already generated from the content, but I wrote the "updated" date by hand, and I forgot. It now comes from the last page or article that changed. An index with an old date tells the model not to trust it.
+
+### An MCP server so the agent can act
+
+MCP ([Model Context Protocol](https://modelcontextprotocol.io/)) is the standard AI assistants use to connect to external tools. Claude, ChatGPT and others support remote MCP connectors: you give them an address and the assistant sees which actions it offers and when to use them.
+
+Rianex's is at `https://www.rianex.es/mcp`, with no sign-up or key, and it offers three actions:
+
+| Action | What it does | Does it change anything? |
+|---|---|---|
+| `consultar_servicios` | Returns the four jobs, how we work, the fixed-price offers and the reference price ranges, in Spanish or English | No |
+| `ver_huecos_consultoria` | Reads the free slots in the calendar for the free 30-minute consultation, in the requested time zone | No |
+| `pedir_consultoria` | Requests the consultation on behalf of a person: name, company, email, phone and what they want to automate | Yes: it creates the request |
+
+The third one is what makes the difference. If someone tells their assistant "find an agency that can automate our WhatsApp customer service and ask them for a meeting", the assistant can look up what we do, see when there's a slot and request the consultation, all without opening the website.
+
+## How I kept it from being misused
+
+An action that creates contacts and sends emails, open to anyone, needs some thought. These are the rules:
+
+- **Same path as the form.** The request is stored exactly like one from the website form, enters the CRM as one more lead and triggers the same notification and confirmation email. There is no parallel circuit to watch.
+- **Explicit consent.** The action requires the agent to state that the person has accepted the privacy policy, and its description tells the agent to use it only if that person asked for it.
+- **One request per email address every 24 hours,** whether it comes from the form or from MCP. That way nobody can use it to flood someone else's inbox with confirmation emails.
+- **A request limit per connection,** as on the form.
+- **The other two actions only read.** They expose nothing that isn't already published on the site, except the free calendar slots, which are also visible on the booking link.
+
+I tested it in production with a test address. The request reached the CRM with its source tag, the confirmation email went out within seconds, and a second request with the same address did not create another. Then I deleted the test record.
+
+## What it won't do
+
+No point overselling it. Today few assistants connect on their own to MCP servers of websites they don't know, and Google has said it doesn't use llms.txt for its results. None of this will bring me visits tomorrow. What decides whether an assistant recommends you is still that the content is in the HTML, that it's good and that other sites talk about you.
+
+I did it for two reasons. First, because it costs little and agent traffic is going to grow: the site already had its data in order and only needed a door. Second, because I sell AI automation, and a website where a client's assistant can request the meeting without going through the browser is the best demonstration I can show.
+
+## What makes sense for your company
+
+I would order it like this, from what helps everyone to what only pays off in some cases:
+
+1. **Let agents in and let them read.** Check `robots.txt` and make sure the content is in the HTML. It's the only must-have.
+2. **Markdown version and llms.txt,** generated from the site's content and not written by hand. A few hours of work if the site is well built.
+3. **An MCP server,** only if there's an action a client would want to hand to their assistant: booking an appointment, asking for a quote, checking stock or an order's status. If your website only informs, you don't need it.
+
+If you have one of those actions and want to know whether it pays off, we can look at your case in the [free consultation](/en/diagnostico). If you're building the website from scratch, I set it up this way from day one in [website development](/en/servicios/creacion-de-webs).
+
+## How to try it
+
+- Add `.md` to any service, sector, case study or article page, or open [rianex.es/en/index.md](/en/index.md).
+- Read the full index at [rianex.es/llms.txt](/llms.txt).
+- Add `https://www.rianex.es/mcp` as a custom connector in an assistant that supports remote MCP servers and ask it what Rianex does or when there's a slot to talk.
+
+For more on designing agents that act on someone's behalf, I've written about [when an AI agent pays off](/en/blog/agentes-de-ia-para-empresas-cuando-compensan) and about [how to design human approval](/en/blog/agentes-de-ia-con-aprobacion-humana) for sensitive actions.
+
+## Frequently asked questions
+
+### Do you need a separate website for AI agents?
+
+No. A second website duplicates the content and goes stale. It's enough for the same site to offer a clean-text (Markdown) version of every page, an llms.txt summarising the site and, if visitors can do something on it, an MCP server so the agent can do it.
+
+### What is an MCP server on a website?
+
+It's an address an AI assistant connects to in order to see which actions the website offers and use them with structured data, without filling in forms. It uses the Model Context Protocol, the open standard that Claude, ChatGPT and other assistants use to connect to external tools.
+
+### Does llms.txt help you show up in ChatGPT or Google?
+
+It hasn't been proven. Google has said it doesn't use it for its results and the others haven't documented reading it to choose sources. It costs little and some agents check it, but what decides visibility is still the page's content, crawlers being able to get in and what other sites say about you.
+
+### Is it safe to let an agent book appointments or request quotes?
+
+It is if the action goes through the same circuit as the form, requires the person's consent and has limits, per connection and per email address, so nobody can use it to send emails to third parties. Actions that only read public information don't carry that risk.
+
+### How much does it cost to make a website ready for AI agents?
+
+The Markdown version and llms.txt take a few hours if the site is well built. An MCP server with one or two actions connected to the CRM or calendar is a small project, a matter of days. The price depends on which systems it has to talk to, and we agree it in the free consultation.
