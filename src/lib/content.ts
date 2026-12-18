@@ -219,7 +219,7 @@ export const content = {
           challenge:
             "Una lista de 584 empresas en la que 183 no tenían contacto y solo el 9 % de los contactos tenía móvil.",
           solution:
-            "Completamos decisores, emails y móviles cruzando varias fuentes, verificamos cada dato, medimos el coste de cada acierto y cruzamos la lista con HubSpot y LinkedIn sin duplicados.",
+            "Completamos decisores, emails y móviles cruzando varias fuentes, verificamos cada dato y cruzamos la lista con HubSpot y LinkedIn sin duplicados.",
           stack: ["Clay", "Treg", "ColdIQ", "Twilio", "HubSpot", "Valley"],
           metric: "×3",
           metricLabel: "contactos con móvil en un día: del 9 % al 26 %",
@@ -1282,7 +1282,7 @@ export const content = {
           challenge:
             "A list of 584 companies where 183 had no contact and only 9% of contacts had a mobile.",
           solution:
-            "We filled in decision-makers, emails and mobiles by crossing several sources, verified every data point, measured the cost of each hit and matched the list with HubSpot and LinkedIn with no duplicates.",
+            "We filled in decision-makers, emails and mobiles by crossing several sources, verified every data point and matched the list with HubSpot and LinkedIn with no duplicates.",
           stack: ["Clay", "Treg", "ColdIQ", "Twilio", "HubSpot", "Valley"],
           metric: "×3",
           metricLabel: "contacts with a mobile in one day: from 9% to 26%",

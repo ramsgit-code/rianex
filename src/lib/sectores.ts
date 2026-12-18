@@ -220,7 +220,7 @@ export const SECTORES: Record<string, Sector> = {
         },
         {
           q: "¿Podéis hacer la IA que nos piden nuestros clientes?",
-          a: "Sí. La construimos y la operamos nosotros, coordinados con quien lleva la cuenta en tu agencia. En Growth4U, además de las piezas de su plataforma, montamos su funnel en GoHighLevel y llevamos el outbound de varios de sus clientes B2B, con listas enriquecidas y el coste de cada contacto medido.",
+          a: "Sí. La construimos y la operamos nosotros, coordinados con quien lleva la cuenta en tu agencia. En Growth4U, además de las piezas de su plataforma, montamos su funnel en GoHighLevel y llevamos el outbound de varios de sus clientes B2B, con listas enriquecidas y verificadas.",
         },
         {
           q: "¿Y si la auditoría dice que algo no hay que construirlo?",
@@ -346,7 +346,7 @@ export const SECTORES: Record<string, Sector> = {
         },
         {
           q: "Can you deliver the AI our clients ask us for?",
-          a: "Yes. We build it and run it, coordinated with whoever owns the account at your agency. At Growth4U, besides the pieces of their platform, we set up their GoHighLevel funnel and run outbound for several of their B2B clients, with enriched lists and the cost per contact measured.",
+          a: "Yes. We build it and run it, coordinated with whoever owns the account at your agency. At Growth4U, besides the pieces of their platform, we set up their GoHighLevel funnel and run outbound for several of their B2B clients, with enriched and verified lists.",
         },
         {
           q: "What if the audit says something should not be built?",
