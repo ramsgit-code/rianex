@@ -1,6 +1,7 @@
 import localFont from "next/font/local";
 import { PublicLayout } from "@/components/PublicLayout";
 import type { Lang } from "@/lib/i18n";
+import { COOKIE_CONSENT_KEY, CONSENT_VALORES } from "@/lib/consent-valores";
 import { SOLICITUD_KEY } from "@/lib/solicitud";
 
 // El <html> de la web. Hay dos layouts raiz, (es) y (en), para que cada idioma
@@ -34,7 +35,10 @@ const jetbrainsMono = localFont({
 
 // Etiqueta de Google (GA4). Arranca con el consentimiento denegado (Consent Mode
 // v2): no deja cookies hasta que el visitante acepta en el aviso de cookies.
-// Si ya aceptó en una visita anterior, se concede antes del primer 'config'.
+// Si ya eligió en una visita anterior, se aplica antes del primer 'config':
+// analitica (analytics_storage) y medicion de anuncios (ad_storage y
+// ad_user_data) por separado, segun lo guardado (@/lib/consent-valores).
+// ad_personalization va siempre denegado: no se hace publicidad personalizada.
 //
 // gtag.js (180 KB) no se pide en el <head>: competia con el JavaScript de la
 // propia pagina justo mientras se hacia interactiva. Se carga con la primera
@@ -54,12 +58,14 @@ const GA_INIT = `
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 var rianexConsent = null;
-try { rianexConsent = localStorage.getItem("rianex-cookie-consent"); } catch (e) {}
+try { rianexConsent = ${JSON.stringify(CONSENT_VALORES)}[localStorage.getItem("${COOKIE_CONSENT_KEY}")] || null; } catch (e) {}
+var rianexAnalitica = !!(rianexConsent && rianexConsent.analitica === true);
+var rianexPublicidad = !!(rianexConsent && rianexConsent.publicidad === true);
 gtag('consent', 'default', {
-  ad_storage: 'denied',
-  ad_user_data: 'denied',
+  ad_storage: rianexPublicidad ? 'granted' : 'denied',
+  ad_user_data: rianexPublicidad ? 'granted' : 'denied',
   ad_personalization: 'denied',
-  analytics_storage: rianexConsent === 'accepted' ? 'granted' : 'denied',
+  analytics_storage: rianexAnalitica ? 'granted' : 'denied',
   wait_for_update: 500
 });
 gtag('js', new Date());

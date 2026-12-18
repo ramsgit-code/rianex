@@ -23,16 +23,11 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
          empieza por `AW-`), pasármela: se añade al `GA_INIT` de
          `RootDocument` junto a la de GA4. Si reconoce la etiqueta que ya
          tiene la web (G-TN15MVTWRB), no hay que tocar nada.
-      3. **Decisión pendiente: permiso de publicidad en el aviso de cookies.**
-         Hoy «Aceptar» solo concede `analytics_storage`; `ad_storage`,
-         `ad_user_data` y `ad_personalization` van siempre denegados
-         (`src/lib/consent.ts`). Con eso Google Ads recibe la visita sin
-         cookies y no puede unirla al clic del anuncio: en una cuenta pequeña
-         las conversiones saldrán a cero o casi, porque el modelado de Google
-         necesita mucho volumen. Para que cuenten hay que conceder también
-         los permisos de publicidad al aceptar y decirlo en el aviso y en la
-         política de cookies (Google Ads como finalidad publicitaria). No se
-         ha tocado sin que Ramiro lo decida.
+      3. Permiso de publicidad en el aviso de cookies: **hecho el 18-dic**
+         (Ramiro: «sí, hazlo»; ver «Hecho»). Con el permiso dado, Google Ads
+         ya puede unir la solicitud al clic del anuncio. Si las conversiones
+         siguen a cero con solicitudes reales, mirar primero el punto 2 (la
+         etiqueta de Ads) y después cuánta gente acepta el aviso.
 
 - [ ] **Buscar «rianex» en Google no saca la web la primera (18-dic)**. La
       portada está indexada y es la primera para «rianex.es», «rianex
@@ -696,6 +691,32 @@ Por orden de impacto:
 - [ ] **Textos legales con `noindex`** (prioridad baja).
 
 ## Hecho
+
+- **Aviso de cookies con permiso de publicidad (18-dic)**. Ramiro: «sí,
+  hazlo», a la pregunta de añadir el permiso de Google Ads al botón «Aceptar»
+  y explicarlo. Antes «Aceptar» solo concedía `analytics_storage` y Google Ads
+  no podía unir una solicitud al clic del anuncio.
+  - Dos finalidades: analítica (`analytics_storage`) y medición de anuncios
+    (`ad_storage` y `ad_user_data`). `ad_personalization` va siempre denegado:
+    no hay publicidad personalizada ni remarketing, y así lo dice la política.
+    Si un día se quiere remarketing hay que pedirlo aparte.
+  - «Aceptar» concede las dos, «Rechazar» ninguna y «Elegir» despliega una
+    casilla por finalidad, sin marcar (la guía de la AEPD pide poder elegir por
+    finalidad). El aviso sigue siendo la tarjeta pequeña.
+  - Lo guardado (`rianex-cookie-consent`): `all`, `analytics`, `ads` o
+    `rejected`. El `accepted` de antes sigue valiendo solo para la analítica:
+    a esos visitantes no se les preguntó por la publicidad. La
+    correspondencia está una sola vez en `src/lib/consent-valores.ts` y la
+    leen el aviso y el script en línea de `RootDocument`.
+  - Botón «Cambiar mi elección» en `/cookies` (y en inglés): reabre el aviso
+    con lo elegido. No había forma de retirar el permiso. Al retirarlo se
+    borran las cookies `_ga*`, `_gcl_*` y `_gac_*`.
+  - Política de cookies (ES y EN): apartado de publicitarias (Google Ads,
+    `_gcl_au` y `_gcl_aw`, 90 días, sin publicidad personalizada) y cómo
+    cambiar la elección. Corregida de paso una frase que no era cierta:
+    decía que al rechazar Google Analytics «no se activa», cuando en modo
+    consentimiento Google recibe un aviso sin cookies de la visita. Política
+    de privacidad: Google Ads entre los destinatarios.
 
 - **Página de «solicitud enviada» para medir conversiones (18-dic)**. Ramiro
   está montando una campaña en Google Ads y la conversión por página apuntaba
