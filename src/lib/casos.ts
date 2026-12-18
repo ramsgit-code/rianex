@@ -311,7 +311,7 @@ export const CASOS: Record<string, Caso> = {
       results: [
         "El primer vídeo que encargó el agente, sin nadie en medio, se renderizó en 86 segundos y lo aprobó el agente revisor.",
         "La migración de la biblioteca se hizo en algo más de una semana, con tres previstas.",
-        "En la lista de 584 empresas de Kintai, los contactos con móvil pasaron del 9% al 26% en un día, a unos 0,17 $ por contacto.",
+        "En la lista de 584 empresas de Kintai, los contactos con móvil pasaron del 9% al 26% en un día.",
         "En la de Teros, email de trabajo para el 63% de los contactos y 144 emails válidos de 167 verificados.",
       ],
       quote: {
@@ -346,7 +346,7 @@ export const CASOS: Record<string, Caso> = {
       results: [
         "The first video the agent ordered, with nobody in between, rendered in 86 seconds and was approved by the reviewer agent.",
         "The library migration took just over a week, against three planned.",
-        "On Kintai's list of 584 companies, contacts with a mobile went from 9% to 26% in one day, at about $0.17 per contact.",
+        "On Kintai's list of 584 companies, contacts with a mobile went from 9% to 26% in one day.",
         "On Teros', a work email for 63% of contacts and 144 valid emails out of 167 verified.",
       ],
       quote: {
@@ -458,8 +458,8 @@ export const CASOS: Record<string, Caso> = {
         { title: "Cruce con HubSpot y LinkedIn", desc: "Los contactos de las campañas de LinkedIn cruzados con HubSpot: 668 nuevos, 61 que ya estaban y 33 dudosos para revisar a mano. Y los interesados de LinkedIn, en una lista para llamar." },
       ],
       results: [
-        "Contactos con móvil del 9 % al 26 % en un día, a unos 0,17 $ por móvil.",
-        "325 emails válidos para contactos que no tenían ninguno, por unos 3 $ en total.",
+        "Contactos con móvil del 9 % al 26 % en un día.",
+        "325 emails válidos para contactos que no tenían ninguno.",
         "668 contactos nuevos listos para HubSpot sin duplicar los 61 que ya existían.",
       ],
       tasks: [
@@ -497,8 +497,8 @@ export const CASOS: Record<string, Caso> = {
         { title: "Matched with HubSpot and LinkedIn", desc: "Contacts from the LinkedIn campaigns matched against HubSpot: 668 new, 61 already there and 33 doubtful ones to review by hand. And the interested people from LinkedIn, in a list to call." },
       ],
       results: [
-        "Contacts with a mobile from 9% to 26% in one day, at about $0.17 per mobile.",
-        "325 valid emails for contacts that had none, for about $3 in total.",
+        "Contacts with a mobile from 9% to 26% in one day.",
+        "325 valid emails for contacts that had none.",
         "668 new contacts ready for HubSpot without duplicating the 61 that already existed.",
       ],
       tasks: [
