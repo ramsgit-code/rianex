@@ -244,14 +244,20 @@ a {
 
 /* Aviso de cookies: tarjeta pequena abajo que no bloquea. Mientras esta
    abierto le reservamos su altura al final de la pagina para que no tape el
-   pie. */
-:root[data-cookie-banner="visible"] body {
-  padding-bottom: 9rem;
+   pie. Con «Elegir» desplegado (las dos casillas) es mas alto. */
+:root[data-cookie-banner] body {
+  padding-bottom: 9.5rem;
+}
+:root[data-cookie-banner="eligiendo"] body {
+  padding-bottom: 14rem;
 }
 
 @media (min-width: 640px) {
-  :root[data-cookie-banner="visible"] body {
-    padding-bottom: 11rem;
+  :root[data-cookie-banner] body {
+    padding-bottom: 12.5rem;
+  }
+  :root[data-cookie-banner="eligiendo"] body {
+    padding-bottom: 18.5rem;
   }
 }
 

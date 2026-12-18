@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageShell } from "@/components/layout/PageShell";
+import { CambiarCookies } from "@/components/CambiarCookies";
 import { translatedMetadata } from "@/lib/seo";
 
 // Traduccion de /cookies. El texto que vincula es el castellano: si se cambia
@@ -56,23 +57,36 @@ export default function CookiePolicyPage() {
           essential for the site to work and do not require consent.
         </P>
         <P>
-          <strong className="text-foreground">Analytics.</strong> If you accept, we
+          <strong className="text-foreground">Analytics.</strong> If you accept them, we
           use Google Analytics (Google Ireland Ltd.) to know how many people visit the site and
           which pages they view. It sets the cookies _ga and _ga_&lt;ID&gt;, which last up to 2
-          years. It runs in consent mode (Consent Mode v2): until you accept, it stores no
-          identifier on your device, and advertising signals are always disabled. If you reject,
-          it sets no cookies.
+          years.
         </P>
         <P>
-          If you reject, Google Analytics is not enabled: the site keeps working with the technical
-          cookies only.
+          <strong className="text-foreground">Advertising (ad measurement).</strong> If you
+          accept them, we use Google Ads (Google Ireland Ltd.) to know whether someone who
+          arrives from one of our Google ads ends up requesting the consultation. It may set
+          the cookies _gcl_au and _gcl_aw, which last 90 days. We do not use them for
+          personalised advertising or to show you our ads again on other sites (remarketing):
+          that feature is always disabled.
+        </P>
+        <P>
+          Google runs here in consent mode (Consent Mode v2). Until you accept, or if you
+          reject, it neither stores nor reads any cookie or identifier on your device; it only
+          receives a cookieless signal that a visit took place. The site works the same with
+          the technical cookies.
         </P>
 
         <H>3. How to manage cookies</H>
         <P>
-          You can accept or reject non-essential cookies from the notice shown when you enter
-          the site. You can also set your browser to block or delete cookies at any time. Bear
-          in mind that disabling some cookies may affect how the site works.
+          From the notice shown when you enter the site you can accept non-essential cookies,
+          reject them, or choose analytics and advertising cookies separately. If you later
+          want to change your choice or withdraw your permission, use this button:
+        </P>
+        <CambiarCookies label="Change my choice" />
+        <P>
+          You can also set your browser to block or delete cookies at any time. Bear in mind
+          that disabling some cookies may affect how the site works.
         </P>
 
         <H>4. Changes</H>

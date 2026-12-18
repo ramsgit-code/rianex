@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageShell } from "@/components/layout/PageShell";
+import { CambiarCookies } from "@/components/CambiarCookies";
 import { translatedMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = translatedMetadata(
@@ -48,25 +49,39 @@ export default function CookiesPage() {
           funcionamiento del sitio y no requieren consentimiento.
         </P>
         <P>
-          <strong className="text-foreground">Analíticas.</strong> Si
+          <strong className="text-foreground">Analíticas.</strong> Si las
           aceptas, usamos Google Analytics (Google Ireland Ltd.) para saber cuántas
           personas visitan el sitio y qué páginas consultan. Instala las cookies
-          _ga y _ga_&lt;ID&gt;, que duran hasta 2 años. Funciona en modo
-          consentimiento (Consent Mode v2): hasta que aceptas no almacena ningún
-          identificador en tu dispositivo, y las señales publicitarias quedan
-          desactivadas siempre. Si lo rechazas, no instala ninguna cookie.
+          _ga y _ga_&lt;ID&gt;, que duran hasta 2 años.
         </P>
         <P>
-          Si rechazas, Google Analytics no se activa: la web sigue funcionando solo
-          con las cookies técnicas.
+          <strong className="text-foreground">Publicitarias (medición de anuncios).</strong>{" "}
+          Si las aceptas, usamos Google Ads (Google Ireland Ltd.) para saber si quien
+          llega desde uno de nuestros anuncios en Google termina pidiendo la
+          consultoría. Puede instalar las cookies _gcl_au y _gcl_aw, que duran 90
+          días. No las usamos para publicidad personalizada ni para volver a
+          enseñarte nuestros anuncios en otros sitios (remarketing): esa función
+          está desactivada siempre.
+        </P>
+        <P>
+          Google funciona aquí en modo consentimiento (Consent Mode v2). Mientras no
+          aceptas, o si rechazas, no guarda ni lee ninguna cookie ni identificador
+          en tu dispositivo; solo recibe un aviso sin cookies de que hubo una
+          visita. La web funciona igual con las cookies técnicas.
         </P>
 
         <H>3. Cómo gestionar las cookies</H>
         <P>
-          Puedes aceptar o rechazar las cookies no esenciales desde el aviso que aparece
-          al entrar en el sitio. Además, puedes configurar tu navegador para bloquear o
-          eliminar cookies en cualquier momento. Ten en cuenta que desactivar algunas
-          cookies puede afectar al funcionamiento del sitio.
+          Desde el aviso que aparece al entrar en el sitio puedes aceptar las cookies
+          no esenciales, rechazarlas o elegir por separado las analíticas y las
+          publicitarias. Si más adelante quieres cambiar tu elección o retirar el
+          permiso, usa este botón:
+        </P>
+        <CambiarCookies label="Cambiar mi elección" />
+        <P>
+          Además, puedes configurar tu navegador para bloquear o eliminar cookies en
+          cualquier momento. Ten en cuenta que desactivar algunas cookies puede afectar
+          al funcionamiento del sitio.
         </P>
 
         <H>4. Cambios</H>
