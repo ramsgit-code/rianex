@@ -25,7 +25,26 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
       empresa del sector con el mismo nombre en Reino Unido (rianexai.co.uk).
       Lo que es de la web está hecho (ver «Hecho»). Lo que falta es de fuera:
       1. Perfil de Empresa en Google (el panel de la derecha al buscar la
-         marca). Es lo que más pesa y necesita la verificación de Ramiro.
+         marca). **Creado el 18-dic** en la cuenta de Search Console, sin
+         verificar todavía (no es público). Datos: «Rianex», categoría
+         «Consultora informática», sin local visible (la dirección del aviso
+         legal solo se dio para verificar, no se publica), zonas Ávila,
+         Castilla y León y España, teléfono de empresa, https://www.rianex.es/,
+         descripción de 633 caracteres y seis servicios (asesoramiento
+         tecnológico, automatización de procesos con IA, agentes de IA para
+         WhatsApp y voz, consultoría de inteligencia artificial, implantación
+         de CRM, desarrollo de software a medida). Falta:
+         - [ ] Verificar con vídeo (lo graba Ramiro con el móvil, en una sola
+               toma: alrededores con el nombre de la calle, el nombre «Rianex»
+               impreso y el equipo o las herramientas con la sesión abierta).
+               Google no ofreció otra vía.
+         - [ ] Horario (no está en la web; que lo diga Ramiro).
+         - [ ] Categorías secundarias «Empresa de software» y «Compañía de
+               automatización», logo y foto de portada.
+         - [ ] Cuando sea público: añadir su URL a `RIANEX_PERFILES` y pedir
+               las reseñas a los tres clientes de Sortlist.
+         No reclamar el crédito de Google Ads ni la prueba de Workspace que
+         ofrece el asistente sin que Ramiro lo pida.
       2. Enlaces con el nombre: que la página de LinkedIn, Sortlist, Clutch y
          los perfiles personales enlacen a rianex.es con el texto «Rianex».
       3. Que la marca se busque: firma de correo, posts y propuestas con
