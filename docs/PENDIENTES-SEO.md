@@ -661,6 +661,8 @@ Por orden de impacto:
     `lead-completo` y `origen-agente-ia`, oportunidad en el pipeline, así
     que salta «New lead»; límite por IP y una solicitud por correo cada
     24 h). Descripción en `/.well-known/mcp.json`.
+  - Artículo contándolo (18-dic, ES y EN):
+    /blog/preparar-web-para-agentes-de-ia, cluster «agentes-ia».
   - Pendiente: medir si algún agente lo usa (logs de Vercel de `/mcp` y
     contactos con `origen-agente-ia`) el 21 de enero, con la medición de
     marca.

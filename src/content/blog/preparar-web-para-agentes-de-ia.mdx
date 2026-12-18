@@ -1,0 +1,121 @@
+---
+title: "Cómo preparar una web para agentes de IA: lo que hice en la mía"
+seoTitle: "Cómo preparar tu web para agentes de IA (con MCP)"
+description: "Por qué no hace falta otra web para agentes de IA y qué hice en rianex.es: Markdown en cada página, un llms.txt que se actualiza solo y un servidor MCP."
+date: "2026-12-18"
+tags: ["agentes de ia", "mcp", "llms.txt", "markdown", "web", "geo"]
+cluster: "agentes-ia"
+author: "Ramiro Pérez Rodero"
+linkPolicy: "follow"
+draft: false
+---
+
+Hace poco me planteé hacer una segunda web de Rianex, sin diseño, pensada solo para los agentes de IA: los asistentes que leen páginas, comparan proveedores y, cada vez más, hacen cosas en nombre de quien los usa. Le di una vuelta y acabé haciendo otra cosa. Preparé la misma web para que un agente la lea sin ruido y, además, pueda pedir la consultoría sin abrir el navegador.
+
+Lo cuento porque es lo que recomendaría a cualquier empresa que se esté haciendo la misma pregunta, y porque lo he montado con las mismas piezas que uso en los proyectos de clientes.
+
+## La respuesta corta
+
+No hace falta una web aparte para agentes de IA. Una segunda web duplica el contenido, se queda vieja en cuanto cambias la primera y no la enlaza nadie. Lo que sí sirve es que cada página tenga una versión en texto limpio (Markdown), que haya un índice del sitio para modelos de lenguaje (llms.txt) y, si hay algo que el visitante pueda hacer, como reservar, pedir presupuesto o consultar disponibilidad, un servidor MCP para que el agente lo haga directamente.
+
+## Qué necesita un agente de una web
+
+Una persona ve la página. Un agente recibe el HTML, que trae menús, scripts, estilos, el aviso de cookies y el pie, y tiene que adivinar dónde está el contenido. Funciona, pero gasta contexto y a veces se equivoca de bloque.
+
+Un agente necesita tres cosas, de menos a más:
+
+- **Poder entrar.** Que `robots.txt` no bloquee a los rastreadores de los asistentes y que el contenido esté en el HTML, no pintado después con JavaScript.
+- **Leer sin ruido.** El mismo contenido en Markdown, sin la capa visual.
+- **Poder actuar.** Si la web sirve para algo más que leer, que el agente pueda hacerlo con datos estructurados en vez de rellenar un formulario pensado para personas.
+
+## Lo que ya tenía
+
+La web ya dejaba pasar a los rastreadores de los asistentes (GPTBot, ClaudeBot, PerplexityBot y los demás) y tenía un [llms.txt](https://llmstxt.org/) con el resumen del sitio: qué hace Rianex, los cuatro trabajos, las ofertas con precio y el índice del blog agrupado por tema.
+
+También tenía la versión Markdown de casi todo. Cada artículo, cada servicio, cada sector, cada caso y la página de ofertas se pueden leer en texto limpio añadiendo `.md` a la dirección. Por ejemplo, [la ficha de agentes de IA para WhatsApp](/servicios/agente-ia-whatsapp.md) o [las ofertas](/ofertas.md). Esas versiones salen de los mismos datos que pintan la página, así que no hay un segundo texto que mantener.
+
+## Lo que he añadido
+
+### La portada en Markdown
+
+Era la que faltaba. Ahora está en [rianex.es/index.md](/index.md): qué hacemos, los resultados de los casos publicados, los cuatro trabajos, cómo trabajamos, las preguntas frecuentes y, al final, cómo pedir la consultoría también desde un agente. La página la anuncia en su cabecera para que un agente sepa que existe sin tener que adivinarlo.
+
+### La misma dirección, en Markdown si el agente lo pide
+
+Algunos agentes no añaden `.md` a nada: piden la página normal y dicen en la petición qué formato prefieren (la cabecera `Accept`). Ahora, si una petición prefiere Markdown, la portada, los artículos, las fichas y las ofertas lo devuelven en su misma dirección. Un navegador nunca lo pide, así que a una persona no le cambia nada.
+
+### Un llms.txt que no se queda viejo
+
+El llms.txt ya se generaba solo a partir del contenido, pero la fecha de «actualizado» la escribía yo a mano, y se me pasaba. Ahora sale de la última página o artículo que ha cambiado. Un índice con una fecha vieja le dice al modelo que no se fíe.
+
+### Un servidor MCP para que el agente actúe
+
+MCP ([Model Context Protocol](https://modelcontextprotocol.io/)) es el estándar con el que los asistentes de IA se conectan a herramientas externas. Claude, ChatGPT y otros admiten conectores MCP remotos: les das una dirección y el asistente ve qué acciones ofrece y cuándo usarlas.
+
+El de Rianex está en `https://www.rianex.es/mcp`, sin registro ni clave, y ofrece tres acciones:
+
+| Acción | Qué hace | ¿Cambia algo? |
+|---|---|---|
+| `consultar_servicios` | Devuelve los cuatro trabajos, cómo trabajamos, las ofertas con precio cerrado y los rangos de referencia, en español o en inglés | No |
+| `ver_huecos_consultoria` | Lee los huecos libres del calendario para la consultoría gratuita de 30 minutos, en la zona horaria que se le pida | No |
+| `pedir_consultoria` | Pide la consultoría en nombre de una persona: nombre, empresa, correo, teléfono y qué quiere automatizar | Sí: crea la solicitud |
+
+La tercera es la que cambia las cosas. Si alguien le dice a su asistente «busca una agencia que me automatice la atención por WhatsApp y pídeles una reunión», el asistente puede consultar qué hacemos, ver cuándo hay hueco y pedir la consultoría, todo sin abrir la web.
+
+## Cómo evité que se use mal
+
+Una acción que crea contactos y manda correos, abierta a cualquiera, hay que pensarla dos veces. Estas son las reglas:
+
+- **Mismo camino que el formulario.** La solicitud se guarda igual que la del formulario de la web, entra en el CRM como un lead más y dispara el mismo aviso y el mismo correo de confirmación. No hay un circuito paralelo que vigilar.
+- **Consentimiento explícito.** La acción exige que el agente indique que la persona ha aceptado la política de privacidad, y la descripción le dice que solo la use si esa persona se lo ha pedido.
+- **Una solicitud por correo cada 24 horas,** venga del formulario o del MCP. Así nadie puede usarlo para llenar de correos de confirmación el buzón de otra persona.
+- **Límite de peticiones por conexión,** como en el formulario.
+- **Las otras dos acciones solo leen.** No exponen nada que no esté ya publicado en la web, salvo los huecos libres del calendario, que también se ven en el enlace de reserva.
+
+Lo probé en producción con un correo de pruebas. La solicitud entró en el CRM con la etiqueta de origen, el correo de confirmación salió a los pocos segundos y una segunda petición con el mismo correo ya no creó otra. Después borré el registro de prueba.
+
+## Lo que no va a hacer
+
+Conviene no venderse humo. Hoy son pocos los asistentes que se conectan solos a servidores MCP de webs que no conocen, y Google ha dicho que no usa llms.txt para sus resultados. Nada de esto me va a traer visitas mañana. Lo que decide si un asistente te recomienda sigue siendo que el contenido esté en el HTML, que sea bueno y que otros sitios hablen de ti.
+
+Lo hice por dos razones. La primera, porque cuesta poco y el tráfico de agentes va a crecer: la web ya tenía los datos ordenados y solo faltaba darles una puerta. La segunda, porque vendo automatización con IA, y una web en la que el asistente de un cliente puede pedir la reunión sin pasar por el navegador es la mejor demostración que puedo enseñar.
+
+## Qué tiene sentido en tu empresa
+
+Lo ordenaría así, de lo que sirve a todo el mundo a lo que solo compensa en algunos casos:
+
+1. **Que los agentes puedan entrar y leer.** Revisar `robots.txt` y que el contenido esté en el HTML. Es lo único imprescindible.
+2. **Versión Markdown y llms.txt,** generados desde el contenido de la web y no escritos a mano. Unas horas de trabajo si la web está bien hecha.
+3. **Un servidor MCP,** solo si hay una acción que un cliente querría delegar en su asistente: reservar una cita, pedir un presupuesto, consultar stock o el estado de un pedido. Si tu web solo informa, no hace falta.
+
+Si tienes una de esas acciones y quieres saber si compensa, en la [consultoría gratuita](/diagnostico) lo vemos sobre tu caso. Si estás montando la web desde cero, la preparo así desde el principio en [creación de webs](/servicios/creacion-de-webs).
+
+## Cómo probarlo
+
+- Añade `.md` a cualquier página de servicio, sector, caso o artículo, o abre [rianex.es/index.md](/index.md).
+- Lee el índice completo en [rianex.es/llms.txt](/llms.txt).
+- Añade `https://www.rianex.es/mcp` como conector personalizado en un asistente que admita servidores MCP remotos y pregúntale qué hace Rianex o cuándo hay hueco para hablar.
+
+Si quieres profundizar en cómo se diseñan los agentes que actúan en nombre de alguien, he escrito sobre [cuándo compensa un agente de IA](/blog/agentes-de-ia-para-empresas-cuando-compensan) y sobre [cómo diseñar la aprobación humana](/blog/agentes-de-ia-con-aprobacion-humana) en las acciones delicadas.
+
+## Preguntas frecuentes
+
+### ¿Hace falta una web distinta para los agentes de IA?
+
+No. Una segunda web duplica el contenido y se queda vieja. Basta con que la misma web ofrezca una versión en texto limpio (Markdown) de cada página, un llms.txt con el resumen del sitio y, si el visitante puede hacer algo en ella, un servidor MCP para que el agente lo haga.
+
+### ¿Qué es un servidor MCP en una web?
+
+Es una dirección a la que un asistente de IA se conecta para ver qué acciones ofrece la web y usarlas con datos estructurados, sin rellenar formularios. Usa el Model Context Protocol, el estándar abierto con el que Claude, ChatGPT y otros asistentes se conectan a herramientas externas.
+
+### ¿Sirve llms.txt para salir en ChatGPT o en Google?
+
+No está demostrado. Google ha dicho que no lo usa para sus resultados y los demás no han documentado que lo lean para elegir fuentes. Cuesta poco y algunos agentes lo consultan, pero lo que decide la visibilidad sigue siendo el contenido de la página, que los rastreadores puedan entrar y lo que otros sitios dicen de ti.
+
+### ¿Es seguro dejar que un agente pida citas o presupuestos?
+
+Lo es si la acción pasa por el mismo circuito que el formulario, exige el consentimiento de la persona y tiene límites: por conexión y por correo, para que nadie la use para mandar correos a terceros. Las acciones que solo leen información pública no tienen ese riesgo.
+
+### ¿Cuánto cuesta preparar una web para agentes de IA?
+
+La versión Markdown y el llms.txt son unas horas si la web está bien construida. Un servidor MCP con una o dos acciones conectadas al CRM o al calendario es un proyecto pequeño, de días. El precio depende de con qué sistemas tenga que hablar, y lo cerramos en la consultoría gratuita.
