@@ -1,24 +1,16 @@
 Asunto: {{contact.first_name}}, he recibido tu solicitud
-Remitente: Rianex <hola@rianex.es>
 
 Hola, {{contact.first_name}}:
 
-Soy Ramiro, de Rianex. Gracias por contarnos cómo trabajáis en {{contact.company_name}}.
+Gracias por escribirnos. Ya tengo tu solicitud y la leo antes de la llamada, así no tendrás que repetirme nada.
 
-Leo lo que has escrito en el formulario antes de la llamada, así no tienes que repetírmelo. La llamada dura 30 minutos: elegimos juntos un proceso de tu empresa, normalmente el que más horas os quita, y lo dibujamos paso a paso, con quién lo hace, con qué herramienta y cuánto tarda. Al terminar te digo qué automatizaría primero y cuánto costaría, y después te mando el mapa por escrito. Es tuyo aunque no trabajemos juntos.
+En 30 minutos elegimos un proceso de tu empresa, lo dibujamos juntos y te digo qué automatizaría primero y cuánto costaría. Después te mando el mapa por escrito.
 
-No hace falta preparar nada, aunque ayuda llegar con una idea de qué tarea se repite más cada semana y qué herramientas usáis para ella, sea un CRM, el correo, una hoja de cálculo o WhatsApp.
-
-Si aún no has elegido hora, puedes hacerlo aquí: https://api.leadconnectorhq.com/widget/booking/oBa8mgNeR49XOsAYvAX5
-Si ya la tienes, no tienes que hacer nada más.
-
-Y si quieres adelantarme algo que no cabía en el formulario, una captura, un documento o un ejemplo de cómo lo hacéis hoy, responde a este correo y lo tendré delante en la llamada.
+Si aún no has elegido hora, puedes reservarla aquí (https://api.leadconnectorhq.com/widget/booking/oBa8mgNeR49XOsAYvAX5?first_name={{contact.first_name}}&last_name={{contact.last_name}}&email={{contact.email}}). Y si quieres contarme algo antes, responde a este correo.
 
 Un saludo,
 Ramiro
 
---
-Ramiro Pérez · Founder Rianex · Automation AI Agency
-rianex.es
+[Firma HTML de hola@rianex.es: logo R, «Ramiro Pérez · Founder Rianex · Automation AI Agency», rianex.es e icono de LinkedIn]
 
-Si no quieres recibir más correos nuestros, puedes darte de baja: {{email.unsubscribe_link}}
+Si no quieres recibir más correos nuestros, puedes darte de baja ({{email.unsubscribe_link}}).

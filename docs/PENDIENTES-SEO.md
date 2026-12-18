@@ -672,8 +672,13 @@ Por orden de impacto:
     baja en castellano. Al aviso interno GHL le añade al final su línea de
     baja en inglés. El recordatorio de «New incomplete-lead»
     («Completa tu Diagnóstico») se reescribió y pegó el mismo 18-dic
-    (`recordatorio-lead-incompleto.html`, versión 7); sin probar con un
-    envío real, porque solo salta con un contacto nuevo.
+    (`recordatorio-lead-incompleto.html`, versión 7). Probado ese día con
+    un alias del correo de pruebas que se quedó en el paso 1: el
+    recordatorio salió a los 10 minutos, con los enlaces rellenos; contacto
+    borrado después. La bienvenida se acortó a cuatro párrafos con la firma
+    HTML de hola@ («New lead», versión 14) y se probó con una oportunidad
+    de prueba, ya borrada. `/diagnostico?email=` devuelve a «+» el espacio
+    con que llega un «+» sin codificar desde el enlace del CRM.
   - Para probar el formulario sin contar una conversión, cortar las
     llamadas a Google Analytics en el navegador de la prueba.
 
