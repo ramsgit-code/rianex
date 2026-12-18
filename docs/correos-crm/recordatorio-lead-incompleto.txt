@@ -13,8 +13,6 @@ Y si no era el momento, no pasa nada: no te volveré a escribir por esto.
 Un saludo,
 Ramiro
 
---
-Ramiro Pérez · Founder Rianex · Automation AI Agency
-rianex.es (https://www.rianex.es)
+[Firma HTML de hola@rianex.es: logo R, «Ramiro Pérez · Founder Rianex · Automation AI Agency», rianex.es e icono de LinkedIn]
 
 Si no quieres recibir más correos nuestros, puedes darte de baja ({{email.unsubscribe_link}}).
