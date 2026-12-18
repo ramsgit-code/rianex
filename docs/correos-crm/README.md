@@ -33,11 +33,12 @@ Remitente de los dos: `Rianex <hola@rianex.es>`.
 
 ## Qué hay que saber
 
-- **Texto plano.** Desde el 18-dic-2026 la confirmación es un correo de
-  persona, sin diseño: párrafos, firma de Ramiro en texto y dos enlaces (la
-  reserva y la baja). El `.html` son solo `<p>` y `<a>`, para pegar en la vista
-  de código; el `.txt` es el mismo texto para leerlo o pegarlo sin formato. No
-  volver a la plantilla con cabecera, pasos numerados y botón.
+- **Corta y con la firma de Rianex.** Desde el 18-dic-2026 la confirmación es
+  un correo de persona de cuatro párrafos, firmado por Ramiro, con la firma
+  HTML de hola@rianex.es (logo, nombre, rianex.es y LinkedIn; imágenes en
+  `rianex.es/firma/`, no borrarlas) y la línea de baja. El texto va en
+  Helvetica, como la firma. No volver a la plantilla con cabecera, pasos
+  numerados y botón.
 - **Reserva prellenada.** El enlace al calendario lleva nombre, apellido y
   correo del contacto como parámetros, igual que el botón de la pantalla final
   del formulario (`buildCalendarUrl` en `DiagnosticForm.tsx`).

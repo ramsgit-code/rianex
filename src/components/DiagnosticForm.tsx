@@ -106,9 +106,11 @@ export function DiagnosticForm({ landing }: { landing?: string } = {}) {
     defaultValues: { objetivo: [] },
   });
 
-  // Email escrito en el hero o el cierre de la home (EmailCta → ?email=).
+  // Email escrito en el hero o el cierre de la home (EmailCta → ?email=), o
+  // el enlace del recordatorio del CRM, que lo manda sin codificar: un «+»
+  // del correo llega como espacio y se devuelve a «+».
   useEffect(() => {
-    const prefill = new URLSearchParams(window.location.search).get("email");
+    const prefill = new URLSearchParams(window.location.search).get("email")?.trim().replace(/ /g, "+");
     if (prefill && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(prefill)) {
       setValue("email", prefill.trim().toLowerCase());
     }
