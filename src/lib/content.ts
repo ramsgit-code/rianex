@@ -175,7 +175,7 @@ export const content = {
           sector: "Marketing · Agentes de IA",
           tag: "Plataforma de agentes + captación",
           challenge:
-            "La agencia trabaja con una plataforma propia de agentes de IA que necesitaba piezas nuevas, y su captación y la de sus clientes B2B se hacían a mano, sin saber de dónde venía cada lead ni cuánto costaba cada contacto.",
+            "La agencia trabaja con una plataforma propia de agentes de IA que necesitaba piezas nuevas, y su captación y la de sus clientes B2B se hacían a mano, sin saber de dónde venía cada lead.",
           solution:
             "Con su equipo técnico construimos piezas de la plataforma: agentes conectados al CRM con permisos ajustados, cobro de APIs con el saldo de cada marca, la biblioteca de documentos y vídeo que encarga un agente. Y montamos su funnel en GoHighLevel y el outbound de sus clientes.",
           stack: ["MCP", "TypeScript", "PostgreSQL", "GoHighLevel", "Clay", "Valley"],
@@ -1238,7 +1238,7 @@ export const content = {
           sector: "Marketing · AI agents",
           tag: "Agent platform + lead gen",
           challenge:
-            "The agency works with its own AI agent platform that needed new parts, and its lead capture and that of its B2B clients was done by hand, without knowing where each lead came from or what each contact cost.",
+            "The agency works with its own AI agent platform that needed new parts, and its lead capture and that of its B2B clients was done by hand, without knowing where each lead came from.",
           solution:
             "Together with its tech team we built parts of the platform: agents connected to the CRM with scoped permissions, API charging from each brand's balance, the document library and video ordered by an agent. We also built its GoHighLevel funnel and its clients' outbound.",
           stack: ["MCP", "TypeScript", "PostgreSQL", "GoHighLevel", "Clay", "Valley"],

@@ -676,6 +676,15 @@ Por orden de impacto:
 
 ## Hecho
 
+- **Móvil más limpio (18-dic)**. «En el móvil hay mucha información». La
+  lista de casos pasa de 13.000 a 6.000 px: en el móvil cada caso es logo,
+  nombre, una línea, la cifra y «Leer el caso completo» (reto, solución, stack
+  y la tabla solo desde sm). En la ficha de caso, titular más pequeño, cifras
+  clave y «Qué montó» como lista sin cajas, y «Qué cambió» ya no repite las
+  tres cifras clave. En la portada, los trabajos sin la lista de tareas (un
+  enlace «Ver qué incluye») y sin herramientas y guías bajo «Cómo trabajamos».
+  De paso, fuera los dos últimos restos de coste en Kintai y Growth4U.
+
 - **Dozen con sus 30 registros (18-dic)**. La campaña de Meta trajo 30
   registros entre el 11-dic y su cierre; ahora es la cifra de su tarjeta, del
   resumen, de los resultados y de llms.txt (ES y EN). Sin coste por registro.

@@ -10,6 +10,9 @@ type PageShellProps = {
   wide?: boolean;
   /** Botón bajo el titular (fichas de servicio, sector y caso). */
   cta?: { href: string; label: string };
+  /** Titular algo más pequeño, para H1 largos (fichas de caso): en el móvil
+   *  ocupaban seis líneas. */
+  compact?: boolean;
 };
 
 export function PageShell({
@@ -18,6 +21,7 @@ export function PageShell({
   children,
   wide = false,
   cta,
+  compact = false,
 }: PageShellProps) {
   const widthClass = wide ? "section-wide" : "section";
 
@@ -29,7 +33,9 @@ export function PageShell({
         <Reveal priority>
           {/* el rótulo de sección (tag) ya no se pinta encima del titular: lo
               dice el propio H1 y el menú. Se conserva la prop por compatibilidad. */}
-          <h1 className="h-page max-w-[20ch] text-foreground">
+          <h1
+            className={`${compact ? "text-balance text-[clamp(1.85rem,4.4vw,3.5rem)] font-extrabold leading-[1.06] tracking-[-0.03em] max-w-[24ch]" : "h-page max-w-[20ch]"} text-foreground`}
+          >
             {title}
           </h1>
           {description && (

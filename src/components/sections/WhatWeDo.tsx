@@ -39,7 +39,7 @@ export function WhatWeDo() {
           ))}
         </ol>
 
-        <dl className="mt-14 grid grid-cols-1 gap-6 border-t border-paper/15 pt-8 text-[15px] sm:mt-20 lg:grid-cols-12 lg:gap-10">
+        <dl className="mt-14 hidden grid-cols-1 gap-6 border-t border-paper/15 pt-8 text-[15px] sm:mt-20 sm:grid lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">
             <dt className="font-display text-[12px] font-bold uppercase tracking-[0.14em] text-paper/50">{o.toolsLabel}</dt>
             <dd className="mt-2 leading-relaxed text-paper/75">{o.tools}</dd>

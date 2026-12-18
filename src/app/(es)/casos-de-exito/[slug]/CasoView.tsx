@@ -155,8 +155,9 @@ export function CasoView({ slug, lang }: { slug: string; lang: Lang }) {
         // Sin este botón la ficha no tenía ninguna llamada a la consultoría
         // hasta el pie, y en móvil el del menú va escondido.
         cta={{ href: href("/diagnostico"), label: c.pageCta.button }}
+        compact
       >
-        <div className="flex flex-col gap-14 sm:gap-20">
+        <div className="flex flex-col gap-12 sm:gap-20">
           <div className="-mt-4 flex flex-wrap items-center justify-between gap-4">
             <Link
               href={href("/casos-de-exito")}
@@ -192,9 +193,9 @@ export function CasoView({ slug, lang }: { slug: string; lang: Lang }) {
               <p className="eyebrow">
                 {t.keyFigures}
               </p>
-              <ul className="mt-3 grid gap-3 sm:grid-cols-3">
+              <ul className="mt-3 grid border-y border-border max-sm:divide-y max-sm:divide-border sm:grid-cols-3 sm:gap-3 sm:border-y-0">
                 {d.results.slice(0, 3).map((r) => (
-                  <li key={r} className="flex gap-2 border border-border bg-card p-4 text-sm leading-snug text-foreground">
+                  <li key={r} className="flex gap-2 py-3 text-[15px] leading-snug text-foreground sm:border sm:border-border sm:bg-card sm:p-4 sm:text-sm">
                     <Check size={16} aria-hidden className="mt-0.5 shrink-0 text-accent-text" />
                     <span>{r}</span>
                   </li>
@@ -245,9 +246,9 @@ export function CasoView({ slug, lang }: { slug: string; lang: Lang }) {
                   ))}
                 </div>
               </div>
-              <div className="flex flex-col justify-center border border-border p-8">
+              <div className="flex flex-col justify-center border-l-2 border-accent pl-5 sm:border sm:border-border sm:p-8">
                 <p className="eyebrow">{t.results.replace("{c}", d.client)}</p>
-                <p className="mt-4 font-display text-6xl font-extrabold leading-none tabular-nums text-accent sm:text-7xl">
+                <p className="mt-3 font-display text-5xl font-extrabold leading-none tabular-nums text-accent sm:mt-4 sm:text-7xl">
                   {ficha.metric}
                 </p>
                 <p className="mt-3 text-[15px] leading-snug text-foreground-muted">{ficha.metricLabel}</p>
@@ -258,9 +259,9 @@ export function CasoView({ slug, lang }: { slug: string; lang: Lang }) {
           <Reveal>
             <section>
               <SectionTitle>{t.built.replace("{c}", d.client)}</SectionTitle>
-              <ol className="mt-6 grid gap-5 sm:grid-cols-2">
+              <ol className="mt-5 grid border-y border-border max-sm:divide-y max-sm:divide-border sm:mt-6 sm:grid-cols-2 sm:gap-5 sm:border-y-0">
                 {d.built.map((b, i) => (
-                  <li key={b.title} className="card">
+                  <li key={b.title} className="py-4 sm:border sm:border-border sm:bg-card sm:p-6">
                     <span className="font-display text-[13px] font-bold tabular-nums tracking-[0.14em] text-accent-text">0{i + 1}</span>
                     <h3 className="mt-2 h-card text-foreground">{b.title}</h3>
                     <p className="mt-1.5 text-sm leading-relaxed text-foreground-muted">{b.desc}</p>
@@ -283,11 +284,13 @@ export function CasoView({ slug, lang }: { slug: string; lang: Lang }) {
             </section>
           </Reveal>
 
+          {/* Las tres primeras ya salen en «Cifras clave»: aquí solo el resto. */}
+          {d.results.length > 3 && (
           <Reveal>
             <section>
               <SectionTitle>{t.results.replace("{c}", d.client)}</SectionTitle>
               <ul className="mt-5 flex flex-col gap-3">
-                {d.results.map((r) => (
+                {d.results.slice(3).map((r) => (
                   <li key={r} className="flex items-start gap-2.5 leading-relaxed text-foreground-muted">
                     <Check size={18} className="mt-0.5 shrink-0 text-accent-text" />
                     {r}
@@ -296,6 +299,7 @@ export function CasoView({ slug, lang }: { slug: string; lang: Lang }) {
               </ul>
             </section>
           </Reveal>
+          )}
 
           {d.tasks && d.tasks.length > 0 && (
             <Reveal>

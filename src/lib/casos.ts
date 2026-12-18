@@ -444,7 +444,7 @@ export const CASOS: Record<string, Caso> = {
         "Con Growth4U, para Kintai: 584 empresas con su decisor, email verificado y móvil, el triple de móviles en un día y la lista cruzada con HubSpot y LinkedIn.",
       h1: "Kintai, con Growth4U: decisores, emails y móviles verificados para su prospección B2B",
       answer:
-        "Kintai, una fintech de Barcelona que da liquidez a pymes y autónomos con líneas de crédito y anticipo de facturas, necesitaba prospectar con una lista de empresas en la que faltaban decisores, emails y teléfonos. En un proyecto con Growth4U, completamos y verificamos 584 empresas cruzando varias fuentes, con el coste de cada acierto medido, y dejamos la lista lista para enviar: cruzada con HubSpot, sin duplicados y con las personas que no hay que contactar fuera.",
+        "Kintai, una fintech de Barcelona que da liquidez a pymes y autónomos con líneas de crédito y anticipo de facturas, necesitaba prospectar con una lista de empresas en la que faltaban decisores, emails y teléfonos. En un proyecto con Growth4U, completamos y verificamos 584 empresas cruzando varias fuentes y dejamos la lista preparada para enviar: cruzada con HubSpot, sin duplicados y con las personas que no hay que contactar fuera.",
       context: [
         "La lista de partida tenía 584 empresas y 759 contactos, pero 183 empresas no tenían a nadie con quien hablar.",
         "Solo el 9 % de los contactos tenía móvil, y muchos correos no estaban verificados: enviar así quemaba el dominio.",
@@ -454,7 +454,7 @@ export const CASOS: Record<string, Caso> = {
         { title: "Decisores", desc: "Por varias vías y midiendo cada una: Clay encontró el decisor en 43 de 69 empresas (62 %) y la lectura del Registro Mercantil con IA, en 76 de 101 (75 %)." },
         { title: "Email en cascada con doble verificación", desc: "Varios proveedores en orden, y cada correo verificado dos veces antes de darlo por bueno." },
         { title: "Móviles verificados", desc: "Varios proveedores de teléfono y una comprobación de cada número para quedarse solo con móviles españoles reales." },
-        { title: "Lista lista para enviar", desc: "Cada contacto clasificado en enviar, revisar o no subir, con una regla de limpieza de nombres y las listas de no contactar." },
+        { title: "Lista preparada para enviar", desc: "Cada contacto clasificado en enviar, revisar o no subir, con una regla de limpieza de nombres y las listas de no contactar." },
         { title: "Cruce con HubSpot y LinkedIn", desc: "Los contactos de las campañas de LinkedIn cruzados con HubSpot: 668 nuevos, 61 que ya estaban y 33 dudosos para revisar a mano. Y los interesados de LinkedIn, en una lista para llamar." },
       ],
       results: [
@@ -483,7 +483,7 @@ export const CASOS: Record<string, Caso> = {
         "With Growth4U, for Kintai: 584 companies with their decision-maker, verified email and mobile, three times more mobiles in a day, matched with HubSpot.",
       h1: "Kintai, with Growth4U: verified decision-makers, emails and mobiles for B2B prospecting",
       answer:
-        "Kintai, a Barcelona fintech that gives small businesses and the self-employed working capital through credit lines and invoice advances, needed to prospect from a company list that was missing decision-makers, emails and phones. In a project with Growth4U, we completed and verified 584 companies by crossing several sources, measuring the cost of each hit, and left the list ready to send: matched with HubSpot, with no duplicates and with the people who must not be contacted taken out.",
+        "Kintai, a Barcelona fintech that gives small businesses and the self-employed working capital through credit lines and invoice advances, needed to prospect from a company list that was missing decision-makers, emails and phones. In a project with Growth4U, we completed and verified 584 companies by crossing several sources and left the list ready to send: matched with HubSpot, with no duplicates and with the people who must not be contacted taken out.",
       context: [
         "The starting list had 584 companies and 759 contacts, but 183 companies had nobody to talk to.",
         "Only 9% of contacts had a mobile, and many emails were unverified: sending like that would burn the domain.",
