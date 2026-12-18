@@ -506,17 +506,6 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
 - [ ] **Página de LinkedIn de Rianex**: pegar el eslogan y la descripción
       nuevos (en `linkedin/textos-linkedin-es.md` de tu carpeta local).
 
-- [ ] **Clientes de Growth4U con nombre en /casos-de-exito (18-dic)**.
-      Por petición tuya ya salen con su página Monzo, Kintai, Teros, Hulahoop
-      y Dozen (además de Hospital Capilar), todos «con Growth4U», y Paymatico
-      y Viday como apoyo puntual dentro del caso de Growth4U. Antes de
-      moverlo en LinkedIn o en propuestas: (1) confirmar que Growth4U y cada
-      cliente están de acuerdo en salir con nombre, sobre todo Monzo; (2)
-      confirmar lo de Paymatico (captación en GoHighLevel), que en las notas
-      solo constaba como tarea. Kintai ya va como fintech de Barcelona de
-      financiación para pymes y autónomos (kintai.com, 18-dic). Las cifras salen de ~/Documents/GROWTH4U y
-      del inventario del 25-nov; no hay ninguna de ventas ni reuniones.
-
 ## Código
 
 - [ ] **Medir el trabajo del 12 y 13-dic hacia el 7 y el 21 de enero de
@@ -647,6 +636,12 @@ Por orden de impacto:
 - [ ] **Textos legales con `noindex`** (prioridad baja).
 
 ## Hecho
+
+- **Clientes de Growth4U con nombre: confirmado (18-dic)**. Ramiro confirma
+  que tiene permiso para publicar con nombre a Monzo, Kintai, Teros,
+  Hulahoop, Dozen, Paymatico y Viday, y que lo de Paymatico (captación en
+  GoHighLevel) se hizo. Kintai corregido como fintech de financiación para
+  pymes y autónomos (PR #176).
 
 - **Fuera el panel de admin; las reseñas de Sortlist en la web (18-dic)**.
   Ramiro: «eliminame el panel de admin, no aporta valor», y que los
