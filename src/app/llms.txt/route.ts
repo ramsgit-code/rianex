@@ -4,6 +4,7 @@ import { getAllPosts } from "@/lib/blog";
 import { SECTORES } from "@/lib/sectores";
 import { CASOS } from "@/lib/casos";
 import { LINEAS, ofertasDeLinea, precioTexto } from "@/lib/ofertas";
+import { LASTMOD, formatDate } from "@/lib/lastmod";
 
 // llms.txt generado en cada build, no escrito a mano.
 //
@@ -39,7 +40,7 @@ presencial en Ávila y Castilla y León, y remota para el resto. Trabaja en
 español para el mercado español y latinoamericano, y en inglés cuando el
 proyecto lo pide (GoHighLevel implementation in Spain, con RGPD/LSSI y
 WhatsApp con número español).
-Actualizado: 16 de diciembre de 2026.
+Actualizado: __FECHA__.
 
 ## Para quién
 Pymes y empresas medianas B2B que quieren automatizar con IA procesos que hoy
@@ -94,7 +95,13 @@ Hospital Capilar es un proyecto con Growth4U, no un caso propio.`;
 export async function GET() {
   const posts = getAllPosts();
 
-  const secciones: string[] = [CABECERA];
+  // La fecha sale de lo último que ha cambiado (LASTMOD de las páginas y la
+  // fecha de actualización de los artículos), no de un texto escrito a mano.
+  const ultima = [
+    ...Object.values(LASTMOD),
+    ...posts.map((p) => p.updatedAt.toISOString().slice(0, 10)),
+  ].sort().at(-1)!;
+  const secciones: string[] = [CABECERA.replace("__FECHA__", formatDate(ultima, "es"))];
 
   // Las fichas de servicio, agrupadas por el trabajo del que son pieza.
   const { items, groups } = content.es.servicios;
@@ -161,7 +168,13 @@ export async function GET() {
 
 La web está también en inglés bajo ${BASE_URL}/en, con los artículos del blog traducidos en ${BASE_URL}/en/blog.
 
-Cada artículo, cada servicio, cada sector, cada caso y la página de ofertas tienen una versión en Markdown: basta con añadir \`.md\` a su URL (por ejemplo ${BASE_URL}/blog/${posts[0]?.slug ?? ""}.md, ${BASE_URL}/servicios/agente-ia-whatsapp.md o ${BASE_URL}/ofertas.md).`);
+La portada, cada artículo, cada servicio, cada sector, cada caso y la página de ofertas tienen una versión en Markdown: basta con añadir \`.md\` a su URL (por ejemplo ${BASE_URL}/blog/${posts[0]?.slug ?? ""}.md, ${BASE_URL}/servicios/agente-ia-whatsapp.md o ${BASE_URL}/ofertas.md; la de la portada es ${BASE_URL}/index.md). La misma URL de la página la devuelve en Markdown si la petición lo prefiere en la cabecera \`Accept: text/markdown\`.`);
+
+  secciones.push(`## Para agentes de IA (MCP)
+Servidor MCP en ${BASE_URL}/mcp (Streamable HTTP, sin autenticación; descripción en ${BASE_URL}/.well-known/mcp.json). Herramientas:
+- \`consultar_servicios\`: los cuatro trabajos, las ofertas con precio cerrado y los rangos de precio, en datos estructurados (en español o en inglés)
+- \`ver_huecos_consultoria\`: huecos libres en los próximos días para la consultoría gratuita de 30 minutos, con el enlace para reservar
+- \`pedir_consultoria\`: pide la consultoría gratuita en nombre de una persona; solo con su permiso y después de que haya aceptado la política de privacidad (${BASE_URL}/privacidad). Le llega un correo de confirmación.`);
 
   // El blog agrupado por cluster: le da al modelo la estructura tematica, que
   // es justo lo que un indice plano de titulos no transmite.

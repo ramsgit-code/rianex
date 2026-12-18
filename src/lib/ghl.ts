@@ -211,7 +211,8 @@ export async function createOpportunity(payload: GHLOpportunityPayload) {
 // Builds the customFields array for the opportunity from form data
 export function buildOpportunityFields(
   data: Record<string, unknown>,
-  score: number,
+  /** null: sin puntuar (las solicitudes que llegan por MCP no traen los datos de la puntuación). */
+  score: number | null,
   tier: string
 ): { id: string; field_value: string }[] {
   const str = (v: unknown) => String(v ?? "").trim();
@@ -231,11 +232,38 @@ export function buildOpportunityFields(
     { id: OPP_FIELDS.pais,               field_value: str(data.pais) },
     { id: OPP_FIELDS.como_conociste,     field_value: str(data.como_conociste) },
     { id: OPP_FIELDS.notas,              field_value: str(data.notas) },
-    { id: OPP_FIELDS.lead_score,         field_value: String(score) },
+    { id: OPP_FIELDS.lead_score,         field_value: score === null ? "" : String(score) },
     { id: OPP_FIELDS.lead_tier,          field_value: tier.toUpperCase() },
   ].filter((f) => f.field_value !== "");
 }
 
 export function buildCustomFields(data: Record<string, unknown>) {
   return buildOpportunityFields(data, data.lead_score as number, data.lead_tier as string);
+}
+
+// Huecos libres de un calendario (API v2, «Get Free Slots»). Devuelve, por
+// día (AAAA-MM-DD), las horas de inicio libres en la zona horaria pedida.
+// Lo usa el servidor MCP (src/app/mcp/route.ts) para la consultoría.
+export async function freeSlots(
+  calendarId: string,
+  start: Date,
+  end: Date,
+  timezone: string
+): Promise<Record<string, string[]>> {
+  const qs = new URLSearchParams({
+    startDate: String(start.getTime()),
+    endDate: String(end.getTime()),
+    timezone,
+  });
+  const body = (await ghlFetch(`/calendars/${calendarId}/free-slots?${qs}`, {
+    method: "GET",
+    headers: { Version: "2021-04-15" },
+  })) as Record<string, unknown>;
+  const dias: Record<string, string[]> = {};
+  for (const [dia, valor] of Object.entries(body ?? {})) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(dia)) continue;
+    const slots = (valor as { slots?: unknown })?.slots;
+    if (Array.isArray(slots)) dias[dia] = slots.filter((x): x is string => typeof x === "string");
+  }
+  return dias;
 }
