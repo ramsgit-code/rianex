@@ -77,6 +77,7 @@ const L = {
     context: "Contexto",
     built: "Qué construimos",
     results: "Resultados",
+    tasks: "Tarea a tarea",
     sector: "Sector",
     forWhoShort: "Para quién",
     problemShort: "Problema",
@@ -113,6 +114,7 @@ const L = {
     context: "Context",
     built: "What we built",
     results: "Results",
+    tasks: "Task by task",
     sector: "Sector",
     forWhoShort: "Who it is for",
     problemShort: "Problem",
@@ -274,6 +276,7 @@ function casoMd(slug: string, lang: Lang): string | null {
     seccion(t.context, d.context.join("\n\n")),
     seccion(t.built, lista(d.built.map((b) => `${b.title}: ${b.desc}`))),
     seccion(t.results, lista(d.results)),
+    d.tasks?.length ? seccion(t.tasks, lista(d.tasks.map((x) => `${x.date} · ${x.title}: ${x.desc}`))) : "",
     d.quote ? `> ${d.quote.text}\n>\n> ${d.quote.author}, ${d.quote.role}` : "",
     d.sector ? seccion(t.sector, enlace(`/soluciones/${d.sector}`, lang)) : "",
     seccion(
