@@ -49,9 +49,8 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
          proyectos están en borrador con 0 reseñas) y, cuando exista la
          ficha, en Google.
       3. Corregir lo que dicen los directorios, que es lo que lee quien busca
-         la marca: Sortlist enseña «€1000 - €1000000 / project», otra
-         dirección y, en la descripción (ES y EN), un «discovery» de 1.500 €
-         y «150 €/mes» para clínicas y portales, que ya no existen (18-dic); TechBehemoths, «Freelancer» y sin reseñas; Europages
+         la marca: Sortlist enseña «€1000 - €1000000 / project» y otra
+         dirección (la descripción y el eslogan, corregidos el 18-dic); TechBehemoths, «Freelancer» y sin reseñas; Europages
          sigue viva en francés aunque la dieron por rechazada el 14-dic.
       4. La página de LinkedIn de Rianex es el primer resultado de la marca y
          tiene 7 seguidores: invitar a tus contactos desde tu perfil.
@@ -636,6 +635,12 @@ Por orden de impacto:
 - [ ] **Textos legales con `noindex`** (prioridad baja).
 
 ## Hecho
+
+- **Descripción de Sortlist al día (18-dic)**. Eslogan y descripción
+  reescritos en español e inglés con los cuatro trabajos, sin discovery de
+  pago y con la operación a 390 €/mes; Sortlist tradujo solo el francés,
+  italiano, neerlandés y alemán. Límite del campo: 2.000 caracteres. Siguen
+  mal el rango «€1000 - €1000000 / project» y la dirección.
 
 - **Clientes de Growth4U con nombre: confirmado (18-dic)**. Ramiro confirma
   que tiene permiso para publicar con nombre a Monzo, Kintai, Teros,
