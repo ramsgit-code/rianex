@@ -626,6 +626,8 @@ export function getCaso(slug: string, lang: Lang) {
 /**
  * Clientes de Growth4U en los que Ramiro ha trabajado dentro de su equipo.
  * No son clientes directos de Rianex: en la web van siempre «con Growth4U».
+ * Desde el 18-dic llevan su logo en /casos-de-exito (con permiso, según
+ * Ramiro), en blanco como los demás; en la portada siguen solo los propios.
  */
 export const CON_GROWTH4U: readonly string[] = ["Hospital Capilar", "Monzo", "Kintai", "Teros", "Hulahoop", "Dozen"];
 

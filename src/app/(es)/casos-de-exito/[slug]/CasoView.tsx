@@ -23,6 +23,11 @@ const LOGO_DIMENSIONS: Record<string, { width: number; height: number }> = {
   "/logos/eventos-barcelona.png": { width: 435, height: 117 },
   "/logos/growth4u.png": { width: 339, height: 64 },
   "/logos/tribeca.png": { width: 800, height: 800 },
+  "/logos/monzo.png": { width: 690, height: 120 },
+  "/logos/kintai.png": { width: 554, height: 134 },
+  "/logos/teros.png": { width: 465, height: 124 },
+  "/logos/hulahoop.png": { width: 333, height: 71 },
+  "/logos/dozen.png": { width: 438, height: 120 },
 };
 
 const LABELS = {

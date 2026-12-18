@@ -10,6 +10,11 @@ export const LOGOS = {
   eventosBarcelona: "/logos/eventos-barcelona.png",
   growth4u: "/logos/growth4u.png",
   tribeca: "/logos/tribeca.png",
+  monzo: "/logos/monzo.png",
+  kintai: "/logos/kintai.png",
+  teros: "/logos/teros.png",
+  hulahoop: "/logos/hulahoop.png",
+  dozen: "/logos/dozen.png",
 };
 
 export const content = {
@@ -194,8 +199,7 @@ export const content = {
         {
           client: "Monzo",
           slug: "monzo",
-          // Sin logo: es cliente de Growth4U; los logos son solo de clientes propios.
-          logo: "",
+          logo: LOGOS.monzo,
           sector: "Banca · España",
           tag: "Con Growth4U · Captación de asesorías y gestorías",
           challenge:
@@ -209,8 +213,7 @@ export const content = {
         {
           client: "Kintai",
           slug: "kintai",
-          // Sin logo: es cliente de Growth4U; los logos son solo de clientes propios.
-          logo: "",
+          logo: LOGOS.kintai,
           sector: "Financiación para pymes · Barcelona",
           tag: "Con Growth4U · Listas B2B y outbound",
           challenge:
@@ -224,8 +227,7 @@ export const content = {
         {
           client: "Teros",
           slug: "teros",
-          // Sin logo: es cliente de Growth4U; los logos son solo de clientes propios.
-          logo: "",
+          logo: LOGOS.teros,
           sector: "Software · Agentes de IA",
           tag: "Con Growth4U · Prospección B2B y llamadas en caliente",
           challenge:
@@ -239,8 +241,7 @@ export const content = {
         {
           client: "Hulahoop",
           slug: "hulahoop",
-          // Sin logo: es cliente de Growth4U; los logos son solo de clientes propios.
-          logo: "",
+          logo: LOGOS.hulahoop,
           sector: "Fintech · Barcelona",
           tag: "Con Growth4U · Atribución de leads y outbound medido",
           challenge:
@@ -254,8 +255,7 @@ export const content = {
         {
           client: "Dozen",
           slug: "dozen",
-          // Sin logo: es cliente de Growth4U; los logos son solo de clientes propios.
-          logo: "",
+          logo: LOGOS.dozen,
           sector: "Inversión · Producto regulado",
           tag: "Con Growth4U · Campañas de Meta y Google Ads",
           challenge:
@@ -1262,8 +1262,7 @@ export const content = {
         {
           client: "Monzo",
           slug: "monzo",
-          // Sin logo: es cliente de Growth4U; los logos son solo de clientes propios.
-          logo: "",
+          logo: LOGOS.monzo,
           sector: "Banking · Spain",
           tag: "With Growth4U · Reaching accountancy firms",
           challenge:
@@ -1277,8 +1276,7 @@ export const content = {
         {
           client: "Kintai",
           slug: "kintai",
-          // Sin logo: es cliente de Growth4U; los logos son solo de clientes propios.
-          logo: "",
+          logo: LOGOS.kintai,
           sector: "SME financing · Barcelona",
           tag: "With Growth4U · B2B lists and outbound",
           challenge:
@@ -1292,8 +1290,7 @@ export const content = {
         {
           client: "Teros",
           slug: "teros",
-          // Sin logo: es cliente de Growth4U; los logos son solo de clientes propios.
-          logo: "",
+          logo: LOGOS.teros,
           sector: "Software · AI agents",
           tag: "With Growth4U · B2B prospecting and warm calls",
           challenge:
@@ -1307,8 +1304,7 @@ export const content = {
         {
           client: "Hulahoop",
           slug: "hulahoop",
-          // Sin logo: es cliente de Growth4U; los logos son solo de clientes propios.
-          logo: "",
+          logo: LOGOS.hulahoop,
           sector: "Fintech · Barcelona",
           tag: "With Growth4U · Lead attribution and measured outbound",
           challenge:
@@ -1322,8 +1318,7 @@ export const content = {
         {
           client: "Dozen",
           slug: "dozen",
-          // Sin logo: es cliente de Growth4U; los logos son solo de clientes propios.
-          logo: "",
+          logo: LOGOS.dozen,
           sector: "Investment · Regulated product",
           tag: "With Growth4U · Meta and Google Ads campaigns",
           challenge:
