@@ -13,6 +13,27 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
 
 ## Para Ramiro (requieren login o una decisión)
 
+- [ ] **Google Ads: contar solo los formularios enviados (18-dic)**. La web
+      tiene ya página de «solicitud enviada» (ver «Hecho»). Falta, en la
+      cuenta de Google Ads de Ramiro:
+      1. En el objetivo «Los clientes solicitan un presupuesto», la página que
+         hay que poner es `https://www.rianex.es/diagnostico/gracias` (no la
+         portada, que contaría cada visita como cliente).
+      2. Si Google Ads pide instalar una etiqueta propia (un código que
+         empieza por `AW-`), pasármela: se añade al `GA_INIT` de
+         `RootDocument` junto a la de GA4. Si reconoce la etiqueta que ya
+         tiene la web (G-TN15MVTWRB), no hay que tocar nada.
+      3. **Decisión pendiente: permiso de publicidad en el aviso de cookies.**
+         Hoy «Aceptar» solo concede `analytics_storage`; `ad_storage`,
+         `ad_user_data` y `ad_personalization` van siempre denegados
+         (`src/lib/consent.ts`). Con eso Google Ads recibe la visita sin
+         cookies y no puede unirla al clic del anuncio: en una cuenta pequeña
+         las conversiones saldrán a cero o casi, porque el modelado de Google
+         necesita mucho volumen. Para que cuenten hay que conceder también
+         los permisos de publicidad al aceptar y decirlo en el aviso y en la
+         política de cookies (Google Ads como finalidad publicitaria). No se
+         ha tocado sin que Ramiro lo decida.
+
 - [ ] **Buscar «rianex» en Google no saca la web la primera (18-dic)**. La
       portada está indexada y es la primera para «rianex.es», «rianex
       agencia» y «rianex automatización con ia». Para «rianex» a secas, en una
@@ -675,6 +696,33 @@ Por orden de impacto:
 - [ ] **Textos legales con `noindex`** (prioridad baja).
 
 ## Hecho
+
+- **Página de «solicitud enviada» para medir conversiones (18-dic)**. Ramiro
+  está montando una campaña en Google Ads y la conversión por página apuntaba
+  a la portada. Antes el formulario confirmaba en la misma URL.
+  - `/diagnostico/gracias` y `/en/diagnostico/gracias`: `noindex`, fuera del
+    sitemap, de llms.txt y del Markdown. Enseñan lo que antes salía dentro del
+    formulario: el aviso de recibido, el botón del calendario con los datos
+    ya rellenos y el chat de precualificación si hay token.
+  - Al enviarse bien, `DiagnosticForm` (página de consultoría y landings
+    `/l/…`) guarda nombre, contacto y token en `sessionStorage`
+    (`src/lib/solicitud.ts`, nada en la URL) y va a la página con carga
+    completa. `generate_lead` se manda desde allí, una vez por solicitud
+    (marca `contada`), con sector, idioma y landing.
+  - Sin solicitud en la pestaña la página no se enseña: el script en línea de
+    `RootDocument` devuelve al formulario antes de cargar gtag.js, así que
+    entrar escribiendo la dirección no cuenta. Con solicitud, gtag.js se pide
+    al momento en vez de esperar a la primera interacción o a los 3,5 s.
+  - Si el navegador no deja escribir en `sessionStorage`, la confirmación
+    sale en la misma página como antes. Si se vuelve atrás y el navegador
+    restaura el formulario (bfcache), se enseña la confirmación y no el
+    formulario bloqueado.
+  - El pie no repite la banda de «pide el mapa» en esa página. La política de
+    cookies (ES y EN) dice lo del almacenamiento de sesión.
+  - Probado en local con `/api/leads` interceptado (sin crear leads) y
+    Google cortado: envío en castellano, inglés y desde una landing a 390 px,
+    entrada directa (con y sin `gclid`), recarga, calendario, chat,
+    almacenamiento bloqueado y vuelta atrás simulada.
 
 - **Móvil más limpio (18-dic)**. «En el móvil hay mucha información». La
   lista de casos pasa de 13.000 a 6.000 px: en el móvil cada caso es logo,

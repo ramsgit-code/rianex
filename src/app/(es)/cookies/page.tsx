@@ -41,8 +41,11 @@ export default function CookiesPage() {
         <P>
           <strong className="text-foreground">Técnicas (necesarias).</strong> Guardan tu
           preferencia de idioma y el estado del aviso de cookies mediante
-          almacenamiento local. Son imprescindibles para el funcionamiento del sitio y
-          no requieren consentimiento.
+          almacenamiento local. Cuando envías el formulario de consultoría, tu nombre y
+          tu contacto se guardan en el almacenamiento de sesión del navegador para
+          enseñarte la confirmación y dejar rellena la reserva de la cita; se borran al
+          cerrar la pestaña y no salen de tu dispositivo. Son imprescindibles para el
+          funcionamiento del sitio y no requieren consentimiento.
         </P>
         <P>
           <strong className="text-foreground">Analíticas.</strong> Si
