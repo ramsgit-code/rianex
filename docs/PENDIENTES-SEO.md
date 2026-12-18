@@ -664,9 +664,14 @@ Por orden de impacto:
     editan allí: la confirmación hablaba de «diagnóstico» y de «proceso
     comercial», y el aviso interno solo decía «Empresa:», vacío. Reescritos
     el 17-dic en `docs/correos-crm/` (confirmación con la llamada y el mapa;
-    aviso con todos los datos del formulario y enlace a la ficha). **Falta
-    pegarlos en el editor de la automatización**: hace falta sesión en el
-    CRM de Rianex.
+    aviso con todos los datos del formulario y enlace a la ficha); el 18-dic
+    la confirmación pasó a texto plano (PR #166). **Pegados en GHL el
+    18-dic** (automatización en la versión 13, publicada) y comprobados con
+    una oportunidad de prueba creada a mano en el contacto de pruebas: los
+    dos correos salen con los campos rellenos, la reserva prellenada y la
+    baja en castellano. Al aviso interno GHL le añade al final su línea de
+    baja en inglés. Falta reescribir el recordatorio de «New
+    incomplete-lead» («Completa tu Diagnóstico»).
   - Para probar el formulario sin contar una conversión, cortar las
     llamadas a Google Analytics en el navegador de la prueba.
 

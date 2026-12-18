@@ -3,10 +3,25 @@
 Los dos correos que salen cuando alguien completa el formulario de la
 consultoría (`/diagnostico` y las landings `/l/…`). No los manda la web: los
 manda la automatización **«New lead»** de GoHighLevel, que se dispara al
-crearse la oportunidad en el pipeline «CRM», etapa «New Lead». Su contenido no
-se puede leer ni cambiar por la API: se edita en el editor de la automatización,
-en la vista de código de cada acción de correo. Esta carpeta es la copia de
-referencia; si se cambia allí, se cambia aquí.
+crearse la oportunidad en el pipeline «CRM» (cualquier etapa). Su contenido no
+se puede leer ni cambiar por la API pública. Esta carpeta es la copia de
+referencia; si se cambia allí, se cambia aquí. Pegados en GHL el 18-dic-2026.
+
+Dónde vive cada uno en GHL:
+
+- **Confirmación**: la acción «Email» está enlazada a la plantilla «Bienvenida
+  (ES)» del constructor de correos (tipo HTML, «Sync Edits to Template»
+  activado; solo la usa esta automatización). El cuerpo se cambia en esa
+  plantilla: en la acción, menú ⋮ de la vista previa, «Edit design», se
+  sustituye todo el código y se guarda con el disquete. El asunto está en la
+  acción.
+- **Aviso interno**: acción «Internal Notification» (a todos los usuarios, que
+  hoy es solo Ramiro). Su editor es de texto enriquecido: acepta las tablas,
+  pero añade su tipografía a cada celda. Al final GHL añade una línea de baja
+  en inglés.
+
+Después de cambiar una acción hay que pulsar «Save action» y el «Save» azul de
+arriba, que sube la versión de la automatización.
 
 | Correo | A quién | Asunto | Fichero |
 |---|---|---|---|
