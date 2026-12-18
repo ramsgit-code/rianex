@@ -27,6 +27,7 @@ arriba, que sube la versión de la automatización.
 |---|---|---|---|
 | Confirmación | Al lead | `{{contact.first_name}}, he recibido tu solicitud` | `confirmacion-consultoria.html` (texto: `confirmacion-consultoria.txt`) |
 | Aviso interno | A Ramiro (su correo de usuario del CRM) | `Lead nuevo en la web: {{contact.name}} · {{contact.company_name}}` | `aviso-lead-nuevo.html` |
+| Recordatorio (automatización «New incomplete-lead») | Al lead que se quedó en el primer paso | `{{contact.first_name}}, tu solicitud se quedó a medias` | `recordatorio-lead-incompleto.html` (texto: `recordatorio-lead-incompleto.txt`) |
 
 Remitente de los dos: `Rianex <hola@rianex.es>`.
 
@@ -62,3 +63,17 @@ Remitente de los dos: `Rianex <hola@rianex.es>`.
 Enviar el formulario con el correo de pruebas y leer en el CRM el correo que
 salió (`/conversations/messages/email/<id>`). Ver `docs/PENDIENTES-SEO.md`,
 «Prueba real del formulario de la consultoría».
+
+## El recordatorio del lead incompleto
+
+Lo manda otra automatización, **«New incomplete-lead»**: se dispara cuando se
+crea un contacto con la etiqueta `lead-incompleto` (el primer paso del
+formulario), espera 10 minutos y, si el contacto no tiene `lead-completo`,
+avisa a Ramiro y manda este correo. Uno solo, sin más insistencia. El correo
+va escrito dentro de la acción «Email» (sin plantilla, editor tiptap), igual
+que el aviso. El enlace «seguir aquí» abre `/diagnostico?email=…`, que deja el
+correo puesto; el formulario no recuerda el resto de lo que escribió.
+Pegado en GHL el 18-dic-2026 (versión 7). El aviso interno de esta
+automatización («Nuevo lead incompleto - Rianex», nombre y correo) no se ha
+tocado.
+
