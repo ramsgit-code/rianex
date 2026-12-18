@@ -670,8 +670,10 @@ Por orden de impacto:
     una oportunidad de prueba creada a mano en el contacto de pruebas: los
     dos correos salen con los campos rellenos, la reserva prellenada y la
     baja en castellano. Al aviso interno GHL le añade al final su línea de
-    baja en inglés. Falta reescribir el recordatorio de «New
-    incomplete-lead» («Completa tu Diagnóstico»).
+    baja en inglés. El recordatorio de «New incomplete-lead»
+    («Completa tu Diagnóstico») se reescribió y pegó el mismo 18-dic
+    (`recordatorio-lead-incompleto.html`, versión 7); sin probar con un
+    envío real, porque solo salta con un contacto nuevo.
   - Para probar el formulario sin contar una conversión, cortar las
     llamadas a Google Analytics en el navegador de la prueba.
 
