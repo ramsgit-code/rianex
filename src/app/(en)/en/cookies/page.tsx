@@ -49,7 +49,10 @@ export default function CookiePolicyPage() {
         <H>2. Cookies we use</H>
         <P>
           <strong className="text-foreground">Technical (necessary).</strong> They store your
-          language preference and the state of the cookie notice using local storage. They are
+          language preference and the state of the cookie notice using local storage. When you
+          send the consultation form, your name and contact details are kept in the
+          browser&apos;s session storage to show you the confirmation and prefill the booking;
+          they are deleted when you close the tab and never leave your device. They are
           essential for the site to work and do not require consent.
         </P>
         <P>

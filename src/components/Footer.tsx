@@ -15,7 +15,15 @@ export function Footer() {
   const year = new Date().getFullYear();
   // ni en /diagnostico ni en la home (que ya cierra con su propio bloque)
   // repetimos la llamada a la consultoría
-  const showCta = !["/diagnostico", "/en/diagnostico", "/", "/en"].includes(pathname);
+  const showCta = ![
+    "/diagnostico",
+    "/en/diagnostico",
+    // ni a quien acaba de pedirla (página de «solicitud enviada»)
+    "/diagnostico/gracias",
+    "/en/diagnostico/gracias",
+    "/",
+    "/en",
+  ].includes(pathname);
 
   return (
     <footer className="relative border-t border-border bg-ink text-paper">

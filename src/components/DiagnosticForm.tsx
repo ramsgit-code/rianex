@@ -8,10 +8,11 @@ import { z } from "zod";
 import { motion, AnimatePresence } from "motion/react";
 import { ArrowRight, ArrowLeft, CheckCircle, Loader2 } from "lucide-react";
 import { useLang } from "@/components/LanguageProvider";
-import { ChatPrecualificacion } from "@/components/ChatPrecualificacion";
+import { SolicitudAcciones } from "@/components/SolicitudAcciones";
 import { getForm } from "@/lib/formContent";
 import { HONEYPOT_FIELD } from "@/lib/lead-schema";
 import { leerOrigen } from "@/lib/origen";
+import { GRACIAS_PATH, guardarSolicitud, leerSolicitud, type Solicitud } from "@/lib/solicitud";
 
 const TOTAL_STEPS = 5;
 
@@ -44,23 +45,34 @@ const selectClass =
  * (/l/<servicio>). Viaja con las UTM de la URL como "origen" del lead.
  */
 export function DiagnosticForm({ landing }: { landing?: string } = {}) {
-  const { lang } = useLang();
+  const { lang, localize } = useLang();
   const f = getForm(lang);
 
   const [step, setStep] = useState(1);
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [submitError, setSubmitError] = useState("");
-  // Chat de precualificación: solo si /api/leads devuelve token (clave activa).
-  const [chatToken, setChatToken] = useState<string | null>(null);
-  const [chatOpen, setChatOpen] = useState(false);
-  // datos para prellenar el formulario del calendario de GHL tras enviar
-  const [booking, setBooking] = useState<{
-    firstName: string;
-    lastName: string;
-    email: string;
-    phone: string;
-  } | null>(null);
+  // Solicitud ya enviada: los datos para rellenar la reserva del calendario
+  // de GHL y el token del chat de precualificación (si /api/leads lo devuelve).
+  const [solicitud, setSolicitud] = useState<Solicitud | null>(null);
+
+  // Al enviar se sale de esta página hacia la de «solicitud enviada» con el
+  // botón aún bloqueado. Si el visitante vuelve atrás y el navegador restaura
+  // esta página tal cual la dejó (bfcache), se le enseña la confirmación en
+  // vez del formulario bloqueado, para que no lo mande otra vez.
+  useEffect(() => {
+    const alVolver = (e: PageTransitionEvent) => {
+      if (!e.persisted) return;
+      const s = leerSolicitud();
+      if (s) {
+        setSolicitud(s);
+        setSubmitted(true);
+      }
+      setLoading(false);
+    };
+    window.addEventListener("pageshow", alVolver);
+    return () => window.removeEventListener("pageshow", alVolver);
+  }, []);
 
   const schema = useMemo(
     () =>
@@ -171,6 +183,7 @@ export function DiagnosticForm({ landing }: { landing?: string } = {}) {
     if (data.web) data.web = data.web.trim().toLowerCase();
     setLoading(true);
     setSubmitError("");
+    let saliendo = false;
     try {
       const res = await fetch("/api/leads", {
         method: "POST",
@@ -184,23 +197,34 @@ export function DiagnosticForm({ landing }: { landing?: string } = {}) {
         return;
       }
       const result = await res.json().catch(() => ({}));
-      if (typeof result.chatToken === "string") setChatToken(result.chatToken);
       const [bFirst, ...bRest] = data.nombre.trim().split(" ");
-      setBooking({
+      const enviada: Solicitud = {
         firstName: bFirst,
         lastName: bRest.join(" "),
         email: data.email,
         phone: data.telefono,
-      });
-      // Conversion principal de la web (evento recomendado de GA4, marcado
-      // como evento clave). Sin datos personales: solo sector e idioma. Si el
-      // visitante no acepto cookies, Consent Mode lo manda sin identificador.
+        ...(typeof result.chatToken === "string" ? { chatToken: result.chatToken } : {}),
+        sector: data.sector,
+        ...(landing ? { landing } : {}),
+      };
+      // Lo normal: a la página de «solicitud enviada», que es la que cuenta la
+      // conversión (generate_lead en GA4 y la visita que mide Google Ads). Con
+      // carga completa y no con el router, para que sea una visita de página
+      // de verdad. El botón se queda bloqueado mientras se sale.
+      if (guardarSolicitud(enviada)) {
+        saliendo = true;
+        window.location.assign(localize(GRACIAS_PATH));
+        return;
+      }
+      // Si el navegador no deja guardar los datos (almacenamiento bloqueado),
+      // la confirmación se enseña aquí mismo, como antes del 18-dic-2026.
       window.gtag?.("event", "generate_lead", { sector: data.sector, idioma: lang, ...(landing ? { landing } : {}) });
+      setSolicitud(enviada);
       setSubmitted(true);
     } catch {
       setSubmitError(f.errors.connFail);
     } finally {
-      setLoading(false);
+      if (!saliendo) setLoading(false);
     }
   };
 
@@ -221,20 +245,6 @@ export function DiagnosticForm({ landing }: { landing?: string } = {}) {
     </select>
   );
 
-  // Enlace al calendario de GHL con los datos del lead como parámetros,
-  // para que su formulario de reserva salga ya prellenado (solo confirmar).
-  const buildCalendarUrl = () => {
-    const base = process.env.NEXT_PUBLIC_CALENDAR_URL || "#";
-    if (!booking || base === "#") return base;
-    const params = new URLSearchParams({
-      first_name: booking.firstName,
-      last_name: booking.lastName,
-      email: booking.email,
-      phone: booking.phone,
-    });
-    return `${base}${base.includes("?") ? "&" : "?"}${params.toString()}`;
-  };
-
   if (submitted) {
     return (
       <motion.div
@@ -245,31 +255,7 @@ export function DiagnosticForm({ landing }: { landing?: string } = {}) {
         <CheckCircle size={48} className="mx-auto mb-6 text-accent-text" />
         <h2 className="mb-3 text-2xl font-bold text-foreground">{f.success.title}</h2>
         <p className="mx-auto mb-8 max-w-md text-foreground-muted">{f.success.body}</p>
-        <a
-          href={buildCalendarUrl()}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => window.gtag?.("event", "diagnostico_agendar", { idioma: lang })}
-          className="btn-primary px-8 py-3 text-base"
-        >
-          {f.success.button} <ArrowRight size={16} />
-        </a>
-        <p className="mt-4 text-xs text-muted">{f.success.note}</p>
-        {chatToken && (
-          <div className="mx-auto mt-10 max-w-xl border-t border-border pt-8">
-            {chatOpen ? (
-              <ChatPrecualificacion token={chatToken} lang={lang} name={booking?.firstName ?? ""} />
-            ) : (
-              <>
-                <p className="text-foreground-muted">{f.success.chatBody}</p>
-                <button type="button" onClick={() => setChatOpen(true)} className="btn-secondary mt-5">
-                  {f.success.chatButton}
-                </button>
-                <p className="mt-3 text-xs text-muted">{f.success.chatHint}</p>
-              </>
-            )}
-          </div>
-        )}
+        <SolicitudAcciones solicitud={solicitud} lang={lang} centrado />
       </motion.div>
     );
   }

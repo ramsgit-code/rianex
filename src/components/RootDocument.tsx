@@ -1,6 +1,7 @@
 import localFont from "next/font/local";
 import { PublicLayout } from "@/components/PublicLayout";
 import type { Lang } from "@/lib/i18n";
+import { SOLICITUD_KEY } from "@/lib/solicitud";
 
 // El <html> de la web. Hay dos layouts raiz, (es) y (en), para que cada idioma
 // se sirva con su lang ya en el HTML: con un layout comun salia siempre "es" y
@@ -41,6 +42,13 @@ const jetbrainsMono = localFont({
 // cola (dataLayer) ya tiene el consentimiento y el 'config', asi que la visita
 // se cuenta igual cuando el script llega. Solo se pierde quien se va antes de
 // 3,5 s sin tocar nada.
+//
+// Excepcion: la pagina de «solicitud enviada» (/diagnostico/gracias), que es la
+// conversion que cuenta Google Ads. Alli gtag.js se pide al momento, para no
+// perder la visita si el lead cierra enseguida. Y solo si en esta pestaña hay
+// una solicitud recien enviada (@/lib/solicitud): quien entra escribiendo la
+// direccion vuelve al formulario antes de que se cargue nada, asi que no
+// cuenta como solicitud.
 const GA_ID = "G-TN15MVTWRB";
 const GA_INIT = `
 window.dataLayer = window.dataLayer || [];
@@ -58,6 +66,15 @@ gtag('js', new Date());
 
 gtag('config', '${GA_ID}');
 (function () {
+  var enGracias = /\\/diagnostico\\/gracias\\/?$/.test(location.pathname);
+  if (enGracias) {
+    var hayEnvio = false;
+    try { hayEnvio = !!sessionStorage.getItem('${SOLICITUD_KEY}'); } catch (e) {}
+    if (!hayEnvio) {
+      location.replace(location.pathname.replace(/\\/gracias\\/?$/, '') + location.search);
+      return;
+    }
+  }
   var pedido = false;
   var eventos = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
   function cargar() {
@@ -69,6 +86,7 @@ gtag('config', '${GA_ID}');
     s.src = 'https://www.googletagmanager.com/gtag/js?id=${GA_ID}';
     document.head.appendChild(s);
   }
+  if (enGracias) { cargar(); return; }
   for (var i = 0; i < eventos.length; i++) window.addEventListener(eventos[i], cargar, { capture: true, passive: true });
   function trasCargar() { setTimeout(cargar, 3500); }
   if (document.readyState === 'complete') trasCargar();
