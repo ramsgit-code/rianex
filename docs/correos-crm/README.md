@@ -10,12 +10,21 @@ referencia; si se cambia allí, se cambia aquí.
 
 | Correo | A quién | Asunto | Fichero |
 |---|---|---|---|
-| Confirmación | Al lead | `Hemos recibido tu solicitud · Rianex` | `confirmacion-consultoria.html` |
+| Confirmación | Al lead | `{{contact.first_name}}, he recibido tu solicitud` | `confirmacion-consultoria.html` (texto: `confirmacion-consultoria.txt`) |
 | Aviso interno | A Ramiro (su correo de usuario del CRM) | `Lead nuevo en la web: {{contact.name}} · {{contact.company_name}}` | `aviso-lead-nuevo.html` |
 
 Remitente de los dos: `Rianex <hola@rianex.es>`.
 
 ## Qué hay que saber
+
+- **Texto plano.** Desde el 18-dic-2026 la confirmación es un correo de
+  persona, sin diseño: párrafos, firma de Ramiro en texto y dos enlaces (la
+  reserva y la baja). El `.html` son solo `<p>` y `<a>`, para pegar en la vista
+  de código; el `.txt` es el mismo texto para leerlo o pegarlo sin formato. No
+  volver a la plantilla con cabecera, pasos numerados y botón.
+- **Reserva prellenada.** El enlace al calendario lleva nombre, apellido y
+  correo del contacto como parámetros, igual que el botón de la pantalla final
+  del formulario (`buildCalendarUrl` en `DiagnosticForm.tsx`).
 
 - **Campos.** `{{contact.…}}` sale del contacto y `{{opportunity.…}}` de la
   oportunidad, con las mismas claves que `OPP_FIELDS` en `src/lib/ghl.ts`. Los
