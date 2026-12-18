@@ -34,6 +34,13 @@ const jetbrainsMono = localFont({
 // Etiqueta de Google (GA4). Arranca con el consentimiento denegado (Consent Mode
 // v2): no deja cookies hasta que el visitante acepta en el aviso de cookies.
 // Si ya aceptó en una visita anterior, se concede antes del primer 'config'.
+//
+// gtag.js (180 KB) no se pide en el <head>: competia con el JavaScript de la
+// propia pagina justo mientras se hacia interactiva. Se carga con la primera
+// interaccion del visitante o 3,5 s despues de `load`, lo que llegue antes. La
+// cola (dataLayer) ya tiene el consentimiento y el 'config', asi que la visita
+// se cuenta igual cuando el script llega. Solo se pierde quien se va antes de
+// 3,5 s sin tocar nada.
 const GA_ID = "G-TN15MVTWRB";
 const GA_INIT = `
 window.dataLayer = window.dataLayer || [];
@@ -50,6 +57,57 @@ gtag('consent', 'default', {
 gtag('js', new Date());
 
 gtag('config', '${GA_ID}');
+(function () {
+  var pedido = false;
+  var eventos = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+  function cargar() {
+    if (pedido) return;
+    pedido = true;
+    for (var i = 0; i < eventos.length; i++) window.removeEventListener(eventos[i], cargar, true);
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=${GA_ID}';
+    document.head.appendChild(s);
+  }
+  for (var i = 0; i < eventos.length; i++) window.addEventListener(eventos[i], cargar, { capture: true, passive: true });
+  function trasCargar() { setTimeout(cargar, 3500); }
+  if (document.readyState === 'complete') trasCargar();
+  else window.addEventListener('load', trasCargar);
+})();
+`;
+
+// Aparicion de los bloques al entrar en pantalla (componente Reveal). Va en
+// linea y en el <head> para no depender de React: marca <html> con
+// data-reveal-on (lo que activa el CSS que esconde los bloques) y pone data-in
+// a cada [data-reveal] cuando entra en pantalla. El MutationObserver recoge
+// los bloques segun llegan con el HTML, los de las navegaciones de cliente y
+// los que React convierte en animados despues (cambio de atributo). Si el
+// navegador no tiene los observadores no se marca nada y todo se ve.
+const REVEAL_INIT = `
+(function () {
+  if (!('IntersectionObserver' in window) || !('MutationObserver' in window)) return;
+  var raiz = document.documentElement;
+  raiz.setAttribute('data-reveal-on', '');
+  var io = new IntersectionObserver(function (entradas) {
+    for (var i = 0; i < entradas.length; i++) {
+      if (!entradas[i].isIntersecting) continue;
+      entradas[i].target.setAttribute('data-in', '');
+      io.unobserve(entradas[i].target);
+    }
+  }, { rootMargin: '-80px 0px' });
+  function vigilar(nodo) {
+    if (nodo.nodeType !== 1) return;
+    if (nodo.hasAttribute('data-reveal') && !nodo.hasAttribute('data-in')) io.observe(nodo);
+    var dentro = nodo.querySelectorAll('[data-reveal]:not([data-in])');
+    for (var i = 0; i < dentro.length; i++) io.observe(dentro[i]);
+  }
+  new MutationObserver(function (cambios) {
+    for (var i = 0; i < cambios.length; i++) {
+      if (cambios[i].type === 'attributes') { vigilar(cambios[i].target); continue; }
+      for (var j = 0; j < cambios[i].addedNodes.length; j++) vigilar(cambios[i].addedNodes[j]);
+    }
+  }).observe(raiz, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-reveal'] });
+})();
 `;
 
 export function RootDocument({ lang, children }: { lang: Lang; children: React.ReactNode }) {
@@ -57,12 +115,14 @@ export function RootDocument({ lang, children }: { lang: Lang; children: React.R
     <html
       lang={lang}
       className={`${archivo.variable} ${jetbrainsMono.variable}`}
+      // REVEAL_INIT añade data-reveal-on antes de que React hidrate.
+      suppressHydrationWarning
     >
       {/* Es el <head> del layout raiz, solo que montado desde aqui. */}
       {/* eslint-disable-next-line @next/next/no-head-element */}
       <head>
-        {/* Google tag (gtag.js) */}
-        <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} />
+        <script dangerouslySetInnerHTML={{ __html: REVEAL_INIT }} />
+        {/* Google tag (gtag.js): la cola aqui, el script cuando la pagina ya esta lista. */}
         <script dangerouslySetInnerHTML={{ __html: GA_INIT }} />
       </head>
       <body>

@@ -5,7 +5,7 @@ import type { Lang } from "@/lib/i18n";
 // portada lee los suyos de src/lib/portada.ts; aquí sigue lo que usan otras
 // páginas: `localConsulting` (/consultoria-ia-avila), `hero` (las landings de
 // /l/, en Partes.tsx) y los textos de secciones que hoy no se pintan
-// (Audience, Guias, ProcessBoard).
+// (Audience, Guias).
 // ──────────────────────────────────────────────────────────────────────────
 
 export type BoardStage = 0 | 1 | 2; // 0 llega, 1 la IA lo gestiona, 2 hecho

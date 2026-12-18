@@ -7,8 +7,11 @@ import { portada } from "@/lib/portada";
 import { H2, SectionLabel, WRAP } from "@/components/sections/SectionLabel";
 
 // «01 | Qué automatizamos»: los cuatro trabajos en una lista numerada. Cada
-// fila es el nombre, su resultado en una frase y los enlaces a sus piezas
-// (fichas de /servicios). El detalle, las cifras y el precio viven dentro.
+// fila es el nombre, su resultado en una frase y las tareas concretas que se
+// automatizan, cada una enlazada a su ficha de /servicios. Hasta el 18-dic
+// eran chips con el nombre del servicio («Embudo de captación», «Outbound
+// B2B»): quien no conoce la jerga no sabia que se automatiza. El detalle, las
+// cifras y el precio viven dentro.
 // El grupo `extra` (cámaras, formación, Kit IA) no sale aquí.
 //
 // El trabajo 04, responsable de IA externo, es la única fila en amarillo
@@ -58,19 +61,17 @@ export function Services() {
                       {job.result}
                     </p>
                     {top && <p className="mt-3 max-w-[38rem] text-pretty leading-relaxed text-ink/80">{k.featured.note}</p>}
-                    <ul className="mt-5 flex flex-wrap gap-2">
+                    <ul className="mt-6 max-w-[38rem]">
                       {(top ? [...pieces, k.featured.link] : pieces).map((p) => (
-                        <li key={p.href}>
+                        <li key={p.href} className={`border-t ${top ? "border-ink/25" : "border-paper/15"}`}>
                           <Link
                             href={localize(p.href)}
-                            className={`inline-flex min-h-[2.5rem] items-center gap-1.5 border px-3.5 py-2 text-sm font-semibold transition-colors ${
-                              top
-                                ? "border-ink/40 hover:border-ink hover:bg-ink hover:text-accent"
-                                : "border-paper/25 text-paper/90 hover:border-accent hover:text-accent"
+                            className={`flex min-h-[3rem] items-center justify-between gap-4 py-3 font-semibold leading-snug transition-colors ${
+                              top ? "hover:underline" : "text-paper/90 hover:text-accent"
                             }`}
                           >
-                            {p.label}
-                            <ArrowRight size={14} aria-hidden className="shrink-0" />
+                            {p.task ?? p.label}
+                            <ArrowRight size={15} aria-hidden className={`shrink-0 ${top ? "" : "text-accent"}`} />
                           </Link>
                         </li>
                       ))}
