@@ -638,6 +638,10 @@ Por orden de impacto:
 
 ## Hecho
 
+- **Kintai sin costes (18-dic)**. Fuera los «0,17 $ por móvil» y «3 $ en
+  total» de la ficha de Kintai, del caso de Growth4U y de la oferta de
+  enriquecimiento (ES y EN). No publicar costes de clientes de Growth4U.
+
 - **Tarea a tarea en los casos de Growth4U (18-dic)**. Cada ficha de Monzo,
   Kintai, Teros, Hulahoop, Dozen y Hospital Capilar lleva un registro de las
   tareas hechas con Claude, por mes, plegado a partir de la quinta (también en

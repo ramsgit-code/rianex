@@ -293,7 +293,7 @@ export const OFERTAS: Oferta[] = [
       ],
       timeline: "A fijar en la consultoría gratuita",
       proof:
-        "Eventos Barcelona: 1.298 invitaciones, 477 aceptadas (37 %) y 62 conversaciones. Growth4U: los contactos con móvil pasaron del 9 % al 26 % en un día, a unos 0,17 $ por contacto, y 144 de 167 emails salieron válidos.",
+        "Eventos Barcelona: 1.298 invitaciones, 477 aceptadas (37 %) y 62 conversaciones. Growth4U: los contactos con móvil pasaron del 9 % al 26 % en un día, y 144 de 167 emails salieron válidos.",
       links: [
         { label: "Leer el caso de Eventos Barcelona", href: CASO_EB },
         { label: "Servicio de outbound en LinkedIn", href: "/servicios/outbound-linkedin" },
@@ -314,7 +314,7 @@ export const OFERTAS: Oferta[] = [
       ],
       timeline: "Agreed in the free consultation",
       proof:
-        "Eventos Barcelona: 1,298 invitations, 477 accepted (37%) and 62 conversations. Growth4U: contacts with a mobile number went from 9% to 26% in one day, at about $0.17 per contact, and 144 of 167 emails came back valid.",
+        "Eventos Barcelona: 1,298 invitations, 477 accepted (37%) and 62 conversations. Growth4U: contacts with a mobile number went from 9% to 26% in one day, and 144 of 167 emails came back valid.",
       links: [
         { label: "Read the Eventos Barcelona case", href: CASO_EB },
         { label: "LinkedIn outbound service", href: "/servicios/outbound-linkedin" },
