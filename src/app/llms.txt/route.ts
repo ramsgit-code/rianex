@@ -161,7 +161,7 @@ export async function GET() {
 - [Ofertas cerradas](${BASE_URL}/ofertas): diez trabajos con alcance, plazo y precio publicados
 - [Soluciones por sector](${BASE_URL}/soluciones): agencias de marketing, eventos, clínicas, academias, inmobiliarias, negocios con cita previa e industria y logística
 - [Casos de éxito](${BASE_URL}/casos-de-exito): implantaciones reales con su resultado
-- [Testimonios](${BASE_URL}/testimonios): opiniones de clientes
+- [Testimonios](${BASE_URL}/testimonios): las reseñas de clientes publicadas en Sortlist (Tribeca Media, Growth4U y Eventos Barcelona), 5 de 5
 - [Sobre mí](${BASE_URL}/sobre-mi): Ramiro Pérez Rodero, quién está detrás
 - [Consultoría gratuita](${BASE_URL}/diagnostico): 30 minutos para dibujar contigo un proceso; te quedas el mapa aunque no trabajemos juntos
 - [Blog](${BASE_URL}/blog): ${posts.length} artículos sobre automatización con IA

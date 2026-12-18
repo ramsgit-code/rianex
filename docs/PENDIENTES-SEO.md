@@ -49,8 +49,9 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
          proyectos están en borrador con 0 reseñas) y, cuando exista la
          ficha, en Google.
       3. Corregir lo que dicen los directorios, que es lo que lee quien busca
-         la marca: Sortlist enseña «€1000 - €1000000 / project» y otra
-         dirección; TechBehemoths, «Freelancer» y sin reseñas; Europages
+         la marca: Sortlist enseña «€1000 - €1000000 / project», otra
+         dirección y, en la descripción (ES y EN), un «discovery» de 1.500 €
+         y «150 €/mes» para clínicas y portales, que ya no existen (18-dic); TechBehemoths, «Freelancer» y sin reseñas; Europages
          sigue viva en francés aunque la dieron por rechazada el 14-dic.
       4. La página de LinkedIn de Rianex es el primer resultado de la marca y
          tiene 7 seguidores: invitar a tus contactos desde tu perfil.
@@ -635,6 +636,19 @@ Por orden de impacto:
 - [ ] **Textos legales con `noindex`** (prioridad baja).
 
 ## Hecho
+
+- **Fuera el panel de admin; las reseñas de Sortlist en la web (18-dic)**.
+  Ramiro: «eliminame el panel de admin, no aporta valor», y que los
+  testimonios sean los de Sortlist. Se quitaron `/admin`, `/api/admin`,
+  next-auth, el login, la analítica propia (`/api/track`, con su apartado en
+  la política de cookies: solo queda GA4) y el formulario «Deja tu
+  testimonio» con `/api/testimonials`. Las tres reseñas de Sortlist (Tribeca
+  Media, Growth4U y Eventos Barcelona, 5 de 5) están fijas en
+  `src/lib/resenas.ts` y salen en la portada y en /testimonios, con el
+  proyecto de cada una; una nueva se añade con un PR. Sin marcado Review ni
+  AggregateRating (reseñas de la propia empresa). Las tablas `Testimonial` y
+  `PageView` siguen en la base de datos sin uso; no se migró. En Vercel
+  sobran `NEXTAUTH_*` y `ADMIN_*`.
 
 - **La web, lista para agentes de IA (18-dic)**. Ramiro preguntó si tenía
   sentido una web sin capa visual para agentes; la respuesta fue que no

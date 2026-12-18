@@ -27,7 +27,7 @@ export default function CookiesPage() {
   return (
     <PageShell tag="Legal" title="Política de cookies">
       <div className="max-w-2xl">
-        <p className="mb-6 text-sm text-muted">Última actualización: septiembre de 2026</p>
+        <p className="mb-6 text-sm text-muted">Última actualización: diciembre de 2026</p>
 
         <H>1. Qué son las cookies</H>
         <P>
@@ -45,14 +45,7 @@ export default function CookiesPage() {
           no requieren consentimiento.
         </P>
         <P>
-          <strong className="text-foreground">Analíticas propias.</strong> Registramos
-          las páginas visitadas y un identificador aleatorio de sesión, que se borra al
-          cerrar la pestaña, para saber qué contenidos funcionan. No se cruzan con tus
-          datos de contacto ni se comparten con terceros con fines publicitarios. Solo
-          se activan si las aceptas.
-        </P>
-        <P>
-          <strong className="text-foreground">Analíticas de terceros.</strong> Si
+          <strong className="text-foreground">Analíticas.</strong> Si
           aceptas, usamos Google Analytics (Google Ireland Ltd.) para saber cuántas
           personas visitan el sitio y qué páginas consultan. Instala las cookies
           _ga y _ga_&lt;ID&gt;, que duran hasta 2 años. Funciona en modo
@@ -67,7 +60,7 @@ export default function CookiesPage() {
           más detalle.
         </P>
         <P>
-          Si rechazas, no se activa ninguna de las tres: la web sigue funcionando solo
+          Si rechazas, no se activa ninguna de las dos: la web sigue funcionando solo
           con las cookies técnicas.
         </P>
 
