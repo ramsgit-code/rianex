@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Square } from "lucide-react";
 import { useLang } from "@/components/LanguageProvider";
+import { CON_GROWTH4U } from "@/lib/casos";
 import { home } from "@/lib/home";
 import { RAIL, RAIL_ITEM } from "@/components/rail";
 
@@ -48,7 +49,8 @@ function Chips({ items, localize }: { items: Chip[]; localize: (p: string) => st
 export function Audience() {
   const { lang, c, localize } = useLang();
   const a = home[lang].audience;
-  const clients = c.cases.items.filter((i) => i.slug !== "hospital-capilar");
+  // Solo casos propios con logo: los clientes de Growth4U no van aquí.
+  const clients = c.cases.items.filter((i) => i.logo && !CON_GROWTH4U.includes(i.client));
 
   return (
     <section id="para-quien" className="relative scroll-mt-20">
@@ -155,7 +157,7 @@ export function Audience() {
                 >
                   <span className="flex h-12 items-center">
                     <Image
-                      src={cl.logo}
+                      src={cl.logo!}
                       alt={cl.client}
                       width={size.w}
                       height={size.h}

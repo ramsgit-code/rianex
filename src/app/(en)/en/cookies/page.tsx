@@ -61,12 +61,7 @@ export default function CookiePolicyPage() {
           it sets no cookies.
         </P>
         <P>
-          <strong className="text-foreground">Support chat.</strong> If you accept, the
-          GoHighLevel chat is loaded, which sets its own third-party cookies to manage the
-          conversation. See that provider&rsquo;s policy for details.
-        </P>
-        <P>
-          If you reject, neither is enabled: the site keeps working with the technical
+          If you reject, Google Analytics is not enabled: the site keeps working with the technical
           cookies only.
         </P>
 

@@ -19,12 +19,12 @@ export const LASTMOD = {
   servicios: "2026-12-17",
   soluciones: "2026-12-17",
   ofertas: "2026-12-18",
-  casos: "2026-12-16",
+  casos: "2026-12-18",
   diagnostico: "2026-12-17",
   testimonios: "2026-12-18",
   sobreMi: "2026-12-16",
   calculadora: "2026-12-13",
-  legal: "2026-12-14",
+  legal: "2026-12-18",
 } as const;
 
 /** «25 de noviembre de 2026» / «25 November 2026». */

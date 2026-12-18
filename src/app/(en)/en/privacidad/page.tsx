@@ -88,7 +88,7 @@ export default function PrivacyPage() {
         <H>6. Recipients</H>
         <P>
           To provide the service we use technology providers that act as data processors:
-          GoHighLevel (CRM and chat), Vercel (web hosting), Supabase (database), Google
+          GoHighLevel (CRM), Vercel (web hosting), Supabase (database), Google
           (Analytics, automatic translation of content and site verification in Search Console)
           and Anthropic (the AI assistant that, after the form, asks you a few questions to
           prepare the consultation: it receives your answers and the form data the conversation

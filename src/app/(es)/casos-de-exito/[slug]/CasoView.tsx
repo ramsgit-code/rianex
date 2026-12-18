@@ -75,7 +75,7 @@ export function CasoView({ slug, lang }: { slug: string; lang: Lang }) {
   const ficha = c.cases.items.find((i) => i.client === d.client)!;
   const href = (path: string) => localizePath(path, lang);
   const pageUrl = `${SITE_URL}${href(`/casos-de-exito/${slug}`)}`;
-  const dim = LOGO_DIMENSIONS[ficha.logo] ?? { width: 300, height: 90 };
+  const dim = ficha.logo ? (LOGO_DIMENSIONS[ficha.logo] ?? { width: 300, height: 90 }) : null;
 
   const servicios = d.services
     .map((s) => c.servicios.items.find((i) => i.slug === s))
@@ -91,7 +91,7 @@ export function CasoView({ slug, lang }: { slug: string; lang: Lang }) {
       description: d.answer,
       url: pageUrl,
       mainEntityOfPage: pageUrl,
-      image: `${SITE_URL}${ficha.logo}`,
+      ...(ficha.logo ? { image: `${SITE_URL}${ficha.logo}` } : {}),
       datePublished: CASOS_PUBLICADOS,
       dateModified: LASTMOD.casos,
       inLanguage: lang === "es" ? "es-ES" : "en",
@@ -142,16 +142,18 @@ export function CasoView({ slug, lang }: { slug: string; lang: Lang }) {
               <ArrowLeft size={15} />
               {t.back}
             </Link>
-            <Image
-              src={ficha.logo}
-              alt={d.client}
-              width={dim.width}
-              height={dim.height}
-              // 32 px de alto: sin sizes se bajaba la version de 1920 px.
-              sizes="170px"
-              loading="eager"
-              className="h-8 w-auto max-w-[170px] object-contain opacity-90"
-            />
+            {ficha.logo && dim && (
+              <Image
+                src={ficha.logo}
+                alt={d.client}
+                width={dim.width}
+                height={dim.height}
+                // 32 px de alto: sin sizes se bajaba la version de 1920 px.
+                sizes="170px"
+                loading="eager"
+                className="h-8 w-auto max-w-[170px] object-contain opacity-90"
+              />
+            )}
           </div>
 
           {/* priority: en movil es lo mas grande del primer pantallazo (LCP). */}

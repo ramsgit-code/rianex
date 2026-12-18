@@ -7,12 +7,11 @@ import { AnalyticsTracker } from "@/components/AnalyticsTracker";
 import { AuroraBackground } from "@/components/AuroraBackground";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { CookieConsent } from "@/components/CookieConsent";
-import { GHLChat } from "@/components/GHLChat";
 import { LanguageProvider } from "@/components/LanguageProvider";
 
 export function PublicLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePath();
-  // Landings de campaña (/l/<servicio>): sin menú, pie ni chat, para que la
+  // Landings de campaña (/l/<servicio>): sin menú ni pie, para que la
   // única salida sea el formulario. La propia página pinta su cabecera y pie.
   if (pathname.startsWith("/l/")) {
     return (
@@ -33,7 +32,6 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
       <main>{children}</main>
       <Footer />
       <CookieConsent />
-      <GHLChat />
     </LanguageProvider>
   );
 }

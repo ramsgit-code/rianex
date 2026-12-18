@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 // Estado del aviso de cookies, compartido por todo lo que solo puede arrancar
-// con permiso: la analitica propia, GA4 y el chat de GoHighLevel.
+// con permiso: GA4.
 
 export const COOKIE_CONSENT_KEY = "rianex-cookie-consent";
 export const COOKIE_CONSENT_EVENT = "rianex:cookie-consent";

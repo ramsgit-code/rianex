@@ -54,13 +54,7 @@ export default function CookiesPage() {
           desactivadas siempre. Si lo rechazas, no instala ninguna cookie.
         </P>
         <P>
-          <strong className="text-foreground">Chat de atención.</strong> Si aceptas, se
-          carga el chat de GoHighLevel, que instala sus propias cookies de terceros
-          para gestionar la conversación. Consulta la política de dicho proveedor para
-          más detalle.
-        </P>
-        <P>
-          Si rechazas, no se activa ninguna de las dos: la web sigue funcionando solo
+          Si rechazas, Google Analytics no se activa: la web sigue funcionando solo
           con las cookies técnicas.
         </P>
 

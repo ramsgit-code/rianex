@@ -81,7 +81,7 @@ export default function PrivacidadPage() {
         <H>6. Destinatarios</H>
         <P>
           Para prestar el servicio utilizamos proveedores tecnológicos que actúan como
-          encargados del tratamiento: GoHighLevel (CRM y chat), Vercel (alojamiento
+          encargados del tratamiento: GoHighLevel (CRM), Vercel (alojamiento
           web), Supabase (base de datos), Google (Analytics, traducción automática de
           contenidos y verificación del sitio en Search Console) y Anthropic (el
           asistente de IA que, después del formulario, te hace unas preguntas para

@@ -6,6 +6,7 @@ import { ArrowRight } from "lucide-react";
 import { useLang } from "@/components/LanguageProvider";
 import { PageShell } from "@/components/layout/PageShell";
 import { Label } from "@/components/ui/Label";
+import { CON_GROWTH4U } from "@/lib/casos";
 
 const LOGO_DIMENSIONS: Record<string, { width: number; height: number }> = {
   "/logos/hospital-capilar.png": { width: 396, height: 117 },
@@ -29,28 +30,47 @@ export function CasosView() {
     tableProcess: en ? "Process automated" : "Proceso automatizado",
     tableResult: en ? "Published result" : "Resultado publicado",
     tableNote: en
-      ? "Only figures with a document behind them, updated 16 December 2026. Hospital Capilar is a project with Growth4U, not a Rianex case of its own."
-      : "Solo cifras con documento detrás, actualizado el 16 de diciembre de 2026. Hospital Capilar es un proyecto con Growth4U, no un caso propio de Rianex.",
+      ? "Only figures with a document behind them, updated 18 December 2026. Clients marked «with Growth4U» are Growth4U clients we worked on inside its team, not direct Rianex clients."
+      : "Solo cifras con documento detrás, actualizado el 18 de diciembre de 2026. Los marcados «con Growth4U» son clientes de Growth4U en los que trabajamos dentro de su equipo, no clientes directos de Rianex.",
+    g4uTitle: en ? "With Growth4U" : "Con Growth4U",
+    g4uLead: en
+      ? "Growth4U is a Rianex client. Inside its team we have worked on these clients of the agency: what each one needed, what we built and what changed."
+      : "Growth4U es cliente de Rianex. Dentro de su equipo hemos trabajado en estos clientes de la agencia: qué necesitaba cada uno, qué montamos y qué cambió.",
   };
+
+  const items = c.cases.items;
+  // Primero los casos propios; después, en su bloque, los clientes de Growth4U.
+  const propios = items.filter((i) => !CON_GROWTH4U.includes(i.client));
+  const conG4U = items.filter((i) => CON_GROWTH4U.includes(i.client));
 
   return (
     <PageShell tag={cs.tag} title={cs.title} description={cs.description} wide>
+      {[propios, conG4U].map((grupo, g) => (
+      <div key={g} className={g === 1 ? "mt-16 sm:mt-24" : ""}>
+        {g === 1 && (
+          <div className="mb-8">
+            <h2 className="h-section text-foreground">{L.g4uTitle}</h2>
+            <p className="measure mt-4 text-lg leading-relaxed text-foreground-muted">{L.g4uLead}</p>
+          </div>
+        )}
       <div className="border-t border-border">
-        {c.cases.items.map((item, i) => {
-          const dim = LOGO_DIMENSIONS[item.logo] ?? { width: 300, height: 90 };
+        {grupo.map((item, i) => {
+          const dim = item.logo ? (LOGO_DIMENSIONS[item.logo] ?? { width: 300, height: 90 }) : null;
           return (
             <article key={item.client} className="grid grid-cols-1 gap-8 border-b border-border py-12 sm:py-14 lg:grid-cols-12 lg:gap-10">
               <div className="lg:col-span-8">
                 <div className="flex flex-wrap items-center gap-4">
-                  <Image
-                    src={item.logo}
-                    alt={item.client}
-                    width={dim.width}
-                    height={dim.height}
-                    sizes="160px"
-                    loading={i === 0 ? "eager" : "lazy"}
-                    className="h-8 w-auto max-w-[160px] object-contain"
-                  />
+                  {item.logo && dim && (
+                    <Image
+                      src={item.logo}
+                      alt={item.client}
+                      width={dim.width}
+                      height={dim.height}
+                      sizes="160px"
+                      loading={g === 0 && i === 0 ? "eager" : "lazy"}
+                      className="h-8 w-auto max-w-[160px] object-contain"
+                    />
+                  )}
                   <span className="tag mb-0">{item.sector}</span>
                 </div>
 
@@ -104,6 +124,8 @@ export function CasosView() {
           );
         })}
       </div>
+      </div>
+      ))}
 
       {/* Tabla citable de casos: cliente, proceso y resultado en una fila. */}
       <section className="mt-16 sm:mt-24">

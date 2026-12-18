@@ -13,14 +13,14 @@ export { COOKIE_CONSENT_KEY, COOKIE_CONSENT_EVENT } from "@/lib/consent";
 const copy = {
   es: {
     label: "Aviso de cookies",
-    text: "Usamos cookies técnicas. Si aceptas, también Google Analytics y el chat de atención, que ponen cookies de terceros.",
+    text: "Usamos cookies técnicas. Si aceptas, también Google Analytics, que pone cookies de terceros.",
     link: "Más info",
     accept: "Aceptar",
     reject: "Rechazar",
   },
   en: {
     label: "Cookie notice",
-    text: "We use technical cookies. If you accept, we also load Google Analytics and the support chat, which set third-party cookies.",
+    text: "We use technical cookies. If you accept, we also load Google Analytics, which sets third-party cookies.",
     link: "Learn more",
     accept: "Accept",
     reject: "Reject",
@@ -30,7 +30,7 @@ const copy = {
 // Aviso pequeño abajo a la derecha (en móvil, barra abajo): a la izquierda
 // tapaba el email del hero. No bloquea el scroll ni roba el foco. Mientras
 // el visitante no elige, Analytics sigue denegado (Consent Mode en
-// RootDocument) y el chat, que va en esa esquina, no se carga.
+// RootDocument).
 export function CookieConsent() {
   const { lang } = useLang();
   const t = copy[lang];

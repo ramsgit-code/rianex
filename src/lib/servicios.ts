@@ -32,7 +32,16 @@ import type { Lang } from "@/lib/i18n";
 // Ramiro la valide. Casos: Tribeca (codigo en produccion) y EB (clasificador y
 // panel); la biblioteca de documentos es la de Rianex, sin nombrar a nadie.
 
-export type CaseClient = "Hospital Capilar" | "Eventos Barcelona" | "Growth4U" | "Tribeca Media";
+export type CaseClient =
+  | "Hospital Capilar"
+  | "Eventos Barcelona"
+  | "Growth4U"
+  | "Tribeca Media"
+  | "Monzo"
+  | "Kintai"
+  | "Teros"
+  | "Hulahoop"
+  | "Dozen";
 
 type Step = { title: string; desc: string };
 type Faq = { q: string; a: string };
@@ -447,6 +456,7 @@ export const SERVICIOS: Record<string, Servicio> = {
   },
 
   "outbound-b2b": {
+    cases: ["Kintai", "Teros", "Monzo"],
     posts: ["prospeccion-b2b-outbound-con-ia", "clay-treg-coldiq-enriquecimiento-prospeccion-b2b", "que-es-gtm-engineering", "gtm-engineering-no-es-mandar-emails-con-clay"],
     es: {
       seoTitle: "Prospección B2B automatizada y Go to Market con IA",
@@ -831,6 +841,7 @@ export const SERVICIOS: Record<string, Servicio> = {
   },
 
   "outbound-linkedin": {
+    cases: ["Hulahoop", "Monzo", "Teros"],
     price: "quote",
     posts: [
       "prospeccion-b2b-outbound-con-ia",
@@ -959,6 +970,7 @@ export const SERVICIOS: Record<string, Servicio> = {
   },
 
   "cold-calling": {
+    cases: ["Teros", "Monzo"],
     price: "quote",
     posts: [
       "prospeccion-b2b-outbound-con-ia",

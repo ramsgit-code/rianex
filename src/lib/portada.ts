@@ -14,7 +14,9 @@ import type { Lang } from "@/lib/i18n";
 //     trabajos y en las preguntas. No hace falta repetirlas más.
 //   · Las cifras son las de casos publicados (casos.ts), con su cliente.
 //     Nada de cifras sin caso ni de precios: el precio se cierra en la
-//     consultoría.
+//     consultoría. Desde el 18-dic, cifras de resultado que se entienden
+//     sin contexto (tiempo, oportunidades, «×3», 24/7); el «0 cambios sin
+//     visto bueno» de Tribeca queda en el bloque del trabajo 04 y su caso.
 //   · El trabajo 04 (responsable de IA externo) es el que más pesa: es lo
 //     que Rianex hace hoy en Tribeca Media y en Growth4U.
 //
@@ -83,27 +85,27 @@ const es: PortadaCopy = {
     proofs: [
       {
         metric: "8 min",
-        label: "de la llamada a la propuesta enviada. Antes, de 1 a 3 días.",
+        label: "para enviar una propuesta tras la llamada. Antes tardaban de 1 a 3 días.",
         client: "Eventos Barcelona",
         href: "/casos-de-exito/eventos-barcelona",
       },
       {
-        metric: "17 de 50",
-        label: "oportunidades entraron solas en el CRM en 7 semanas.",
+        metric: "17",
+        label: "oportunidades de venta que la IA sacó sola del correo en 7 semanas.",
         client: "Eventos Barcelona",
         href: "/casos-de-exito/eventos-barcelona",
       },
       {
-        metric: "0",
-        label: "cambios en campañas de Meta y Google Ads sin el visto bueno de una persona.",
-        client: "Tribeca Media",
-        href: "/casos-de-exito/tribeca-media",
+        metric: "×3",
+        label: "contactos con móvil para llamar, en un solo día: del 9 % al 26 %.",
+        client: "Kintai, con Growth4U",
+        href: "/casos-de-exito/kintai",
       },
       {
-        metric: "26%",
-        label: "de contactos con móvil en una lista B2B, en un día. Antes, el 9%.",
-        client: "Growth4U",
-        href: "/casos-de-exito/growth4u",
+        metric: "24/7",
+        label: "respuesta por WhatsApp y cita en la agenda, sin pasar por recepción.",
+        client: "Hospital Capilar, con Growth4U",
+        href: "/casos-de-exito/hospital-capilar",
       },
     ],
     logosLabel: "Empresas con sistema activo",
@@ -212,27 +214,27 @@ const en: PortadaCopy = {
     proofs: [
       {
         metric: "8 min",
-        label: "from the call to the proposal sent. Before, 1 to 3 days.",
+        label: "to send a proposal after the call. It used to take 1 to 3 days.",
         client: "Eventos Barcelona",
         href: "/casos-de-exito/eventos-barcelona",
       },
       {
-        metric: "17 of 50",
-        label: "opportunities reached the CRM on their own in 7 weeks.",
+        metric: "17",
+        label: "sales opportunities the AI pulled from the inbox on its own in 7 weeks.",
         client: "Eventos Barcelona",
         href: "/casos-de-exito/eventos-barcelona",
       },
       {
-        metric: "0",
-        label: "changes to Meta and Google Ads campaigns without a person's sign-off.",
-        client: "Tribeca Media",
-        href: "/casos-de-exito/tribeca-media",
+        metric: "×3",
+        label: "contacts with a mobile to call, in a single day: from 9% to 26%.",
+        client: "Kintai, with Growth4U",
+        href: "/casos-de-exito/kintai",
       },
       {
-        metric: "26%",
-        label: "of contacts with a mobile number on a B2B list, in one day. Before, 9%.",
-        client: "Growth4U",
-        href: "/casos-de-exito/growth4u",
+        metric: "24/7",
+        label: "replies on WhatsApp and bookings in the calendar, without going through reception.",
+        client: "Hospital Capilar, with Growth4U",
+        href: "/casos-de-exito/hospital-capilar",
       },
     ],
     logosLabel: "Companies with a live system",

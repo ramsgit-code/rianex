@@ -506,6 +506,17 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
 - [ ] **Página de LinkedIn de Rianex**: pegar el eslogan y la descripción
       nuevos (en `linkedin/textos-linkedin-es.md` de tu carpeta local).
 
+- [ ] **Clientes de Growth4U con nombre en /casos-de-exito (18-dic)**.
+      Por petición tuya ya salen con su página Monzo, Kintai, Teros, Hulahoop
+      y Dozen (además de Hospital Capilar), todos «con Growth4U», y Paymatico
+      y Viday como apoyo puntual dentro del caso de Growth4U. Antes de
+      moverlo en LinkedIn o en propuestas: (1) confirmar que Growth4U y cada
+      cliente están de acuerdo en salir con nombre, sobre todo Monzo; (2)
+      revisar dos descripciones que escribí sin fuente firme: Kintai como
+      «empresa española que vende a otras empresas» y lo de Paymatico
+      (captación en GoHighLevel). Las cifras salen de ~/Documents/GROWTH4U y
+      del inventario del 25-nov; no hay ninguna de ventas ni reuniones.
+
 ## Código
 
 - [ ] **Medir el trabajo del 12 y 13-dic hacia el 7 y el 21 de enero de
@@ -649,6 +660,16 @@ Por orden de impacto:
   AggregateRating (reseñas de la propia empresa). Las tablas `Testimonial` y
   `PageView` siguen en la base de datos sin uso; no se migró. En Vercel
   sobran `NEXTAUTH_*` y `ADMIN_*`.
+
+- **Casos con los clientes de Growth4U, cifras de la portada y fuera el chat
+  de GoHighLevel (18-dic)**. Cinco casos nuevos con nombre (Monzo, Kintai,
+  Teros, Hulahoop, Dozen) en ES y EN, separados en /casos-de-exito en un
+  bloque «Con Growth4U»; enlazados desde outbound B2B, outbound LinkedIn y
+  cold calling. La portada cambia sus cuatro cifras por resultados que se
+  entienden solos: 8 min por propuesta, 17 oportunidades sacadas del
+  correo, ×3 contactos con móvil (Kintai) y 24/7 por WhatsApp (Hospital
+  Capilar). El chat de GoHighLevel sale de la web, del aviso de cookies y
+  de las políticas de cookies y privacidad.
 
 - **La web, lista para agentes de IA (18-dic)**. Ramiro preguntó si tenía
   sentido una web sin capa visual para agentes; la respuesta fue que no

@@ -2,7 +2,7 @@ import { content } from "@/lib/content";
 import { CLUSTERS, type Cluster } from "@/lib/blog-schema";
 import { getAllPosts } from "@/lib/blog";
 import { SECTORES } from "@/lib/sectores";
-import { CASOS } from "@/lib/casos";
+import { CASOS, CON_GROWTH4U } from "@/lib/casos";
 import { LINEAS, ofertasDeLinea, precioTexto } from "@/lib/ofertas";
 import { LASTMOD, formatDate } from "@/lib/lastmod";
 
@@ -88,9 +88,18 @@ oportunidades nuevas en 7 semanas), Tribeca Media (agente que revisa Meta y
 Google Ads con aprobación humana: 0 cambios sin visto bueno) y Growth4U
 (piezas de su plataforma de agentes de IA: agentes conectados al CRM por MCP,
 cobro de APIs con saldo, biblioteca de documentos y vídeo que encarga un
-agente; captación con scoring en GoHighLevel; contactos con móvil del 9% al
-26%).
-Hospital Capilar es un proyecto con Growth4U, no un caso propio.`;
+agente; captación con scoring en GoHighLevel).
+
+## Clientes de Growth4U (con Growth4U)
+Clientes de la agencia Growth4U en los que trabajamos dentro de su equipo; no
+son clientes directos de Rianex. Hospital Capilar (cualificación, WhatsApp
+24/7 y citas en Koibox), Monzo (Monzo lidera su entrada en España; lista de
+asesorías y gestorías, 535 móviles validados para el SDR y resumen antes de
+cada cita), Kintai (contactos con móvil del 9% al 26% en un día), Teros
+(listas verificadas y una tarea de llamada en HubSpot por cada invitación
+aceptada en LinkedIn), Hulahoop (atribución automática de leads y UTM en
+1.252 mensajes de LinkedIn) y Dozen (campañas de Meta y Google Ads para un
+producto de inversión, sin nada publicado sin visto bueno de legal).`;
 
 export async function GET() {
   const posts = getAllPosts();
@@ -141,9 +150,9 @@ export async function GET() {
 
   secciones.push(
     "## Casos de éxito\n" +
-      // Los casos propios primero; Hospital Capilar es un proyecto con Growth4U.
+      // Los casos propios primero; después, los clientes de Growth4U.
       Object.entries(CASOS)
-        .sort(([a], [b]) => Number(a === "hospital-capilar") - Number(b === "hospital-capilar"))
+        .sort(([, a], [, b]) => Number(CON_GROWTH4U.includes(a.client)) - Number(CON_GROWTH4U.includes(b.client)))
         .map(([slug, caso]) => `- [${caso.es.h1}](${BASE_URL}/casos-de-exito/${slug}): ${caso.es.answer}`)
         .join("\n")
   );
