@@ -34,7 +34,7 @@ const LABELS = {
       "Un ejemplo de cada uno de los cuatro trabajos que hacemos por ti, con lo que entregamos, cuánto tarda y desde cuánto cuesta, y la prueba que lo respalda.",
     answer: "En resumen",
     answerText:
-      "Once ofertas con alcance, plazo y precio de partida publicados, agrupadas en los cuatro trabajos que hacemos por ti: atender y agendar, seguimiento comercial, operaciones y papeleo, y responsable de IA externo. De cada trabajo enseñamos una oferta entera y el resto quedan plegadas debajo. Casi todas tienen dos partes: una implantación a precio cerrado y una cuota mensual con la que operamos el sistema, lo vigilamos y lo mejoramos, para que tu equipo no tenga que hacerlo. Las auditorías son trabajos cerrados, sin cuota. Todos los precios son sin IVA. El precio exacto lo cerramos por escrito tras la consultoría gratuita de 30 minutos, antes de empezar.",
+      "Diez ofertas con alcance, plazo y precio de partida publicados, agrupadas en los cuatro trabajos que hacemos por ti: atender y agendar, seguimiento comercial, operaciones y papeleo, y responsable de IA externo. De cada trabajo enseñamos una oferta entera y el resto quedan plegadas debajo. Casi todas tienen dos partes: una implantación a precio cerrado y una cuota mensual con la que operamos el sistema, lo vigilamos y lo mejoramos, para que tu equipo no tenga que hacerlo. Las auditorías son trabajos cerrados, sin cuota. Todos los precios son sin IVA. El precio exacto lo cerramos por escrito tras la consultoría gratuita de 30 minutos, antes de empezar.",
     index: "Ir a un trabajo",
     more: "Otras ofertas de este trabajo",
     open: "Ver la oferta",
@@ -48,7 +48,7 @@ const LABELS = {
     cta: "Pedir esta oferta",
     closingTitle: "Si tu caso no encaja en ninguna",
     closingText:
-      "Estas once tienen alcance y precio publicados; un trabajo completo, con varias piezas, lo presupuestamos según el volumen. En la consultoría gratuita dibujamos contigo el proceso y te decimos qué haríamos, en cuánto tiempo y por cuánto. Te quedas el mapa.",
+      "Estas diez tienen alcance y precio publicados; un trabajo completo, con varias piezas, lo presupuestamos según el volumen. En la consultoría gratuita dibujamos contigo el proceso y te decimos qué haríamos, en cuánto tiempo y por cuánto. Te quedas el mapa.",
     closingCta: "Pide el mapa de tu proceso",
     services: "Ver todos los servicios",
     catalog: "Ofertas cerradas de Rianex",
@@ -56,7 +56,7 @@ const LABELS = {
     faqQ: "{name}: ¿cuánto cuesta y cuánto tarda?",
     faqPlazo: "Plazo",
     faqFor: "Pensado para",
-    tableTitle: "Las once ofertas en una tabla",
+    tableTitle: "Las diez ofertas en una tabla",
     tableOffer: "Oferta",
     tableFor: "Para quién",
     tablePrice: "Precio de partida",
@@ -76,7 +76,7 @@ const LABELS = {
       "One example of each of the four jobs we do for you, with what we deliver, how long it takes and the starting price, and the proof behind it.",
     answer: "In short",
     answerText:
-      "Eleven offers with published scope, timeline and starting price, grouped under the four jobs we do for you: answering and booking, sales follow-up, operations and paperwork, and outsourced head of AI. For each job we show one offer in full and the rest are folded underneath. Most have two parts: a fixed-price implementation and a monthly fee for us to run the system, monitor it and improve it, so your team doesn't have to. Audits are one-off pieces of work with no fee. All prices exclude VAT. We confirm the exact price in writing after the free 30-minute consultation, before any work starts.",
+      "Ten offers with published scope, timeline and starting price, grouped under the four jobs we do for you: answering and booking, sales follow-up, operations and paperwork, and outsourced head of AI. For each job we show one offer in full and the rest are folded underneath. Most have two parts: a fixed-price implementation and a monthly fee for us to run the system, monitor it and improve it, so your team doesn't have to. Audits are one-off pieces of work with no fee. All prices exclude VAT. We confirm the exact price in writing after the free 30-minute consultation, before any work starts.",
     index: "Jump to a job",
     more: "Other offers for this job",
     open: "See the offer",
@@ -90,7 +90,7 @@ const LABELS = {
     cta: "Ask for this offer",
     closingTitle: "If your case fits none of them",
     closingText:
-      "These eleven have published scope and prices; a whole job, with several pieces, we quote according to volume. In the free consultation we map the process with you and tell you what we would do, how long it would take and what it would cost. You keep the map.",
+      "These ten have published scope and prices; a whole job, with several pieces, we quote according to volume. In the free consultation we map the process with you and tell you what we would do, how long it would take and what it would cost. You keep the map.",
     closingCta: "Get your process map",
     services: "See all services",
     catalog: "Rianex fixed-price offers",
@@ -98,7 +98,7 @@ const LABELS = {
     faqQ: "{name}: how much does it cost and how long does it take?",
     faqPlazo: "Timeline",
     faqFor: "Built for",
-    tableTitle: "The eleven offers in one table",
+    tableTitle: "The ten offers in one table",
     tableOffer: "Offer",
     tableFor: "Who it is for",
     tablePrice: "Starting price",

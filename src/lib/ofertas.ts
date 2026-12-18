@@ -118,61 +118,6 @@ const CASO_HC = "/casos-de-exito/hospital-capilar";
 export const OFERTAS: Oferta[] = [
   // El orden del array ya no agrupa por trabajo: cada oferta lleva su `linea`
   // y ofertasDeLinea() pone la destacada primero.
-  // Temporal (radar del 14-dic-2026): ayuda de digitalizacion basica del ICE
-  // para microempresas de Castilla y Leon (BOCYL 28-10-2026, BDNS 937837;
-  // bases Orden EYH/575/2026). Solo vale para proyectos pagados en 2026:
-  // QUITARLA el 1-ene-2027 o cambiarla si sale otra convocatoria.
-  {
-    slug: "primer-crm-ayuda-ice-castilla-y-leon",
-    linea: "seguimiento",
-    price: { amount: 2500, from: true },
-    proofKind: "caso",
-    es: {
-      name: "Primer CRM con la ayuda del ICE (Castilla y León)",
-      forWho:
-        "Empresas y autónomos de Castilla y León con menos de 10 personas que todavía no trabajan con un CRM. La ayuda de digitalización básica del ICE es para las primeras herramientas digitales de la empresa.",
-      problem:
-        "Los clientes y los presupuestos viven en el correo, en el WhatsApp y en una hoja de cálculo, y el seguimiento depende de la memoria de quien atendió. El ICE paga 1.800 € a fondo perdido de un proyecto de 2.500 € o más, pero solo si está hecho, facturado y pagado antes del 31 de diciembre de 2026.",
-      deliverables: [
-        "Un CRM (GoHighLevel o HubSpot) con vuestro proceso de venta real y los contactos importados.",
-        "La automatización de una tarea que hoy se hace a mano: el alta de un cliente, el recordatorio de una cita o el aviso cuando alguien pide presupuesto.",
-        "Una mañana de formación para quien lo va a usar cada día.",
-        "Presupuesto y factura desglosados con los conceptos que cubren las bases (Orden EYH/575/2026): software, consultoría de implantación y formación.",
-        "La documentación del proyecto lista para que presentéis la solicitud, que está abierta hasta el 15 de febrero de 2027. Se concede por orden de llegada mientras quede presupuesto.",
-        "Antes de firmar comprobamos que vuestra actividad no está entre las excluidas (informática y telecomunicaciones, entre otras) y que no cobrasteis la ayuda de digitalización básica de 2024.",
-      ],
-      timeline: "2 semanas. Para facturar y cobrar en 2026, hay que firmar antes del 18 de diciembre.",
-      proof:
-        "Eventos Barcelona: todo su proceso comercial en GoHighLevel, con los correos de clientes que entran solos como oportunidad y las propuestas que salen en minutos.",
-      links: [
-        { label: "Cómo funciona la ayuda del ICE", href: "/ayuda-digitalizacion-castilla-y-leon" },
-        { label: "Leer el caso de Eventos Barcelona", href: CASO_EB },
-        { label: "Implantación de CRM", href: "/servicios/implementacion-crm-gohighlevel" },
-      ],
-    },
-    en: {
-      name: "First CRM with the ICE grant (Castilla y León)",
-      forWho:
-        "Companies and self-employed professionals in Castilla y León with fewer than 10 people that do not use a CRM yet. The ICE basic digitalisation grant covers a company's first digital tools.",
-      problem:
-        "Clients and quotes live in email, WhatsApp and a spreadsheet, and follow-up depends on whoever took the call remembering it. The ICE pays a €1,800 non-repayable grant towards a project of €2,500 or more, but only if it is delivered, invoiced and paid before 31 December 2026.",
-      deliverables: [
-        "A CRM (GoHighLevel or HubSpot) set up with your real sales process and your contacts imported.",
-        "Automation of one task that is done by hand today: onboarding a client, an appointment reminder or an alert when someone asks for a quote.",
-        "A morning of training for the people who will use it every day.",
-        "A quote and invoice itemised with the concepts the rules cover (Order EYH/575/2026): software, implementation consulting and training.",
-        "The project paperwork ready for you to file the application, which is open until 15 February 2027. Grants are awarded in order of arrival while the budget lasts.",
-        "Before signing we check that your activity is not excluded (IT and telecoms, among others) and that you did not receive the 2024 basic digitalisation grant.",
-      ],
-      timeline: "2 weeks. To invoice and be paid in 2026, it must be signed before 18 December.",
-      proof:
-        "Eventos Barcelona: its whole sales process in GoHighLevel, with client emails turning into opportunities on their own and proposals that go out in minutes.",
-      links: [
-        { label: "Read the Eventos Barcelona case", href: CASO_EB },
-        { label: "CRM implementation", href: "/servicios/implementacion-crm-gohighlevel" },
-      ],
-    },
-  },
   {
     slug: "recepcion-whatsapp-clinicas",
     linea: "atender",
