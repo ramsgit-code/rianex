@@ -261,7 +261,7 @@ export const content = {
           challenge:
             "Un producto de inversión en el que cada anuncio pasa por legal, con poco plazo para salir en Meta y en Google.",
           solution:
-            "La campaña de Meta montada por código y en pausa hasta el visto bueno, y Google Ads listo para importar con los textos aprobados y el aviso de riesgo en cada anuncio.",
+            "La campaña de Meta montada por código, lanzada tras el visto bueno y seguida cada día, y Google Ads listo para importar con los textos aprobados y el aviso de riesgo en cada anuncio.",
           stack: ["Meta Ads API", "Google Ads Editor", "Python"],
           metric: "0",
           metricLabel: "anuncios publicados sin el visto bueno de legal",
@@ -1324,7 +1324,7 @@ export const content = {
           challenge:
             "An investment product where every ad goes through legal, with little time to launch on Meta and Google.",
           solution:
-            "The Meta campaign built by code and paused until sign-off, and Google Ads ready to import with the approved copy and the risk warning in every ad.",
+            "The Meta campaign built by code, launched after sign-off and followed daily, and Google Ads ready to import with the approved copy and the risk warning in every ad.",
           stack: ["Meta Ads API", "Google Ads Editor", "Python"],
           metric: "0",
           metricLabel: "ads published without legal sign-off",

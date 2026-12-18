@@ -638,6 +638,14 @@ Por orden de impacto:
 
 ## Hecho
 
+- **Tarea a tarea en los casos de Growth4U (18-dic)**. Cada ficha de Monzo,
+  Kintai, Teros, Hulahoop, Dozen y Hospital Capilar lleva un registro de las
+  tareas hechas con Claude, por mes, plegado a partir de la quinta (también en
+  el markdown de /casos-de-exito/*.md). Corregido de paso: Monzo 1.500
+  despachos en tres tandas de 500, la campaña de Meta de Dozen sí se lanzó,
+  Hospital Capilar en pasado. Sin nombres de personas, costes, IDs ni nombres
+  internos; las 30 altas de Dozen no salen sin su visto bueno.
+
 - **Descripción de Sortlist al día (18-dic)**. Eslogan y descripción
   reescritos en español e inglés con los cuatro trabajos, sin discovery de
   pago y con la operación a 390 €/mes; Sortlist tradujo solo el francés,

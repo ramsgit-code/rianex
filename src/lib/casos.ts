@@ -15,6 +15,12 @@ import type { CaseClient } from "@/lib/servicios";
 
 type Item = { title: string; desc: string };
 
+/**
+ * Una tarea del registro del caso: lo que se hizo, cuándo, sacado de las
+ * sesiones de trabajo con Claude (18-dic-2026). `date` es «AAAA-MM».
+ */
+export type Tarea = { date: string; title: string; desc: string };
+
 export type CasoDetalle = {
   seoTitle: string;
   metaDescription: string;
@@ -25,6 +31,8 @@ export type CasoDetalle = {
   results: string[];
   /** Solo si el cliente ha dado un testimonio. */
   quote?: { text: string; author: string; role: string };
+  /** Registro de tareas, en orden de fecha. */
+  tasks?: Tarea[];
 };
 
 type Video = { src: string; poster: string; /** ISO 8601 */ duration: string; /** ISO 8601 con zona horaria, lo exige Google */ uploadDate: string };
@@ -56,7 +64,7 @@ export const CASOS: Record<string, Caso> = {
         "Proyecto con Growth4U: un quiz que cualifica cada lead, ocho workflows en GoHighLevel, bot de WhatsApp 24/7, recuperación de leads y citas directas en Koibox.",
       h1: "Hospital Capilar, con Growth4U: cualificación, WhatsApp 24/7 y citas en Koibox",
       answer:
-        "Hospital Capilar, una clínica de Madrid, captaba muchos leads sin filtro ni visibilidad del embudo. En un proyecto con Growth4U, montamos en GoHighLevel un sistema que cualifica cada lead con un quiz, le atiende por WhatsApp a cualquier hora y agenda la cita directamente en Koibox. Nos encargamos de los ocho workflows en producción, del bot que recupera los leads que se quedaron a medias y de que el sistema no falle.",
+        "Hospital Capilar, una clínica de Madrid, captaba muchos leads sin filtro ni visibilidad del embudo. En un proyecto con Growth4U, montamos en GoHighLevel un sistema que cualifica cada lead con un quiz, le atiende por WhatsApp a cualquier hora y agenda la cita directamente en Koibox. Mientras duró el proyecto llevamos los ocho workflows en producción, el bot que recupera los leads que se quedaron a medias y el mantenimiento del sistema.",
       context: [
         "Captaban muchos leads, pero sin ningún filtro previo ni visibilidad del embudo.",
         "No sabían qué contactos merecía la pena trabajar ni en qué paso se perdían las oportunidades, así que el equipo dedicaba el mismo tiempo a un lead bueno que a uno que nunca iba a ser paciente.",
@@ -67,12 +75,19 @@ export const CASOS: Record<string, Caso> = {
         { title: "WhatsApp 24/7", desc: "Un bot que contesta, resuelve dudas y lleva a la cita a cualquier hora, revisado con pruebas que simulan seis tipos de paciente distintos." },
         { title: "Recuperación de leads", desc: "Un bot que vuelve a escribir a los leads que se quedaron a medias, unos 255 en la primera tanda." },
         { title: "Citas en Koibox", desc: "Los leads cualificados agendan directamente en Koibox, el software de citas de la clínica, sin pasar por recepción." },
-        { title: "Mantenimiento", desc: "Vigilancia de los workflows, arreglo de fallos (un bucle de mensajes, un recordatorio que no se marcaba como enviado) y el informe diario del embudo." },
+        { title: "Mantenimiento", desc: "Vigilancia de los workflows, arreglo de fallos (como un recordatorio que no se marcaba como enviado) y el informe diario del embudo." },
       ],
       results: [
         "Cada lead cualificado antes de que nadie del equipo le dedique tiempo.",
         "Respuesta por WhatsApp a cualquier hora y cita directa en Koibox.",
         "Todo el embudo medido: conversión, abandono, citas y ventas.",
+      ],
+      tasks: [
+        { date: "2026-03", title: "Arquitectura del funnel", desc: "Documentada con Claude la arquitectura en GoHighLevel: pipeline de 8 etapas, etiquetas, campos a medida y 4 workflows (nurturing por perfil, pagado sin agendar, recordatorio y recuperación de ausencias), con Koibox y Stripe." },
+        { date: "2026-03", title: "Nurturing por perfil de paciente", desc: "El copy del primer workflow reescrito para cada perfil de paciente, un nicho nuevo en todo el quiz y menos datos enviados a GoHighLevel." },
+        { date: "2026-08", title: "Informe diario del bot", desc: "El informe que se publica en Slack ya no da 100 sobre 100 un día sin conversaciones, y si no consigue publicar sale en rojo y lo reintenta." },
+        { date: "2026-08", title: "Revisión de pagos en el funnel", desc: "Comprobado por API qué cobros de Stripe entraban en el funnel, con un diagrama y un plan de arreglo en seis puntos." },
+        { date: "2026-09", title: "Auditoría de campos a medida", desc: "Los 43 campos a medida de la subcuenta revisados uno a uno: 9 para borrar, 15 para revisar y 19 que se quedan." },
       ],
     },
     en: {
@@ -81,7 +96,7 @@ export const CASOS: Record<string, Caso> = {
         "A project with Growth4U: a quiz that qualifies every lead, eight GoHighLevel workflows, a 24/7 WhatsApp bot, lead recovery and bookings straight into Koibox.",
       h1: "Hospital Capilar, with Growth4U: qualification, 24/7 WhatsApp and Koibox bookings",
       answer:
-        "Hospital Capilar, a clinic in Madrid, was getting plenty of leads with no filter and no visibility of the funnel. In a project with Growth4U, we built a GoHighLevel system that qualifies every lead with a quiz, answers them on WhatsApp at any hour and books the appointment straight into Koibox. We run the eight workflows in production, the bot that recovers half-finished leads, and keep the system from failing.",
+        "Hospital Capilar, a clinic in Madrid, was getting plenty of leads with no filter and no visibility of the funnel. In a project with Growth4U, we built a GoHighLevel system that qualifies every lead with a quiz, answers them on WhatsApp at any hour and books the appointment straight into Koibox. While the project lasted we ran the eight workflows in production, the bot that recovers half-finished leads and the system's maintenance.",
       context: [
         "They were getting plenty of leads, but with no prior filter and no visibility of the funnel.",
         "They did not know which contacts were worth working or at which step opportunities were lost, so the team spent as much time on a good lead as on one that would never become a patient.",
@@ -92,12 +107,19 @@ export const CASOS: Record<string, Caso> = {
         { title: "24/7 WhatsApp", desc: "A bot that answers, handles questions and leads to a booking at any hour, tested with simulations of six different kinds of patient." },
         { title: "Lead recovery", desc: "A bot that writes again to leads who stopped halfway, about 255 in the first batch." },
         { title: "Bookings in Koibox", desc: "Qualified leads book straight into Koibox, the clinic's booking software, without going through reception." },
-        { title: "Maintenance", desc: "Monitoring of the workflows, fixing failures (a message loop, a reminder that was not marked as sent) and the daily funnel report." },
+        { title: "Maintenance", desc: "Monitoring of the workflows, fixing failures (such as a reminder that was not marked as sent) and the daily funnel report." },
       ],
       results: [
         "Every lead qualified before anyone on the team spends time on it.",
         "Answers on WhatsApp at any hour and bookings straight into Koibox.",
         "The whole funnel measured: conversion, drop-off, appointments and sales.",
+      ],
+      tasks: [
+        { date: "2026-03", title: "Funnel architecture", desc: "The GoHighLevel architecture documented with Claude: an 8-stage pipeline, tags, custom fields and 4 workflows (nurturing by profile, paid but not booked, reminder and no-show recovery), with Koibox and Stripe." },
+        { date: "2026-03", title: "Nurturing by patient profile", desc: "The first workflow's copy rewritten for each patient profile, a new niche across the whole quiz and less data sent to GoHighLevel." },
+        { date: "2026-08", title: "Daily bot report", desc: "The report posted to Slack no longer shows 100 out of 100 on a day with no conversations, and if it fails to post it shows red and retries." },
+        { date: "2026-08", title: "Payments review in the funnel", desc: "Checked through the API which Stripe charges were entering the funnel, with a diagram and a six-point fix plan." },
+        { date: "2026-09", title: "Custom field audit", desc: "The sub-account's 43 custom fields reviewed one by one: 9 to delete, 15 to review and 19 to keep." },
       ],
     },
   },
@@ -359,14 +381,23 @@ export const CASOS: Record<string, Caso> = {
         "El SDR iba a empezar a llamar y la base de despachos casi no tenía móviles.",
       ],
       built: [
-        { title: "Lista de despachos", desc: "Despachos sacados de Google Maps, clasificados para quedarse solo con asesorías y gestorías, con el patrón de correo de cada uno verificado. Se entregaron en tres tandas listas para cargar en LinkedIn: 500, 440 y 60." },
+        { title: "Lista de despachos", desc: "Despachos sacados de Google Maps, clasificados para quedarse solo con asesorías y gestorías, con el patrón de correo de cada uno verificado. Se entregaron en tres tandas de 500 listas para cargar en LinkedIn, sin repetir ninguno de los que ya estaban en campaña." },
         { title: "Resumen antes de cada cita", desc: "Cada vez que un despacho reserva, el equipo recibe en Slack el aviso con la ficha y, en el mismo hilo, un resumen de la persona y del despacho sacado de LinkedIn. El modelo de IA nunca ve el teléfono ni el correo del contacto." },
         { title: "Móviles para el SDR", desc: "Enriquecimiento de la base de gestorías con varios proveedores y validación de cada número, para que el SDR llame desde su herramienta de llamadas." },
       ],
       results: [
-        "1.000 despachos en tres tandas listas para las campañas de LinkedIn.",
+        "1.500 despachos en tres tandas listas para las campañas de LinkedIn.",
         "535 móviles españoles validados en una sola sesión, cuando se pedían 400 esa semana.",
         "Cada cita llega con un resumen de la persona y del despacho, sin que nadie lo prepare a mano.",
+      ],
+      tasks: [
+        { date: "2026-11", title: "Formulario y agenda en GoHighLevel", desc: "En la subcuenta de Monzo, el formulario de cita para despachos con las preguntas validadas y la agenda del gestor, con recordatorios, avisos de reserva y cancelación en Slack y la oportunidad en su pipeline." },
+        { date: "2026-11", title: "Avisos de leads en Slack", desc: "Cada lead nuevo llega a un canal de Slack compartido con su formulario de origen, las UTM y el enlace a su ficha en GoHighLevel." },
+        { date: "2026-11", title: "Base de 1.500 despachos", desc: "Asesorías, gestorías y despachos sacados de Google Maps, clasificados, con la persona que decide y el email verificado, en tres tandas de 500 para Valley y sin repetir ninguno de los que ya estaban en campaña." },
+        { date: "2026-11", title: "Resumen previo de cada cita", desc: "Cuando un despacho reserva, en menos de 10 minutos sale el aviso en Slack y, en el hilo, un resumen de la persona y del despacho redactado con IA a partir de LinkedIn. El modelo nunca ve el teléfono ni el email." },
+        { date: "2026-12", title: "Revisión de la landing", desc: "Revisión en escritorio y en móvil de la página de captación publicada: todas las llamadas a la acción llevan al formulario de Monzo, sin errores ni desbordes en móvil." },
+        { date: "2026-12", title: "Móviles para el equipo de llamadas", desc: "En un día, 535 móviles españoles validados, 400 de ellos de máxima confianza, entregados en una hoja ordenada por fiabilidad." },
+        { date: "2026-12", title: "CRM conectado al panel de datos", desc: "El GoHighLevel de Monzo conectado al panel de datos de la agencia, con el permiso que faltaba para leer calendarios y citas." },
       ],
     },
     en: {
@@ -382,14 +413,23 @@ export const CASOS: Record<string, Caso> = {
         "The SDR was about to start calling and the firm database had almost no mobiles.",
       ],
       built: [
-        { title: "List of firms", desc: "Firms taken from Google Maps, classified to keep only accountancy and tax advisory firms, with each one's email pattern verified. Delivered in three batches ready to load into LinkedIn: 500, 440 and 60." },
+        { title: "List of firms", desc: "Firms taken from Google Maps, classified to keep only accountancy and tax advisory firms, with each one's email pattern verified. Delivered in three batches of 500 ready to load into LinkedIn, with none already in a campaign repeated." },
         { title: "Brief before every meeting", desc: "Every time a firm books, the team gets the alert in Slack with the record and, in the same thread, a brief on the person and the firm taken from LinkedIn. The AI model never sees the contact's phone or email." },
         { title: "Mobiles for the SDR", desc: "Enrichment of the firm database with several providers and validation of every number, so the SDR can call from the calling tool." },
       ],
       results: [
-        "1,000 firms in three batches ready for the LinkedIn campaigns.",
+        "1,500 firms in three batches ready for the LinkedIn campaigns.",
         "535 validated Spanish mobiles in a single session, when 400 were needed that week.",
         "Every meeting arrives with a brief on the person and the firm, with nobody preparing it by hand.",
+      ],
+      tasks: [
+        { date: "2026-11", title: "Form and calendar in GoHighLevel", desc: "In Monzo's sub-account, the meeting form for firms with the validated questions and the manager's calendar, with reminders, booking and cancellation alerts in Slack and the opportunity in its pipeline." },
+        { date: "2026-11", title: "Lead alerts in Slack", desc: "Every new lead reaches a shared Slack channel with its source form, UTMs and a link to its GoHighLevel record." },
+        { date: "2026-11", title: "A base of 1,500 firms", desc: "Accountancy and tax advisory firms taken from Google Maps, classified, with the decision-maker and a verified email, in three batches of 500 for Valley, with none already in a campaign repeated." },
+        { date: "2026-11", title: "Brief before every meeting", desc: "When a firm books, within 10 minutes the alert appears in Slack and, in the thread, an AI-written brief on the person and the firm based on LinkedIn. The model never sees the phone or email." },
+        { date: "2026-12", title: "Landing page review", desc: "A desktop and mobile review of the live capture page: every call to action leads to Monzo's form, with no errors or overflow on mobile." },
+        { date: "2026-12", title: "Mobiles for the calling team", desc: "In one day, 535 validated Spanish mobiles, 400 of them highest-confidence, delivered in a sheet sorted by reliability." },
+        { date: "2026-12", title: "CRM connected to the data dashboard", desc: "Monzo's GoHighLevel connected to the agency's data dashboard, with the missing permission to read calendars and meetings." },
       ],
     },
   },
@@ -422,6 +462,20 @@ export const CASOS: Record<string, Caso> = {
         "325 emails válidos para contactos que no tenían ninguno, por unos 3 $ en total.",
         "668 contactos nuevos listos para HubSpot sin duplicar los 61 que ya existían.",
       ],
+      tasks: [
+        { date: "2026-10", title: "Enriquecimiento de la lista inicial", desc: "Decisores, emails y teléfonos para 584 empresas con Clay, Treg y ColdIQ, sin tocar ninguna celda original: de las 183 empresas sin contacto, 158 pasaron a tener un decisor con nombre. El método quedó escrito para repetirlo." },
+        { date: "2026-11", title: "Base cualificada, nichos 1 a 10", desc: "Solo en celdas vacías: las empresas con LinkedIn pasaron de 980 a 2.555, los contactos con email del 54,4 % al 68,5 % y, en los nichos 3 a 10, los contactos con móvil del 9 % al 34 %." },
+        { date: "2026-11", title: "Decisores de los nichos 11 a 20", desc: "Hasta tres decisores por empresa, empezando por finanzas, y 221 nombres corregidos: 1.713 decisores con LinkedIn comprobado en 800 de 949 empresas, 887 con email y 611 con móvil verificado." },
+        { date: "2026-11", title: "Nichos 21 a 30 y comparativa", desc: "691 decisores en 391 de 681 empresas, 530 emails verificados y 428 teléfonos, y una comparativa de dos proveedores sobre las mismas personas para quedarse con el mejor en emails y teléfonos." },
+        { date: "2026-11", title: "Pasada general de móviles", desc: "804 móviles nuevos en toda la base, sin repetidos ni centralitas: los decisores con móvil pasaron de 2.324 a 3.128 y las empresas con al menos un móvil, del 56 % al 65 %." },
+        { date: "2026-11", title: "Últimos nichos de la base", desc: "296 decisores más, 193 con email verificado y 202 con móvil comprobado, en 172 de 245 empresas." },
+        { date: "2026-11", title: "Valley sincronizado con HubSpot", desc: "Integración de Valley con HubSpot reconectada y los 823 contactados por LinkedIn cruzados con el CRM: 666 nuevos, 65 existentes y 31 dudosos. Cinco días después, 226 contactos habían entrado solos con su origen." },
+        { date: "2026-11", title: "Revisión de la atribución de leads", desc: "Revisión del diseño y del script de atribución contra el formulario de la web y las propiedades de HubSpot, con dos correcciones antes de montarlo." },
+        { date: "2026-11", title: "Auditoría de calidad de datos", desc: "5.732 contactos y 4.008 perfiles de Valley revisados: 41 filas con algún dato de otra persona, 20 LinkedIn incompletos arreglados y 19 perfiles equivocados sacados de las campañas." },
+        { date: "2026-12", title: "Seguimientos corregidos en Valley", desc: "12 seguimientos ya aprobados con un hueco de personalización sin rellenar, corregidos a mano antes de enviarse." },
+        { date: "2026-12", title: "Auditoría de etiquetas de interés", desc: "Lectura de las 169 conversaciones de LinkedIn para encontrar etiquetas mal puestas y dejar los criterios para reetiquetar de forma automática." },
+        { date: "2026-12", title: "LinkedIn de los directivos", desc: "Primer post de un directivo publicado con su imagen y enlaces enviados a tres directivos para conectar su LinkedIn y publicar desde allí." },
+      ],
     },
     en: {
       seoTitle: "Kintai with Growth4U: B2B list with decision-maker and mobile",
@@ -447,6 +501,20 @@ export const CASOS: Record<string, Caso> = {
         "325 valid emails for contacts that had none, for about $3 in total.",
         "668 new contacts ready for HubSpot without duplicating the 61 that already existed.",
       ],
+      tasks: [
+        { date: "2026-10", title: "Enriching the starting list", desc: "Decision-makers, emails and phones for 584 companies with Clay, Treg and ColdIQ, without touching any original cell: of the 183 companies with no contact, 158 got a named decision-maker. The method was written down to repeat it." },
+        { date: "2026-11", title: "Qualified base, niches 1 to 10", desc: "Empty cells only: companies with LinkedIn went from 980 to 2,555, contacts with email from 54.4% to 68.5% and, in niches 3 to 10, contacts with a mobile from 9% to 34%." },
+        { date: "2026-11", title: "Decision-makers for niches 11 to 20", desc: "Up to three decision-makers per company, finance first, and 221 names corrected: 1,713 decision-makers with a checked LinkedIn in 800 of 949 companies, 887 with email and 611 with a verified mobile." },
+        { date: "2026-11", title: "Niches 21 to 30 and a comparison", desc: "691 decision-makers in 391 of 681 companies, 530 verified emails and 428 phones, and a comparison of two providers on the same people to keep the best for emails and phones." },
+        { date: "2026-11", title: "A full pass for mobiles", desc: "804 new mobiles across the base, with no duplicates or switchboards: decision-makers with a mobile went from 2,324 to 3,128 and companies with at least one mobile from 56% to 65%." },
+        { date: "2026-11", title: "The last niches in the base", desc: "296 more decision-makers, 193 with a verified email and 202 with a checked mobile, in 172 of 245 companies." },
+        { date: "2026-11", title: "Valley synced with HubSpot", desc: "The Valley–HubSpot integration reconnected and the 823 people contacted on LinkedIn matched against the CRM: 666 new, 65 existing and 31 doubtful. Five days later, 226 contacts had come in on their own with their source." },
+        { date: "2026-11", title: "Lead attribution review", desc: "A review of the attribution design and script against the website form and the HubSpot properties, with two corrections before it was built." },
+        { date: "2026-11", title: "Data quality audit", desc: "5,732 contacts and 4,008 Valley profiles reviewed: 41 rows with some data from another person, 20 incomplete LinkedIn URLs fixed and 19 wrong profiles taken out of the campaigns." },
+        { date: "2026-12", title: "Follow-ups fixed in Valley", desc: "12 already approved follow-ups with an unfilled personalisation gap, fixed by hand before they went out." },
+        { date: "2026-12", title: "Interest tag audit", desc: "Reading the 169 LinkedIn conversations to find mislabelled tags and leave the criteria for automatic relabelling." },
+        { date: "2026-12", title: "Executives' LinkedIn", desc: "An executive's first post published with its image, and links sent to three executives to connect their LinkedIn and post from there." },
+      ],
     },
   },
 
@@ -468,7 +536,7 @@ export const CASOS: Record<string, Caso> = {
       ],
       built: [
         { title: "Listas verificadas", desc: "Primera semana: 400 empresas, más 253 que llegaron de LinkedIn, con email de trabajo, móvil, centralita y verificación de cada correo." },
-        { title: "Revisión de decisores", desc: "Una muestra de decisores comprobada a mano antes de cargarlos: 4 de 6 perfiles de LinkedIn estaban desactualizados, así que ahora solo se escribe a un decisor si hay una prueba de que sigue en el puesto." },
+        { title: "Revisión de decisores", desc: "Una revisión aparte encontró perfiles de LinkedIn desactualizados, así que solo se escribe a un decisor si hay una prueba actual de que sigue en el puesto: su web, el Registro Mercantil o un correo activo." },
         { title: "Llamadas en caliente", desc: "Cada día, la aceptación de la invitación de LinkedIn pasa a un campo de HubSpot que alimenta un segmento y un workflow, y el comercial recibe la tarea de llamar." },
         { title: "HubSpot conectado a la web", desc: "Una app de HubSpot para llevar el formulario y el calendario de la página de contacto al pipeline de ventas." },
         { title: "Medición del lanzamiento", desc: "Un enlace con UTM por creador (26 comprobados uno a uno), un panel con visitas y copias del comando de instalación por creador y un resumen diario en el canal del cliente." },
@@ -477,6 +545,18 @@ export const CASOS: Record<string, Caso> = {
         "Email de trabajo para el 63 % de los contactos en la primera semana, y 144 válidos de 167 verificados.",
         "Centralita para 223 de 250 empresas.",
         "Cada invitación aceptada en LinkedIn se convierte en una tarea de llamada en HubSpot, sin que nadie la cree a mano.",
+      ],
+      tasks: [
+        { date: "2026-09", title: "Claude conectado a HubSpot", desc: "Conexión de Claude con el CRM de Teros para leer y escribir desde las sesiones de trabajo, y en octubre una app de usuario para plantillas y secuencias por API." },
+        { date: "2026-10", title: "Contactos duplicados de Valley", desc: "Cada demo reservada desde Valley creaba una segunda ficha en HubSpot. Con el visto bueno del cliente, se unieron por API las 12 parejas seguras." },
+        { date: "2026-11", title: "Correos a la comunidad desde HubSpot", desc: "Dominio de envío autenticado (DKIM, SPF y DMARC), tipo de suscripción, propiedad de usuario de la app y su segmento para escribir a la comunidad." },
+        { date: "2026-11", title: "Llamadas en caliente desde LinkedIn", desc: "Un proceso diario copia a HubSpot la aceptación de la invitación de LinkedIn; un segmento y un workflow crean la tarea de llamada al comercial. Histórico desde el 1-sep: 296 aceptaciones y 124 móviles verificados." },
+        { date: "2026-11", title: "Base de llamadas enriquecida", desc: "400 empresas y 253 personas de LinkedIn con correo verificado, móvil comprobado y decisor con prueba de que sigue en la empresa. En el foco principal, el 79 % con correo y el 79 % con móvil, y 142 decisores nuevos." },
+        { date: "2026-11", title: "Lead magnet de la guía de agentes", desc: "Subdominio conectado a HubSpot y landing de la guía: el formulario guarda las UTM, la guía abre la agenda del comercial que la compartió y dos workflows avisan de cada lead y cada demo." },
+        { date: "2026-11", title: "Agenda de demos por turnos", desc: "Enlace de reuniones por turnos para los dos comerciales y un workflow que asigna el contacto según el dueño de su empresa." },
+        { date: "2026-11", title: "Medición del lanzamiento por creador", desc: "26 enlaces con UTM, uno por creador, un panel en PostHog con visitas y copias del comando de instalación, y un resumen automático en Slack cada mañana." },
+        { date: "2026-12", title: "Tanda de alimentación", desc: "124 empresas de alimentación: de 175 contactos, 149 con móvil y 137 con correo verificado, y 81 decisores nuevos con prueba actual." },
+        { date: "2026-12", title: "Auditoría de la medición", desc: "Comprobado que la copia del comando se cuenta bien, fuera las visitas de prueba del panel y una estimación de visitas por creador, con la propuesta de un comando por creador." },
       ],
     },
     en: {
@@ -493,7 +573,7 @@ export const CASOS: Record<string, Caso> = {
       ],
       built: [
         { title: "Verified lists", desc: "First week: 400 companies, plus 253 that came from LinkedIn, with work email, mobile, switchboard and every email verified." },
-        { title: "Decision-maker review", desc: "A sample of decision-makers checked by hand before loading them: 4 of 6 LinkedIn profiles were out of date, so now we only write to a decision-maker if there is proof they are still in the role." },
+        { title: "Decision-maker review", desc: "A separate review found out-of-date LinkedIn profiles, so we only write to a decision-maker with current proof they are still in the role: their website, the company register or an active email." },
         { title: "Warm calls", desc: "Every day, the LinkedIn invitation acceptance moves to a HubSpot field that feeds a segment and a workflow, and the salesperson gets the task to call." },
         { title: "HubSpot connected to the website", desc: "A HubSpot app that takes the contact page's form and calendar into the sales pipeline." },
         { title: "Launch tracking", desc: "A UTM link per creator (26 checked one by one), a dashboard with visits and copies of the install command per creator, and a daily summary in the client's channel." },
@@ -502,6 +582,18 @@ export const CASOS: Record<string, Caso> = {
         "A work email for 63% of contacts in the first week, and 144 valid out of 167 verified.",
         "A switchboard number for 223 of 250 companies.",
         "Every accepted LinkedIn invitation becomes a call task in HubSpot, with nobody creating it by hand.",
+      ],
+      tasks: [
+        { date: "2026-09", title: "Claude connected to HubSpot", desc: "Claude connected to Teros' CRM to read and write from working sessions, and in October a user app for templates and sequences through the API." },
+        { date: "2026-10", title: "Duplicate contacts from Valley", desc: "Every demo booked from Valley created a second HubSpot record. With the client's approval, the 12 safe pairs were merged through the API." },
+        { date: "2026-11", title: "Community emails from HubSpot", desc: "Sending domain authenticated (DKIM, SPF and DMARC), subscription type, an app-user property and its segment to write to the community." },
+        { date: "2026-11", title: "Warm calls from LinkedIn", desc: "A daily process copies the LinkedIn invitation acceptance into HubSpot; a segment and a workflow create the call task for the salesperson. Backfilled from 1 Sep: 296 acceptances and 124 verified mobiles." },
+        { date: "2026-11", title: "Enriched calling base", desc: "400 companies and 253 LinkedIn people with verified email, checked mobile and a decision-maker with proof they are still there. In the main focus, 79% with email and 79% with mobile, and 142 new decision-makers." },
+        { date: "2026-11", title: "Agent guide lead magnet", desc: "A subdomain connected to HubSpot and the guide's landing page: the form keeps the UTMs, the guide opens the calendar of the salesperson who shared it and two workflows alert on every lead and demo." },
+        { date: "2026-11", title: "Round-robin demo calendar", desc: "A round-robin meeting link for the two salespeople and a workflow that assigns the contact to its company's owner." },
+        { date: "2026-11", title: "Per-creator launch tracking", desc: "26 UTM links, one per creator, a PostHog dashboard with visits and install-command copies, and an automatic Slack summary every morning." },
+        { date: "2026-12", title: "Food sector batch", desc: "124 food companies: of 175 contacts, 149 with a mobile and 137 with a verified email, and 81 new decision-makers with current proof." },
+        { date: "2026-12", title: "Tracking audit", desc: "Checked that command copies are counted correctly, test visits removed from the dashboard and an estimate of visits per creator, with a proposal for one command per creator." },
       ],
     },
   },
@@ -526,13 +618,26 @@ export const CASOS: Record<string, Caso> = {
         { title: "Atribución automática", desc: "Cada lead nuevo recibe en GoHighLevel su canal y su fuente, y una revisión diaria avisa en el canal del cliente si alguno se queda sin origen." },
         { title: "UTM en las campañas de LinkedIn", desc: "Revisión de 3.878 mensajes sin enviar de 17 campañas: 1.371 llevaban un enlace que había que cambiar. Se cambiaron por código, releyendo cada mensaje antes y después y con opción de deshacer." },
         { title: "Comprobación independiente", desc: "Una revisión aparte del cambio dio 1.380 de 1.381 comprobaciones correctas antes de darlo por bueno." },
-        { title: "Comparativa de proveedores de datos", desc: "Una muestra de 150 contactos por nicho (directores financieros, farmacias, clínicas dentales y estéticas, desarrolladores) pasada por Clay, Treg y ColdIQ para ver cuál encuentra más decisores." },
+        { title: "Comparativa de proveedores de datos", desc: "Una muestra de 150 contactos por nicho pasada por Clay, Treg y ColdIQ para ver cuál encuentra más decisores." },
         { title: "CRM y correo", desc: "Plantillas de correo con foto y firma, dominio y DNS de envío en la subcuenta, y flujos de alta por socio." },
       ],
       results: [
         "Cada lead entra con su canal y su fuente, con un control diario.",
         "1.252 mensajes de LinkedIn con su enlace medido, sin tocarlos a mano.",
         "Una comparativa con una muestra real para elegir el proveedor de datos de cada nicho.",
+      ],
+      tasks: [
+        { date: "2026-10", title: "Atribución automática de leads", desc: "Canal y fuente de cada lead en GoHighLevel y una revisión programada de solo lectura que avisa en el canal del cliente si alguno se queda sin atribuir." },
+        { date: "2026-11", title: "Campos de atribución web", desc: "Campos de landing de entrada y de conversión en GoHighLevel, renombrando el antiguo sin cambiar su clave para no romper los workflows, y comprobación de lo que la web envía al CRM." },
+        { date: "2026-11", title: "WhatsApp de recordatorio", desc: "Un paso de WhatsApp en los tres workflows de seguimiento, con botones de «Sí, llámame» y «Ahora no», tarea de llamada al día siguiente y etiquetas para medirlo." },
+        { date: "2026-11", title: "Email posterior al webinar", desc: "Envío desde GoHighLevel a los inscritos del webinar con la grabación y el seguimiento de clics." },
+        { date: "2026-11", title: "UTM en los mensajes de LinkedIn", desc: "1.371 mensajes aprobados y sin enviar en 17 campañas llevaban enlaces sin UTM: se cambiaron 1.252 por código, releyendo cada uno antes y después y con opción de deshacer, tras un QA independiente de 10 sobre 10." },
+        { date: "2026-11", title: "Fuente correcta en las reservas", desc: "Workflow que copia la fuente del contacto a la oportunidad cuando termina la atribución, probado con reservas de prueba que se borraron después." },
+        { date: "2026-11", title: "Revisión del informe de canales", desc: "Contraste del informe de canales del cliente con los datos de GoHighLevel y lo que faltaba contar." },
+        { date: "2026-11", title: "Ruta de financiación", desc: "Diseño del flujo de cualificación para quien busca financiación: formulario, preguntas que descartan, recordatorios y los pasos para montarlo en GoHighLevel." },
+        { date: "2026-11", title: "Listas de outbound enriquecidas", desc: "El Registro Mercantil encontró al administrador en 33 y 32 de 50 clínicas donde LinkedIn no daba ninguno, y los emails verificados llevaron a los directores financieros con email de 275 a 1.846." },
+        { date: "2026-12", title: "Aviso de leads con su origen", desc: "El aviso de Slack del formulario de la home lleva ahora la landing de entrada, la de conversión y la procedencia." },
+        { date: "2026-12", title: "Agenda de un producto", desc: "Calendario de un producto con una sola persona y un horario propio, sin tocar el horario general, comprobando los huecos que ve el público." },
       ],
     },
     en: {
@@ -551,13 +656,26 @@ export const CASOS: Record<string, Caso> = {
         { title: "Automatic attribution", desc: "Every new lead gets its channel and source in GoHighLevel, and a daily review alerts the client's channel if any is left without a source." },
         { title: "UTMs in the LinkedIn campaigns", desc: "A review of 3,878 unsent messages across 17 campaigns: 1,371 carried a link that had to change. They were changed by code, rereading every message before and after, with an undo option." },
         { title: "Independent check", desc: "A separate review of the change passed 1,380 of 1,381 checks before it was signed off." },
-        { title: "Data provider comparison", desc: "A sample of 150 contacts per niche (finance directors, pharmacies, dental and aesthetic clinics, developers) run through Clay, Treg and ColdIQ to see which finds more decision-makers." },
+        { title: "Data provider comparison", desc: "A sample of 150 contacts per niche run through Clay, Treg and ColdIQ to see which finds more decision-makers." },
         { title: "CRM and email", desc: "Email templates with photo and signature, sending domain and DNS in the sub-account, and onboarding flows per partner." },
       ],
       results: [
         "Every lead comes in with its channel and source, with a daily check.",
         "1,252 LinkedIn messages with a measured link, without editing them by hand.",
         "A comparison on a real sample to choose the data provider for each niche.",
+      ],
+      tasks: [
+        { date: "2026-10", title: "Automatic lead attribution", desc: "Channel and source for every lead in GoHighLevel and a scheduled read-only review that alerts the client's channel if any is left unattributed." },
+        { date: "2026-11", title: "Web attribution fields", desc: "Entry and conversion landing fields in GoHighLevel, renaming the old one without changing its key so no workflow breaks, and a check of what the website sends to the CRM." },
+        { date: "2026-11", title: "WhatsApp reminder", desc: "A WhatsApp step in the three follow-up workflows, with «Yes, call me» and «Not now» buttons, a call task for the next day and tags to measure it." },
+        { date: "2026-11", title: "Post-webinar email", desc: "A GoHighLevel send to the webinar sign-ups with the recording and click tracking." },
+        { date: "2026-11", title: "UTMs in the LinkedIn messages", desc: "1,371 approved, unsent messages in 17 campaigns carried links without UTMs: 1,252 were changed by code, rereading each one before and after, with an undo option, after an independent QA scored 10 out of 10." },
+        { date: "2026-11", title: "The right source on bookings", desc: "A workflow that copies the contact's source to the opportunity once attribution finishes, tested with test bookings that were deleted afterwards." },
+        { date: "2026-11", title: "Channel report review", desc: "The client's channel report checked against GoHighLevel data, and what was missing from it." },
+        { date: "2026-11", title: "Financing path", desc: "The qualification flow for people looking for financing: form, screening questions, reminders and the steps to build it in GoHighLevel." },
+        { date: "2026-11", title: "Enriched outbound lists", desc: "The company register found the administrator in 33 and 32 of 50 clinics where LinkedIn found none, and verified emails took finance directors with an email from 275 to 1,846." },
+        { date: "2026-12", title: "Lead alerts with their source", desc: "The Slack alert for the home page form now carries the entry landing page, the conversion page and the referrer." },
+        { date: "2026-12", title: "A product's calendar", desc: "One product's calendar set to a single person with its own hours, without touching their general schedule, checking the slots the public sees." },
       ],
     },
   },
@@ -572,7 +690,7 @@ export const CASOS: Record<string, Caso> = {
         "Con Growth4U, para Dozen: campaña de Meta montada por código y en pausa hasta el visto bueno, y campañas de Google Ads con el aviso de riesgo en cada anuncio.",
       h1: "Dozen, con Growth4U: campañas de Meta y Google Ads para un producto regulado, sin publicar nada sin visto bueno",
       answer:
-        "Dozen es una plataforma de inversión en empresas no cotizadas, un producto regulado en el que cada anuncio pasa por su equipo legal. En un proyecto con Growth4U, montamos por código la campaña de Meta de uno de sus productos, entera en pausa hasta el visto bueno, y preparamos las campañas de Google Ads con los textos aprobados por legal y el aviso de riesgo fijado en todos los anuncios.",
+        "Dozen es una plataforma de inversión en empresas no cotizadas, un producto regulado en el que cada anuncio pasa por su equipo legal. En un proyecto con Growth4U, montamos por código la campaña de Meta de uno de sus productos, en pausa hasta el visto bueno, la lanzamos y la seguimos cada día hasta cerrarla, y preparamos las campañas de Google Ads con los textos aprobados por legal y el aviso de riesgo fijado en todos los anuncios.",
       context: [
         "En inversión, cada texto de anuncio tiene que aprobarlo legal, y un cambio a mano en el administrador de anuncios puede saltarse esa revisión.",
         "La campaña de Meta tenía que salir con vídeos, públicos, conjuntos y un formulario de registro aprobado, en pocos días.",
@@ -588,6 +706,12 @@ export const CASOS: Record<string, Caso> = {
         "El aviso de riesgo, fijado en todos los anuncios de Google para que salga siempre.",
         "La campaña de Meta se puede rehacer o revisar entera sin tocar el administrador de anuncios a mano.",
       ],
+      tasks: [
+        { date: "2026-11", title: "Medición de la landing", desc: "Comprobado con un envío de prueba que el píxel de Meta recibe el registro y que el aviso de cookies bloquea todo hasta aceptar, y localizado el evento del formulario para medir en Google." },
+        { date: "2026-11", title: "Formulario de registro en Meta", desc: "Formulario nativo creado por API con los textos aprobados por legal y las mismas opciones que la landing, probado con un contacto que entró en el CRM." },
+        { date: "2026-12", title: "Campañas de Google Ads", desc: "Tres campañas de búsqueda preparadas para Google Ads Editor con 59 palabras clave, 58 negativas por campaña y el aviso de riesgo fijado, más una página para que legal revisara los textos." },
+        { date: "2026-12", title: "Campaña de Meta Ads", desc: "Montada por API con dos conjuntos y seis anuncios sobre tres reels, activada con el visto bueno, seguida cada día con ajustes y cerrada con los registros entregados en una hoja compartida." },
+      ],
     },
     en: {
       seoTitle: "Dozen with Growth4U: Meta and Google Ads with sign-off",
@@ -595,7 +719,7 @@ export const CASOS: Record<string, Caso> = {
         "With Growth4U, for Dozen: a Meta campaign built by code and paused until sign-off, and Google Ads campaigns with the risk warning pinned in every ad.",
       h1: "Dozen, with Growth4U: Meta and Google Ads campaigns for a regulated product, with nothing live without sign-off",
       answer:
-        "Dozen is a platform for investing in unlisted companies, a regulated product where every ad goes through its legal team. In a project with Growth4U, we built one of its products' Meta campaign by code, fully paused until sign-off, and prepared the Google Ads campaigns with the copy approved by legal and the risk warning pinned in every ad.",
+        "Dozen is a platform for investing in unlisted companies, a regulated product where every ad goes through its legal team. In a project with Growth4U, we built one of its products' Meta campaign by code, paused until sign-off, launched it and followed it daily until it closed, and prepared the Google Ads campaigns with the copy approved by legal and the risk warning pinned in every ad.",
       context: [
         "In investment, every ad copy has to be approved by legal, and a manual change in the ads manager can skip that review.",
         "The Meta campaign had to go out with videos, audiences, ad sets and an approved sign-up form, within a few days.",
@@ -610,6 +734,12 @@ export const CASOS: Record<string, Caso> = {
         "No ad goes live without sign-off from legal and the agency.",
         "The risk warning pinned in every Google ad so it always shows.",
         "The Meta campaign can be rebuilt or reviewed in full without touching the ads manager by hand.",
+      ],
+      tasks: [
+        { date: "2026-11", title: "Landing page tracking", desc: "Checked with a test submission that the Meta pixel receives the sign-up and that the cookie banner blocks everything until accepted, and found the form event to measure in Google." },
+        { date: "2026-11", title: "Sign-up form on Meta", desc: "A native form created through the API with the copy approved by legal and the same options as the landing page, tested with a contact that reached the CRM." },
+        { date: "2026-12", title: "Google Ads campaigns", desc: "Three search campaigns prepared for Google Ads Editor with 59 keywords, 58 negatives per campaign and the risk warning pinned, plus a page for legal to review the copy." },
+        { date: "2026-12", title: "Meta Ads campaign", desc: "Built through the API with two ad sets and six ads on three reels, switched on after sign-off, followed daily with adjustments and closed with the sign-ups delivered in a shared sheet." },
       ],
     },
   },

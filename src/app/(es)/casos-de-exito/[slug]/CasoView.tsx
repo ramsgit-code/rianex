@@ -13,6 +13,7 @@ import { RAMIRO, SITE_URL } from "@/lib/seo";
 import { LASTMOD } from "@/lib/lastmod";
 import { PageSources } from "@/components/PageSources";
 import { Answer } from "@/components/ui/Answer";
+import { ListaPlegada } from "@/components/ui/Preguntas";
 
 // Pagina de un caso de exito. Componente de servidor: la historia completa
 // (contexto, que se monto, resultado y cita del cliente) tiene que estar en el
@@ -46,6 +47,9 @@ const LABELS = {
     guides: "Guías relacionadas",
     video: "El caso en vídeo",
     videoNote: "",
+    tasks: "Tarea a tarea",
+    tasksLead: "Lo que hicimos con {c}, en orden, sacado de nuestras sesiones de trabajo con Claude.",
+    tasksMore: "Ver las demás tareas",
   },
   en: {
     home: "Home",
@@ -62,8 +66,22 @@ const LABELS = {
     guides: "Related guides",
     video: "The case on video",
     videoNote: "Narrated in Spanish.",
+    tasks: "Task by task",
+    tasksLead: "What we did with {c}, in order, taken from our working sessions with Claude.",
+    tasksMore: "See the other tasks",
   },
 } as const;
+
+const MESES = {
+  es: ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"],
+  en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+} as const;
+
+/** «2026-11» → «nov 2026» / «Nov 2026». */
+function mes(date: string, lang: Lang) {
+  const [y, m] = date.split("-");
+  return `${MESES[lang][Number(m) - 1]} ${y}`;
+}
 
 function SectionTitle({ children }: { children: React.ReactNode }) {
   return (
@@ -278,6 +296,30 @@ export function CasoView({ slug, lang }: { slug: string; lang: Lang }) {
               </ul>
             </section>
           </Reveal>
+
+          {d.tasks && d.tasks.length > 0 && (
+            <Reveal>
+              <section>
+                <SectionTitle>{t.tasks}</SectionTitle>
+                <p className="measure mt-3 leading-relaxed text-foreground-muted">{t.tasksLead.replace("{c}", d.client)}</p>
+                <ListaPlegada
+                  className="mt-6"
+                  items={d.tasks}
+                  visibles={5}
+                  more={`${t.tasksMore} (${d.tasks.length - 5})`}
+                  render={(tk) => (
+                    <li key={`${tk.date}-${tk.title}`} className="grid gap-1 py-4 sm:grid-cols-[7rem_1fr] sm:gap-6">
+                      <span className="eyebrow pt-0.5 tabular-nums">{mes(tk.date, lang)}</span>
+                      <div>
+                        <h3 className="font-semibold text-foreground">{tk.title}</h3>
+                        <p className="mt-1 text-sm leading-relaxed text-foreground-muted">{tk.desc}</p>
+                      </div>
+                    </li>
+                  )}
+                />
+              </section>
+            </Reveal>
+          )}
 
           {d.quote && (
             <Reveal>
