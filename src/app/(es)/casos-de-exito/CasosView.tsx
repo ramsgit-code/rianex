@@ -62,7 +62,7 @@ export function CasosView() {
         {grupo.map((item, i) => {
           const dim = item.logo ? (LOGO_DIMENSIONS[item.logo] ?? { width: 300, height: 90 }) : null;
           return (
-            <article key={item.client} className="grid grid-cols-1 gap-8 border-b border-border py-12 sm:py-14 lg:grid-cols-12 lg:gap-10">
+            <article key={item.client} className="grid grid-cols-1 gap-5 border-b border-border py-8 sm:gap-8 sm:py-14 lg:grid-cols-12 lg:gap-10">
               <div className="lg:col-span-8">
                 <div className="flex flex-wrap items-center gap-4">
                   {item.logo && dim && (
@@ -73,23 +73,23 @@ export function CasosView() {
                       height={dim.height}
                       sizes="160px"
                       loading={g === 0 && i === 0 ? "eager" : "lazy"}
-                      className="h-8 w-auto max-w-[160px] object-contain"
+                      className="h-6 w-auto max-w-[130px] object-contain sm:h-8 sm:max-w-[160px]"
                     />
                   )}
                   <span className="tag mb-0">{item.sector}</span>
                 </div>
 
-                <h2 className="h-section mt-6 text-foreground">
+                <h2 className="mt-4 text-2xl font-bold leading-tight tracking-[-0.02em] text-foreground sm:mt-6 sm:text-[clamp(1.75rem,3.4vw,2.75rem)]">
                   <Link href={localize(`/casos-de-exito/${item.slug}`)} className="hover:text-accent">
                     {item.client}
                   </Link>
                 </h2>
                 {/* resumen "respuesta primero": una frase con sector, proceso y resultado, citable tal cual por buscadores de IA */}
-                <p className="mt-3 text-lg leading-snug text-foreground-muted">
-                  {item.tag}: {item.metric} {item.metricLabel}.
+                <p className="mt-2 leading-snug text-foreground-muted sm:mt-3 sm:text-lg">
+                  {item.tag}<span className="hidden sm:inline">: {item.metric} {item.metricLabel}</span>.
                 </p>
 
-                <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
+                <div className="mt-6 hidden gap-6 sm:grid sm:grid-cols-2">
                   <div>
                     <Label>{L.reto}</Label>
                     <p className="mt-2 text-[15px] leading-relaxed text-foreground-muted">{item.challenge}</p>
@@ -101,7 +101,7 @@ export function CasosView() {
                 </div>
 
                 {item.stack.length > 0 && (
-                  <div className="mt-6">
+                  <div className="mt-6 hidden sm:block">
                     <Label>{cs.stackLabel}</Label>
                     <ul className="mt-2 flex flex-wrap gap-1.5">
                       {item.stack.map((tool) => (
@@ -114,13 +114,21 @@ export function CasosView() {
                 )}
               </div>
 
-              <div className="flex flex-col justify-between border border-border p-7 lg:col-span-4">
+              <div className="flex flex-col justify-between sm:border sm:border-border sm:p-7 lg:col-span-4">
                 <div>
-                  <span aria-hidden className="block h-0.5 w-7 bg-accent" />
-                  <p className="mt-5 font-display text-6xl font-extrabold leading-none tabular-nums text-foreground sm:text-7xl">{item.metric}</p>
-                  <p className="mt-3 text-[15px] leading-snug text-foreground-muted">{item.metricLabel}</p>
+                  <span aria-hidden className="hidden h-0.5 w-7 bg-accent sm:block" />
+                  <p className="font-display text-5xl sm:mt-5 sm:text-6xl font-extrabold leading-none tabular-nums text-accent sm:text-7xl sm:text-foreground">{item.metric}</p>
+                  <p className="mt-2 text-[15px] leading-snug text-foreground-muted sm:mt-3">{item.metricLabel}</p>
                 </div>
-                <Link href={localize(`/casos-de-exito/${item.slug}`)} className="btn-secondary mt-8 self-start">
+                {/* En el móvil, un enlace de texto; desde sm, el botón. */}
+                <Link
+                  href={localize(`/casos-de-exito/${item.slug}`)}
+                  className="mt-4 inline-flex items-center gap-1.5 self-start text-[15px] font-semibold underline decoration-accent decoration-2 underline-offset-4 hover:text-accent-text sm:hidden"
+                >
+                  {L.leer}
+                  <ArrowRight size={15} aria-hidden />
+                </Link>
+                <Link href={localize(`/casos-de-exito/${item.slug}`)} className="btn-secondary mt-8 hidden self-start sm:inline-flex">
                   {L.leer}
                   <ArrowRight size={16} aria-hidden />
                 </Link>
@@ -133,7 +141,7 @@ export function CasosView() {
       ))}
 
       {/* Tabla citable de casos: cliente, proceso y resultado en una fila. */}
-      <section className="mt-16 sm:mt-24">
+      <section className="mt-16 hidden sm:mt-24 sm:block">
         <h2 className="h-section text-foreground">{L.tableTitle}</h2>
         <div className="mt-6 overflow-x-auto border border-border">
           <table className="w-full min-w-[680px] text-left text-sm">

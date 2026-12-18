@@ -44,7 +44,7 @@ export function Services() {
                   top ? "-mx-5 bg-accent px-5 text-ink sm:-mx-8 sm:px-8 lg:-mx-10 lg:px-10" : "border-t border-paper/15"
                 }`}
               >
-                <div className={`grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-10 ${top ? "py-9 sm:py-11" : "py-8 sm:py-10"}`}>
+                <div className={`grid grid-cols-1 gap-3 sm:gap-5 lg:grid-cols-12 lg:gap-10 ${top ? "py-8 sm:py-11" : "py-7 sm:py-10"}`}>
                   <div className="lg:col-span-5">
                     <p className={`font-display text-[13px] font-bold tabular-nums tracking-[0.14em] ${top ? "text-ink/70" : "text-accent"}`}>
                       {num}
@@ -60,8 +60,16 @@ export function Services() {
                     <p className={`max-w-[38rem] text-pretty text-lg leading-relaxed ${top ? "font-semibold" : "text-paper/75"}`}>
                       {job.result}
                     </p>
-                    {top && <p className="mt-3 max-w-[38rem] text-pretty leading-relaxed text-ink/80">{k.featured.note}</p>}
-                    <ul className="mt-6 max-w-[38rem]">
+                    {top && <p className="mt-3 hidden max-w-[38rem] text-pretty leading-relaxed text-ink/80 sm:block">{k.featured.note}</p>}
+                    {/* En el móvil la lista de tareas se queda en /servicios: aquí, un enlace. */}
+                    <Link
+                      href={`${localize("/servicios")}#${job.id}`}
+                      className={`mt-4 inline-flex items-center gap-1.5 text-[15px] font-semibold underline decoration-2 underline-offset-4 sm:hidden ${top ? "decoration-ink" : "decoration-accent"}`}
+                    >
+                      {lang === "en" ? "See what it includes" : "Ver qué incluye"}
+                      <ArrowRight size={15} aria-hidden />
+                    </Link>
+                    <ul className="mt-6 hidden max-w-[38rem] sm:block">
                       {(top ? [...pieces, k.featured.link] : pieces).map((p) => (
                         <li key={p.href} className={`border-t ${top ? "border-ink/25" : "border-paper/15"}`}>
                           <Link
