@@ -45,7 +45,7 @@ propio agente de IA prepara la demo.
 
 ## Chat de precualificación
 
-- Solo aparece si `/api/leads` devuelve `chatToken`: hace falta `ANTHROPIC_API_KEY` y un secreto (`CHAT_TOKEN_SECRET` o, si no, `NEXTAUTH_SECRET`).
+- Solo aparece si `/api/leads` devuelve `chatToken`: hace falta `ANTHROPIC_API_KEY` y el secreto `CHAT_TOKEN_SECRET` (en Vercel desde el 19-dic, Production y Preview).
 - Modelo `claude-opus-5-5`, esfuerzo bajo, respaldo `fallbacks: "default"`. Máximo 8 mensajes del lead; el saludo fijo dice que es una IA (AI Act, art. 50).
 - Cada turno se guarda en `LeadSubmission.payload.chat`; al terminar, nota en el contacto de GHL y tag `chat-ia`.
 - Sin Upstash, el límite por IP solo vale en memoria: el token firmado es la protección real.
