@@ -8,7 +8,7 @@ import { createHmac, timingSafeEqual } from "crypto";
 const TTL_MS = 2 * 60 * 60 * 1000; // 2 horas
 
 function secret(): string | null {
-  return process.env.CHAT_TOKEN_SECRET || process.env.NEXTAUTH_SECRET || null;
+  return process.env.CHAT_TOKEN_SECRET || null;
 }
 
 /** El chat solo existe si hay clave de Anthropic y secreto para firmar. */

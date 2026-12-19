@@ -700,6 +700,17 @@ Por orden de impacto:
 
 ## Hecho
 
+- **Limpieza de los restos del panel de admin (19-dic)**. Ramiro: «límpialo».
+  - El chat firmaba sus tokens con `NEXTAUTH_SECRET` porque no existía
+    `CHAT_TOKEN_SECRET`. Se creó `CHAT_TOKEN_SECRET` nuevo en Vercel
+    (Production y Preview) y `src/lib/chat-token.ts` ya solo lee esa.
+  - Borradas en Vercel `NEXTAUTH_SECRET`, `NEXTAUTH_URL`, `ADMIN_EMAIL` y
+    `ADMIN_PASSWORD_HASH`.
+  - Tablas `Testimonial` y `PageView` fuera del esquema, con migración
+    `20261219120000_drop_testimonial_pageview` (el build no migra: se aplica
+    a mano en Supabase). Borrada también la solicitud de prueba del MCP en
+    `LeadSubmission`. `BlogPost` se queda: la usan los scripts del blog.
+
 - **Aviso de cookies con permiso de publicidad (18-dic)**. Ramiro: «sí,
   hazlo», a la pregunta de añadir el permiso de Google Ads al botón «Aceptar»
   y explicarlo. Antes «Aceptar» solo concedía `analytics_storage` y Google Ads
@@ -837,8 +848,8 @@ Por orden de impacto:
   `src/lib/resenas.ts` y salen en la portada y en /testimonios, con el
   proyecto de cada una; una nueva se añade con un PR. Sin marcado Review ni
   AggregateRating (reseñas de la propia empresa). Las tablas `Testimonial` y
-  `PageView` siguen en la base de datos sin uso; no se migró. En Vercel
-  sobran `NEXTAUTH_*` y `ADMIN_*`.
+  `PageView` y las variables `NEXTAUTH_*` y `ADMIN_*` se borraron el 19-dic
+  (ver «Hecho»).
 
 - **Casos con los clientes de Growth4U, cifras de la portada y fuera el chat
   de GoHighLevel (18-dic)**. Cinco casos nuevos con nombre (Monzo, Kintai,

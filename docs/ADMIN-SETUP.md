@@ -3,7 +3,9 @@
 > El panel de admin (`/admin`, con login de next-auth) se quito el 18-dic-2026:
 > no aportaba nada. Los leads se ven en GHL, la analitica en GA4, el blog se
 > escribe en `src/content/blog` y las reseñas de clientes estan fijas en
-> `src/lib/resenas.ts`. Ya no hacen falta `NEXTAUTH_*` ni `ADMIN_*`.
+> `src/lib/resenas.ts`. Las variables `NEXTAUTH_*` y `ADMIN_*` y las tablas
+> `Testimonial` y `PageView` se borraron el 19-dic-2026. El chat firma sus
+> tokens con `CHAT_TOKEN_SECRET`.
 
 ## 1. Supabase (PostgreSQL)
 
