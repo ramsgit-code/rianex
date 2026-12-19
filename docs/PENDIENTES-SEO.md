@@ -16,9 +16,15 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
 - [ ] **Google Ads: contar solo los formularios enviados (18-dic)**. La web
       tiene ya página de «solicitud enviada» (ver «Hecho»). Falta, en la
       cuenta de Google Ads de Ramiro:
-      1. En el objetivo «Los clientes solicitan un presupuesto», la página que
-         hay que poner es `https://www.rianex.es/diagnostico/gracias` (no la
-         portada, que contaría cada visita como cliente).
+      1. Objetivo de la campaña inteligente (revisado el 19-dic): «Los
+         clientes solicitan un presupuesto» mide `www.rianex.es/diagnostico`,
+         puesto por Ramiro. Se queda así: el cuadro de Google pide la página
+         *donde está* el formulario, no la de después, así que `/gracias` no
+         encaja ahí. Para contar solo los formularios enviados, cuando la
+         campaña tenga presupuesto y pago: crear en Google Ads una acción de
+         conversión manual «carga de página, la URL contiene
+         `/diagnostico/gracias`» y unir la cuenta a la etiqueta de Google de
+         la web (G-TN15MVTWRB). Eso lo hago yo cuando Ramiro lo diga.
       2. Si Google Ads pide instalar una etiqueta propia (un código que
          empieza por `AW-`), pasármela: se añade al `GA_INIT` de
          `RootDocument` junto a la de GA4. Si reconoce la etiqueta que ya
@@ -54,9 +60,11 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
                toma: alrededores con el nombre de la calle, el nombre «Rianex»
                impreso y el equipo o las herramientas con la sesión abierta).
                Google no ofreció otra vía.
-         - [ ] Horario (no está en la web; que lo diga Ramiro).
-         - [ ] Categorías secundarias «Empresa de software» y «Compañía de
-               automatización», logo y foto de portada.
+         - [x] Horario: 9:00-17:00, puesto por Ramiro (visto el 19-dic).
+         - [x] Categorías secundarias «Empresa de software» y «Compañía de
+               automatización» y logo (la «R» de `src/app/icon.png`),
+               guardados el 19-dic. Las fotos no se ven hasta verificar.
+         - [ ] Foto de portada (no hay una buena; opcional).
          - [ ] Cuando sea público: añadir su URL a `RIANEX_PERFILES` y pedir
                las reseñas a los tres clientes de Sortlist.
          No reclamar el crédito de Google Ads ni la prueba de Workspace que
