@@ -433,9 +433,6 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
       (unas 50 conversaciones con Opus, a ~0,10 $ cada una). Activa la
       recarga automática o un aviso de saldo en console.anthropic.com: sin
       saldo, el chat responde con error y el lead solo ve el calendario.
-- [ ] **Borrar el lead de prueba** "Prueba Chat Rianex" (correo de pruebas)
-      en GHL, con sus dos oportunidades, y sus dos solicitudes del panel.
-
 - [ ] **Pegar la categoría "AI Workflow & Business Automation"** en el
       titular de la página de LinkedIn, la base del bot de GHL y la imagen
       `public/og.png` (fuera del alcance del código).
@@ -615,13 +612,10 @@ Pendiente de la auditoría del 25-nov (segunda tanda), por impacto:
 - [ ] **Menores**: `/testimonios` solo crecerá con más opiniones (desde el
       25-nov enlaza a las reseñas de Sortlist y a los casos). 13 artículos sin
       `updated`.
-- [ ] **Medir los títulos cortos del 25-nov hacia el 16 de diciembre**: 31
-      artículos llevan desde el PR #93 un `seoTitle` de 60 caracteres o menos
-      (el H1 no cambia). Varios ya se habían cambiado el 24-nov para medir el
-      CTR (proyectos de IA a medida, licitaciones, cross-selling, Clay/Treg/
-      ColdIQ, GTM, el pilar): la medición de esos cambios queda mezclada con
-      esta, Ramiro lo decidió así. En Search Console, CTR y posición de cada
-      uno frente a las cuatro semanas anteriores al 24-nov.
+- [ ] **Dos artículos que han bajado, mirar el 21-ene**: `que-es-gtm-engineering`
+      (posición 9,1 → 22,4) y `propuestas-licitaciones-con-ia` (33,9 → 58,8),
+      comparando 27-oct/23-nov con 26-nov/18-dic. Si siguen abajo, revisar
+      qué páginas les han quitado la consulta.
 - [ ] **Repetir la auditoría con claude-seo**: el plugin está instalado en el
       Claude Code de Ramiro (`claude-seo@agricidaniel-claude-seo`, 2.6.2). En
       una sesión nueva, `/seo audit https://www.rianex.es`; o, más barato, sus
@@ -647,21 +641,6 @@ Pendiente de la auditoría del 25-nov (segunda tanda), por impacto:
 - [ ] **Vídeo de prospección B2B**: es el único de los ocho servicios sin
       vídeo (`~/rianex-videos`, hace falta un visual nuevo). Tampoco tienen
       vídeo Kit IA, formación ni asesoramiento.
-- [ ] **Revisar las fichas de servicio reenfocadas hacia el 26 de noviembre**:
-      el 29 de octubre cambiaron title y meta de /servicios/outbound-b2b
-      (ahora prospección autónoma y Go to Market), agente-ia-whatsapp (suma
-      Telegram y voz con Vapi), embudo-de-captacion (leads de Meta Ads en
-      GoHighLevel), implementacion-crm-gohighlevel (GoHighLevel o HubSpot) y
-      generador-de-propuestas (aplicación en Vercel). En Search Console,
-      comparar impresiones y posición con las cuatro semanas anteriores. Si
-      "outbound b2b" pierde mucho, valorar un artículo propio para esa consulta.
-
-- [ ] **«Proyectos de ia a medida», revisar hacia el 15 de diciembre**: el
-      1-dic estaba en la posición 22,9 (114 impresiones; 20,4 el artículo
-      principal) y el artículo redirigido `desarrollo-a-medida-con-ia-cuando-construir`
-      aún sacaba 24 impresiones. Ver si entra en primera página cuando Google
-      termine de pasar la redirección.
-
 Por orden de impacto:
 
 - [ ] **Más go-to-market**: faltan artículos de infraestructura de email
@@ -694,11 +673,37 @@ Por orden de impacto:
       "automatizar procesos con ia" (66), y si aparecen clics. El techo lo
       pone la autoridad del dominio: el top 10 es Microsoft, Oracle, AWS,
       IBM e Informatica, y rianex.es tiene 0 enlaces externos.
-- [ ] **Editor de blog del panel**: ya no publica en la web (el blog se lee de
-      los `.mdx`). Decidir si se retira o se reconvierte.
 - [ ] **Textos legales con `noindex`** (prioridad baja).
 
 ## Hecho
+
+- **Mediciones atrasadas en Search Console (20-dic)**. Ramiro: «sí, haz las
+  mediciones y limpia la lista». Datos hasta el 18-dic.
+  - *Títulos cortos del 25-nov (PR #93, 31 URL).* Comparado 27-oct/23-nov
+    (28 días) con 26-nov/18-dic (23 días). Impresiones de 70 a 158 al día,
+    clics de 4 a 3; sin el pilar, de 22 a 32 impresiones al día y de 4 a 1
+    clic, posición media de 41,7 a 33,9. Con tan pocos clics no se ve ningún
+    efecto del título en el CTR, ni a favor ni en contra: se dejan como
+    están. Las posiciones se mueven por otras cosas (las páginas de
+    diciembre): suben el pilar (81,4 → 74,6), proyectos de IA a medida
+    (26,2 → 20) y herramientas (82,9 → 69,6); bajan GTM y licitaciones (ver
+    el punto del 21-ene) y recepción de clínica (47,7 → 70,6).
+  - *«Proyectos de ia a medida».* Posición 25 la semana del 24-nov, 17 en
+    28 días y **8,8 la última semana (12-18 dic, 44 impresiones)**: ya en
+    primera página, aún sin clics. El artículo redirigido
+    `desarrollo-a-medida-con-ia-cuando-construir` ya no saca impresiones esa
+    semana: Google ha pasado la redirección.
+  - *Fichas reenfocadas el 29-oct.* Muy poco volumen para sacar nada:
+    1-28 oct frente a 21-nov/18-dic, outbound-b2b 0 → 8 impresiones
+    (posición 72), agente-ia-whatsapp 0 → 7 (1 clic, posición 11,7),
+    implementación de CRM 1 → 3 (posición 3,7), generador de propuestas 14 →
+    14 (posición 55 → 74), embudo de captación 2 → 0. «outbound b2b» no ha
+    salido nunca como consulta, así que no ha perdido nada; lo único con
+    «outbound» es «linkedin outbound» (2 clics). No hace falta artículo propio.
+  - Quitados de la lista: «Borrar el lead de prueba» (sus oportunidades en
+    GHL se borraron el 15-dic y sus solicitudes en Supabase el 20-dic; el
+    contacto de pruebas de GHL se queda para las pruebas) y «Editor de blog
+    del panel» (el panel ya no existe).
 
 - **Limpieza de los restos del panel de admin (19-dic)**. Ramiro: «límpialo».
   - El chat firmaba sus tokens con `NEXTAUTH_SECRET` porque no existía
