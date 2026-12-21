@@ -1,10 +1,46 @@
 "use client";
 
+import { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { useLang } from "@/components/LanguageProvider";
 import { portada } from "@/lib/portada";
+import { ErrorBoundary } from "@/components/ErrorBoundary";
+
+const HeroFondo3D = dynamic(
+  () => import("@/components/HeroFondo3D").then((m) => m.HeroFondo3D),
+  { ssr: false },
+);
+
+// El fondo 3D (three, drei y postprocessing) pesa: solo en escritorio con
+// ratón, sin movimiento reducido, y se baja con el primer gesto del visitante
+// (mover el ratón, hacer scroll o pulsar una tecla), nunca en la carga inicial.
+const FONDO_3D_MQ = "(min-width: 1024px) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
+
+function useFondo3D() {
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia(FONDO_3D_MQ);
+    const gestos = ["pointermove", "scroll", "keydown"] as const;
+    const arrancar = () => {
+      quitar();
+      if (mq.matches) setOn(true);
+    };
+    const quitar = () => gestos.forEach((g) => window.removeEventListener(g, arrancar));
+    const onChange = () => {
+      if (!mq.matches) setOn(false);
+    };
+    gestos.forEach((g) => window.addEventListener(g, arrancar, { passive: true, once: true }));
+    mq.addEventListener("change", onChange);
+    return () => {
+      quitar();
+      mq.removeEventListener("change", onChange);
+    };
+  }, []);
+  return on;
+}
 
 // Hero desde el 16-dic-2026 (portada sobria): una frase, dos botones y, debajo,
 // un panel con las cuatro cifras de casos publicados y los logos. Las cifras
@@ -19,10 +55,16 @@ const clientLogos = [
 export function Hero() {
   const { lang, localize } = useLang();
   const h = portada[lang].hero;
+  const fondo3D = useFondo3D();
 
   return (
     <section className="relative pt-[4.5rem] sm:pt-20">
-      <div className="mx-auto max-w-7xl px-5 pb-14 pt-12 sm:px-8 sm:pb-20 sm:pt-20 lg:px-12 lg:pt-24">
+      {fondo3D && (
+        <ErrorBoundary>
+          <HeroFondo3D />
+        </ErrorBoundary>
+      )}
+      <div className="relative mx-auto max-w-7xl px-5 pb-14 pt-12 sm:px-8 sm:pb-20 sm:pt-20 lg:px-12 lg:pt-24">
         <p className="flex items-center gap-3 font-display text-[13px] font-bold uppercase tracking-[0.14em] text-paper/70">
           <span aria-hidden className="h-2.5 w-2.5 bg-accent" />
           {h.eyebrow}
