@@ -1,9 +1,11 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check, Play } from "lucide-react";
 import { PageShell } from "@/components/layout/PageShell";
 import { JsonLd } from "@/components/JsonLd";
 import { Reveal } from "@/components/Reveal";
 import { AGENTES_PATH, PRODUCTOS_POR_IDIOMA } from "@/lib/agentes";
+import { SERVICIO_VIDEO } from "@/lib/servicio-media";
 import { localizePath, type Lang } from "@/lib/i18n";
 import { ORGANIZATION_ID, SITE_URL } from "@/lib/seo";
 
@@ -12,6 +14,18 @@ import { ORGANIZATION_ID, SITE_URL } from "@/lib/seo";
 // tarjetas; al pinchar, la sección del producto con los servicios ya
 // publicados que lo componen. Vista común a los dos idiomas: el texto sale
 // de src/lib/agentes.ts y los hrefs (guardados en ES) se localizan aquí.
+
+// Vídeo de cada producto: el del servicio que mejor lo enseña, de los que ya
+// están publicados en /servicios (Remotion, voz en castellano). Growth no
+// tiene vídeo de outbound, así que lleva el del embudo de captación.
+const PRODUCTO_VIDEO: Record<string, keyof typeof SERVICIO_VIDEO> = {
+  growth: "embudo-de-captacion",
+  ops: "automatizacion-procesos-ia",
+  care: "agente-ia-whatsapp",
+  industry: "ia-selectiva",
+  resto: "control-con-camaras-ia",
+  legal: "implementacion-crm-gohighlevel",
+};
 
 export const AGENTES_COPY = {
   es: {
@@ -25,6 +39,8 @@ export const AGENTES_COPY = {
     verDentro: "Ver qué lleva dentro",
     verServicio: "Ver el servicio",
     leerCaso: "Leer el caso",
+    video: "Míralo en un minuto",
+    videoDemo: "Demo con una llamada recreada en una clínica ficticia.",
     cierre: {
       antes: "Los agentes son una de nuestras dos líneas: la otra es la automatización de procesos, que conecta lo que ya usas sin poner una IA donde no hace falta. En la consultoría gratuita te decimos cuál de las dos te toca primero. Todos los precios están en",
       ofertas: "ofertas",
@@ -43,6 +59,8 @@ export const AGENTES_COPY = {
     verDentro: "See what is inside",
     verServicio: "See the service",
     leerCaso: "Read the case study",
+    video: "Watch it in a minute",
+    videoDemo: "Demo with a recreated call at a fictional clinic. Narrated in Spanish.",
     cierre: {
       antes: "Agents are one of our two lines: the other is process automation, which connects what you already use without putting AI where it is not needed. In the free consultation we tell you which of the two comes first for you. All prices are in",
       ofertas: "offers",
@@ -95,8 +113,25 @@ export function AgentesView({ lang }: { lang: Lang }) {
                 <li key={p.slug}>
                   <Link
                     href={`#${p.slug}`}
-                    className="group flex h-full flex-col border border-border bg-card p-6 transition-colors hover:border-accent"
+                    className="group flex h-full flex-col border border-border bg-card transition-colors hover:border-accent"
                   >
+                    {SERVICIO_VIDEO[PRODUCTO_VIDEO[p.slug]] && (
+                      <span className="relative block aspect-video w-full overflow-hidden border-b border-border">
+                        <Image
+                          src={SERVICIO_VIDEO[PRODUCTO_VIDEO[p.slug]].poster}
+                          alt=""
+                          fill
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                          loading="lazy"
+                          className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                        />
+                        <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 bg-ink/80 px-2.5 py-1 font-display text-[11px] font-bold uppercase tracking-[0.12em] text-paper">
+                          <Play size={10} aria-hidden className="fill-current" />
+                          {t.video}
+                        </span>
+                      </span>
+                    )}
+                    <span className="flex flex-1 flex-col p-6">
                     <span className="eyebrow">{p.para}</span>
                     <span className="mt-3 text-2xl font-bold tracking-[-0.02em] text-foreground">
                       {p.nombre}
@@ -105,6 +140,7 @@ export function AgentesView({ lang }: { lang: Lang }) {
                     <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-foreground underline decoration-accent decoration-2 underline-offset-4 group-hover:text-accent-text">
                       {t.verDentro}
                       <ArrowRight size={15} aria-hidden />
+                    </span>
                     </span>
                   </Link>
                 </li>
@@ -118,7 +154,23 @@ export function AgentesView({ lang }: { lang: Lang }) {
               <section id={p.slug} aria-label={p.nombre} className="scroll-mt-24 border-t border-border pt-10 sm:pt-12">
                 <p className="eyebrow">{p.para}</p>
                 <h2 className="mt-3 h-section text-foreground">{p.nombre}</h2>
-                <p className="measure mt-4 text-lg leading-relaxed text-foreground-muted">{p.resumen}</p>
+                <div className="mt-4 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-10">
+                  <p className="measure text-lg leading-relaxed text-foreground-muted lg:col-span-7">{p.resumen}</p>
+                  {(() => {
+                    const v = SERVICIO_VIDEO[PRODUCTO_VIDEO[p.slug]];
+                    if (!v) return null;
+                    const nota = v.note?.[lang] ?? (v.demo ? t.videoDemo : "");
+                    return (
+                      <figure className="lg:col-span-5">
+                        {/* preload=none: solo carga el fotograma hasta que se pulsa. */}
+                        <video controls playsInline preload="none" poster={v.poster} className="aspect-video w-full border border-border bg-card">
+                          <source src={v.src} type="video/mp4" />
+                        </video>
+                        {nota && <figcaption className="mt-2 text-xs text-muted">{nota}</figcaption>}
+                      </figure>
+                    );
+                  })()}
+                </div>
 
                 <ul className="mt-7 grid border-y border-border max-sm:divide-y max-sm:divide-border sm:grid-cols-2 sm:gap-5 sm:border-y-0">
                   {p.piezas.map((pieza) => (

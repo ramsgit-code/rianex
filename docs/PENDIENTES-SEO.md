@@ -689,6 +689,14 @@ Por orden de impacto:
 
 ## Hecho
 
+- **/agentes-ia con imagen y vídeo (21-dic)**. Ramiro: «solo veo texto».
+  Cada tarjeta de producto lleva el fotograma de su vídeo con el rótulo
+  «Míralo en un minuto», y cada sección el vídeo de demo del servicio que
+  mejor lo enseña (Remotion, ya publicados en /servicios; preload=none, solo
+  carga el fotograma). Mapa en PRODUCTO_VIDEO de AgentesView.tsx; Growth
+  lleva el del embudo porque outbound no tiene vídeo aún (hacerlo sería la
+  mejora natural, con g4u-video en ~/rianex-videos).
+
 - **/agentes-ia también en inglés (21-dic)**. Petición de Ramiro. Vista común
   en components/agentes/AgentesView.tsx, productos traducidos en
   src/lib/agentes.ts (PRODUCTOS_POR_IDIOMA), /en/agentes-ia con hreflang
