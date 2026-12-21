@@ -22,8 +22,9 @@ export const content = {
     nav: {
       links: [
         { href: "/servicios", label: "Servicios" },
-        // Solo ES: /agentes-ia no tiene versión inglesa todavía.
-        { href: "/agentes-ia", label: "Agentes IA" },
+        // /agentes-ia fuera del menú desde el 21-dic (decisión de Ramiro: el
+        // foco es el servicio hecho, el agente es el cómo). La página sigue
+        // viva: la enlazan el pie, la portada y /servicios.
         { href: "/soluciones", label: "Sectores" },
         { href: "/casos-de-exito", label: "Casos" },
         { href: "/sobre-mi", label: "Nosotros" },
