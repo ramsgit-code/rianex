@@ -689,6 +689,17 @@ Por orden de impacto:
 
 ## Hecho
 
+- **Schema y enlazado interno de las páginas nuevas, auditados (21-dic, Fase 2)**.
+  Repasado `/agentes-ia` y las páginas por provincia. Ya estaban bien: las
+  provinciales con `Service` + `FAQPage` + `BreadcrumbList` y hub-and-spoke
+  completo (CyL ↔ 9 provincias ↔ Ávila, con enlaces a servicios y casos);
+  `/agentes-ia` con `ItemList` de los 6 productos y enlaces a servicios y
+  casos; todas en el sitemap. Único arreglo: `/agentes-ia` no emitía
+  `BreadcrumbList` como el resto de tipos de página — añadido (ES e inglés),
+  en `AgentesView.tsx`. El freno de posicionamiento sigue siendo la autoridad
+  externa (enlaces), no el código: ver la tarea de enlaces y las mediciones
+  de enero.
+
 - **Ancla de la recepcionista (21-dic)**. Ramiro validó el segundo número:
   una recepcionista ronda los 1.500 €/mes. Está en la descripción del
   trabajo 01 (atender) y en el resumen de Rianex Care, ES y EN, como la del
