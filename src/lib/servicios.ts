@@ -171,6 +171,10 @@ export const SERVICIOS: Record<string, Servicio> = {
           q: "¿Mis automatizaciones con Gmail, Drive o Calendar seguirán funcionando después del 1 de febrero de 2027?",
           a: "Las que no usan IA, sí, sin cambios. Desde esa fecha, Google obliga a los agentes de IA que entran en Gmail, Drive o Calendar a hacerlo por sus servidores MCP oficiales; si siguen usando la API de siempre, se quedan en la cuota básica. El nivel básico es gratuito, y el de uso a escala se paga desde el 1 de abril de 2027. Lo explicamos, con un checklist, en la guía sobre los agentes de IA en Gmail y Drive, más abajo.",
         },
+        {
+          q: "¿El sistema es mío?",
+          a: "Sí. Todo se monta en tus cuentas y con tus herramientas: tu CRM, tu correo y tu nube, a nombre de tu empresa. Si un día dejamos de trabajar juntos, las automatizaciones siguen funcionando y los datos siguen siendo tuyos; te dejamos documentado qué hace cada una para que lo lleve tu equipo u otro proveedor.",
+        },
         { q: "¿Cuánto cuesta?", a: PRECIO_ES },
       ],
     },
@@ -224,6 +228,10 @@ export const SERVICIOS: Record<string, Servicio> = {
         {
           q: "Will my Gmail, Drive or Calendar automations keep working after 1 February 2027?",
           a: "The ones that do not use AI, yes, unchanged. From that date Google requires AI agents that access Gmail, Drive or Calendar to go through its official MCP servers; if they keep using the usual API, they stay on the basic quota. The basic tier is free, and the scaled usage tier is billed from 1 April 2027. We explain it, with a checklist, in the guide on AI agents in Gmail and Drive, below.",
+        },
+        {
+          q: "Is the system mine?",
+          a: "Yes. Everything is built in your own accounts and tools: your CRM, your email and your cloud, in your company's name. If we stop working together one day, the automations keep running and the data stays yours; we leave documentation of what each one does so your team or another provider can take it on.",
         },
         { q: "How much does it cost?", a: PRECIO_EN },
       ],
@@ -284,6 +292,10 @@ export const SERVICIOS: Record<string, Servicio> = {
           q: "¿Trabajáis con HubSpot o solo con GoHighLevel?",
           a: "Con los dos. Si ya usas HubSpot, lo automatizamos y lo integramos con el resto de tus herramientas sin obligarte a cambiar. Si quieres pasar a GoHighLevel, hacemos la migración completa.",
         },
+        {
+          q: "¿Me quedo atado a vosotros o a GoHighLevel?",
+          a: "No. Las integraciones se montan en tus cuentas y a tu nombre, con la documentación de qué conecta con qué y qué sistema manda en cada dato. Si un día lo dejas, siguen funcionando y te las puede mantener tu equipo u otro proveedor. Y si quieres salir de GoHighLevel, te ayudamos a exportarlo todo con su histórico.",
+        },
       ],
     },
     en: {
@@ -336,6 +348,10 @@ export const SERVICIOS: Record<string, Servicio> = {
         {
           q: "Do you work with HubSpot or only GoHighLevel?",
           a: "Both. If you already use HubSpot, we automate it and integrate it with your other tools without making you switch. If you want to move to GoHighLevel, we handle the full migration.",
+        },
+        {
+          q: "Do I get locked in to you or to GoHighLevel?",
+          a: "No. The integrations are built in your own accounts and in your name, with documentation of what connects to what and which system owns each field. If you leave one day, they keep running and your team or another provider can maintain them. And if you want to move off GoHighLevel, we help you export everything with its history.",
         },
       ],
     },
@@ -463,7 +479,7 @@ export const SERVICIOS: Record<string, Servicio> = {
       metaDescription:
         "Un sistema en la nube, en tus cuentas, que busca empresas, las puntúa, les escribe por email y LinkedIn y hace el seguimiento solo, con todo en tu CRM.",
       answer:
-        "Un sistema de prospección autónomo busca las empresas que encajan con tu cliente ideal, las puntúa, les escribe y hace el seguimiento sin que nadie lo empuje cada día. Lo montamos en la nube y en tus propias cuentas: SABI y Clay para encontrar y enriquecer empresas, Databricks para el scoring, Instantly o Lemlist para el email, Valley para LinkedIn y HubSpot o GoHighLevel como CRM, con dominios aparte para no quemar el tuyo.",
+        "Un sistema de prospección autónomo busca las empresas que encajan con tu cliente ideal, las puntúa, les escribe y hace el seguimiento sin que nadie lo empuje cada día. Lo montamos en la nube y en tus propias cuentas, con la mejor herramienta para cada paso —buscar y enriquecer empresas, puntuarlas, el email, LinkedIn y el CRM— y con dominios aparte para no quemar el tuyo.",
       fit: [
         "Vendes B2B y tu cliente ideal se puede describir: sector, tamaño, facturación y cargo.",
         "Dependes de referidos o del inbound y quieres un sistema que genere reuniones sin que nadie tenga que empujarlo cada día.",
@@ -525,7 +541,7 @@ export const SERVICIOS: Record<string, Servicio> = {
       metaDescription:
         "A cloud system, in your own accounts, that finds companies, scores them, writes to them by email and LinkedIn and follows up on its own, all in your CRM.",
       answer:
-        "An autonomous prospecting system finds the companies that match your ideal customer, scores them, writes to them and follows up without anyone pushing it every day. We build it in the cloud and in your own accounts: SABI and Clay to find and enrich companies, Databricks for scoring, Instantly or Lemlist for email, Valley for LinkedIn and HubSpot or GoHighLevel as the CRM, with separate domains so yours never gets burned.",
+        "An autonomous prospecting system finds the companies that match your ideal customer, scores them, writes to them and follows up without anyone pushing it every day. We build it in the cloud and in your own accounts, with the best tool for each step —finding and enriching companies, scoring, email, LinkedIn and the CRM— and separate domains so yours never gets burned.",
       fit: [
         "You sell B2B and your ideal customer can be described: industry, size, revenue and role.",
         "You depend on referrals or inbound and want a system that books meetings without anyone pushing it every day.",
@@ -1189,6 +1205,10 @@ export const SERVICIOS: Record<string, Servicio> = {
           q: "¿Y la protección de datos?",
           a: "Depende de qué datos trate y dónde se procesen. Con datos de salud o financieros, un servidor propio en la Unión Europea permite controlar dónde se guarda cada cosa y durante cuánto tiempo. Con un servicio gestionado necesitas su contrato de encargo del tratamiento y saber dónde están sus servidores.",
         },
+        {
+          q: "¿El sistema es mío?",
+          a: "Sí. El número, la cuenta de WhatsApp Business y el CRM quedan a nombre de tu empresa. Si un día dejamos de trabajar juntos, el asistente sigue funcionando y las conversaciones y los contactos siguen siendo tuyos.",
+        },
       ],
     },
     en: {
@@ -1259,6 +1279,10 @@ export const SERVICIOS: Record<string, Servicio> = {
           q: "What about data protection?",
           a: "It depends on what data it handles and where it is processed. With health or financial data, your own server in the European Union lets you control where everything is stored and for how long. With a managed service you need its data processing agreement and to know where its servers are.",
         },
+        {
+          q: "Is the system mine?",
+          a: "Yes. The number, the WhatsApp Business account and the CRM are in your company's name. If we stop working together one day, the assistant keeps running and the conversations and contacts stay yours.",
+        },
       ],
     },
   },
@@ -1278,11 +1302,12 @@ export const SERVICIOS: Record<string, Servicio> = {
       metaDescription:
         "Configuramos GoHighLevel o HubSpot a tu proceso comercial: pipelines, etapas, automatizaciones, WhatsApp, correo y redes en un solo CRM, con formación incluida.",
       answer:
-        "Implantar un CRM, GoHighLevel o HubSpot, es dejarlo configurado a tu proceso real: pipelines y etapas, automatizaciones, formularios y los canales —WhatsApp, correo y redes— entrando en el mismo sitio, con el pipeline a la vista para ver cómo evoluciona cada oportunidad. Partimos de cómo vendes hoy, no de una plantilla, y lo entregamos con formación y 30 días de soporte.",
+        "Implantar un CRM, GoHighLevel o HubSpot, es dejarlo configurado a tu proceso real: pipelines y etapas, automatizaciones, formularios y los canales —WhatsApp, correo y redes— entrando en el mismo sitio, con el pipeline a la vista para ver cómo evoluciona cada oportunidad. Partimos de cómo vendes hoy, no de una plantilla. Desde Ávila lo dejamos listo para el RGPD y la LSSI, con WhatsApp en un número español, y lo entregamos con formación en español o inglés y 30 días de soporte.",
       fit: [
         "No tienes CRM y todo vive en la cabeza de alguien, en hojas de cálculo y en WhatsApp.",
         "Tienes GoHighLevel o HubSpot contratado pero a medio configurar y el equipo no lo usa.",
         "Quieres mensajería, embudos y pipeline en una sola herramienta.",
+        "Vendes en España y necesitas los clientes, el WhatsApp y el consentimiento del RGPD y la LSSI resueltos desde el primer día.",
       ],
       notFit: [
         "Ya tienes un CRM que funciona y solo le faltan piezas: conviene integrar, no cambiar.",
@@ -1290,7 +1315,7 @@ export const SERVICIOS: Record<string, Servicio> = {
       steps: [
         { title: "Proceso", desc: "Cada paso desde el primer contacto hasta la venta, quién hace qué y qué se repite cada día." },
         { title: "Estructura", desc: "Campos, etiquetas, pipelines y etapas creados antes de meter un solo contacto." },
-        { title: "Canales y automatizaciones", desc: "Entrada de contactos, WhatsApp, correo y agenda, y las automatizaciones que nadie discute: asignar, acusar recibo, recordar." },
+        { title: "Canales y automatizaciones", desc: "Entrada de contactos con el consentimiento registrado, WhatsApp en un número español, correo y agenda, y las automatizaciones que nadie discute: asignar, acusar recibo, recordar." },
         { title: "Formación y soporte", desc: "El equipo trabajando en el CRM desde el primer día, con 30 días de soporte para lo que salga." },
       ],
       timeline: "Entre 4 y 8 semanas según cuántos canales e integraciones haya que montar.",
@@ -1321,6 +1346,22 @@ export const SERVICIOS: Record<string, Servicio> = {
         {
           q: "¿Cuánto tarda en estar en producción?",
           a: "Entre 4 y 8 semanas desde el diagnóstico, según el alcance. El primer sistema suele estar activo en la semana 4.",
+        },
+        {
+          q: "¿Cómo funciona el RGPD con una plataforma de EE. UU. como GoHighLevel?",
+          a: "Se configura antes de meter el primer contacto, no después. Se firma el contrato de encargado de tratamiento (DPA) que ofrece GoHighLevel, contigo como responsable; se revisa el mecanismo que cubre las transferencias internacionales; y el consentimiento de cada contacto queda registrado en el propio CRM. Los formularios y las campañas se dejan listos para el RGPD y la LSSI: consentimiento al entrar, baja en todos los correos comerciales y ninguna lista importada sin una base legal.",
+        },
+        {
+          q: "¿Puede funcionar WhatsApp con un número español (+34) dentro de GoHighLevel?",
+          a: "Sí. Conectamos la API de WhatsApp Business con un número español (+34) a través de Meta: se verifica el número, se aprueban en español o inglés las plantillas de los mensajes que inicia tu empresa, y cada conversación entra en el CRM junto al contacto. El equipo responde desde una sola bandeja, no desde móviles personales, y evitas los bloqueos que trae enviar en masa desde la app.",
+        },
+        {
+          q: "¿La formación y el soporte son en español o en inglés?",
+          a: "En los dos. Estamos en Ávila y trabajamos en español e inglés, en horario europeo: la formación, la documentación y los 30 días de soporte en el idioma de tu equipo, y los mensajes a clientes en el idioma de cada cliente. La documentación y el soporte de GoHighLevel están sobre todo en inglés; cubrir ese hueco es parte del servicio.",
+        },
+        {
+          q: "¿Y la facturación y el IVA en España?",
+          a: "GoHighLevel no es un programa de facturación español, y no lo tratamos como tal. Lo conectamos con el programa de facturación que ya usas, para que una oportunidad ganada genere la factura con el IVA aplicado y sin volver a teclear, mientras tu programa de facturación sigue siendo el que manda.",
         },
         { q: "¿Cuánto cuesta?", a: PRECIO_ES },
       ],
