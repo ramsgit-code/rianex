@@ -31,9 +31,38 @@ export function DiagnosticoView() {
         </div>
       </div>
 
+      {/* Garantias junto al formulario: las respuestas que mas frenan la reserva
+          (codigo propio, salida y el equipo) reunidas antes de los pasos y la FAQ. */}
+      <section className="mt-20">
+        <h2 className="h-section text-foreground">{d.garantias.title}</h2>
+        <ul className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+          {d.garantias.items.map((item) => (
+            <li key={item.title} className="card">
+              <span aria-hidden className="block h-0.5 w-7 bg-go" />
+              <h3 className="mt-4 h-item text-foreground">{item.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-foreground-muted">{item.desc}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* Que incluye la cuota mensual, al lado de la pregunta de precio. */}
+      <section className="mt-16">
+        <h2 className="h-section text-foreground">{d.cuota.title}</h2>
+        <p className="mt-4 max-w-[60ch] text-foreground-muted">{d.cuota.lead}</p>
+        <ul className="mt-6 flex flex-col divide-y divide-border border-y border-border">
+          {d.cuota.items.map((item) => (
+            <li key={item} className="flex items-start gap-3 py-4 text-foreground-muted">
+              <Check size={16} className="mt-1 shrink-0 text-accent-text" aria-hidden />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       {/* Que pasa en la consultoria y preguntas frecuentes. Antes la pagina
           solo tenia las cuatro lineas de arriba y el formulario (83 palabras). */}
-      <section className="mt-20">
+      <section className="mt-16">
         <h2 className="h-section text-foreground">
           {d.howTitle}
         </h2>

@@ -32,6 +32,8 @@ const T = {
     hoursFreed: "horas liberadas al año si se automatiza ese %",
     valueYear: "valor del tiempo liberado al año",
     netYear: "neto el primer año (valor menos implantación y cuota)",
+    costTotal3y: "coste total a tres años (implantación y 36 cuotas)",
+    net3y: "neto a tres años (si el ahorro se mantiene)",
     payback: "meses para recuperar la implantación",
     roi: "retorno el primer año sobre lo invertido",
     never: "con estos números no se recupera: ese proceso no es el primero a automatizar",
@@ -58,6 +60,8 @@ const T = {
     hoursFreed: "hours freed per year if that % is automated",
     valueYear: "value of the time freed per year",
     netYear: "net in year one (value minus implementation and fees)",
+    costTotal3y: "total cost over three years (implementation and 36 monthly fees)",
+    net3y: "net over three years (if the saving holds)",
     payback: "months to recover the implementation cost",
     roi: "first-year return on the amount invested",
     never: "on these numbers it does not pay back: that process is not the first one to automate",
@@ -102,10 +106,12 @@ export function CalculadoraRoi({ lang }: { lang: Lang }) {
     const valueYear = hoursFreed * v.hourly;
     const costYear = v.setup + v.monthly * 12;
     const netYear = valueYear - costYear;
+    const costTotal3y = v.setup + v.monthly * 36;
+    const net3y = valueYear * 3 - costTotal3y;
     const monthlyNet = valueYear / 12 - v.monthly;
     const payback = monthlyNet > 0 ? v.setup / monthlyNet : null;
     const roi = costYear > 0 ? (netYear / costYear) * 100 : 0;
-    return { hoursYear, hoursFreed, valueYear, netYear, payback, roi };
+    return { hoursYear, hoursFreed, valueYear, netYear, costTotal3y, net3y, payback, roi };
   }, [v]);
 
   const eur = new Intl.NumberFormat(t.locale, {
@@ -189,6 +195,18 @@ export function CalculadoraRoi({ lang }: { lang: Lang }) {
               {eur.format(r.netYear)}
             </dd>
             <dt className="mt-1 text-sm text-foreground-muted">{t.netYear}</dt>
+          </div>
+          <div className="border-t border-border pt-4">
+            <dd className="font-display text-4xl font-extrabold leading-none tabular-nums text-foreground">
+              {eur.format(r.costTotal3y)}
+            </dd>
+            <dt className="mt-1 text-sm text-foreground-muted">{t.costTotal3y}</dt>
+          </div>
+          <div>
+            <dd className="font-display text-4xl font-extrabold leading-none tabular-nums text-accent">
+              {eur.format(r.net3y)}
+            </dd>
+            <dt className="mt-1 text-sm text-foreground-muted">{t.net3y}</dt>
           </div>
           <div>
             <dd className="font-display text-4xl font-extrabold leading-none tabular-nums text-accent">
