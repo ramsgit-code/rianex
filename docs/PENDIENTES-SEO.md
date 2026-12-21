@@ -688,7 +688,7 @@ Por orden de impacto:
 
 ## Hecho
 
-- **Tres acciones del informe semanal del 21-dic (PR pendiente de número)**.
+- **Tres acciones del informe semanal del 21-dic (PR #194)**.
   (1) `/servicios/email-marketing` (ES y EN) apunta a «agencia de email
   marketing» (posición 21,9, 9 impresiones, 0 clics): title «Agencia de
   email marketing automatizado | Rianex», descripción con «agencia de email
