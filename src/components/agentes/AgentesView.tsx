@@ -19,7 +19,7 @@ import { ORGANIZATION_ID, SITE_URL } from "@/lib/seo";
 // están publicados en /servicios (Remotion, voz en castellano). Growth no
 // tiene vídeo de outbound, así que lleva el del embudo de captación.
 const PRODUCTO_VIDEO: Record<string, keyof typeof SERVICIO_VIDEO> = {
-  growth: "embudo-de-captacion",
+  growth: "outbound-b2b",
   ops: "automatizacion-procesos-ia",
   care: "agente-ia-whatsapp",
   industry: "ia-selectiva",

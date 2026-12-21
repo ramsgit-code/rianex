@@ -689,6 +689,14 @@ Por orden de impacto:
 
 ## Hecho
 
+- **Vídeo propio de prospección B2B (21-dic, PR #199)**. Nuevo
+  `servicio-outbound-b2b` en el proyecto Remotion ~/rianex-videos (1:06,
+  voz Álvaro): empresas puntuadas con datos verificados → secuencias de
+  email y LinkedIn coordinadas → respuestas clasificadas en el CRM.
+  Publicado en /videos y conectado en SERVICIO_VIDEO["outbound-b2b"]: sale
+  en la ficha /servicios/outbound-b2b, en la lista de /servicios y en
+  Rianex Growth de /agentes-ia, que antes reutilizaba el del embudo.
+
 - **/agentes-ia con imagen y vídeo (21-dic)**. Ramiro: «solo veo texto».
   Cada tarjeta de producto lleva el fotograma de su vídeo con el rótulo
   «Míralo en un minuto», y cada sección el vídeo de demo del servicio que
