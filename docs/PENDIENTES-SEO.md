@@ -689,6 +689,16 @@ Por orden de impacto:
 
 ## Hecho
 
+- **El servicio como foco; el agente, el cómo (21-dic)**. Decisión de Ramiro:
+  las empresas compran el trabajo hecho, no el agente. Portada: el lead
+  arranca por el trabajo («Atender a tus clientes… ese trabajo queda hecho»)
+  y la IA queda como el medio. «Agentes IA» fuera del menú (sigue en el pie,
+  la portada y /servicios; la página no se toca de URL ni de title). En
+  /agentes-ia manda el resultado: las tarjetas y los H2 son ahora el tagline
+  («Capta, cualifica…») y el nombre del producto pasa a «Lo hace Rianex
+  Growth». OJO para la medición del 21-ene: la página pierde el enlace del
+  menú desde el 21-dic; leer los datos en dos tramos.
+
 - **Fondo 3D en la portada (21-dic)**. Malla de puntos que ondula detrás del
   titular (`src/components/HeroFondo3D.tsx`), con drei (`Points`,
   `PointMaterial`, `PerformanceMonitor`) y postprocessing (bloom solo en los

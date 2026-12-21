@@ -110,7 +110,7 @@ export function Services() {
             href={localize("/agentes-ia")}
             className="inline-flex items-center gap-1.5 self-start font-semibold underline decoration-accent decoration-2 underline-offset-4 hover:text-accent"
           >
-            {lang === "es" ? "Agentes de IA, por producto" : "AI agents, by product"}
+            {lang === "es" ? "Agentes de IA: qué trabajo hace cada uno" : "AI agents: the work each one does"}
             <ArrowRight size={15} aria-hidden />
           </Link>
           <p className="text-sm text-paper/60">{c.servicios.workPrice}</p>

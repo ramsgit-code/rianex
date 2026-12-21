@@ -31,12 +31,13 @@ export const AGENTES_COPY = {
   es: {
     seoTitle: "Agentes de IA para empresas",
     metaDescription:
-      "Los agentes de IA de Rianex, por producto: Growth para ventas, Ops para operaciones, Care para clínicas, Industry, Resto y Legal. Qué hace cada uno y qué lleva dentro.",
+      "Los agentes de IA de Rianex, por el trabajo que dejan hecho: vender, operar, atender, planta, sala y legal. Qué consigue cada uno y qué servicios lleva dentro.",
     tag: "Agentes de IA",
-    h1: "Agentes de IA, por producto",
-    lead: "Un agente es un sistema que hace un trabajo de principio a fin: atiende, vende o saca el papeleo. Estos son los nuestros, con nombre. Cada uno se compone de servicios que ya están funcionando en clientes; pincha y mira qué lleva dentro.",
+    h1: "Agentes de IA que te dejan el trabajo hecho",
+    lead: "Lo que compras no es el agente: es el trabajo hecho. Aquí está cada uno por lo que consigue —vender, atender, operar— y, dentro, los servicios que lo componen, ya funcionando en clientes. Pincha uno y mira qué lleva dentro.",
     cta: "Pide el mapa de tu proceso",
     verDentro: "Ver qué lleva dentro",
+    loHace: "Lo hace",
     verServicio: "Ver el servicio",
     leerCaso: "Leer el caso",
     video: "Míralo en un minuto",
@@ -51,12 +52,13 @@ export const AGENTES_COPY = {
   en: {
     seoTitle: "AI Agents for Businesses",
     metaDescription:
-      "Rianex's AI agents, by product: Growth for sales, Ops for operations, Care for clinics, Industry, Resto and Legal. What each one does and what is inside.",
+      "Rianex's AI agents, by the work they get done: selling, operations, patient care, plant, hospitality and legal. What each achieves and what is inside.",
     tag: "AI agents",
-    h1: "AI agents, by product",
-    lead: "An agent is a system that does a job from start to finish: it answers customers, sells or does the paperwork. These are ours, by name. Each one is made of services already running at clients; click one and see what is inside.",
+    h1: "AI agents that get the work done",
+    lead: "What you buy is not the agent: it is the work done. Here is each one by what it achieves — selling, answering customers, operations — with the services that make it up, already running at clients. Click one and see what is inside.",
     cta: "Get your free process map",
     verDentro: "See what is inside",
+    loHace: "Done by",
     verServicio: "See the service",
     leerCaso: "Read the case study",
     video: "Watch it in a minute",
@@ -133,10 +135,13 @@ export function AgentesView({ lang }: { lang: Lang }) {
                     )}
                     <span className="flex flex-1 flex-col p-6">
                     <span className="eyebrow">{p.para}</span>
-                    <span className="mt-3 text-2xl font-bold tracking-[-0.02em] text-foreground">
-                      {p.nombre}
+                    {/* El resultado manda; el nombre del producto es «quién lo hace». */}
+                    <span className="mt-3 text-xl font-bold leading-snug tracking-[-0.02em] text-foreground">
+                      {p.tagline}
                     </span>
-                    <span className="mt-2 text-[15px] leading-relaxed text-foreground-muted">{p.tagline}</span>
+                    <span className="mt-2 text-sm font-semibold text-foreground-muted">
+                      {t.loHace} {p.nombre}
+                    </span>
                     <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-foreground underline decoration-accent decoration-2 underline-offset-4 group-hover:text-accent-text">
                       {t.verDentro}
                       <ArrowRight size={15} aria-hidden />
@@ -152,8 +157,8 @@ export function AgentesView({ lang }: { lang: Lang }) {
           {productos.map((p) => (
             <Reveal key={p.slug}>
               <section id={p.slug} aria-label={p.nombre} className="scroll-mt-24 border-t border-border pt-10 sm:pt-12">
-                <p className="eyebrow">{p.para}</p>
-                <h2 className="mt-3 h-section text-foreground">{p.nombre}</h2>
+                <p className="eyebrow">{p.nombre} · {p.para}</p>
+                <h2 className="mt-3 h-section text-foreground">{p.tagline}</h2>
                 <div className="mt-4 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-10">
                   <p className="measure text-lg leading-relaxed text-foreground-muted lg:col-span-7">{p.resumen}</p>
                   {(() => {
