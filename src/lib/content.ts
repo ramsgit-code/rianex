@@ -22,6 +22,8 @@ export const content = {
     nav: {
       links: [
         { href: "/servicios", label: "Servicios" },
+        // Solo ES: /agentes-ia no tiene versión inglesa todavía.
+        { href: "/agentes-ia", label: "Agentes IA" },
         { href: "/soluciones", label: "Sectores" },
         { href: "/casos-de-exito", label: "Casos" },
         { href: "/sobre-mi", label: "Nosotros" },
@@ -411,7 +413,9 @@ export const content = {
         { href: "/casos-de-exito", label: "Casos de éxito" },
         { href: "/testimonios", label: "Testimonios" },
         { href: "/soluciones", label: "Soluciones" },
+        { href: "/agentes-ia", label: "Agentes de IA" },
         { href: "/consultoria-ia-avila", label: "Consultoría de IA en Ávila" },
+        { href: "/automatizacion-ia-castilla-y-leon", label: "Automatización en Castilla y León" },
         { href: "/sobre-mi", label: "Nosotros" },
         { href: "/blog", label: "Blog" },
         { href: "/diagnostico", label: "Mapa gratis de tu proceso" },
