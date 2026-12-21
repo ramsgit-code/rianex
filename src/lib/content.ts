@@ -1478,6 +1478,7 @@ export const content = {
         { href: "/casos-de-exito", label: "Case studies" },
         { href: "/testimonios", label: "Testimonials" },
         { href: "/soluciones", label: "Solutions" },
+        { href: "/agentes-ia", label: "AI agents" },
         { href: "/sobre-mi", label: "About" },
         { href: "/blog", label: "Blog" },
         { href: "/diagnostico", label: "Free process map" },

@@ -4,7 +4,8 @@
 // servicios nuevos: cada pieza de cada producto es un servicio ya publicado
 // en /servicios, y el enlace lleva a su ficha. No inventar piezas que no
 // tengan ficha, ni precios distintos de los publicados.
-// Solo en castellano de momento (como /consultoria-ia-avila).
+// En castellano y en inglés desde el 21-dic (los hrefs se guardan en ES y
+// la vista los localiza con localizePath).
 
 export type PiezaAgente = { nombre: string; texto: string; href: string };
 
@@ -112,6 +113,98 @@ export const PRODUCTOS_AGENTES: ProductoAgente[] = [
     caso: { texto: "En Monzo, con Growth4U, validamos 535 móviles de despachos en una sesión para su SDR.", href: "/casos-de-exito/monzo" },
   },
 ];
+
+const PRODUCTOS_AGENTES_EN: ProductoAgente[] = [
+  {
+    slug: "growth",
+    nombre: "Rianex Growth",
+    para: "B2B sales teams",
+    tagline: "Finds, qualifies and follows up every opportunity.",
+    resumen:
+      "The sales agent: it finds companies that fit, writes to them by email and LinkedIn with verified data, qualifies whoever replies and leaves every opportunity in the CRM with its next step. No one slips through without follow-up.",
+    piezas: [
+      { nombre: "Autonomous prospecting and B2B go-to-market", texto: "Company lists with the decision-maker, their email and their mobile verified, and the campaign running on its own.", href: "/servicios/outbound-b2b" },
+      { nombre: "LinkedIn outbound", texto: "Measured invitations and messages, with every acceptance turned into a sales task.", href: "/servicios/outbound-linkedin" },
+      { nombre: "Cold calling with verified data", texto: "Checked phone numbers and a list to call only those who have already shown interest.", href: "/servicios/cold-calling" },
+      { nombre: "Lead funnel", texto: "From the ad or the form to the CRM, with every lead scored and answered in minutes.", href: "/servicios/embudo-de-captacion" },
+      { nombre: "Proposal generator", texto: "The proposal goes out the same day as the call, on your template.", href: "/servicios/generador-de-propuestas" },
+    ],
+    caso: { texto: "At Kintai, with Growth4U, contacts with a mobile went from 9% to 26% in one day.", href: "/casos-de-exito/kintai" },
+  },
+  {
+    slug: "ops",
+    nombre: "Rianex Ops",
+    para: "Operations and admin",
+    tagline: "Reads the email, loads the orders and does the paperwork.",
+    resumen:
+      "The operations agent: it reads what arrives by email and WhatsApp, classifies it, loads orders and data into the ERP or CRM, prepares the documents that are always the same and leaves for a person only what does not add up.",
+    piezas: [
+      { nombre: "Process automation with AI", texto: "Orders, delivery notes and emails read and loaded on their own, with human review where it matters.", href: "/servicios/automatizacion-procesos-ia" },
+      { nombre: "Custom operations software", texto: "The critical spreadsheet turned into an application with permissions, history and alerts.", href: "/servicios/desarrollo-software-a-medida" },
+      { nombre: "CRM implementation", texto: "Every client with their history and their next step in one place.", href: "/servicios/implementacion-crm-gohighlevel" },
+      { nombre: "Selective AI", texto: "If you already run AI: we measure what each task does and turn into rules what does not need a model.", href: "/servicios/ia-selectiva" },
+    ],
+    caso: { texto: "At Eventos Barcelona, the AI pulled 17 opportunities out of the inbox on its own in 7 weeks.", href: "/casos-de-exito/eventos-barcelona" },
+  },
+  {
+    slug: "care",
+    nombre: "Rianex Care",
+    para: "Clinics and health centres",
+    tagline: "Answers on WhatsApp, books the appointment and sends the reminder.",
+    resumen:
+      "The reception agent: it answers on WhatsApp at any hour, qualifies the patient, books the appointment in your software, sends the reminder and recovers whoever dropped off halfway. Reception stops being a bottleneck.",
+    piezas: [
+      { nombre: "AI agents for WhatsApp", texto: "Replies in seconds, at any hour, with the whole conversation on record.", href: "/servicios/agente-ia-whatsapp" },
+      { nombre: "Automation for clinics", texto: "Qualification, the appointment in your software and reminders that cut no-shows.", href: "/soluciones/clinicas" },
+      { nombre: "Lead funnel", texto: "Ad leads answered and scored before they go cold.", href: "/servicios/embudo-de-captacion" },
+    ],
+    caso: { texto: "At Hospital Capilar, with Growth4U, the patient left with the appointment booked, 24/7.", href: "/casos-de-exito/hospital-capilar" },
+  },
+  {
+    slug: "industry",
+    nombre: "Rianex Industry",
+    para: "Industry and logistics",
+    tagline: "Orders, quality and traceability without typing anything twice.",
+    resumen:
+      "The plant-and-office agent: it reads incoming orders and delivery notes, matches them against the ERP, turns quality records into an application with history and prepares the documentation large customers ask for.",
+    piezas: [
+      { nombre: "Custom operations software and ERP", texto: "Quality, traceability and shift reports in an application, not on paper or in a spreadsheet.", href: "/soluciones/industria-logistica" },
+      { nombre: "Process automation with AI", texto: "The documents going in and out of the office, read and prepared on their own.", href: "/servicios/automatizacion-procesos-ia" },
+      { nombre: "Monitoring with cameras and AI", texto: "A vision model counts what happens in front of the camera and matches it against the system.", href: "/servicios/control-con-camaras-ia" },
+    ],
+  },
+  {
+    slug: "resto",
+    nombre: "Rianex Resto",
+    para: "Restaurants and hospitality",
+    tagline: "Bookings handled alone and the till squared with the cameras.",
+    resumen:
+      "The front-of-house agent: it takes bookings by WhatsApp and phone, confirms, reminds and handles changes without interrupting service; and with the cameras, it compares what is served with what goes through the till.",
+    piezas: [
+      { nombre: "AI agents for WhatsApp", texto: "Table requested, table confirmed, with a reminder and a waiting list.", href: "/servicios/agente-ia-whatsapp" },
+      { nombre: "Monitoring with cameras and AI", texto: "What is served at the bar against what is charged at the till, without watching hours of footage.", href: "/servicios/control-con-camaras-ia" },
+      { nombre: "Automation for appointment businesses", texto: "The same booking-and-reminder system, for any business that runs on a diary.", href: "/soluciones/negocios-con-cita" },
+    ],
+  },
+  {
+    slug: "legal",
+    nombre: "Rianex Legal",
+    para: "Law firms, advisors and agencies",
+    tagline: "The inbox sorted, deadlines watched and the standard drafts done.",
+    resumen:
+      "The firm's agent: it classifies the email by client and matter, opens the task with its deadline, prepares the documents that are always the same and answers routine questions so the team works on what bills.",
+    piezas: [
+      { nombre: "Process automation with AI", texto: "Every email classified, with its task and its deadline opened in the system.", href: "/servicios/automatizacion-procesos-ia" },
+      { nombre: "CRM implementation", texto: "Clients and files with their history, without depending on anyone's memory.", href: "/servicios/implementacion-crm-gohighlevel" },
+      { nombre: "AI Kit for companies", texto: "Claude or ChatGPT on company accounts and an assistant trained on your draft templates.", href: "/servicios/kit-ia" },
+      { nombre: "AI training by role", texto: "Each role in the firm learns what it will actually use, on your own cases.", href: "/servicios/formacion-ia-empresas" },
+    ],
+    caso: { texto: "At Monzo, with Growth4U, we validated 535 law-firm mobiles in one session for its SDR.", href: "/casos-de-exito/monzo" },
+  },
+];
+
+/** Los productos por idioma. Los hrefs se guardan en ES; la vista los localiza. */
+export const PRODUCTOS_POR_IDIOMA = { es: PRODUCTOS_AGENTES, en: PRODUCTOS_AGENTES_EN } as const;
 
 export const AGENTE_SLUGS = PRODUCTOS_AGENTES.map((p) => p.slug);
 

@@ -689,6 +689,12 @@ Por orden de impacto:
 
 ## Hecho
 
+- **/agentes-ia también en inglés (21-dic)**. Petición de Ramiro. Vista común
+  en components/agentes/AgentesView.tsx, productos traducidos en
+  src/lib/agentes.ts (PRODUCTOS_POR_IDIOMA), /en/agentes-ia con hreflang
+  recíproco en el sitemap, «AI Agents» en el menú y el pie ingleses y fuera
+  de SOLO_ES en el selector de idioma.
+
 - **Agentes por producto y páginas locales de Castilla y León (21-dic)**.
   Petición de Ramiro. (1) /agentes-ia: los agentes con nombre —Rianex Growth,
   Ops, Care, Industry, Resto y Legal—, cada uno con las piezas enlazadas a sus
