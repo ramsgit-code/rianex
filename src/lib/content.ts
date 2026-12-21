@@ -1030,6 +1030,35 @@ export const content = {
         "Te mandamos el mapa por escrito y es tuyo, trabajemos juntos o no",
         "Sin compromiso ni venta agresiva",
       ],
+      garantias: {
+        title: "Lo que no cambia, trabajemos juntos o no",
+        items: [
+          {
+            title: "El código y los datos son tuyos",
+            desc: "Todo se monta en cuentas a nombre de tu empresa: tu CRM, tu correo, tu calendario. El código y la infraestructura son tuyos desde el primer día.",
+          },
+          {
+            title: "Si lo dejas, te llevas el sistema",
+            desc: "Nada queda atado a nosotros. Si un día prefieres llevarlo tú, te entregamos el sistema documentado y sigues con tu equipo o con otro proveedor.",
+          },
+          {
+            title: "La IA no sustituye a tu equipo",
+            desc: "Se queda con lo repetitivo; tu equipo, con lo que pide criterio y trato. Antes de empezar dejamos por escrito qué tareas deja de hacer cada persona.",
+          },
+        ],
+      },
+      cuota: {
+        title: "Qué incluye la cuota mensual",
+        lead: "La operación no es dejar el sistema encendido. Esto es lo que hacemos cada mes por la cuota:",
+        items: [
+          "Vigilamos los agentes y corregimos los fallos antes de que lleguen a tus clientes.",
+          "Cada acción de la IA queda registrada con su coste, con un tope para que el gasto no se dispare.",
+          "Una persona revisa lo que hace el sistema y valida lo que lo necesita.",
+          "Un informe cada mes: el resultado frente al punto de partida y lo que ha costado la IA.",
+          "Ajustes cuando cambia tu proceso o cuando sale un modelo mejor y más barato.",
+          "El alojamiento y el mantenimiento, para que no tengas que ocuparte de nada.",
+        ],
+      },
       howTitle: "Cómo es la consultoría gratuita de automatización",
       how: [
         {
@@ -2087,6 +2116,35 @@ export const content = {
         "We send you the map in writing and it is yours, whether or not we work together",
         "No commitment, no hard selling",
       ],
+      garantias: {
+        title: "What stays the same, whether or not we work together",
+        items: [
+          {
+            title: "The code and the data are yours",
+            desc: "Everything runs in accounts in your company's name: your CRM, your email, your calendar. The code and the infrastructure are yours from day one.",
+          },
+          {
+            title: "If you leave, you keep the system",
+            desc: "Nothing is locked to us. If one day you would rather run it yourself, we hand over the documented system and you carry on with your team or another provider.",
+          },
+          {
+            title: "AI does not replace your team",
+            desc: "It takes the repetitive work; your team keeps what needs judgement and a human touch. Before we start, we put in writing which tasks each person stops doing.",
+          },
+        ],
+      },
+      cuota: {
+        title: "What the monthly fee covers",
+        lead: "Running it is not just keeping the system switched on. This is what we do each month for the fee:",
+        items: [
+          "We watch the agents and fix failures before they reach your customers.",
+          "Every AI action is logged with its cost, with a cap so spending cannot run away.",
+          "A person reviews what the system does and validates whatever needs it.",
+          "A report each month: the result against the starting point and what the AI cost.",
+          "Adjustments when your process changes or a better, cheaper model comes out.",
+          "Hosting and maintenance, so you do not have to deal with any of it.",
+        ],
+      },
       howTitle: "How the free process automation assessment works",
       how: [
         {
