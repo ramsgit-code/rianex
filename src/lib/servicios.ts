@@ -171,6 +171,10 @@ export const SERVICIOS: Record<string, Servicio> = {
           q: "¿Mis automatizaciones con Gmail, Drive o Calendar seguirán funcionando después del 1 de febrero de 2027?",
           a: "Las que no usan IA, sí, sin cambios. Desde esa fecha, Google obliga a los agentes de IA que entran en Gmail, Drive o Calendar a hacerlo por sus servidores MCP oficiales; si siguen usando la API de siempre, se quedan en la cuota básica. El nivel básico es gratuito, y el de uso a escala se paga desde el 1 de abril de 2027. Lo explicamos, con un checklist, en la guía sobre los agentes de IA en Gmail y Drive, más abajo.",
         },
+        {
+          q: "¿El sistema es mío?",
+          a: "Sí. Todo se monta en tus cuentas y con tus herramientas: tu CRM, tu correo y tu nube, a nombre de tu empresa. Si un día dejamos de trabajar juntos, las automatizaciones siguen funcionando y los datos siguen siendo tuyos; te dejamos documentado qué hace cada una para que lo lleve tu equipo u otro proveedor.",
+        },
         { q: "¿Cuánto cuesta?", a: PRECIO_ES },
       ],
     },
@@ -224,6 +228,10 @@ export const SERVICIOS: Record<string, Servicio> = {
         {
           q: "Will my Gmail, Drive or Calendar automations keep working after 1 February 2027?",
           a: "The ones that do not use AI, yes, unchanged. From that date Google requires AI agents that access Gmail, Drive or Calendar to go through its official MCP servers; if they keep using the usual API, they stay on the basic quota. The basic tier is free, and the scaled usage tier is billed from 1 April 2027. We explain it, with a checklist, in the guide on AI agents in Gmail and Drive, below.",
+        },
+        {
+          q: "Is the system mine?",
+          a: "Yes. Everything is built in your own accounts and tools: your CRM, your email and your cloud, in your company's name. If we stop working together one day, the automations keep running and the data stays yours; we leave documentation of what each one does so your team or another provider can take it on.",
         },
         { q: "How much does it cost?", a: PRECIO_EN },
       ],
@@ -284,6 +292,10 @@ export const SERVICIOS: Record<string, Servicio> = {
           q: "¿Trabajáis con HubSpot o solo con GoHighLevel?",
           a: "Con los dos. Si ya usas HubSpot, lo automatizamos y lo integramos con el resto de tus herramientas sin obligarte a cambiar. Si quieres pasar a GoHighLevel, hacemos la migración completa.",
         },
+        {
+          q: "¿Me quedo atado a vosotros o a GoHighLevel?",
+          a: "No. Las integraciones se montan en tus cuentas y a tu nombre, con la documentación de qué conecta con qué y qué sistema manda en cada dato. Si un día lo dejas, siguen funcionando y te las puede mantener tu equipo u otro proveedor. Y si quieres salir de GoHighLevel, te ayudamos a exportarlo todo con su histórico.",
+        },
       ],
     },
     en: {
@@ -336,6 +348,10 @@ export const SERVICIOS: Record<string, Servicio> = {
         {
           q: "Do you work with HubSpot or only GoHighLevel?",
           a: "Both. If you already use HubSpot, we automate it and integrate it with your other tools without making you switch. If you want to move to GoHighLevel, we handle the full migration.",
+        },
+        {
+          q: "Do I get locked in to you or to GoHighLevel?",
+          a: "No. The integrations are built in your own accounts and in your name, with documentation of what connects to what and which system owns each field. If you leave one day, they keep running and your team or another provider can maintain them. And if you want to move off GoHighLevel, we help you export everything with its history.",
         },
       ],
     },
@@ -1189,6 +1205,10 @@ export const SERVICIOS: Record<string, Servicio> = {
           q: "¿Y la protección de datos?",
           a: "Depende de qué datos trate y dónde se procesen. Con datos de salud o financieros, un servidor propio en la Unión Europea permite controlar dónde se guarda cada cosa y durante cuánto tiempo. Con un servicio gestionado necesitas su contrato de encargo del tratamiento y saber dónde están sus servidores.",
         },
+        {
+          q: "¿El sistema es mío?",
+          a: "Sí. El número, la cuenta de WhatsApp Business y el CRM quedan a nombre de tu empresa. Si un día dejamos de trabajar juntos, el asistente sigue funcionando y las conversaciones y los contactos siguen siendo tuyos.",
+        },
       ],
     },
     en: {
@@ -1258,6 +1278,10 @@ export const SERVICIOS: Record<string, Servicio> = {
         {
           q: "What about data protection?",
           a: "It depends on what data it handles and where it is processed. With health or financial data, your own server in the European Union lets you control where everything is stored and for how long. With a managed service you need its data processing agreement and to know where its servers are.",
+        },
+        {
+          q: "Is the system mine?",
+          a: "Yes. The number, the WhatsApp Business account and the CRM are in your company's name. If we stop working together one day, the assistant keeps running and the conversations and contacts stay yours.",
         },
       ],
     },
