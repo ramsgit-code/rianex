@@ -571,8 +571,9 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
 - [ ] **Medir hacia el 21-ene las dos acciones del 21-dic**: posición y
       clics de «agencia de email marketing» (partida 21,9) en
       `/servicios/email-marketing`, y si `/blog/que-es-n8n-cuando-contratar`
-      aparece para «qué es n8n», «n8n que es» y «para qué sirve n8n». Pedir
-      su indexación en Search Console (ES y EN) si no está ya.
+      aparece para «qué es n8n», «n8n que es» y «para qué sirve n8n».
+      Indexación pedida el 21-dic (cola prioritaria) para el artículo y la
+      ficha, en ES y EN; IndexNow avisado el mismo día.
 
 - [ ] **Medir el trabajo del 12 y 13-dic hacia el 7 y el 21 de enero de
       2027** (PR #124–#128), junto a las mediciones de los cambios del 10 y
