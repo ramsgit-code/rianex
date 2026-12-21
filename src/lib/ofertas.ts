@@ -367,7 +367,7 @@ export const OFERTAS: Oferta[] = [
       timeline: "3-4 semanas",
       proof:
         "Es el radar que usamos en Rianex: cada lunes nos llega el informe con borradores y lo vamos ajustando con nuestras respuestas.",
-      links: [],
+      links: [{ label: "El equipo de IA para agencias", href: "/soluciones/agencias-de-marketing" }],
     },
     en: {
       name: "Content radar for a brand",
@@ -385,7 +385,7 @@ export const OFERTAS: Oferta[] = [
       timeline: "3-4 weeks",
       proof:
         "It is the radar we use at Rianex: every Monday we get the report with drafts and keep tuning it with our replies.",
-      links: [],
+      links: [{ label: "The AI team for agencies", href: "/soluciones/agencias-de-marketing" }],
     },
   },
   {
@@ -411,7 +411,10 @@ export const OFERTAS: Oferta[] = [
       timeline: "3-4 semanas",
       proof:
         "Es el sistema con el que buscamos clientes en Rianex: de lunes a viernes, a primera hora, nos manda por Telegram las señales del día.",
-      links: [],
+      links: [
+        { label: "Prospección B2B automatizada", href: "/servicios/outbound-b2b" },
+        { label: "IA para industria y logística", href: "/soluciones/industria-logistica" },
+      ],
     },
     en: {
       name: "Company buying signals",
@@ -430,7 +433,10 @@ export const OFERTAS: Oferta[] = [
       timeline: "3-4 weeks",
       proof:
         "It is the system we use to find clients at Rianex: every weekday morning it sends us the day's signals by Telegram.",
-      links: [],
+      links: [
+        { label: "Automated B2B prospecting", href: "/servicios/outbound-b2b" },
+        { label: "AI for industry and logistics", href: "/soluciones/industria-logistica" },
+      ],
     },
   },
 
