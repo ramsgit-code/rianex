@@ -615,7 +615,10 @@ Pendiente de la auditoría del 25-nov (segunda tanda), por impacto:
 - [ ] **Dos artículos que han bajado, mirar el 21-ene**: `que-es-gtm-engineering`
       (posición 9,1 → 22,4) y `propuestas-licitaciones-con-ia` (33,9 → 58,8),
       comparando 27-oct/23-nov con 26-nov/18-dic. Si siguen abajo, revisar
-      qué páginas les han quitado la consulta.
+      qué páginas les han quitado la consulta. Mirar también
+      `automatizar-recepcion-clinica` (47,7 → 70,6 en las mismas fechas):
+      reenfocado el 21-dic a «automatización citas clínicas whatsapp» (PR
+      #193; esa búsqueda tenía 54 impresiones en 28 días en la posición 84).
 - [ ] **Repetir la auditoría con claude-seo**: el plugin está instalado en el
       Claude Code de Ramiro (`claude-seo@agricidaniel-claude-seo`, 2.6.2). En
       una sesión nueva, `/seo audit https://www.rianex.es`; o, más barato, sus
@@ -656,7 +659,9 @@ Por orden de impacto:
       `/en/blog/dots-chatgpt-agentes-empresa` (nuevos) y volver a pedir la
       de n8n 3 y Clay/Treg/ColdIQ en los dos idiomas (actualizados). Medir
       hacia el 22-dic si n8n 3 baja de la posición 6,9 y «coldiq vs clay»
-      de la 6.
+      de la 6. Adelanto del radar del 21-dic (datos hasta el 18-dic):
+      «coldiq vs clay» en la 5,6 y la página de n8n 3 en inglés en la 19,7;
+      falta la de castellano y cerrar el punto con los datos del 22-dic.
 
 - [ ] **Cifras sin fuente en artículos antiguos**: el de propuestas dice
       "en 8 minutos: cómo lo hago" con ese tono de primera persona de antes.
@@ -676,6 +681,18 @@ Por orden de impacto:
 - [ ] **Textos legales con `noindex`** (prioridad baja).
 
 ## Hecho
+
+- **Ideas del radar del 21-dic (PR #193)**. Pregunta frecuente de la cuota
+  mensual en la oferta de clínicas (/ofertas) y en /soluciones/clinicas, sin
+  nombrar a la competencia que vende en pago único. Bloque «Para vender IA a
+  vuestros clientes» en /soluciones/agencias-de-marketing, por proyecto y sin
+  marca blanca, reventa ni comisiones (decisión del 3-dic). Herramienta nueva
+  `/herramientas/clasificador-correo-distribuidora` (ES y EN): diez correos
+  ficticios de una distribuidora, el lector elige destino y lo compara con
+  el clasificador; dice a las claras que cotejar contra el ERP es una
+  ampliación aparte. `/blog/automatizar-recepcion-clinica` (ES y EN)
+  reenfocado a «automatización citas clínicas whatsapp» con el brief del
+  radar. Medir el artículo y la herramienta hacia el 21-ene.
 
 - **Mediciones atrasadas en Search Console (20-dic)**. Ramiro: «sí, haz las
   mediciones y limpia la lista». Datos hasta el 18-dic.

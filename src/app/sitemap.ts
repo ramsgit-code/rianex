@@ -99,6 +99,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...bilingual("/herramientas/calculadora-fuga-de-leads", day(LASTMOD.calculadora), 0.8),
     ...bilingual("/herramientas/calculadora-roi-automatizacion", day(LASTMOD.calculadora), 0.8),
     ...bilingual("/herramientas/calculadora-ausencias-clinica", day(LASTMOD.calculadora), 0.8),
+    ...bilingual("/herramientas/clasificador-correo-distribuidora", day(LASTMOD.clasificador), 0.8),
     // Solo en español: el hueco de búsqueda es ES y no hay versión EN.
     {
       url: `${BASE_URL}/consultoria-ia-avila`,

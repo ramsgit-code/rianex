@@ -67,6 +67,8 @@ const LABELS = {
     roiText: "Estima horas liberadas, neto el primer año y meses de payback antes de pedir presupuesto.",
     ausenciasLink: "Calculadora de coste de ausencias en tu clínica",
     ausenciasText: "Cuánto ingreso se pierde en huecos vacíos y cuánto recuperarían recordatorios con confirmación y lista de espera.",
+    clasificadorLink: "Prueba el clasificador con diez correos de una distribuidora",
+    clasificadorText: "Facturas, pedidos, cobros y cambios de dirección: adónde va cada correo y cuándo pasa a una persona. Gratis, sin registro.",
   },
   en: {
     home: "Home",
@@ -109,6 +111,8 @@ const LABELS = {
     roiText: "Estimate hours freed, first-year net and payback months before asking for a quote.",
     ausenciasLink: "Clinic no-show cost calculator",
     ausenciasText: "How much revenue empty slots lose and how much reminders with confirmation and a waitlist would recover.",
+    clasificadorLink: "Try the email classifier with ten emails from a distributor",
+    clasificadorText: "Invoices, orders, collections and address changes: where each email goes and when a person steps in. Free, no sign-up.",
   },
 } as const;
 
@@ -222,13 +226,17 @@ const minuscula = (x: string) => (/^[A-ZÁÉÍÓÚ](?![A-Z0-9])/.test(x) ? x.cha
 function preguntas(lang: Lang) {
   const t = LABELS[lang];
   return LINEAS.flatMap((linea) =>
-    ofertasDeLinea(linea.id).map((o) => {
+    ofertasDeLinea(linea.id).flatMap((o) => {
       const copy = o[lang];
-      return {
-        slug: o.slug,
-        q: t.faqQ.replace("{name}", copy.name),
-        a: `${capital(precioTexto(o, lang))}. ${t.faqPlazo}: ${minuscula(copy.timeline)}. ${t.faqFor} ${minuscula(copy.forWho)}`,
-      };
+      return [
+        {
+          key: o.slug,
+          slug: o.slug,
+          q: t.faqQ.replace("{name}", copy.name),
+          a: `${capital(precioTexto(o, lang))}. ${t.faqPlazo}: ${minuscula(copy.timeline)}. ${t.faqFor} ${minuscula(copy.forWho)}`,
+        },
+        ...(copy.faq ?? []).map((f, i) => ({ key: `${o.slug}-${i}`, slug: o.slug, q: f.q, a: f.a })),
+      ];
     }),
   );
 }
@@ -433,6 +441,12 @@ export function OfertasView({ lang }: { lang: Lang }) {
               </span>
               <span className="mt-1 block text-sm text-foreground-muted">{t.ausenciasText}</span>
             </Link>
+            <Link href={href("/herramientas/clasificador-correo-distribuidora")} className="card group mt-4 block">
+              <span className="font-semibold text-foreground group-hover:text-accent-text">
+                {t.clasificadorLink} <ArrowRight size={15} className="inline" />
+              </span>
+              <span className="mt-1 block text-sm text-foreground-muted">{t.clasificadorText}</span>
+            </Link>
             {lang === "es" && (
               <Link href="/herramientas/plantilla-presupuesto-eventos" className="card group mt-4 block">
                 <span className="font-semibold text-foreground group-hover:text-accent-text">
@@ -500,7 +514,7 @@ export function OfertasView({ lang }: { lang: Lang }) {
             </h2>
             <div className="mt-6 flex flex-col divide-y divide-border border-y border-border">
               {preguntas(lang).map((f) => (
-                <div key={f.slug} className="py-5">
+                <div key={f.key} className="py-5">
                   <h3 className="text-lg font-semibold text-foreground">
                     <a href={`#${f.slug}`} className="hover:text-accent-text">
                       {f.q}

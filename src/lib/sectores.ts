@@ -80,6 +80,12 @@ export type SectorDetalle = {
   automationsTitle: string;
   automations: Item[];
   care?: { title: string; items: string[] };
+  /**
+   * Bloque para quien no compra para sí, sino para sus clientes (radar del
+   * 21-dic-2026: agencias que quieren vender IA y no tienen quién la construya).
+   * Sin marca blanca, reventa ni comisiones: decisión de Ramiro del 3-dic.
+   */
+  forClients?: { title: string; text: string; items: string[] };
   example?: SectorEjemplo;
   metricsTitle: string;
   metrics: string[];
@@ -190,6 +196,15 @@ export const SECTORES: Record<string, Sector> = {
             meta: "Cuota mensual",
             desc: "Revisamos lo que hacen los agentes, corregimos los fallos y controlamos el coste, sin que nadie de la agencia tenga que vigilarlos. Cada mes te contamos el resultado contra lo que medimos al empezar.",
           },
+        ],
+      },
+      forClients: {
+        title: "Para vender IA a vuestros clientes",
+        text: "Si un cliente os pide un agente, una automatización o un asistente de WhatsApp y en la agencia no hay quién lo construya, lo hacemos nosotros por proyecto. Vosotros seguís llevando la relación con el cliente; nosotros, la parte técnica: el diseño, la puesta en marcha y la operación de cada mes.",
+        items: [
+          "Precio cerrado por proyecto, con el alcance por escrito antes de empezar.",
+          "El coste de la IA de ese cliente, medido aparte y con tope, para que sepáis qué margen os deja.",
+          "Coordinados con quien lleva la cuenta en la agencia: nada se ejecuta sobre las cuentas del cliente sin el visto bueno de una persona.",
         ],
       },
       care: {
@@ -316,6 +331,15 @@ export const SECTORES: Record<string, Sector> = {
             meta: "Monthly fee",
             desc: "We review what the agents do, fix failures and keep the cost under control, so nobody at the agency has to watch over them. Every month we report the result against what we measured at the start.",
           },
+        ],
+      },
+      forClients: {
+        title: "To sell AI to your clients",
+        text: "If a client asks you for an agent, an automation or a WhatsApp assistant and nobody at the agency can build it, we do it per project. You keep the client relationship; we handle the technical side: the design, the launch and the monthly operation.",
+        items: [
+          "A fixed price per project, with the scope in writing before we start.",
+          "That client's AI cost, measured separately and capped, so you know what margin it leaves you.",
+          "Coordinated with whoever runs the account at the agency: nothing is executed on the client's accounts without a person's sign-off.",
         ],
       },
       care: {
@@ -446,6 +470,10 @@ export const SECTORES: Record<string, Sector> = {
           q: "¿Puede un agente de IA atender a los pacientes?",
           a: "Puede informar de servicios, precios y disponibilidad, y agendar la cita, también fuera de horario. No debe interpretar síntomas ni orientar sobre un tratamiento: eso no es una limitación técnica, es dónde está la línea.",
         },
+        {
+          q: "¿Por qué hay una cuota mensual si hay quien vende el asistente en un pago único?",
+          a: "Porque un asistente que da citas hay que tocarlo a menudo: cambian los precios, los tratamientos, los horarios y los festivos. Con la cuota revisamos las conversaciones, ajustamos las respuestas y cada mes os contamos cuántas citas ha dado y cuántas se han perdido. El sistema y los datos son vuestros.",
+        },
       ],
     },
     en: {
@@ -519,6 +547,10 @@ export const SECTORES: Record<string, Sector> = {
         {
           q: "Can an AI agent talk to patients?",
           a: "It can give information on services, prices and availability, and book the appointment, out of hours too. It must not interpret symptoms or advise on treatment: that is not a technical limit, it is where the line is.",
+        },
+        {
+          q: "Why is there a monthly fee when some sell the assistant as a one-off payment?",
+          a: "Because an assistant that books appointments needs regular changes: prices, treatments, opening hours and holidays change. With the monthly fee we review the conversations, adjust the replies and every month tell you how many appointments it booked and how many were lost. The system and the data are yours.",
         },
       ],
     },
