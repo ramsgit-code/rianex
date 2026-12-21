@@ -63,7 +63,7 @@ export const PRODUCTOS_AGENTES: ProductoAgente[] = [
     para: "Clínicas y centros de salud",
     tagline: "Atiende por WhatsApp, da la cita y recuerda que existe.",
     resumen:
-      "El agente de recepción: contesta por WhatsApp a cualquier hora, cualifica al paciente, le da la cita en vuestro programa, manda el recordatorio y recupera a quien se quedó a medias. La recepción deja de ser un cuello de botella.",
+      "El agente de recepción: contesta por WhatsApp a cualquier hora, cualifica al paciente, le da la cita en vuestro programa, manda el recordatorio y recupera a quien se quedó a medias. La recepción deja de ser un cuello de botella. Hacerlo con una persona cuesta el sueldo de una recepcionista, unos 1.500 € al mes, y solo en su horario.",
     piezas: [
       { nombre: "Agentes de IA para WhatsApp", texto: "Respuesta en segundos, a cualquier hora, con la conversación entera guardada.", href: "/servicios/agente-ia-whatsapp" },
       { nombre: "Automatización para clínicas", texto: "Cualificación, cita en vuestro software y recordatorios que bajan las ausencias.", href: "/soluciones/clinicas" },
@@ -152,7 +152,7 @@ const PRODUCTOS_AGENTES_EN: ProductoAgente[] = [
     para: "Clinics and health centres",
     tagline: "Answers on WhatsApp, books the appointment and sends the reminder.",
     resumen:
-      "The reception agent: it answers on WhatsApp at any hour, qualifies the patient, books the appointment in your software, sends the reminder and recovers whoever dropped off halfway. Reception stops being a bottleneck.",
+      "The reception agent: it answers on WhatsApp at any hour, qualifies the patient, books the appointment in your software, sends the reminder and recovers whoever dropped off halfway. Reception stops being a bottleneck. Doing it with a person costs a receptionist's salary, about €1,500 a month, and only during their shift.",
     piezas: [
       { nombre: "AI agents for WhatsApp", texto: "Replies in seconds, at any hour, with the whole conversation on record.", href: "/servicios/agente-ia-whatsapp" },
       { nombre: "Automation for clinics", texto: "Qualification, the appointment in your software and reminders that cut no-shows.", href: "/soluciones/clinicas" },
