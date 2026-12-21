@@ -105,16 +105,14 @@ export function Services() {
             {k.all}
             <ArrowRight size={15} aria-hidden />
           </Link>
-          {/* La otra línea, los agentes por producto: solo ES (la página no tiene versión EN). */}
-          {lang === "es" && (
-            <Link
-              href="/agentes-ia"
-              className="inline-flex items-center gap-1.5 self-start font-semibold underline decoration-accent decoration-2 underline-offset-4 hover:text-accent"
-            >
-              Agentes de IA, por producto
-              <ArrowRight size={15} aria-hidden />
-            </Link>
-          )}
+          {/* La otra línea: los agentes por producto. */}
+          <Link
+            href={localize("/agentes-ia")}
+            className="inline-flex items-center gap-1.5 self-start font-semibold underline decoration-accent decoration-2 underline-offset-4 hover:text-accent"
+          >
+            {lang === "es" ? "Agentes de IA, por producto" : "AI agents, by product"}
+            <ArrowRight size={15} aria-hidden />
+          </Link>
           <p className="text-sm text-paper/60">{c.servicios.workPrice}</p>
         </div>
       </div>

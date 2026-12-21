@@ -33,7 +33,7 @@ function otherLangHref(pathname: string, lang: Lang): string {
 }
 
 /** Paginas sin version inglesa: landings y las sueltas que solo existen en castellano. */
-const SOLO_ES = ["/herramientas/plantilla-presupuesto-eventos", "/ayuda-digitalizacion-castilla-y-leon", "/consultoria-ia-avila", "/agentes-ia"];
+const SOLO_ES = ["/herramientas/plantilla-presupuesto-eventos", "/ayuda-digitalizacion-castilla-y-leon", "/consultoria-ia-avila"];
 
 /** Las páginas locales de Castilla y León también son solo castellanas. */
 const SOLO_ES_PREFIX = "/automatizacion-ia-";

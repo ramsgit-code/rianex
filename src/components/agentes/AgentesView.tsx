@@ -1,0 +1,171 @@
+import Link from "next/link";
+import { ArrowRight, Check } from "lucide-react";
+import { PageShell } from "@/components/layout/PageShell";
+import { JsonLd } from "@/components/JsonLd";
+import { Reveal } from "@/components/Reveal";
+import { AGENTES_PATH, PRODUCTOS_POR_IDIOMA } from "@/lib/agentes";
+import { localizePath, type Lang } from "@/lib/i18n";
+import { ORGANIZATION_ID, SITE_URL } from "@/lib/seo";
+
+// Agentes de IA de Rianex como productos con nombre (21-dic-2026, idea de
+// Ramiro): Rianex Growth, Ops, Care, Industry, Resto y Legal. Arriba, las
+// tarjetas; al pinchar, la sección del producto con los servicios ya
+// publicados que lo componen. Vista común a los dos idiomas: el texto sale
+// de src/lib/agentes.ts y los hrefs (guardados en ES) se localizan aquí.
+
+export const AGENTES_COPY = {
+  es: {
+    seoTitle: "Agentes de IA para empresas",
+    metaDescription:
+      "Los agentes de IA de Rianex, por producto: Growth para ventas, Ops para operaciones, Care para clínicas, Industry, Resto y Legal. Qué hace cada uno y qué lleva dentro.",
+    tag: "Agentes de IA",
+    h1: "Agentes de IA, por producto",
+    lead: "Un agente es un sistema que hace un trabajo de principio a fin: atiende, vende o saca el papeleo. Estos son los nuestros, con nombre. Cada uno se compone de servicios que ya están funcionando en clientes; pincha y mira qué lleva dentro.",
+    cta: "Pide el mapa de tu proceso",
+    verDentro: "Ver qué lleva dentro",
+    verServicio: "Ver el servicio",
+    leerCaso: "Leer el caso",
+    cierre: {
+      antes: "Los agentes son una de nuestras dos líneas: la otra es la automatización de procesos, que conecta lo que ya usas sin poner una IA donde no hace falta. En la consultoría gratuita te decimos cuál de las dos te toca primero. Todos los precios están en",
+      ofertas: "ofertas",
+      medio: "y los 18 servicios, en",
+      servicios: "servicios",
+    },
+  },
+  en: {
+    seoTitle: "AI Agents for Businesses",
+    metaDescription:
+      "Rianex's AI agents, by product: Growth for sales, Ops for operations, Care for clinics, Industry, Resto and Legal. What each one does and what is inside.",
+    tag: "AI agents",
+    h1: "AI agents, by product",
+    lead: "An agent is a system that does a job from start to finish: it answers customers, sells or does the paperwork. These are ours, by name. Each one is made of services already running at clients; click one and see what is inside.",
+    cta: "Get your free process map",
+    verDentro: "See what is inside",
+    verServicio: "See the service",
+    leerCaso: "Read the case study",
+    cierre: {
+      antes: "Agents are one of our two lines: the other is process automation, which connects what you already use without putting AI where it is not needed. In the free consultation we tell you which of the two comes first for you. All prices are in",
+      ofertas: "offers",
+      medio: "and the 18 services, in",
+      servicios: "services",
+    },
+  },
+} as const;
+
+export function AgentesView({ lang }: { lang: Lang }) {
+  const t = AGENTES_COPY[lang];
+  const productos = PRODUCTOS_POR_IDIOMA[lang];
+  const href = (p: string) => localizePath(p, lang);
+  const url = `${SITE_URL}${href(AGENTES_PATH)}`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "@id": `${url}#productos`,
+    name: t.seoTitle,
+    inLanguage: lang === "es" ? "es-ES" : "en",
+    itemListElement: productos.map((p, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item: {
+        "@type": "Service",
+        name: p.nombre,
+        serviceType: lang === "es" ? "Agente de IA" : "AI agent",
+        description: p.resumen,
+        url: `${url}#${p.slug}`,
+        provider: { "@id": ORGANIZATION_ID },
+      },
+    })),
+  };
+
+  return (
+    <>
+      <JsonLd data={jsonLd} />
+      <PageShell
+        tag={t.tag}
+        title={t.h1}
+        description={t.lead}
+        wide
+        cta={{ href: href("/diagnostico"), label: t.cta }}
+      >
+        <div className="flex flex-col gap-14 sm:gap-20">
+          {/* Las tarjetas: una por producto, enlazan a su sección. */}
+          <Reveal priority>
+            <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 sm:gap-5">
+              {productos.map((p) => (
+                <li key={p.slug}>
+                  <Link
+                    href={`#${p.slug}`}
+                    className="group flex h-full flex-col border border-border bg-card p-6 transition-colors hover:border-accent"
+                  >
+                    <span className="eyebrow">{p.para}</span>
+                    <span className="mt-3 text-2xl font-bold tracking-[-0.02em] text-foreground">
+                      {p.nombre}
+                    </span>
+                    <span className="mt-2 text-[15px] leading-relaxed text-foreground-muted">{p.tagline}</span>
+                    <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-foreground underline decoration-accent decoration-2 underline-offset-4 group-hover:text-accent-text">
+                      {t.verDentro}
+                      <ArrowRight size={15} aria-hidden />
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+
+          {/* Una sección por producto, con sus piezas enlazadas a /servicios. */}
+          {productos.map((p) => (
+            <Reveal key={p.slug}>
+              <section id={p.slug} aria-label={p.nombre} className="scroll-mt-24 border-t border-border pt-10 sm:pt-12">
+                <p className="eyebrow">{p.para}</p>
+                <h2 className="mt-3 h-section text-foreground">{p.nombre}</h2>
+                <p className="measure mt-4 text-lg leading-relaxed text-foreground-muted">{p.resumen}</p>
+
+                <ul className="mt-7 grid border-y border-border max-sm:divide-y max-sm:divide-border sm:grid-cols-2 sm:gap-5 sm:border-y-0">
+                  {p.piezas.map((pieza) => (
+                    <li key={pieza.href} className="py-4 sm:border sm:border-border sm:bg-card sm:p-5">
+                      <h3 className="font-semibold text-foreground">{pieza.nombre}</h3>
+                      <p className="mt-1.5 text-sm leading-relaxed text-foreground-muted">{pieza.texto}</p>
+                      <Link
+                        href={href(pieza.href)}
+                        className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold underline decoration-accent decoration-2 underline-offset-4 hover:text-accent-text"
+                      >
+                        {t.verServicio}
+                        <ArrowRight size={14} aria-hidden />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+
+                {p.caso && (
+                  <p className="mt-5 flex items-start gap-2 text-[15px] leading-relaxed text-foreground-muted">
+                    <Check size={17} aria-hidden className="mt-0.5 shrink-0 text-accent-text" />
+                    <span>
+                      {p.caso.texto}{" "}
+                      <Link href={href(p.caso.href)} className="font-semibold text-foreground underline decoration-accent decoration-2 underline-offset-4 hover:text-accent-text">
+                        {t.leerCaso}
+                      </Link>
+                    </span>
+                  </p>
+                )}
+              </section>
+            </Reveal>
+          ))}
+
+          <section className="border-t border-border pt-8">
+            <p className="measure text-[15px] leading-relaxed text-foreground-muted">
+              {t.cierre.antes}{" "}
+              <Link href={href("/ofertas")} className="font-semibold text-foreground underline decoration-accent decoration-2 underline-offset-4 hover:text-accent-text">
+                {t.cierre.ofertas}
+              </Link>{" "}
+              {t.cierre.medio}{" "}
+              <Link href={href("/servicios")} className="font-semibold text-foreground underline decoration-accent decoration-2 underline-offset-4 hover:text-accent-text">
+                {t.cierre.servicios}
+              </Link>
+              .
+            </p>
+          </section>
+        </div>
+      </PageShell>
+    </>
+  );
+}

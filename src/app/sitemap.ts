@@ -115,12 +115,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly" as const,
       priority: 0.7,
     },
-    {
-      url: `${BASE_URL}${AGENTES_PATH}`,
-      lastModified: day("2026-12-21"),
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    },
+    ...bilingual(AGENTES_PATH, day("2026-12-21"), 0.8),
     // Páginas locales de Castilla y León (21-dic-2026), solo en castellano.
     ...[CYL_PATH, ...PROVINCIA_SLUGS.map(PROVINCIA_PATH)].map((path) => ({
       url: `${BASE_URL}${path}`,
