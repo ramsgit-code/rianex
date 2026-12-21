@@ -77,29 +77,41 @@ export function AgentesView({ lang }: { lang: Lang }) {
   const productos = PRODUCTOS_POR_IDIOMA[lang];
   const href = (p: string) => localizePath(p, lang);
   const url = `${SITE_URL}${href(AGENTES_PATH)}`;
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    "@id": `${url}#productos`,
-    name: t.seoTitle,
-    inLanguage: lang === "es" ? "es-ES" : "en",
-    itemListElement: productos.map((p, i) => ({
-      "@type": "ListItem",
-      position: i + 1,
-      item: {
-        "@type": "Service",
-        name: p.nombre,
-        serviceType: lang === "es" ? "Agente de IA" : "AI agent",
-        description: p.resumen,
-        url: `${url}#${p.slug}`,
-        provider: { "@id": ORGANIZATION_ID },
-      },
-    })),
-  };
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "@id": `${url}#productos`,
+      name: t.seoTitle,
+      inLanguage: lang === "es" ? "es-ES" : "en",
+      itemListElement: productos.map((p, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        item: {
+          "@type": "Service",
+          name: p.nombre,
+          serviceType: lang === "es" ? "Agente de IA" : "AI agent",
+          description: p.resumen,
+          url: `${url}#${p.slug}`,
+          provider: { "@id": ORGANIZATION_ID },
+        },
+      })),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: lang === "es" ? "Inicio" : "Home", item: `${SITE_URL}${href("/")}` },
+        { "@type": "ListItem", position: 2, name: t.h1, item: url },
+      ],
+    },
+  ];
 
   return (
     <>
-      <JsonLd data={jsonLd} />
+      {jsonLd.map((d, i) => (
+        <JsonLd key={i} data={d} />
+      ))}
       <PageShell
         tag={t.tag}
         title={t.h1}
