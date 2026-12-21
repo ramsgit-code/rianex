@@ -27,9 +27,15 @@ function Field({
 }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <label className="text-sm font-medium text-foreground-muted">{label}</label>
-      {children}
-      {error && <p className="text-xs text-red-400">{error}</p>}
+      <label className="flex flex-col gap-1.5">
+        <span className="text-sm font-medium text-foreground-muted">{label}</span>
+        {children}
+      </label>
+      {error && (
+        <p className="text-xs text-red-400" role="alert">
+          {error}
+        </p>
+      )}
     </div>
   );
 }
