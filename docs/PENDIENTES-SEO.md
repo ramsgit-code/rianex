@@ -689,6 +689,18 @@ Por orden de impacto:
 
 ## Hecho
 
+- **Agentes por producto y páginas locales de Castilla y León (21-dic)**.
+  Petición de Ramiro. (1) /agentes-ia: los agentes con nombre —Rianex Growth,
+  Ops, Care, Industry, Resto y Legal—, cada uno con las piezas enlazadas a sus
+  fichas de /servicios y su caso; en el menú ES como «Agentes IA». (2) Ocho
+  páginas /automatizacion-ia-<provincia> (todas menos Ávila, que conserva
+  /consultoria-ia-avila) con texto, ejemplos y FAQ propios por provincia, más
+  el índice /automatizacion-ia-castilla-y-leon; enlaces cruzados entre todas
+  y desde la de Ávila, en el pie y en llms.txt. Solo en castellano. Las dos
+  líneas (Automatización y Agentes de IA) quedan enlazadas desde la portada.
+  Medir hacia el 21-ene: «automatización burgos», «automatización con ia
+  valladolid», «agencia ia león» en GSC.
+
 - **Tres acciones del informe semanal del 21-dic (PR #194)**.
   (1) `/servicios/email-marketing` (ES y EN) apunta a «agencia de email
   marketing» (posición 21,9, 9 impresiones, 0 clics): title «Agencia de

@@ -3,6 +3,7 @@ import { ArrowRight, Plus } from "lucide-react";
 import { PageShell } from "@/components/layout/PageShell";
 import { JsonLd } from "@/components/JsonLd";
 import { home } from "@/lib/home";
+import { NUEVE_PROVINCIAS, CYL_PATH } from "@/lib/provincias";
 import { SITE_URL } from "@/lib/seo";
 
 // Consultoría de IA en Ávila: solo en español (keyword local, 13-dic-2026).
@@ -112,6 +113,24 @@ export function ConsultoriaAvilaView() {
                 ))}
               </div>
             </div>
+            {/* Las demás provincias (21-dic-2026): mismo pie que en las páginas locales. */}
+            <nav aria-label="Otras provincias" className="mt-12 border-t border-border pt-8">
+              <p className="eyebrow">Automatización con IA en Castilla y León</p>
+              <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-[15px]">
+                {NUEVE_PROVINCIAS.filter((o) => o.href !== CONSULTORIA_AVILA_PATH).map((o) => (
+                  <li key={o.href}>
+                    <Link href={o.href} className="text-foreground-muted underline decoration-border underline-offset-4 hover:text-foreground">
+                      {o.nombre}
+                    </Link>
+                  </li>
+                ))}
+                <li>
+                  <Link href={CYL_PATH} className="font-semibold text-foreground underline decoration-accent decoration-2 underline-offset-4 hover:text-accent-text">
+                    Toda Castilla y León
+                  </Link>
+                </li>
+              </ul>
+            </nav>
       </PageShell>
     </>
   );

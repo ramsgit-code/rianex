@@ -33,10 +33,13 @@ function otherLangHref(pathname: string, lang: Lang): string {
 }
 
 /** Paginas sin version inglesa: landings y las sueltas que solo existen en castellano. */
-const SOLO_ES = ["/herramientas/plantilla-presupuesto-eventos", "/ayuda-digitalizacion-castilla-y-leon", "/consultoria-ia-avila"];
+const SOLO_ES = ["/herramientas/plantilla-presupuesto-eventos", "/ayuda-digitalizacion-castilla-y-leon", "/consultoria-ia-avila", "/agentes-ia"];
+
+/** Las páginas locales de Castilla y León también son solo castellanas. */
+const SOLO_ES_PREFIX = "/automatizacion-ia-";
 
 function soloEnCastellano(pathname: string): boolean {
-  return pathname.startsWith("/l/") || SOLO_ES.includes(pathname);
+  return pathname.startsWith("/l/") || pathname.startsWith(SOLO_ES_PREFIX) || SOLO_ES.includes(pathname);
 }
 
 const LangContext = createContext<LangContextValue | null>(null);

@@ -5,6 +5,7 @@ import { SECTORES } from "@/lib/sectores";
 import { CASOS, CON_GROWTH4U } from "@/lib/casos";
 import { LINEAS, ofertasDeLinea, precioTexto } from "@/lib/ofertas";
 import { LASTMOD, formatDate } from "@/lib/lastmod";
+import { AGENTES_PATH, PRODUCTOS_AGENTES } from "@/lib/agentes";
 
 // llms.txt generado en cada build, no escrito a mano.
 //
@@ -160,6 +161,12 @@ export async function GET() {
   );
 
   secciones.push(
+    "## Agentes de IA, por producto\n" +
+      "Los agentes empaquetados con nombre; cada uno se compone de servicios ya publicados.\n" +
+      PRODUCTOS_AGENTES.map((p) => `- [${p.nombre}](${BASE_URL}${AGENTES_PATH}#${p.slug}) (${p.para}): ${p.tagline}`).join("\n")
+  );
+
+  secciones.push(
     "## Soluciones por sector\n" +
       Object.entries(SECTORES)
         .map(([slug, sector]) => `- [${sector.es.h1}](${BASE_URL}/soluciones/${slug}): ${sector.es.metaDescription}`)
@@ -171,6 +178,8 @@ export async function GET() {
 - [Servicios](${BASE_URL}/servicios): todos los servicios en detalle
 - [Ofertas cerradas](${BASE_URL}/ofertas): diez trabajos con alcance, plazo y precio publicados
 - [Soluciones por sector](${BASE_URL}/soluciones): agencias de marketing, eventos, clínicas, academias, inmobiliarias, negocios con cita previa e industria y logística
+- [Agentes de IA por producto](${BASE_URL}/agentes-ia): Rianex Growth, Ops, Care, Industry, Resto y Legal
+- [Automatización con IA en Castilla y León](${BASE_URL}/automatizacion-ia-castilla-y-leon): páginas por provincia, desde Ávila
 - [Casos de éxito](${BASE_URL}/casos-de-exito): implantaciones reales con su resultado
 - [Testimonios](${BASE_URL}/testimonios): las reseñas de clientes publicadas en Sortlist (Tribeca Media, Growth4U y Eventos Barcelona), 5 de 5
 - [Sobre mí](${BASE_URL}/sobre-mi): Ramiro Pérez Rodero, quién está detrás
