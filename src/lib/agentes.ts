@@ -32,7 +32,7 @@ export const PRODUCTOS_AGENTES: ProductoAgente[] = [
     para: "Equipos comerciales B2B",
     tagline: "Capta, cualifica y hace el seguimiento de cada oportunidad.",
     resumen:
-      "El agente comercial: busca empresas que encajan, les escribe por email y LinkedIn con los datos verificados, cualifica a quien contesta y deja cada oportunidad en el CRM con su siguiente paso. Nadie se queda sin seguimiento.",
+      "El agente comercial: busca empresas que encajan, les escribe por email y LinkedIn con los datos verificados, cualifica a quien contesta y deja cada oportunidad en el CRM con su siguiente paso. Nadie se queda sin seguimiento. Hacerlo con una persona cuesta el sueldo de un comercial, unos 2.000 € al mes.",
     piezas: [
       { nombre: "Prospección autónoma y Go to Market B2B", texto: "Listas de empresas con el decisor, su email y su móvil verificados, y la campaña saliendo sola.", href: "/servicios/outbound-b2b" },
       { nombre: "Outbound en LinkedIn", texto: "Invitaciones y mensajes medidos, con cada aceptación convertida en una tarea comercial.", href: "/servicios/outbound-linkedin" },
@@ -121,7 +121,7 @@ const PRODUCTOS_AGENTES_EN: ProductoAgente[] = [
     para: "B2B sales teams",
     tagline: "Finds, qualifies and follows up every opportunity.",
     resumen:
-      "The sales agent: it finds companies that fit, writes to them by email and LinkedIn with verified data, qualifies whoever replies and leaves every opportunity in the CRM with its next step. No one slips through without follow-up.",
+      "The sales agent: it finds companies that fit, writes to them by email and LinkedIn with verified data, qualifies whoever replies and leaves every opportunity in the CRM with its next step. No one slips through without follow-up. Doing it with a person costs a sales rep's salary, about €2,000 a month.",
     piezas: [
       { nombre: "Autonomous prospecting and B2B go-to-market", texto: "Company lists with the decision-maker, their email and their mobile verified, and the campaign running on its own.", href: "/servicios/outbound-b2b" },
       { nombre: "LinkedIn outbound", texto: "Measured invitations and messages, with every acceptance turned into a sales task.", href: "/servicios/outbound-linkedin" },

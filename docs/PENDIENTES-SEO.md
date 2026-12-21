@@ -689,6 +689,13 @@ Por orden de impacto:
 
 ## Hecho
 
+- **Comparación con el sueldo de un comercial (21-dic)**. Ramiro validó el
+  ancla: un comercial ronda los 2.000 €/mes. Está en el lead de la portada
+  («cuotas desde 190 €. Un comercial cuesta unos 2.000 € al mes»), en la
+  descripción del trabajo 02 (seguimiento) y en el resumen de Rianex Growth,
+  ES y EN. No generalizarla a atender/papeleo ni a proyectos grandes: la FAQ
+  publica 1.000–5.000 €/mes en sistemas grandes y chocaría.
+
 - **El servicio como foco; el agente, el cómo (21-dic)**. Decisión de Ramiro:
   las empresas compran el trabajo hecho, no el agente. Portada: el lead
   arranca por el trabajo («Atender a tus clientes… ese trabajo queda hecho»)
