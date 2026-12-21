@@ -48,7 +48,7 @@ export const PRODUCTOS_AGENTES: ProductoAgente[] = [
     para: "Operaciones y administración",
     tagline: "Lee el correo, carga los pedidos y saca el papeleo.",
     resumen:
-      "El agente de operaciones: lee lo que llega por correo y WhatsApp, clasifica, carga pedidos y datos en el ERP o el CRM, prepara los documentos que se hacen siempre igual y deja para una persona solo lo que no cuadra.",
+      "El agente de operaciones: lee lo que llega por correo y WhatsApp, clasifica, carga pedidos y datos en el ERP o el CRM, prepara los documentos que se hacen siempre igual y deja para una persona solo lo que no cuadra. Hacerlo con una persona cuesta el sueldo de un administrativo, unos 1.800 € al mes.",
     piezas: [
       { nombre: "Automatización de procesos con IA", texto: "Pedidos, albaranes y correos leídos y cargados solos, con revisión humana donde haga falta.", href: "/servicios/automatizacion-procesos-ia" },
       { nombre: "Software de operaciones a medida", texto: "La hoja de cálculo crítica convertida en una aplicación con permisos, historial y avisos.", href: "/servicios/desarrollo-software-a-medida" },
@@ -137,7 +137,7 @@ const PRODUCTOS_AGENTES_EN: ProductoAgente[] = [
     para: "Operations and admin",
     tagline: "Reads the email, loads the orders and does the paperwork.",
     resumen:
-      "The operations agent: it reads what arrives by email and WhatsApp, classifies it, loads orders and data into the ERP or CRM, prepares the documents that are always the same and leaves for a person only what does not add up.",
+      "The operations agent: it reads what arrives by email and WhatsApp, classifies it, loads orders and data into the ERP or CRM, prepares the documents that are always the same and leaves for a person only what does not add up. Doing it with a person costs an admin clerk's salary, about €1,800 a month.",
     piezas: [
       { nombre: "Process automation with AI", texto: "Orders, delivery notes and emails read and loaded on their own, with human review where it matters.", href: "/servicios/automatizacion-procesos-ia" },
       { nombre: "Custom operations software", texto: "The critical spreadsheet turned into an application with permissions, history and alerts.", href: "/servicios/desarrollo-software-a-medida" },
