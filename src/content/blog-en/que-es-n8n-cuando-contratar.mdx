@@ -1,0 +1,128 @@
+---
+title: "What is n8n, what is it for and when to hire someone"
+seoTitle: "What is n8n, what is it for and when to hire someone"
+description: "What n8n is, what a business uses it for, what it costs on its cloud or on your own server, and when to build it yourself or hire someone to do it."
+date: "2026-12-21"
+tags: ["n8n", "automation", "no-code", "self-hosted", "smb"]
+cluster: "automatizacion-ia"
+author: "Ramiro Pérez Rodero"
+linkPolicy: "follow"
+draft: false
+---
+
+n8n is a tool for automating processes by connecting the applications a business already uses: the CRM, email, spreadsheets, WhatsApp, the ERP or an AI model. Each workflow starts with something that happens (a form arrives, an email comes in, it is eight in the morning) and carries on with the steps a person used to do. You build it on a visual canvas, host it on n8n's cloud or on your own server, and write code for whatever it does not cover out of the box.
+
+Most guides stop there, at the definition and how to install it. The question we get asked is the next one: if it is that visual, can someone on my team build it, or do I need to hire someone? This article answers both.
+
+## The short answer
+
+n8n is a workflow automation platform, founded in Berlin in 2019, that connects applications through nodes: one receives the event, others transform the data, query another tool or call an AI model, and the last one puts the result where it belongs. On its cloud it starts at €20/month billed annually (€24 monthly) for 2,500 executions; on your own server, the Community edition has no licence fee. You can build it yourself if the process is simple, does not touch sensitive data and someone in-house can look after it when it breaks. It pays to hire someone when the workflow moves money, customers or personal data, when AI is involved, or when nobody on the team will maintain the server.
+
+## What n8n is, without the jargon
+
+The name comes from "nodemation": an n, eight letters and another n. And the idea is in the name, because everything in n8n is a node.
+
+A workflow is a chain of nodes. The first is the **trigger**: a website form being submitted, an email reaching an inbox, a WhatsApp message, a new row in a sheet or a time of day. The next ones do the work: look up the contact in the CRM, decide which branch to follow based on what the message says, ask an AI model to classify or summarise, create the task, send the alert. Every time the trigger fires and the workflow runs through its steps, that is an **execution**, which is what n8n charges for on its cloud, whether the workflow has three steps or thirty.
+
+A typical example of what we build. A quote request comes in through the website. n8n receives it, checks whether that company already exists in the CRM, creates it if not, asks a model to read the message and say which service it is about and how urgent it is, assigns the opportunity to the salesperson who handles that service and sends them an alert with the summary. Nobody has copied anything by hand, and the salesperson opens the record already knowing what the conversation is about.
+
+For anything without a dedicated node, n8n has an HTTP node that talks to any tool with an API, and a code node where you write JavaScript or Python. That is what sets it apart from Zapier and Make: when the integration does not exist, you are not stuck.
+
+## What a business uses it for
+
+What we see most in small and mid-sized companies, from simplest to most delicate:
+
+- **Moving data from one place to another.** Forms into the CRM, orders into the invoicing sheet, new contacts into the email tool.
+- **Alerts.** The team finds out the moment something matters happens: a new lead, a failed payment, a bad review, a large order.
+- **Incoming email.** Reading the shared inbox, classifying each email (order, issue, invoice, enquiry) and sending it to the right person with a summary.
+- **WhatsApp.** Receiving messages through Meta's official API, answering the repetitive ones and handing the rest to a person. The full set-up is in [automating WhatsApp with n8n](/en/blog/automatizar-whatsapp-con-n8n).
+- **AI agents.** Workflows where a model decides which tool to use, looks up data and drafts a reply or a document. It is the most powerful use and the one that needs the most oversight (see [AI agents with human approval](/en/blog/agentes-de-ia-con-aprobacion-humana)).
+- **Reports.** Pulling data from several tools every Monday and sending the summary, so nobody has to open five tabs.
+
+For more cases by department, see [examples of process automation with AI](/en/blog/ejemplos-automatizacion-procesos-con-ia).
+
+## How much n8n costs
+
+There are two ways to run it, and they change both the price and who looks after what.
+
+| | n8n Cloud | On your server (Community) |
+|---|---|---|
+| Licence | Starter from €20/month (annual) or €24 (monthly), 2,500 executions | Free for your company's internal use |
+| What you pay on top | No infrastructure | The server and the time of whoever maintains it |
+| Where the data lives | n8n's servers in Frankfurt | Wherever you decide |
+| Updates and backups | n8n does them | You do them |
+| Free plan | No; there is a free trial | Yes |
+
+Source: [n8n pricing page](https://n8n.io/pricing/), as of 21 December 2026. Above Starter there are Pro and Business (the latter €667/month), with more executions, roles and enterprise features.
+
+What the table leaves out is the real cost: time. A small server costs little a month, but someone has to update n8n, take backups, watch that workflows do not fail silently and fix them when a tool changes its API. If you are adding up the total cost of a project, it is broken down in [how much it costs to automate processes with AI in an SMB](/en/blog/cuanto-cuesta-automatizar-procesos-ia-pyme).
+
+## The licence, in two sentences
+
+n8n calls itself "fair-code": the code is public and the Community edition can be used for free, but its [licence, the Sustainable Use License](https://github.com/n8n-io/n8n/blob/master/LICENSE.md), only allows use for your business's internal purposes. You can automate your own company's processes without paying a licence fee; what you cannot do is sell it as a service to third parties. Some enterprise features, such as single sign-on or separate environments, are paid only.
+
+## The part you see less: maintaining it
+
+Building the first workflow takes an afternoon. What takes time is everything after, and that is where most in-house set-ups we see go wrong.
+
+**Updates break things.** n8n version 3, stable since late November 2026, removes old nodes and changes behaviour. Anyone whose server was set to update itself ended up on version 3 without deciding to. We run our own n8n with the version pinned and update by hand after checking what changes; I explain how in [n8n 3: what breaks and how to upgrade](/en/blog/n8n-3-que-se-rompe-y-como-prepararte).
+
+**Workflows fail silently.** A password that expires, an API that renames a field, an email with an attachment the workflow did not expect. If nobody set up an error alert, you find out when a customer asks why nobody replied.
+
+**Credentials live inside.** n8n stores the access keys to your CRM, your email or your bank. A badly protected server is a door to all of those tools at once.
+
+**AI costs money and makes mistakes.** A workflow with a model inside spends on every execution and sometimes misclassifies. You need to measure what it costs, review a sample of what it does and decide what needs a person's sign-off before it goes out.
+
+None of this is hard. But it is ongoing work, and someone has to have it on their list.
+
+## Build it myself or hire someone?
+
+It makes sense for someone on your team to build it if three things are true: the process is simple (few steps, no complicated branching), it does not touch sensitive personal data or money, and there is a person who will open n8n when something fails. In that case n8n Cloud saves you the server, and the official documentation is good. Start with one workflow, leave it running for a month and then build the next.
+
+It pays to hire someone when any of these apply:
+
+- The workflow touches customers, payments, invoices or health data. A mistake there shows up in the accounts or in the customer's trust.
+- An AI model is making decisions or writing what goes out.
+- You want n8n on your own server for data reasons, but nobody in-house knows how to maintain a server.
+- Several processes are chained together and the CRM has to remain the source of truth.
+- You already tried, and there are half-finished workflows nobody understands.
+
+Before choosing a tool, it is worth measuring the process: how often it happens, how long it takes and where it gets stuck. Without that it is easy to automate what did not need it ([how to measure a process before automating it](/en/blog/medir-un-proceso-antes-de-automatizarlo)). And if you are torn between n8n and another tool, the comparison is in [n8n vs Make vs Zapier](/en/blog/n8n-vs-make-vs-zapier).
+
+## What to ask for if you hire someone
+
+There are five things worth putting in writing before you start, with us or with anyone else:
+
+1. **The account in your company's name.** The n8n Cloud account or the server, and the keys to every tool. If the provider disappears, everything is still yours.
+2. **Workflows exported and documented.** What each one does, what triggers it and who it alerts when it fails.
+3. **Error alerts.** A failure should reach someone at the moment it happens, not when a customer notices.
+4. **Who maintains it and what it costs.** Updates, backups and fixes when a tool changes. If it is not in the quote, nobody will end up doing it.
+5. **A fixed price.** For the automated process, not open-ended hours.
+
+That is how we work at Rianex: we implement the process at a fixed price and then, if you want, we run it for you for a monthly fee, with the accounts, the data and the workflows in your name. If you want to know whether your process fits n8n or another tool, in the [free consultation](/en/diagnostico) we map one with you and send you the map in writing, with what we would automate first and what it would cost, even if you do not work with us afterwards.
+
+## Frequently asked questions
+
+### What is n8n in a few words?
+
+A tool for automating processes by connecting applications through workflows made of nodes. Each workflow starts with an event (a form, an email, a time of day) and carries out the steps a person used to do. You can use it on n8n's cloud or install it on your own server.
+
+### Is n8n free?
+
+The Community edition is free if you install it on your server and use it for your own business; you pay for the server and the time to maintain it. n8n's cloud has no free plan: it starts at €20/month billed annually, with a free trial first.
+
+### Do you need to know how to code to use n8n?
+
+For simple workflows, no: you drag nodes and fill in fields. For handling data in odd formats, connecting tools without a dedicated node or debugging errors, it helps a lot to be able to read JSON and some JavaScript. It is more technical than Zapier.
+
+### Is n8n GDPR compliant?
+
+Your company complies with the GDPR through how it handles data, not the tool. n8n makes part of it easier: its cloud hosts data in Frankfurt and the Community edition lets you keep it on your own server. The rest (legal basis, processor agreement, what data goes to an AI model) still needs reviewing; we cover it in [GDPR and automation with AI](/en/blog/rgpd-y-automatizacion-con-ia).
+
+### How much does it cost to have an n8n workflow built?
+
+It depends on how many steps and tools it involves, whether it uses AI and whether it needs maintaining afterwards. At Rianex we give a fixed price per process after the free consultation, and we publish our ranges in [how much it costs to automate processes with AI in an SMB](/en/blog/cuanto-cuesta-automatizar-procesos-ia-pyme).
+
+### n8n, Make or Zapier?
+
+n8n, if there is volume, plenty of AI in each workflow, data you want to control or someone technical to look after it. Make, for visual workflows with logic and a good price per operation. Zapier, for non-technical teams with a few short workflows. The full comparison is in [n8n vs Make vs Zapier](/en/blog/n8n-vs-make-vs-zapier).

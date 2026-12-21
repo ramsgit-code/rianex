@@ -1,0 +1,128 @@
+---
+title: "Qué es n8n, para qué sirve y cuándo contratar a alguien"
+seoTitle: "Qué es n8n, para qué sirve y cuándo contratar a alguien"
+description: "Qué es n8n, para qué lo usa una empresa, cuánto cuesta en su nube o en tu servidor y cuándo compensa montarlo tú y cuándo contratar a alguien."
+date: "2026-12-21"
+tags: ["n8n", "automatización", "no-code", "self-hosted", "pyme"]
+cluster: "automatizacion-ia"
+author: "Ramiro Pérez Rodero"
+linkPolicy: "follow"
+draft: false
+---
+
+n8n es una herramienta para automatizar procesos uniendo las aplicaciones que ya usa una empresa: el CRM, el correo, la hoja de cálculo, WhatsApp, el ERP o un modelo de IA. Cada flujo empieza con algo que pasa (llega un formulario, entra un correo, son las ocho de la mañana) y sigue con los pasos que antes hacía una persona. Se monta en un lienzo visual, se puede alojar en la nube de n8n o en un servidor propio, y para lo que no trae hecho admite código.
+
+La mayoría de guías en español se quedan ahí, en la definición y en cómo instalarlo. La pregunta que nos hacen a nosotros es la siguiente: si es tan visual, ¿lo puede montar alguien de mi equipo o necesito contratar a alguien? Este artículo responde a las dos cosas.
+
+## La respuesta corta
+
+n8n es una plataforma de automatización de flujos de trabajo, creada en Berlín en 2019, que conecta aplicaciones mediante nodos: uno recibe el evento, otros transforman los datos, consultan otra herramienta o llaman a un modelo de IA, y el último deja el resultado donde toca. En su nube empieza en 20 €/mes con pago anual (24 € en mensual) por 2.500 ejecuciones; en tu propio servidor, la edición Community no cuesta licencia. Puedes montarlo tú si el proceso es sencillo, no toca datos sensibles y alguien de casa se puede ocupar de él cuando falle. Compensa contratar a alguien cuando el flujo mueve dinero, clientes o datos personales, cuando hay IA de por medio o cuando nadie del equipo va a mantener el servidor.
+
+## Qué es n8n, sin jerga
+
+El nombre viene de «nodemation»: una n, ocho letras y otra n. Y la idea está en el nombre, porque todo en n8n es un nodo.
+
+Un flujo (workflow) es una cadena de nodos. El primero es el **disparador**: un formulario de la web que se envía, un correo que llega a un buzón, un mensaje de WhatsApp, una fila nueva en una hoja o una hora del día. Los siguientes hacen el trabajo: buscar el contacto en el CRM, decidir por qué rama sigue según lo que diga el mensaje, pedirle a un modelo de IA que clasifique o resuma, crear la tarea, mandar el aviso. Cada vez que el disparador salta y el flujo recorre sus pasos, eso es una **ejecución**, que es lo que n8n cobra en su nube, tenga el flujo tres pasos o treinta.
+
+Un ejemplo de los que montamos a menudo. Llega una solicitud de presupuesto por la web. n8n la recibe, comprueba si esa empresa ya existe en el CRM, la crea si no, pide a un modelo que lea el mensaje y diga qué servicio pide y con qué urgencia, asigna la oportunidad al comercial que lleva ese servicio y le manda un aviso con el resumen. Nadie ha copiado nada a mano y el comercial abre la ficha sabiendo de qué va la conversación.
+
+Para lo que no trae nodo propio, n8n tiene un nodo HTTP que habla con cualquier herramienta que tenga API, y un nodo de código donde se escribe JavaScript o Python. Es lo que lo separa de Zapier y de Make: cuando la integración no existe, no te quedas parado.
+
+## Para qué lo usa una empresa
+
+Lo que más vemos en pymes, de más simple a más delicado:
+
+- **Pasar datos de un sitio a otro.** Formularios al CRM, pedidos a la hoja de facturación, contactos nuevos a la herramienta de correo.
+- **Avisos.** Que el equipo se entere en el momento de lo que importa: un lead nuevo, un pago fallido, una reseña mala, un pedido grande.
+- **Correo entrante.** Leer el buzón compartido, clasificar cada correo (pedido, incidencia, factura, consulta) y mandarlo a quien corresponde con un resumen.
+- **WhatsApp.** Recibir los mensajes por la API oficial de Meta, responder lo repetitivo y pasar a una persona lo que no lo es. Lo contamos entero en [automatizar WhatsApp con n8n](/blog/automatizar-whatsapp-con-n8n).
+- **Agentes de IA.** Flujos donde un modelo decide qué herramienta usar, consulta datos y prepara una respuesta o un documento. Es lo más potente y lo que más vigilancia necesita (ver [agentes de IA con aprobación humana](/blog/agentes-de-ia-con-aprobacion-humana)).
+- **Informes.** Juntar datos de varias herramientas cada lunes y mandar el resumen, sin que nadie tenga que abrir cinco pestañas.
+
+Si quieres ver más casos ordenados por departamento, están en [ejemplos de automatización de procesos con IA](/blog/ejemplos-automatizacion-procesos-con-ia).
+
+## Cuánto cuesta n8n
+
+Hay dos formas de tenerlo, y cambian tanto el precio como quién se ocupa de qué.
+
+| | n8n Cloud | En tu servidor (Community) |
+|---|---|---|
+| Licencia | Starter desde 20 €/mes (anual) o 24 € (mensual), 2.500 ejecuciones | Gratis para uso interno de tu empresa |
+| Lo que pagas además | Nada de infraestructura | El servidor y el tiempo de quien lo mantiene |
+| Dónde están los datos | Servidores de n8n en Frankfurt | Donde tú decidas |
+| Actualizaciones y copias | Las hace n8n | Las haces tú |
+| Plan gratis | No; hay prueba gratuita | Sí |
+
+Fuente: [página de precios de n8n](https://n8n.io/pricing/), a 21 de diciembre de 2026. Por encima de Starter están Pro y Business (este último, 667 €/mes), con más ejecuciones, roles y funciones de empresa.
+
+Lo que no sale en la tabla es el coste de verdad: el tiempo. Un servidor pequeño cuesta poco al mes, pero alguien tiene que actualizar n8n, hacer copias de seguridad, vigilar que los flujos no fallen en silencio y arreglarlos cuando una herramienta cambia su API. Si sumas el coste total de un proyecto, en [cuánto cuesta automatizar procesos con IA en una pyme](/blog/cuanto-cuesta-automatizar-procesos-ia-pyme) está desglosado.
+
+## La licencia, en dos frases
+
+n8n se llama a sí mismo «fair-code»: el código es público y la edición Community se puede usar gratis, pero su [licencia, la Sustainable Use License](https://github.com/n8n-io/n8n/blob/master/LICENSE.md), solo permite usarlo para fines internos de tu negocio. Puedes automatizar tus procesos y los de tu empresa sin pagar licencia; lo que no puedes es venderlo como servicio a terceros. Algunas funciones de empresa, como el inicio de sesión único o los entornos separados, son solo de pago.
+
+## Lo que se ve menos: mantenerlo
+
+Montar el primer flujo lleva una tarde. Lo que lleva tiempo es lo de después, y es donde vemos que se tuercen la mayoría de instalaciones hechas en casa.
+
+**Las actualizaciones rompen cosas.** La versión 3 de n8n, estable desde finales de noviembre de 2026, elimina nodos antiguos y cambia comportamientos. Quien tenía el servidor configurado para actualizarse solo se encontró en la 3 sin decidirlo. Nosotros tenemos nuestro n8n con la versión fijada y actualizamos a mano después de revisar qué cambia; lo explico en [n8n 3: qué se rompe y cómo actualizar](/blog/n8n-3-que-se-rompe-y-como-prepararte).
+
+**Los flujos fallan en silencio.** Una contraseña que caduca, una API que cambia un campo, un correo con un adjunto que el flujo no esperaba. Si nadie ha montado un aviso de error, te enteras cuando un cliente pregunta por qué no le ha contestado nadie.
+
+**Las credenciales viven dentro.** n8n guarda las claves de acceso a tu CRM, tu correo o tu banco. Un servidor mal protegido es una puerta a todas esas herramientas a la vez.
+
+**La IA tiene coste y se equivoca.** Un flujo con un modelo dentro gasta en cada ejecución y a veces clasifica mal. Hay que medir cuánto cuesta, revisar una muestra de lo que hace y decidir qué necesita el visto bueno de una persona antes de salir.
+
+Nada de esto es difícil. Pero es trabajo continuo, y alguien tiene que tenerlo en su lista.
+
+## ¿Lo monto yo o contrato a alguien?
+
+Tiene sentido que lo monte alguien de tu equipo si se cumplen estas tres cosas: el proceso es sencillo (pocos pasos, sin ramas complicadas), no toca datos personales sensibles ni dinero, y hay una persona que va a abrir n8n cuando algo falle. En ese caso, n8n Cloud te ahorra el servidor y la documentación oficial es buena. Empieza por un flujo, déjalo un mes funcionando y luego monta el siguiente.
+
+Compensa contratar a alguien cuando pasa cualquiera de estas:
+
+- El flujo toca clientes, cobros, facturas o datos de salud. Ahí un error se nota en la cuenta o en la confianza del cliente.
+- Hay un modelo de IA tomando decisiones o redactando lo que sale hacia fuera.
+- Quieres el n8n en tu propio servidor por los datos, pero nadie de casa sabe mantener un servidor.
+- Son varios procesos encadenados y el CRM tiene que quedar como fuente de verdad.
+- Ya lo intentasteis y hay flujos a medias que nadie entiende.
+
+Antes de elegir herramienta, merece la pena medir el proceso: cuántas veces pasa, cuánto tarda y dónde se atasca. Sin eso es fácil automatizar lo que no hacía falta ([cómo medir un proceso antes de automatizarlo](/blog/medir-un-proceso-antes-de-automatizarlo)). Y si dudas entre n8n y otra herramienta, la comparación está en [n8n vs Make vs Zapier](/blog/n8n-vs-make-vs-zapier).
+
+## Qué pedir si contratas a alguien
+
+Hay cinco cosas que conviene dejar por escrito antes de empezar, sea con nosotros o con otro:
+
+1. **La cuenta a nombre de tu empresa.** La de n8n Cloud o el servidor, y las claves de cada herramienta. Si el proveedor desaparece, todo sigue siendo tuyo.
+2. **Los flujos exportados y documentados.** Qué hace cada uno, qué lo dispara y a quién avisa cuando falla.
+3. **Avisos de error.** Que un fallo llegue a alguien en el momento, no cuando lo note un cliente.
+4. **Quién mantiene y cuánto cuesta.** Las actualizaciones, las copias y los arreglos cuando una herramienta cambia. Si no está en el presupuesto, lo acabará haciendo nadie.
+5. **Precio cerrado.** Por el proceso automatizado, no por horas abiertas.
+
+En Rianex trabajamos así: implantamos el proceso a precio cerrado y después, si quieres, lo operamos nosotros con una cuota mensual, con las cuentas, los datos y los flujos a tu nombre. Si quieres saber si tu proceso encaja en n8n o en otra herramienta, en la [consultoría gratuita](/diagnostico) dibujamos uno contigo y te mandamos el mapa por escrito, con lo que automatizaríamos primero y cuánto costaría, aunque luego no trabajes con nosotros.
+
+## Preguntas frecuentes
+
+### ¿Qué es n8n en pocas palabras?
+
+Una herramienta para automatizar procesos conectando aplicaciones mediante flujos de nodos. Cada flujo arranca con un evento (un formulario, un correo, una hora) y hace los pasos que antes hacía una persona. Se puede usar en la nube de n8n o instalar en un servidor propio.
+
+### ¿n8n es gratis?
+
+La edición Community es gratis si la instalas en tu servidor y la usas para tu propio negocio; pagas el servidor y el tiempo de mantenerla. La nube de n8n no tiene plan gratis: empieza en 20 €/mes con pago anual, con prueba gratuita antes.
+
+### ¿Hace falta saber programar para usar n8n?
+
+Para flujos sencillos, no: se arrastran nodos y se rellenan campos. Para tratar datos con formatos raros, conectar herramientas sin nodo propio o depurar errores, ayuda mucho saber leer JSON y algo de JavaScript. Es más técnico que Zapier.
+
+### ¿n8n cumple el RGPD?
+
+El RGPD lo cumple tu empresa con cómo trata los datos, no la herramienta. n8n facilita una parte: su nube aloja los datos en Frankfurt y la edición Community deja tenerlos en tu propio servidor. Lo demás (base legal, contrato de encargado, qué datos pasan a un modelo de IA) hay que revisarlo igual; lo contamos en [RGPD y automatización con IA](/blog/rgpd-y-automatizacion-con-ia).
+
+### ¿Cuánto cuesta que te monten un flujo en n8n?
+
+Depende de cuántos pasos y herramientas toque, de si lleva IA y de si luego hay que mantenerlo. En Rianex damos un precio cerrado por proceso después de la consultoría gratuita, y en [cuánto cuesta automatizar procesos con IA en una pyme](/blog/cuanto-cuesta-automatizar-procesos-ia-pyme) publicamos nuestros rangos.
+
+### ¿n8n o Make o Zapier?
+
+n8n, si hay volumen, mucha IA en cada flujo, datos que quieres controlar o alguien técnico que lo cuide. Make, para flujos visuales con lógica y buen precio por operación. Zapier, para equipos no técnicos con pocos flujos cortos. La comparación completa está en [n8n vs Make vs Zapier](/blog/n8n-vs-make-vs-zapier).

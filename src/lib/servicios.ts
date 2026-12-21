@@ -721,11 +721,11 @@ export const SERVICIOS: Record<string, Servicio> = {
       "gohighlevel-vs-hubspot",
     ],
     es: {
-      seoTitle: "Email marketing automatizado para empresas",
+      seoTitle: "Agencia de email marketing automatizado",
       metaDescription:
-        "Newsletters, secuencias de nurturing y reactivación para tus propios contactos, segmentadas en GoHighLevel o HubSpot y con el dominio autenticado.",
+        "Agencia de email marketing que lo monta en tu CRM: newsletters, nurturing y reactivación para tus contactos, con el dominio autenticado y precio cerrado.",
       answer:
-        "El email marketing automatizado es enviar a tus propios contactos el correo que toca según quiénes son y qué han hecho, sin prepararlo a mano cada vez. Lo montamos en tu CRM, GoHighLevel o HubSpot: segmentamos la base, dejamos secuencias de bienvenida, nurturing, reactivación y postventa, una newsletter con plantilla propia y el dominio autenticado para llegar a la bandeja de entrada. La IA ayuda a redactar; lo que se envía lo apruebas tú.",
+        "Rianex es una agencia de email marketing automatizado: hacemos que tus propios contactos reciban el correo que toca según quiénes son y qué han hecho, sin prepararlo a mano cada vez. Lo montamos en tu CRM, GoHighLevel o HubSpot: segmentamos la base, dejamos secuencias de bienvenida, nurturing, reactivación y postventa, una newsletter con plantilla propia y el dominio autenticado para llegar a la bandeja de entrada. La IA ayuda a redactar; lo que se envía lo apruebas tú.",
       outcomes: [
         "Cada contacto recibe el correo que toca según su etapa y su interés",
         "Los contactos dormidos reciben una secuencia de reactivación, no se quedan olvidados",
@@ -762,6 +762,10 @@ export const SERVICIOS: Record<string, Servicio> = {
           a: "Sí, con permiso. El artículo 21 de la LSSI prohíbe enviar publicidad por correo electrónico que el destinatario no haya solicitado o autorizado expresamente, salvo que haya una relación contractual previa: entonces puedes escribir a tus clientes sobre productos o servicios de tu empresa parecidos a los que contrataron, si obtuviste sus datos de forma lícita. En todos los casos, cada correo tiene que incluir una forma sencilla y gratuita de darse de baja. Por eso lo primero que revisamos es de dónde viene cada contacto, y las bajas se aplican solas en el CRM.",
         },
         {
+          q: "¿Qué hace una agencia de email marketing como Rianex?",
+          a: "Muchas agencias de email marketing diseñan y envían campañas sueltas: la newsletter del mes o la promoción de temporada. Nosotros nos centramos en lo que sale solo: secuencias que se disparan por lo que hace cada contacto, montadas dentro de tu CRM para que cada apertura, clic y respuesta quede en su ficha y sepas qué correo acaba en venta. La herramienta, la base y las plantillas quedan a nombre de tu empresa, y el precio es cerrado y te lo damos en la consultoría gratuita.",
+        },
+        {
           q: "¿En qué se diferencia de la prospección por email?",
           a: "En a quién se escribe. El email marketing va a tus propios contactos: clientes, leads y gente que se ha suscrito. La prospección en frío escribe a empresas que no te conocen, sale de dominios y buzones aparte y tiene su propio servicio, la prospección autónoma B2B.",
         },
@@ -780,11 +784,11 @@ export const SERVICIOS: Record<string, Servicio> = {
       ],
     },
     en: {
-      seoTitle: "Automated email marketing for businesses",
+      seoTitle: "Automated email marketing agency",
       metaDescription:
-        "Newsletters, nurturing and reactivation sequences for your own contacts, segmented in GoHighLevel or HubSpot and sent from an authenticated domain.",
+        "An email marketing agency that builds it in your CRM: newsletters, nurturing and reactivation sequences for your own contacts, at a fixed price.",
       answer:
-        "Automated email marketing means sending your own contacts the right email based on who they are and what they have done, without preparing it by hand each time. We build it in your CRM, GoHighLevel or HubSpot: we segment the database and set up welcome, nurturing, reactivation and after-sales sequences, a newsletter with its own template and an authenticated domain to reach the inbox. AI helps write; you approve what gets sent.",
+        "Rianex is an automated email marketing agency: we make sure your own contacts get the right email based on who they are and what they have done, without preparing it by hand each time. We build it in your CRM, GoHighLevel or HubSpot: we segment the database and set up welcome, nurturing, reactivation and after-sales sequences, a newsletter with its own template and an authenticated domain to reach the inbox. AI helps write; you approve what gets sent.",
       outcomes: [
         "Every contact gets the right email for their stage and interest",
         "Dormant contacts get a reactivation sequence instead of being forgotten",
@@ -819,6 +823,10 @@ export const SERVICIOS: Record<string, Servicio> = {
         {
           q: "Is it legal to send email marketing to my contacts in Spain?",
           a: "Yes, with permission. Article 21 of Spain's LSSI prohibits sending advertising by email that the recipient has not requested or expressly authorised, unless there is a prior contractual relationship: then you may write to your customers about your own company's products or services similar to the ones they bought, provided you obtained their details lawfully. In every case, each email must include a simple, free way to unsubscribe. That is why the first thing we check is where each contact came from, and unsubscribes are applied automatically in the CRM.",
+        },
+        {
+          q: "What does an email marketing agency like Rianex do?",
+          a: "Many email marketing agencies design and send one-off campaigns: the monthly newsletter or the seasonal promotion. We focus on what runs on its own: sequences triggered by what each contact does, built inside your CRM so every open, click and reply is recorded on the contact and you know which email ends in a sale. The tool, the database and the templates stay in your company's name, and the price is fixed and given to you in the free consultation.",
         },
         {
           q: "How is it different from email prospecting?",

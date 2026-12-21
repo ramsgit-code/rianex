@@ -568,6 +568,12 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
 
 ## Código
 
+- [ ] **Medir hacia el 21-ene las dos acciones del 21-dic**: posición y
+      clics de «agencia de email marketing» (partida 21,9) en
+      `/servicios/email-marketing`, y si `/blog/que-es-n8n-cuando-contratar`
+      aparece para «qué es n8n», «n8n que es» y «para qué sirve n8n». Pedir
+      su indexación en Search Console (ES y EN) si no está ya.
+
 - [ ] **Medir el trabajo del 12 y 13-dic hacia el 7 y el 21 de enero de
       2027** (PR #124–#128), junto a las mediciones de los cambios del 10 y
       el 11-dic. Posiciones en Search Console de las diez oportunidades de
@@ -681,6 +687,23 @@ Por orden de impacto:
 - [ ] **Textos legales con `noindex`** (prioridad baja).
 
 ## Hecho
+
+- **Tres acciones del informe semanal del 21-dic (PR pendiente de número)**.
+  (1) `/servicios/email-marketing` (ES y EN) apunta a «agencia de email
+  marketing» (posición 21,9, 9 impresiones, 0 clics): title «Agencia de
+  email marketing automatizado | Rianex», descripción con «agencia de email
+  marketing», la primera frase del «En resumen» dice que Rianex es una
+  agencia de email marketing automatizado y hay una pregunta nueva, «¿Qué
+  hace una agencia de email marketing como Rianex?». El H1 y la tarjeta de
+  /servicios no cambian. (2) **No hecho, a propósito**: «servicios de
+  testing para empresas» (posición 23,5 con /diagnostico, 12 impresiones)
+  busca empresas de pruebas de software (QA), que Rianex no vende, y
+  /diagnostico no habla de testing en ninguna parte. Meter esa búsqueda en
+  la página que convierte la llenaría de visitas que no compran. (3)
+  Artículo nuevo `/blog/que-es-n8n-cuando-contratar` (ES y EN): qué es,
+  para qué lo usa una empresa, precio en la nube y en servidor propio,
+  licencia, mantenimiento y cuándo montarlo uno mismo o contratar; enlazado
+  desde n8n vs Make vs Zapier. Medir hacia el 21-ene (ver «Código»).
 
 - **Ideas del radar del 21-dic (PR #193)**. Pregunta frecuente de la cuota
   mensual en la oferta de clínicas (/ofertas) y en /soluciones/clinicas, sin
