@@ -317,6 +317,24 @@ export function SectorView({ slug, lang }: { slug: string; lang: Lang }) {
             </Reveal>
           )}
 
+          {/* Para quien compra para sus clientes (agencias). */}
+          {d.forClients && (
+            <Reveal>
+              <section className="border-l-2 border-accent pl-5 sm:pl-8">
+                <SectionTitle>{d.forClients.title}</SectionTitle>
+                <p className="measure mt-4 text-pretty leading-relaxed text-foreground">{d.forClients.text}</p>
+                <ul className="mt-5 flex flex-col gap-3">
+                  {d.forClients.items.map((x) => (
+                    <li key={x} className="flex items-start gap-2.5 text-sm leading-relaxed text-foreground-muted">
+                      <Check size={16} className="mt-0.5 shrink-0 text-accent-text" />
+                      {x}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            </Reveal>
+          )}
+
           {/* De donde viene el metodo cuando no hay caso de cliente. La nota
               que lo aclara va siempre debajo, no en letra pequena. */}
           {d.background && (

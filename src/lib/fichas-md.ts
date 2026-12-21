@@ -240,6 +240,7 @@ function sectorMd(slug: string, lang: Lang): string | null {
             .join("\n\n")
         )
       : "",
+    d.forClients ? seccion(d.forClients.title, `${d.forClients.text}\n\n${lista(d.forClients.items)}`) : "",
     d.background ? seccion(d.background.title, `${items(d.background.items)}\n\n${d.background.note}`) : "",
     d.care ? seccion(d.care.title, lista(d.care.items)) : "",
     seccion(d.metricsTitle, lista(d.metrics)),
@@ -306,6 +307,7 @@ function ofertasMd(lang: Lang): string {
           `\n${t.deliverables}:\n\n${lista(x.deliverables)}`,
           `\n${t.proof}: ${x.proof}`,
           x.links.length ? `\n${lista(x.links.map((k) => `[${k.label}](${enlace(k.href, lang)})`))}` : "",
+          x.faq?.length ? `\n${x.faq.map((f) => `**${f.q}**\n\n${f.a}`).join("\n\n")}` : "",
           `\n${fichaUrl("ofertas", OFERTAS_SLUG, lang)}#${o.slug}`,
         ]
           .filter(Boolean)

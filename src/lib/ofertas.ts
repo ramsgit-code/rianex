@@ -93,6 +93,12 @@ type OfertaCopy = {
   proof: string;
   /** Enlaces sin prefijo de idioma; la vista los localiza. */
   links: { label: string; href: string }[];
+  /**
+   * Preguntas propias de la oferta, aparte de la de precio y plazo que sale
+   * sola. Radar del 21-dic-2026: la cuota de clínicas frente a quien vende el
+   * asistente en un pago único.
+   */
+  faq?: { q: string; a: string }[];
 };
 
 export type Oferta = {
@@ -147,6 +153,12 @@ export const OFERTAS: Oferta[] = [
         { label: "Leer el caso de Hospital Capilar", href: CASO_HC },
         { label: "Automatización para clínicas", href: "/soluciones/clinicas" },
       ],
+      faq: [
+        {
+          q: "¿Por qué hay una cuota mensual si hay quien vende el asistente en un pago único?",
+          a: "Porque un asistente que da citas hay que tocarlo a menudo: cambian los precios, los tratamientos, los horarios y los festivos. Con la cuota revisamos las conversaciones, ajustamos las respuestas y cada mes os contamos cuántas citas ha dado y cuántas se han perdido. El sistema y los datos son vuestros.",
+        },
+      ],
     },
     en: {
       name: "WhatsApp patient intake for clinics",
@@ -168,6 +180,12 @@ export const OFERTAS: Oferta[] = [
       links: [
         { label: "Read the Hospital Capilar case", href: CASO_HC },
         { label: "Automation for clinics", href: "/soluciones/clinicas" },
+      ],
+      faq: [
+        {
+          q: "Why is there a monthly fee when some sell the assistant as a one-off payment?",
+          a: "Because an assistant that books appointments needs regular changes: prices, treatments, opening hours and holidays change. With the monthly fee we review the conversations, adjust the replies and every month tell you how many appointments it booked and how many were lost. The system and the data are yours.",
+        },
       ],
     },
   },
@@ -195,7 +213,10 @@ export const OFERTAS: Oferta[] = [
       timeline: "3-4 semanas",
       proof:
         "Eventos Barcelona: la IA en servidor propio que lee su correo creó 17 de las 50 oportunidades nuevas en 7 semanas. El flujo tiene 211 casos de prueba y una corrección medida que cambió 19 decisiones sobre 122 correos reales.",
-      links: [{ label: "Leer el caso de Eventos Barcelona", href: CASO_EB }],
+      links: [
+        { label: "Leer el caso de Eventos Barcelona", href: CASO_EB },
+        { label: "Probarlo con diez correos de una distribuidora", href: "/herramientas/clasificador-correo-distribuidora" },
+      ],
     },
     en: {
       name: "AI email classifier on your own server",
@@ -214,7 +235,10 @@ export const OFERTAS: Oferta[] = [
       timeline: "3-4 weeks",
       proof:
         "Eventos Barcelona: the AI on its own server that reads its email created 17 of the 50 new opportunities in 7 weeks. The flow has 211 test cases and a measured fix that changed 19 decisions across 122 real emails.",
-      links: [{ label: "Read the Eventos Barcelona case", href: CASO_EB }],
+      links: [
+        { label: "Read the Eventos Barcelona case", href: CASO_EB },
+        { label: "Try it with ten emails from a distributor", href: "/herramientas/clasificador-correo-distribuidora" },
+      ],
     },
   },
 

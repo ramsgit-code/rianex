@@ -1,10 +1,10 @@
 ---
-title: "Automating a clinic's front desk: WhatsApp, calls and appointments"
-seoTitle: "Automating a clinic's front desk: WhatsApp and bookings"
-description: "Which front desk tasks in a clinic are solved with rules, which with AI and which a person should handle, including out-of-hours enquiries."
+title: "Automating clinic bookings on WhatsApp: front desk and holidays"
+seoTitle: "WhatsApp bookings for a clinic: how to automate them"
+description: "How to book appointments on WhatsApp without loading the front desk: what an assistant answers, what goes to a person, holidays, health data and price."
 date: "2026-10-23"
-updated: "2026-12-14"
-tags: ["clinics", "front desk", "whatsapp", "scheduling", "ai"]
+updated: "2026-12-21"
+tags: ["clinics", "bookings", "whatsapp", "front desk", "scheduling", "ai"]
 cluster: "captacion"
 author: "Ramiro Pérez Rodero"
 draft: false
@@ -12,26 +12,27 @@ draft: false
 
 A clinic's front desk does three jobs at once: it looks after the patient standing in front of it, picks up the phone and answers WhatsApp. When all three happen together, one does not get done. It is almost always the WhatsApp, and it is almost always from someone who is not yet a patient.
 
-It is not a problem of attitude. There are more messages than hands, and many ask exactly the same thing. This article is only about the desk: which part a system can do and which part it should never touch.
+It is not a problem of attitude. There are more messages than hands, and many ask exactly the same thing. This article is about automating the appointments that come in on WhatsApp: which messages end in a booking, what an assistant can answer, how the booking reaches the calendar and what it should never touch.
 
 ## The short answer
 
-Automating a clinic's front desk means that messages, missed calls and appointment handling get a response even when nobody is free. Rules cover the mechanical part: instant acknowledgement, missed call turned into a WhatsApp, reminders, confirmation and waiting list. AI comes in to understand messages written by hand, answer questions with the clinic's information and work out which treatment the person is interested in. Diagnosis, clinical advice, complaints and emergencies still belong to a person.
+Automating a clinic's WhatsApp bookings means every patient message gets an instant reply and ends in an appointment proposed in the calendar, or in a request ready for the front desk to confirm, even when nobody is free. Rules cover the mechanical part: instant acknowledgement, missed call turned into a WhatsApp, reminders, confirmation and waiting list. AI comes in to understand messages written by hand, answer questions with the clinic's information and work out which treatment the person is interested in. Diagnosis, clinical advice, complaints and emergencies still belong to a person.
 
-## What the front desk does during the day
+## Which WhatsApp messages end in an appointment and which do not
 
-If every task were written down for a week, the list would look like this:
+If every WhatsApp reaching the front desk were written down for a week, five groups would come out:
 
-- Answering WhatsApp: prices, opening hours, where to park, whether you see children.
-- Picking up calls and returning the missed ones.
-- Booking an appointment while the patient waits on the phone.
-- Confirming, rescheduling and notifying the waiting list.
+- **New patients asking about price and availability.** "How much is a clean and do you have anything on Thursday?". These are the ones that end in a booking, and the ones that go to another clinic if the reply is slow.
+- **Patients changing or cancelling an appointment.** They also end up in the calendar: a slot freed or moved.
+- **Questions with no booking behind them.** Opening hours, where to park, whether you see children. They are answered with the clinic's information.
+- **Patients in treatment with a clinical question.** "It has hurt since the extraction, is that normal?". A professional answers it.
+- **Complaints and emergencies.** Always to a person, with priority.
 
-Almost all of them repeat dozens of times a week and follow a criterion that can be explained in five minutes. They meet the four conditions in [where to start automating processes with AI](/en/blog/automatizar-procesos-con-ia-por-donde-empezar): frequency, stable rules, measurable time and consequences when they fail.
+The first two fill the calendar and the third takes up the most time. All three repeat dozens of times a week and follow a criterion that can be explained in five minutes: they meet the four conditions in [where to start automating processes with AI](/en/blog/automatizar-procesos-con-ia-por-donde-empezar): frequency, stable rules, measurable time and consequences when they fail.
 
 Before changing anything, count how many messages and calls come in, how long it takes to reply and how many go unanswered. How to do it is in [measuring a process before automating it](/en/blog/medir-un-proceso-antes-de-automatizarlo).
 
-## Who does each task
+## What the assistant answers and what always goes to the front desk
 
 Each task is split between three owners: a fixed rule, an AI model or a person.
 
@@ -48,7 +49,7 @@ Each task is split between three owners: a fixed rule, an AI model or a person.
 
 The rules column is the longest. That is normal: almost all front desk work does not need AI.
 
-## What rules solve
+### What rules solve
 
 **Instant acknowledgement.** Every message gets a reply within seconds: that it has been received, when it will be answered and a link to request an appointment. The patient stops writing to the next clinic on the list.
 
@@ -58,7 +59,7 @@ The rules column is the longest. That is normal: almost all front desk work does
 
 **Waiting list.** The freed slot is offered automatically to whoever was waiting. Several front desk calls become one message.
 
-## Where AI helps
+### Where AI helps
 
 Rules work when the patient presses buttons. The problem is that patients write the way they talk: "hi there, I wanted to know how much the cleaning thing costs and if you have anything on Thursday afternoon because I finish work late".
 
@@ -71,9 +72,21 @@ A menu cannot handle that and a language model can. AI adds value in four things
 
 That is what is usually called a "virtual receptionist": an agent that replies and books within clear limits. We explain when it pays off in [AI agents for companies](/en/blog/agentes-de-ia-para-empresas-cuando-compensan).
 
+### What always goes to a person
+
+There is a line that does not depend on how good the technology is.
+
+**Diagnosis and clinical advice.** The system does not interpret symptoms or recommend treatments: it refers to a professional.
+
+**Complaints.** An automatic reply to an annoyed patient annoys them more. The complaint goes to a person, with priority.
+
+**Emergencies.** If the message describes something urgent, the system does not try to handle it: it says who to call and alerts the team.
+
+Technology has nothing to improve here: responsibility for those answers lies with the clinic.
+
 ## What the agent never confirms without checking the system
 
-The most dangerous failure of an AI receptionist is not that it does not know something. It is answering with confidence something it has not checked.
+The most dangerous failure of an AI receptionist is answering with confidence something it has not checked. Not knowing something and saying so does far less harm.
 
 A test worth running before putting it to work: someone calls or writes late in the afternoon, nervous, and asks whether the doctor is still at the clinic because they need to come right now. A badly designed agent answers "yes, come straight away", because that is the answer that seems helpful. But it has not looked at anything. If the doctor has already left, that answer is much worse than "I don't know".
 
@@ -86,39 +99,31 @@ Language models [tend to give the answer that fits the conversation](https://ope
 
 Before delivering it, we run a battery of difficult conversations and check that it makes nothing up in any of them: the out-of-hours emergency, the question about a specific professional, the price of something that is not on the list and the calendar that does not respond. The battery is repeated every time the model or the instructions change, because an agent that made nothing up yesterday may do so tomorrow. If the agent also takes calls, the same rules apply: we explain it in [a voice agent that answers on WhatsApp and books the appointment](/en/blog/agente-de-voz-whatsapp-agenda-citas).
 
-## What has to stay human
+## From conversation to calendar: proposed appointment or front desk confirmation
 
-There is a line that does not depend on how good the technology is.
+The appointment has to end up in your scheduling software, not in a parallel calendar. There are two ways to get there, and which one applies depends on what that software allows.
 
-**Diagnosis and clinical advice.** The system does not interpret symptoms or recommend treatments: it refers to a professional.
+**With access to the calendar.** The assistant reads the free slots at that moment, proposes two or three within the conversation and writes the appointment when the patient picks one. It only treats it as booked once the calendar has returned the created appointment.
 
-**Complaints.** An automatic reply to an annoyed patient annoys them more. The complaint goes to a person, with priority.
+**Without access to the calendar.** The assistant collects the name, the treatment they want and the time window they can come, and leaves an appointment request ready. The front desk confirms it in the calendar and the patient gets the confirmation on the same WhatsApp. It is slower than the first way, but the patient no longer waits for someone to read their message: the front desk works from a list with everything it needs.
 
-**Emergencies.** If the message describes something urgent, the system does not try to handle it: it says who to call and alerts the team.
-
-It is not a technical limitation. It is where the responsibility lies.
-
-## The out-of-hours problem
-
-The question that best sums all this up is simple: what happens today with the enquiries that arrive out of hours?
-
-In many clinics the honest answer is "nothing until the next day". The Sunday night message is answered mid-morning on Monday, and by then whoever wrote has already booked somewhere else.
-
-Out of hours is where automation is most noticeable: it replaces nobody, it fills a silence. With instant acknowledgement, answers to the usual questions and a booking link, a Sunday enquiry can reach Monday as an appointment. And what does not resolve itself reaches the front desk sorted and with context.
-
-## The connection to your scheduling software
-
-The automation has to read the free slots and write the appointments in your scheduling software, not in a parallel calendar.
-
-Many programs that are common in clinics, such as Koibox, Doctoralia or Clinic Cloud, usually offer an API or some kind of integration, but what each one allows varies by program and by plan. It is the first thing to check. If there is no way to read and write the calendar, the design changes: a slot is offered and a person confirms it.
+Many programs that are common in clinics, such as Koibox, Doctoralia or Clinic Cloud, usually offer an API or some kind of integration, but what each one allows varies by program and by plan. It is the first thing to check.
 
 In our setups, the conversation and the follow-up usually live in GoHighLevel and the clinical calendar remains the clinic's own. If you do not know it, here we explain [what GoHighLevel is](/en/blog/que-es-gohighlevel).
 
-## Health data: be careful with WhatsApp
+## Holidays, nights and weekends: counting the new numbers
+
+What happens today with the messages that arrive out of hours? In many clinics the honest answer is "nothing until the next day". The Sunday night message is answered mid-morning on Monday, and by then whoever wrote has already booked somewhere else. Over a long weekend or between Christmas Eve and Epiphany, the silence lasts days.
+
+Out of hours is where automation is most noticeable: it replaces nobody, it fills a silence. With answers to the usual questions and the appointment proposed or collected, a Sunday message reaches Monday as a booking or as a request the front desk only has to confirm.
+
+Before building anything, there is a count almost no clinic has, and it decides whether it pays off. On the first day back after a closure, or on any Monday, count how many messages came from numbers that are not in your patient records. That number is how many new patients write to you while nobody answers. If it is small, a WhatsApp Business away message that says when you are back and asks for name, treatment and time window is enough. If it is not, it pays to have someone answer on the spot.
+
+## Health data: consent and the medical record kept out of the conversation
 
 Health data is a [special category under the GDPR](https://www.aepd.es/preguntas-frecuentes/2-tus-obligaciones-como-responsable-del-tratamiento/5-bases-legitimadoras-del-tratamiento/FAQ-0215-cuales-son-las-bases-de-legitimacion-para-el-tratamiento-de-las-categorias-especiales-de-datos "follow"), and [asking for an appointment for a treatment already says something about](https://www.boe.es/buscar/doc.php?id=DOUE-L-2016-80807 "follow") someone's health. Four practical rules:
 
-- **Do not ask for clinical information over WhatsApp.** The system asks which service is of interest and when the person can come. Symptoms, history or tests are dealt with in the consultation or in the clinical software.
+- **The medical record stays out of the conversation.** The assistant neither reads nor stores it. It asks which service is of interest and when the person can come; symptoms, history or tests are dealt with in the consultation or in the clinical software.
 - **Discreet messages.** A reminder says "you have an appointment tomorrow at 10", not the name of the treatment.
 - **Consent and records.** Knowing what each patient has accepted and [being able to prove it](https://www.boe.es/buscar/doc.php?id=DOUE-L-2016-80807 "follow").
 - **Saying that it is an AI.** Since August 2026, the agent [has to disclose in the first message](https://www.boe.es/buscar/doc.php?id=DOUE-L-2024-81079 "follow") that it is an artificial intelligence. We explain it in [what the AI Act requires of your chatbot](/en/blog/ai-act-chatbot-decir-que-es-ia).
@@ -135,9 +140,21 @@ Three numbers, before and after:
 
 If they do not improve, look at where it gets stuck rather than adding more automations on top.
 
+## How much it costs and how long until it is running
+
+Our [WhatsApp patient intake offer for clinics](/en/ofertas#recepcion-whatsapp-clinicas) starts at €2,500 + VAT for implementation and €390 a month for operation, and is running in 3 weeks. It includes replies to the usual questions at any hour, collecting the booking details with the appointment proposed in your calendar or the request ready for the front desk, handing everything else to a person, a daily list for the front desk and recorded consent.
+
+The monthly fee pays for operation: we review the conversations, adjust the replies when prices, treatments, opening hours or holidays change, and every month tell you how many appointments the system booked and how many were lost.
+
+If no-shows worry you as much as unanswered messages, the [no-show cost calculator](/en/herramientas/calculadora-ausencias-clinica) does the maths with your numbers.
+
 The full picture of the clinic, beyond the desk, is in [automation for clinics: patient acquisition, scheduling and no-shows](/en/blog/automatizacion-para-clinicas-captacion-y-agenda) and on our [solutions for clinics](/en/soluciones/clinicas) page.
 
 ## Frequently asked questions
+
+### How do you automate a clinic's appointments on WhatsApp?
+
+With an assistant that replies on the spot, collects the patient's name, treatment and time window, and proposes the appointment in the clinic's calendar if the software allows it. If it does not, it leaves the request ready for the front desk to confirm. Anything that is not a booking (clinical questions, complaints, emergencies) goes to a person.
 
 ### Can a clinic's front desk be automated without losing the personal touch?
 
@@ -159,9 +176,13 @@ It depends on the software. Many offer an API or an integration, and then the sy
 
 Anything it has not checked in a system during the conversation: that there is a slot, that a professional is at the clinic, a price that is not in the clinic's table or that an appointment is booked before the calendar has created it. If it does not have the fact, it says so and hands the conversation to a person.
 
+### How much does it cost to automate WhatsApp bookings?
+
+Our offer for clinics starts at €2,500 + VAT for implementation and €390 a month for operation, with the system running in 3 weeks. The fee covers reviewing the conversations, adjusting the replies and reporting every month on appointments booked and lost.
+
 ### Is it legal to use automated WhatsApp in a clinic?
 
-Yes, with care. Health data is a special category: it is best not to ask for clinical information over WhatsApp, messages must not name the treatment and recorded consent is needed.
+Yes, with care. Health data is a special category: it is best not to ask for clinical information over WhatsApp, messages must not name the treatment, recorded consent is needed and the agent has to say it is an AI.
 
 ## Shall we adapt it to your clinic?
 
