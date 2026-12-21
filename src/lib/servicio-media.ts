@@ -10,8 +10,7 @@
 // simulacion con un restaurante y datos ficticios, y su nota lo dice. El de IA
 // selectiva (25-nov-2026) es el mismo del articulo: dos ejecuciones reales en
 // n8n con un modelo local pequeño y un pedido inventado.
-// Prospeccion B2B y los servicios de formacion y asesoramiento todavia no
-// tienen video.
+// Los servicios de formacion y asesoramiento todavia no tienen video.
 
 export type ServicioVideo = {
   src: string;
@@ -36,6 +35,7 @@ const v = (name: string, duration: string, uploadDate = SUBIDO): ServicioVideo =
 });
 
 export const SERVICIO_VIDEO: Record<string, ServicioVideo> = {
+  "outbound-b2b": v("servicio-outbound-b2b", "PT1M6S", "2026-12-21T13:00:00+01:00"),
   "automatizacion-procesos-ia": v("servicio-automatizacion-procesos-ia", "PT1M3S"),
   "embudo-de-captacion": v("servicio-embudo-de-captacion", "PT1M"),
   "generador-de-propuestas": v("servicio-generador-de-propuestas", "PT56S"),
