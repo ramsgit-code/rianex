@@ -689,6 +689,14 @@ Por orden de impacto:
 
 ## Hecho
 
+- **Fondo 3D en la portada (21-dic)**. Malla de puntos que ondula detrás del
+  titular (`src/components/HeroFondo3D.tsx`), con drei (`Points`,
+  `PointMaterial`, `PerformanceMonitor`) y postprocessing (bloom solo en los
+  puntos amarillos). Solo escritorio con ratón y sin movimiento reducido; se
+  baja con el primer gesto del visitante, así que no entra en la carga inicial
+  ni en Lighthouse. Si el equipo va lento, quita el bloom y baja la resolución.
+  three fijado en 0.187 (postprocessing pide < 0.188).
+
 - **Vídeo propio de prospección B2B (21-dic, PR #199)**. Nuevo
   `servicio-outbound-b2b` en el proyecto Remotion ~/rianex-videos (1:06,
   voz Álvaro): empresas puntuadas con datos verificados → secuencias de
