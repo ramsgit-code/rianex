@@ -689,6 +689,12 @@ Por orden de impacto:
 
 ## Hecho
 
+- **Ancla de la recepcionista (21-dic)**. Ramiro validó el segundo número:
+  una recepcionista ronda los 1.500 €/mes. Está en la descripción del
+  trabajo 01 (atender) y en el resumen de Rianex Care, ES y EN, como la del
+  comercial (2.000 €). Falta el ancla de papeleo (administrativo), si Ramiro
+  da el número.
+
 - **Comparación con el sueldo de un comercial (21-dic)**. Ramiro validó el
   ancla: un comercial ronda los 2.000 €/mes. Está en el lead de la portada
   («cuotas desde 190 €. Un comercial cuesta unos 2.000 € al mes»), en la
