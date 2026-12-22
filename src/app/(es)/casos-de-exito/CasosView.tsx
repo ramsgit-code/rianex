@@ -2,11 +2,11 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Play } from "lucide-react";
 import { useLang } from "@/components/LanguageProvider";
 import { PageShell } from "@/components/layout/PageShell";
 import { Label } from "@/components/ui/Label";
-import { CON_GROWTH4U } from "@/lib/casos";
+import { CASOS, CON_GROWTH4U } from "@/lib/casos";
 
 const LOGO_DIMENSIONS: Record<string, { width: number; height: number }> = {
   "/logos/hospital-capilar.png": { width: 396, height: 117 },
@@ -29,6 +29,7 @@ export function CasosView() {
     reto: en ? "Challenge" : "Reto",
     solucion: en ? "Solution" : "Solución",
     leer: en ? "Read the full case study" : "Leer el caso completo",
+    video: en ? "Watch it in a minute" : "Míralo en un minuto",
     tableTitle: en ? "The cases in one table" : "Los casos en una tabla",
     tableClient: en ? "Client" : "Cliente",
     tableSector: en ? "Sector" : "Sector",
@@ -61,6 +62,7 @@ export function CasosView() {
       <div className="border-t border-border">
         {grupo.map((item, i) => {
           const dim = item.logo ? (LOGO_DIMENSIONS[item.logo] ?? { width: 300, height: 90 }) : null;
+          const video = CASOS[item.slug]?.video;
           return (
             <article key={item.client} className="grid grid-cols-1 gap-5 border-b border-border py-8 sm:gap-8 sm:py-14 lg:grid-cols-12 lg:gap-10">
               <div className="lg:col-span-8">
@@ -88,6 +90,27 @@ export function CasosView() {
                 <p className="mt-2 leading-snug text-foreground-muted sm:mt-3 sm:text-lg">
                   {item.tag}<span className="hidden sm:inline">: {item.metric} {item.metricLabel}</span>.
                 </p>
+
+                {/* Fotograma del video del caso, enlazado a la ficha (alli se reproduce). */}
+                {video && (
+                  <Link
+                    href={localize(`/casos-de-exito/${item.slug}`)}
+                    className="group relative mt-5 block aspect-video w-full overflow-hidden border border-border sm:mt-6 sm:max-w-md"
+                  >
+                    <Image
+                      src={video.poster}
+                      alt=""
+                      fill
+                      sizes="(max-width: 640px) 100vw, 448px"
+                      loading="lazy"
+                      className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                    />
+                    <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 bg-ink/80 px-2.5 py-1 font-display text-[11px] font-bold uppercase tracking-[0.12em] text-paper">
+                      <Play size={10} aria-hidden className="fill-current" />
+                      {L.video}
+                    </span>
+                  </Link>
+                )}
 
                 <div className="mt-6 hidden gap-6 sm:grid sm:grid-cols-2">
                   <div>
