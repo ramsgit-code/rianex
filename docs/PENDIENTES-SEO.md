@@ -689,6 +689,13 @@ Por orden de impacto:
 
 ## Hecho
 
+- **llms-full.txt y /en/llms.txt (22-dic, PR #221).**
+  /llms-full.txt con todo el contenido comercial (portada, ofertas, servicios,
+  agentes, sectores, casos y provincias; ~330 KB, el blog solo como índice) y
+  /en/llms.txt en inglés, los dos generados en el build desde los mismos datos
+  que las páginas; /llms.txt los enlaza. Cierra dos P3 de la auditoría del
+  22-dic (PR #220).
+
 - **Web más agent-friendly (22-dic, PR #220).**
   De la auditoría de agent-readiness: Markdown por `Accept` y por `.md` para
   los índices (/servicios, /soluciones, /casos-de-exito, /blog), /agentes-ia

@@ -189,7 +189,9 @@ export async function GET() {
 
 La web está también en inglés bajo ${BASE_URL}/en, con los artículos del blog traducidos en ${BASE_URL}/en/blog.
 
-La portada, cada artículo, cada servicio, cada sector, cada caso, los índices (/servicios, /soluciones, /casos-de-exito, /blog), /agentes-ia, las páginas de provincias y la página de ofertas tienen una versión en Markdown: basta con añadir \`.md\` a su URL (por ejemplo ${BASE_URL}/blog/${posts[0]?.slug ?? ""}.md, ${BASE_URL}/servicios/agente-ia-whatsapp.md o ${BASE_URL}/ofertas.md; la de la portada es ${BASE_URL}/index.md). La misma URL de la página la devuelve en Markdown si la petición lo prefiere en la cabecera \`Accept: text/markdown\`.`);
+La portada, cada artículo, cada servicio, cada sector, cada caso, los índices (/servicios, /soluciones, /casos-de-exito, /blog), /agentes-ia, las páginas de provincias y la página de ofertas tienen una versión en Markdown: basta con añadir \`.md\` a su URL (por ejemplo ${BASE_URL}/blog/${posts[0]?.slug ?? ""}.md, ${BASE_URL}/servicios/agente-ia-whatsapp.md o ${BASE_URL}/ofertas.md; la de la portada es ${BASE_URL}/index.md). La misma URL de la página la devuelve en Markdown si la petición lo prefiere en la cabecera \`Accept: text/markdown\`.
+
+Todo el contenido comercial en un solo archivo: ${BASE_URL}/llms-full.txt. Versión inglesa de este índice: ${BASE_URL}/en/llms.txt.`);
 
   secciones.push(`## Para agentes de IA (MCP)
 Servidor MCP en ${BASE_URL}/mcp (Streamable HTTP, sin autenticación; descripción en ${BASE_URL}/.well-known/mcp.json). Herramientas:
