@@ -58,6 +58,12 @@ export const CASOS: Record<string, Caso> = {
     sector: "clinicas",
     services: ["agente-ia-whatsapp", "integracion-gohighlevel-hubspot", "implementacion-crm-gohighlevel"],
     posts: ["como-cualificar-leads-automaticamente", "automatizacion-para-clinicas-captacion-y-agenda"],
+    video: {
+      src: "/videos/caso-hospital-capilar.mp4",
+      poster: "/videos/caso-hospital-capilar.jpg",
+      duration: "PT1M1S",
+      uploadDate: "2026-12-22T09:00:00+01:00",
+    },
     es: {
       seoTitle: "Hospital Capilar con Growth4U: WhatsApp y citas en Koibox",
       metaDescription:
@@ -285,6 +291,12 @@ export const CASOS: Record<string, Caso> = {
     sector: "agencias-de-marketing",
     services: ["desarrollo-software-a-medida", "outbound-b2b", "outbound-linkedin", "implementacion-crm-gohighlevel"],
     posts: ["agentes-de-ia-con-aprobacion-humana", "revisar-sistema-de-agentes-ia-antes-de-escalar", "clay-treg-coldiq-enriquecimiento-prospeccion-b2b", "prospeccion-b2b-outbound-con-ia"],
+    video: {
+      src: "/videos/caso-growth4u.mp4",
+      poster: "/videos/caso-growth4u.jpg",
+      duration: "PT1M2S",
+      uploadDate: "2026-12-22T09:00:00+01:00",
+    },
     es: {
       seoTitle: "Caso Growth4U: plataforma de agentes de IA y outbound",
       metaDescription:
@@ -368,6 +380,12 @@ export const CASOS: Record<string, Caso> = {
     client: "Monzo",
     services: ["outbound-b2b", "outbound-linkedin", "automatizacion-procesos-ia", "cold-calling"],
     posts: ["prospeccion-b2b-outbound-con-ia", "clay-treg-coldiq-enriquecimiento-prospeccion-b2b"],
+    video: {
+      src: "/videos/caso-monzo.mp4",
+      poster: "/videos/caso-monzo.jpg",
+      duration: "PT1M2S",
+      uploadDate: "2026-12-22T09:00:00+01:00",
+    },
     es: {
       seoTitle: "Monzo con Growth4U: captación de asesorías y gestorías",
       metaDescription:
@@ -438,6 +456,12 @@ export const CASOS: Record<string, Caso> = {
     client: "Kintai",
     services: ["outbound-b2b", "outbound-linkedin", "integracion-gohighlevel-hubspot"],
     posts: ["clay-treg-coldiq-enriquecimiento-prospeccion-b2b", "prospeccion-b2b-outbound-con-ia"],
+    video: {
+      src: "/videos/caso-kintai.mp4",
+      poster: "/videos/caso-kintai.jpg",
+      duration: "PT1M2S",
+      uploadDate: "2026-12-22T09:00:00+01:00",
+    },
     es: {
       seoTitle: "Kintai con Growth4U: lista B2B con decisor, email y móvil",
       metaDescription:
@@ -522,6 +546,12 @@ export const CASOS: Record<string, Caso> = {
     client: "Teros",
     services: ["outbound-b2b", "outbound-linkedin", "cold-calling", "integracion-gohighlevel-hubspot"],
     posts: ["clay-treg-coldiq-enriquecimiento-prospeccion-b2b", "prospeccion-b2b-outbound-con-ia"],
+    video: {
+      src: "/videos/caso-teros.mp4",
+      poster: "/videos/caso-teros.jpg",
+      duration: "PT1M1S",
+      uploadDate: "2026-12-22T09:00:00+01:00",
+    },
     es: {
       seoTitle: "Teros con Growth4U: prospección B2B y llamadas en caliente",
       metaDescription:
@@ -602,6 +632,12 @@ export const CASOS: Record<string, Caso> = {
     client: "Hulahoop",
     services: ["integracion-gohighlevel-hubspot", "outbound-linkedin", "outbound-b2b", "email-marketing"],
     posts: ["clay-treg-coldiq-enriquecimiento-prospeccion-b2b", "prospeccion-b2b-outbound-con-ia"],
+    video: {
+      src: "/videos/caso-hulahoop.mp4",
+      poster: "/videos/caso-hulahoop.jpg",
+      duration: "PT1M1S",
+      uploadDate: "2026-12-22T09:00:00+01:00",
+    },
     es: {
       seoTitle: "Hulahoop con Growth4U: atribución de leads y outbound medido",
       metaDescription:
@@ -684,6 +720,12 @@ export const CASOS: Record<string, Caso> = {
     client: "Dozen",
     services: ["embudo-de-captacion", "automatizacion-procesos-ia"],
     posts: ["agentes-de-ia-con-aprobacion-humana"],
+    video: {
+      src: "/videos/caso-dozen.mp4",
+      poster: "/videos/caso-dozen.jpg",
+      duration: "PT1M4S",
+      uploadDate: "2026-12-22T09:00:00+01:00",
+    },
     es: {
       seoTitle: "Dozen con Growth4U: campañas de Meta y Google Ads con control",
       metaDescription:
