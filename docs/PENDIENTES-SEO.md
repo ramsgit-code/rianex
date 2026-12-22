@@ -689,7 +689,7 @@ Por orden de impacto:
 
 ## Hecho
 
-- **Anclas internas de «proyectos de IA a medida» limpiadas (22-dic, PR #PRNUM).**
+- **Anclas internas de «proyectos de IA a medida» limpiadas (22-dic, PR #213).**
   La página `/blog/proyectos-de-ia-a-medida-ejemplos-plazos-precio` está en
   posición 7-15 para «proyectos de ia a medida» (239 impresiones en 90 días,
   0 clics; la mejor consulta sin marca con volumen). Cuatro artículos (agencia
