@@ -689,6 +689,11 @@ Por orden de impacto:
 
 ## Hecho
 
+- **Fotogramas de los vídeos en la lista de /casos-de-exito (22-dic, PR #216).**
+  Cada caso con vídeo (los 7 de Growth4U, EB y Tribeca) muestra en la lista el
+  fotograma enlazado a su ficha con el rótulo «Míralo en un minuto», en ES y
+  EN. Lazy, sin descargar el vídeo.
+
 - **Fotogramas de los vídeos en la lista de /servicios (22-dic, PR #214).**
   Las tarjetas de /servicios con vídeo muestran el fotograma con el rótulo
   «Míralo en un minuto», como las de /agentes-ia, en ES y EN. Lazy, sin
