@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Play } from "lucide-react";
 import { useLang } from "@/components/LanguageProvider";
@@ -67,23 +68,36 @@ export function ServiciosView() {
                   <li key={item.slug} id={item.slug} className="scroll-mt-24">
                     <Link
                       href={localize(`/servicios/${item.slug}`)}
-                      className="group flex h-full flex-col border border-border p-5 transition-colors hover:border-accent sm:p-6"
+                      className="group flex h-full flex-col border border-border transition-colors hover:border-accent"
                     >
-                      <span className="flex items-start justify-between gap-3">
-                        <span className="h-item text-foreground group-hover:text-accent">
-                          {item.title}
-                        </span>
-                        <ArrowUpRight size={18} aria-hidden className="mt-0.5 shrink-0 text-muted group-hover:text-accent" />
-                      </span>
-                      <span className="mt-2 text-[15px] leading-snug text-foreground-muted">
-                        {item.tagline}
-                      </span>
+                      {/* Fotograma del video de la ficha, como en /agentes-ia. */}
                       {SERVICIO_VIDEO[item.slug] && (
-                        <span className="mt-auto flex w-fit items-center gap-1.5 pt-4 font-display text-[11px] font-bold uppercase tracking-[0.1em] text-muted">
-                          <Play size={10} aria-hidden className="fill-current" />
-                          {s.video}
+                        <span className="relative block aspect-video w-full overflow-hidden border-b border-border">
+                          <Image
+                            src={SERVICIO_VIDEO[item.slug].poster}
+                            alt=""
+                            fill
+                            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                            loading="lazy"
+                            className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                          />
+                          <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 bg-ink/80 px-2.5 py-1 font-display text-[11px] font-bold uppercase tracking-[0.12em] text-paper">
+                            <Play size={10} aria-hidden className="fill-current" />
+                            {s.video}
+                          </span>
                         </span>
                       )}
+                      <span className="flex flex-1 flex-col p-5 sm:p-6">
+                        <span className="flex items-start justify-between gap-3">
+                          <span className="h-item text-foreground group-hover:text-accent">
+                            {item.title}
+                          </span>
+                          <ArrowUpRight size={18} aria-hidden className="mt-0.5 shrink-0 text-muted group-hover:text-accent" />
+                        </span>
+                        <span className="mt-2 text-[15px] leading-snug text-foreground-muted">
+                          {item.tagline}
+                        </span>
+                      </span>
                     </Link>
                   </li>
                 ))}
