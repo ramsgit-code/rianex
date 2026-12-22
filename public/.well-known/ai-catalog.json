@@ -1,0 +1,18 @@
+{
+  "specVersion": "1.0",
+  "entries": [
+    {
+      "identifier": "urn:air:rianex.es:mcp",
+      "displayName": "Servidor MCP de Rianex",
+      "description": "Servidor MCP de Rianex (agencia de automatización con IA, Ávila, España): consultar servicios y precios, listar casos de éxito, agentes de IA y páginas por provincia, leer cualquier página en Markdown y pedir la consultoría gratuita de 30 minutos. Todo el contenido comercial también está en https://www.rianex.es/llms-full.txt.",
+      "type": "application/mcp-server-card+json",
+      "url": "https://www.rianex.es/.well-known/mcp.json",
+      "representativeQueries": [
+        "¿Qué servicios de automatización con IA ofrece Rianex y a qué precio?",
+        "¿Qué casos de éxito tiene Rianex con pymes?",
+        "¿Qué agentes de IA vende Rianex por producto?",
+        "Pide una consultoría gratuita de 30 minutos con Rianex"
+      ]
+    }
+  ]
+}
