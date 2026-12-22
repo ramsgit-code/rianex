@@ -194,7 +194,7 @@ La portada, cada artículo, cada servicio, cada sector, cada caso, los índices 
 Todo el contenido comercial en un solo archivo: ${BASE_URL}/llms-full.txt. Versión inglesa de este índice: ${BASE_URL}/en/llms.txt.`);
 
   secciones.push(`## Para agentes de IA (MCP)
-Servidor MCP en ${BASE_URL}/mcp (Streamable HTTP, sin autenticación; descripción en ${BASE_URL}/.well-known/mcp.json). Herramientas:
+Servidor MCP en ${BASE_URL}/mcp (Streamable HTTP, sin autenticación; descripción en ${BASE_URL}/.well-known/mcp.json, catálogo ARD en ${BASE_URL}/.well-known/ai-catalog.json). Herramientas:
 - \`consultar_servicios\`: los cuatro trabajos, las ofertas con precio cerrado y los rangos de precio, en datos estructurados (en español o en inglés)
 - \`ver_huecos_consultoria\`: huecos libres en los próximos días para la consultoría gratuita de 30 minutos, con el enlace para reservar
 - \`pedir_consultoria\`: pide la consultoría gratuita en nombre de una persona; solo con su permiso y después de que haya aceptado la política de privacidad (${BASE_URL}/privacidad). Le llega un correo de confirmación.

@@ -45,7 +45,11 @@ const grupo = (userAgent: string) =>
 export function GET() {
   const body = [
     ...["*", ...AI_BOTS].map(grupo),
-    ["Host: https://www.rianex.es", "Sitemap: https://www.rianex.es/sitemap.xml"].join("\n"),
+    [
+      "Host: https://www.rianex.es",
+      "Sitemap: https://www.rianex.es/sitemap.xml",
+      "Agentmap: https://www.rianex.es/.well-known/ai-catalog.json",
+    ].join("\n"),
   ].join("\n\n");
   return new Response(`${body}\n`, {
     headers: { "Content-Type": "text/plain; charset=utf-8" },
