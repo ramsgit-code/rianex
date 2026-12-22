@@ -689,6 +689,22 @@ Por orden de impacto:
 
 ## Hecho
 
+- **Anclas internas de «proyectos de IA a medida» limpiadas (22-dic, PR #213).**
+  La página `/blog/proyectos-de-ia-a-medida-ejemplos-plazos-precio` está en
+  posición 7-15 para «proyectos de ia a medida» (239 impresiones en 90 días,
+  0 clics; la mejor consulta sin marca con volumen). Cuatro artículos (agencia
+  vs freelance, los dos de GTM engineering y medir-un-proceso) y sus cuatro
+  equivalentes en inglés la enlazaban con el ancla «cuánto cuesta automatizar
+  un proceso con IA», herencia de antes de que existiera la página de coste
+  (`cuanto-cuesta-automatizar-procesos-ia-pyme`, 13-dic): le decían a Google
+  que esta página trata de coste y competían con la página de coste. Los 8
+  enlaces pasan a la página de coste (su destino correcto, +8 anclas exactas
+  allí) y en los dos contextos de ES y dos de EN que también hablan de plazos
+  se añade un enlace con el ancla exacta «proyectos de IA a medida» / «custom
+  AI projects». La página queda con 8 anclas exactas (antes 6) y sin ruido de
+  coste. No se tocó el contenido de la página ni su fecha. Medir hacia el
+  7-ene; el techo real es la autoridad (1 enlace externo real), no on-page.
+
 - **Vídeo para los siete casos de Growth4U (22-dic, PR #211)**. Hechos en
   el proyecto Remotion ~/rianex-videos (voz Álvaro, ~1 min cada uno), uno
   por caso: Hospital Capilar, Growth4U, Monzo, Kintai, Teros, Hulahoop y
