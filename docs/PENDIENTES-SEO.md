@@ -689,6 +689,18 @@ Por orden de impacto:
 
 ## Hecho
 
+- **Web más agent-friendly (22-dic, PR #220).**
+  De la auditoría de agent-readiness: Markdown por `Accept` y por `.md` para
+  los índices (/servicios, /soluciones, /casos-de-exito, /blog), /agentes-ia
+  (ES y EN) y las 9 páginas de Castilla y León; `Vary: Accept` en las
+  respuestas Markdown; `<link rel="alternate" type="text/markdown">` en esas
+  páginas; cuatro herramientas de lectura nuevas en el MCP (`listar_casos`,
+  `listar_agentes_ia`, `listar_provincias`, `leer_pagina`); llms.txt con las
+  provincias, /consultoria-ia-avila y las herramientas nuevas, y
+  .well-known/mcp.json al día. Pendiente de otra vez: llms-full.txt,
+  /en/llms.txt, ai-catalog.json, WebMCP en /diagnostico, security.txt y medir
+  Lighthouse Agentic cuando PageSpeed tenga cuota.
+
 - **Vídeo en la ficha de desarrollo a medida (22-dic, PR #219).**
   El vídeo «Desarrollo a medida con IA» (56 s, re-renderizado) conectado a
   /servicios/desarrollo-software-a-medida. Con él salen sus fotogramas en

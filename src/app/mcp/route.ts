@@ -1,6 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { content } from "@/lib/content";
+import { PRODUCTOS_POR_IDIOMA, AGENTES_PATH } from "@/lib/agentes";
+import { NUEVE_PROVINCIAS, CYL_PATH } from "@/lib/provincias";
+import { fichaMarkdown, rutaASeccion } from "@/lib/fichas-md";
+import { getPost } from "@/lib/blog";
 import { portada } from "@/lib/portada";
 import { LINEAS, OFERTAS, precioTexto } from "@/lib/ofertas";
 import { localizePath, type Lang } from "@/lib/i18n";
@@ -111,6 +115,46 @@ const HERRAMIENTAS = [
       additionalProperties: false,
     },
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
+  },
+  {
+    name: "listar_casos",
+    title: "Listar los casos publicados",
+    description:
+      "Los casos reales publicados en rianex.es, con cliente, sector, qué se hizo, el resultado publicado y la URL. Los marcados «con Growth4U» son clientes de Growth4U en los que Rianex trabajó dentro de su equipo. Para el detalle completo de un caso, usa leer_pagina con su URL.",
+    inputSchema: { type: "object", properties: { idioma }, additionalProperties: false },
+    annotations: { readOnlyHint: true, openWorldHint: false },
+  },
+  {
+    name: "listar_agentes_ia",
+    title: "Listar los agentes de IA por producto",
+    description:
+      "Los seis agentes de IA con nombre de Rianex (Growth, Ops, Care, Industry, Resto y Legal): para quién es cada uno, qué consigue y qué servicios lleva dentro, con sus URL.",
+    inputSchema: { type: "object", properties: { idioma }, additionalProperties: false },
+    annotations: { readOnlyHint: true, openWorldHint: false },
+  },
+  {
+    name: "listar_provincias",
+    title: "Listar las páginas de Castilla y León",
+    description:
+      "Las páginas de automatización con IA por provincia de Castilla y León (solo en castellano), con su URL. Para el contenido de una, usa leer_pagina.",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+    annotations: { readOnlyHint: true, openWorldHint: false },
+  },
+  {
+    name: "leer_pagina",
+    title: "Leer una página en Markdown",
+    description:
+      "Devuelve en Markdown el contenido de una página de rianex.es: la portada (/), /ofertas, /servicios, /soluciones, /casos-de-exito, /blog, /agentes-ia, una ficha (/servicios/<slug>, /soluciones/<slug>, /casos-de-exito/<slug>), un artículo (/blog/<slug>) o una provincia (/automatizacion-ia-<provincia>). Pasa la ruta sin idioma; con idioma en, devuelve la versión inglesa si existe.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        ruta: { type: "string", description: "Ruta de la página, por ejemplo /casos-de-exito/kintai o /agentes-ia." },
+        idioma,
+      },
+      required: ["ruta"],
+      additionalProperties: false,
+    },
+    annotations: { readOnlyHint: true, openWorldHint: false },
   },
 ];
 
@@ -330,6 +374,79 @@ type Mensaje = { jsonrpc?: string; id?: string | number | null; method?: string;
 const respuesta = (id: Mensaje["id"], result: unknown) => ({ jsonrpc: "2.0", id, result });
 const error = (id: Mensaje["id"], code: number, message: string) => ({ jsonrpc: "2.0", id: id ?? null, error: { code, message } });
 
+const CON_G4U = ["Hospital Capilar", "Monzo", "Kintai", "Teros", "Hulahoop", "Dozen"];
+
+function listarCasos(args: unknown): Resultado {
+  const lang: Lang = (args as { idioma?: string })?.idioma === "en" ? "en" : "es";
+  const c = content[lang];
+  return ok({
+    nota:
+      lang === "es"
+        ? "Los casos «con Growth4U» son clientes de Growth4U en los que Rianex trabajó dentro de su equipo; no son clientes directos de Rianex."
+        : "Cases marked “with Growth4U” are Growth4U clients Rianex worked on inside its team; they are not direct Rianex clients.",
+    casos: c.cases.items.map((i) => ({
+      cliente: i.client,
+      sector: i.sector,
+      que_se_hizo: i.tag,
+      resultado: `${i.metric} ${i.metricLabel}`,
+      con_growth4u: CON_G4U.includes(i.client),
+      url: url(`/casos-de-exito/${i.slug}`, lang),
+      markdown: `${url(`/casos-de-exito/${i.slug}`, lang)}.md`,
+    })),
+  });
+}
+
+function listarAgentes(args: unknown): Resultado {
+  const lang: Lang = (args as { idioma?: string })?.idioma === "en" ? "en" : "es";
+  return ok({
+    url: url(AGENTES_PATH, lang),
+    agentes: PRODUCTOS_POR_IDIOMA[lang].map((p) => ({
+      nombre: p.nombre,
+      para_quien: p.para,
+      que_consigue: p.tagline,
+      resumen: p.resumen,
+      url: `${url(AGENTES_PATH, lang)}#${p.slug}`,
+      servicios: p.piezas.map((x) => ({ nombre: x.nombre, url: url(x.href, lang) })),
+    })),
+  });
+}
+
+function listarProvincias(): Resultado {
+  return ok({
+    nota: "Páginas solo en castellano. Rianex está en Ávila y trabaja con empresas de toda España y Latinoamérica.",
+    indice: `${SITE_URL}${CYL_PATH}`,
+    provincias: NUEVE_PROVINCIAS.map((x) => ({ nombre: x.nombre, url: `${SITE_URL}${x.href}` })),
+  });
+}
+
+function leerPagina(args: unknown): Resultado {
+  const { ruta, idioma } = (args ?? {}) as { ruta?: string; idioma?: string };
+  const lang: Lang = idioma === "en" ? "en" : "es";
+  if (!ruta || !ruta.startsWith("/")) return fallo("Pasa la ruta de la página, empezando por /.");
+  const path = ruta.replace(/^\/en(?=\/|$)/, "") || "/";
+  const blog = path.match(/^\/blog\/([a-z0-9-]+)$/);
+  if (blog) {
+    const post = getPost(blog[1], lang) ?? getPost(blog[1]);
+    if (!post) return fallo(`No hay ningún artículo en ${ruta}.`);
+    const base = getPost(blog[1], lang) ? lang : "es";
+    return {
+      content: [
+        {
+          type: "text",
+          text: `# ${post.title}\n\n> ${post.description}\n\n- URL: ${url(`/blog/${post.slug}`, base as Lang)}\n\n${post.content}`,
+        },
+      ],
+    };
+  }
+  const destino = rutaASeccion(path);
+  const md = destino ? fichaMarkdown(lang, destino.seccion, destino.slug) : null;
+  if (!md)
+    return fallo(
+      `No hay versión Markdown de ${ruta}. Rutas válidas: /, /ofertas, /servicios[/slug], /soluciones[/slug], /casos-de-exito[/slug], /blog[/slug], /agentes-ia, /automatizacion-ia-<provincia>.`
+    );
+  return { content: [{ type: "text", text: md }] };
+}
+
 async function atender(m: Mensaje, req: NextRequest) {
   if (!m || m.jsonrpc !== "2.0" || typeof m.method !== "string") return error(m?.id, -32600, "Invalid Request");
   const esNotificacion = m.id === undefined;
@@ -356,6 +473,10 @@ async function atender(m: Mensaje, req: NextRequest) {
       if (nombre === "consultar_servicios") return respuesta(m.id, consultarServicios(args));
       if (nombre === "ver_huecos_consultoria") return respuesta(m.id, await verHuecos(args));
       if (nombre === "pedir_consultoria") return respuesta(m.id, await pedirConsultoria(args, req));
+      if (nombre === "listar_casos") return respuesta(m.id, listarCasos(args));
+      if (nombre === "listar_agentes_ia") return respuesta(m.id, listarAgentes(args));
+      if (nombre === "listar_provincias") return respuesta(m.id, listarProvincias());
+      if (nombre === "leer_pagina") return respuesta(m.id, leerPagina(args));
       return error(m.id, -32602, `Unknown tool: ${String(nombre)}`);
     }
     case "resources/list":

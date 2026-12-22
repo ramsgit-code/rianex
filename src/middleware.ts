@@ -18,6 +18,13 @@ function rutaMarkdown(pathname: string): string | null {
 
   if (path === "/") return `/md/${lang}/fichas/portada/index`;
   if (path === "/ofertas") return `/md/${lang}/fichas/ofertas/index`;
+  // Indices de seccion y /agentes-ia (22-dic-2026).
+  if (path === "/servicios" || path === "/soluciones" || path === "/casos-de-exito" || path === "/blog")
+    return `/md/${lang}/fichas/${path.slice(1)}/index`;
+  if (path === "/agentes-ia") return `/md/${lang}/fichas/agentes-ia/index`;
+  // Provincias de Castilla y Leon: solo en castellano.
+  const prov = !en && path.match(/^\/automatizacion-ia-([a-z-]+)$/);
+  if (prov) return `/md/es/fichas/provincias/${prov[1] === "castilla-y-leon" ? "castilla-y-leon" : prov[1]}`;
   const blog = path.match(/^\/blog\/([a-z0-9-]+)$/);
   if (blog) return `/md/${lang}/${blog[1]}`;
   const ficha = path.match(/^\/(servicios|soluciones|casos-de-exito)\/([a-z0-9-]+)$/);
@@ -61,6 +68,17 @@ export const config = {
     "/en",
     "/ofertas",
     "/en/ofertas",
+    "/servicios",
+    "/en/servicios",
+    "/soluciones",
+    "/en/soluciones",
+    "/casos-de-exito",
+    "/en/casos-de-exito",
+    "/blog",
+    "/en/blog",
+    "/agentes-ia",
+    "/en/agentes-ia",
+    "/automatizacion-ia-:resto",
     "/blog/:slug",
     "/en/blog/:slug",
     "/servicios/:slug",

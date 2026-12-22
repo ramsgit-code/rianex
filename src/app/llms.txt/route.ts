@@ -179,7 +179,8 @@ export async function GET() {
 - [Ofertas cerradas](${BASE_URL}/ofertas): diez trabajos con alcance, plazo y precio publicados
 - [Soluciones por sector](${BASE_URL}/soluciones): agencias de marketing, eventos, clínicas, academias, inmobiliarias, negocios con cita previa e industria y logística
 - [Agentes de IA por producto](${BASE_URL}/agentes-ia): Rianex Growth, Ops, Care, Industry, Resto y Legal (en inglés: ${BASE_URL}/en/agentes-ia)
-- [Automatización con IA en Castilla y León](${BASE_URL}/automatizacion-ia-castilla-y-leon): páginas por provincia, desde Ávila
+- [Automatización con IA en Castilla y León](${BASE_URL}/automatizacion-ia-castilla-y-leon): páginas por provincia, desde Ávila. Provincias: [Burgos](${BASE_URL}/automatizacion-ia-burgos), [Valladolid](${BASE_URL}/automatizacion-ia-valladolid), [León](${BASE_URL}/automatizacion-ia-leon), [Salamanca](${BASE_URL}/automatizacion-ia-salamanca), [Segovia](${BASE_URL}/automatizacion-ia-segovia), [Palencia](${BASE_URL}/automatizacion-ia-palencia), [Zamora](${BASE_URL}/automatizacion-ia-zamora) y [Soria](${BASE_URL}/automatizacion-ia-soria)
+- [Consultoría de IA en Ávila](${BASE_URL}/consultoria-ia-avila): la página local de Ávila, donde está Rianex
 - [Casos de éxito](${BASE_URL}/casos-de-exito): implantaciones reales con su resultado
 - [Testimonios](${BASE_URL}/testimonios): las reseñas de clientes publicadas en Sortlist (Tribeca Media, Growth4U y Eventos Barcelona), 5 de 5
 - [Sobre mí](${BASE_URL}/sobre-mi): Ramiro Pérez Rodero, quién está detrás
@@ -188,13 +189,17 @@ export async function GET() {
 
 La web está también en inglés bajo ${BASE_URL}/en, con los artículos del blog traducidos en ${BASE_URL}/en/blog.
 
-La portada, cada artículo, cada servicio, cada sector, cada caso y la página de ofertas tienen una versión en Markdown: basta con añadir \`.md\` a su URL (por ejemplo ${BASE_URL}/blog/${posts[0]?.slug ?? ""}.md, ${BASE_URL}/servicios/agente-ia-whatsapp.md o ${BASE_URL}/ofertas.md; la de la portada es ${BASE_URL}/index.md). La misma URL de la página la devuelve en Markdown si la petición lo prefiere en la cabecera \`Accept: text/markdown\`.`);
+La portada, cada artículo, cada servicio, cada sector, cada caso, los índices (/servicios, /soluciones, /casos-de-exito, /blog), /agentes-ia, las páginas de provincias y la página de ofertas tienen una versión en Markdown: basta con añadir \`.md\` a su URL (por ejemplo ${BASE_URL}/blog/${posts[0]?.slug ?? ""}.md, ${BASE_URL}/servicios/agente-ia-whatsapp.md o ${BASE_URL}/ofertas.md; la de la portada es ${BASE_URL}/index.md). La misma URL de la página la devuelve en Markdown si la petición lo prefiere en la cabecera \`Accept: text/markdown\`.`);
 
   secciones.push(`## Para agentes de IA (MCP)
 Servidor MCP en ${BASE_URL}/mcp (Streamable HTTP, sin autenticación; descripción en ${BASE_URL}/.well-known/mcp.json). Herramientas:
 - \`consultar_servicios\`: los cuatro trabajos, las ofertas con precio cerrado y los rangos de precio, en datos estructurados (en español o en inglés)
 - \`ver_huecos_consultoria\`: huecos libres en los próximos días para la consultoría gratuita de 30 minutos, con el enlace para reservar
-- \`pedir_consultoria\`: pide la consultoría gratuita en nombre de una persona; solo con su permiso y después de que haya aceptado la política de privacidad (${BASE_URL}/privacidad). Le llega un correo de confirmación.`);
+- \`pedir_consultoria\`: pide la consultoría gratuita en nombre de una persona; solo con su permiso y después de que haya aceptado la política de privacidad (${BASE_URL}/privacidad). Le llega un correo de confirmación.
+- \`listar_casos\`: los casos publicados, con sector, resultado y URL
+- \`listar_agentes_ia\`: los seis agentes de IA por producto, con sus servicios
+- \`listar_provincias\`: las páginas de Castilla y León
+- \`leer_pagina\`: el contenido de cualquier página con versión Markdown, por su ruta`);
 
   // El blog agrupado por cluster: le da al modelo la estructura tematica, que
   // es justo lo que un indice plano de titulos no transmite.

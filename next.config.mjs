@@ -69,6 +69,13 @@ const nextConfig = {
         // La portada: /index.md y /en/index.md.
         { source: "/index.md", destination: "/md/es/fichas/portada/index" },
         { source: "/en/index.md", destination: "/md/en/fichas/portada/index" },
+        // Indices de seccion y paginas de diciembre (22-dic-2026).
+        ...["servicios", "soluciones", "casos-de-exito", "blog", "agentes-ia"].flatMap((sec) => [
+          { source: `/${sec}.md`, destination: `/md/es/fichas/${sec}/index` },
+          { source: `/en/${sec}.md`, destination: `/md/en/fichas/${sec}/index` },
+        ]),
+        // Provincias (solo en castellano); cubre tambien castilla-y-leon.
+        { source: "/automatizacion-ia-:slug.md", destination: "/md/es/fichas/provincias/:slug" },
       ],
     };
   },
@@ -112,7 +119,26 @@ const nextConfig = {
       "report-uri /api/csp-report",
     ].join("; ");
 
+    // Paginas con version Markdown por Accept (ver src/middleware.ts): el
+    // middleware ya pone Vary: Accept en el rewrite, pero en produccion la
+    // cabecera no llegaba a la respuesta (22-dic-2026), y una cache podria
+    // servir Markdown a un navegador. Aqui se fuerza en ambas variantes.
+    const varyAccept = [
+      "/",
+      "/en",
+      ...["ofertas", "servicios", "soluciones", "casos-de-exito", "blog", "agentes-ia"].flatMap((sec) => [
+        `/${sec}`,
+        `/en/${sec}`,
+      ]),
+      ...["servicios", "soluciones", "casos-de-exito", "blog"].flatMap((sec) => [
+        `/${sec}/:slug`,
+        `/en/${sec}/:slug`,
+      ]),
+      "/automatizacion-ia-:slug",
+    ].map((source) => ({ source, headers: [{ key: "Vary", value: "Accept" }] }));
+
     return [
+      ...varyAccept,
       // Vídeos, pósters y logos: sin esto se servían con max-age=0 y el
       // navegador los revalidaba en cada visita. Un día en el navegador y una
       // semana obsoleto-mientras-revalida: si se sustituye un vídeo con el
