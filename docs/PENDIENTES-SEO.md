@@ -689,6 +689,11 @@ Por orden de impacto:
 
 ## Hecho
 
+- **Vídeo en la ficha de desarrollo a medida (22-dic, PR #219).**
+  El vídeo «Desarrollo a medida con IA» (56 s, re-renderizado) conectado a
+  /servicios/desarrollo-software-a-medida. Con él salen sus fotogramas en
+  /servicios, la home no cambia y las provincias que lo enlazan ganan el suyo.
+
 - **Fotogramas de los vídeos en las páginas de provincias (22-dic, PR #218).**
   En las ocho páginas /automatizacion-ia-*, cada ejemplo cuyo servicio tiene
   vídeo muestra el fotograma con «Míralo en un minuto», enlazado a la ficha.
