@@ -81,6 +81,37 @@ const nextConfig = {
     optimizePackageImports: ["lucide-react", "motion"],
   },
   async headers() {
+    // Política de seguridad de contenido en modo SOLO-INFORME: mide, no bloquea.
+    // Durante una o dos semanas los navegadores mandan a /api/csp-report lo que
+    // una CSP real frenaría, sin romper nada. Con esos informes se afina y luego
+    // se pasa a cabecera real (Content-Security-Policy).
+    //
+    // Único recurso externo que carga la web: Google Tag Manager / GA4. Todo lo
+    // demás es propio. 'unsafe-inline' en scripts es el objetivo pragmático al
+    // activarla: Next inyecta scripts de hidratación en línea, GA arranca en
+    // línea y hay JSON-LD, y no hay infraestructura de nonces.
+    //
+    // Al pasar a modo real, añadir: upgrade-insecure-requests (aquí se ignora y
+    // solo ensucia la consola). Y revisar en los informes si, con consentimiento
+    // de anuncios, GA4 pide *.g.doubleclick.net o *.google.<tld> y añadirlos.
+    const cspReportOnly = [
+      "default-src 'self'",
+      "base-uri 'self'",
+      "object-src 'none'",
+      "frame-ancestors 'self'",
+      "form-action 'self'",
+      "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com",
+      "style-src 'self' 'unsafe-inline'",
+      "img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com",
+      "font-src 'self'",
+      "connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com",
+      "media-src 'self'",
+      "frame-src 'self'",
+      "worker-src 'self' blob:",
+      "manifest-src 'self'",
+      "report-uri /api/csp-report",
+    ].join("; ");
+
     return [
       // Vídeos, pósters y logos: sin esto se servían con max-age=0 y el
       // navegador los revalidaba en cada visita. Un día en el navegador y una
@@ -102,6 +133,7 @@ const nextConfig = {
             key: "Permissions-Policy",
             value: "camera=(), microphone=(), geolocation=()",
           },
+          { key: "Content-Security-Policy-Report-Only", value: cspReportOnly },
         ],
       },
     ];
