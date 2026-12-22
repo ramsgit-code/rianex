@@ -689,6 +689,15 @@ Por orden de impacto:
 
 ## Hecho
 
+- **Vídeo para los siete casos de Growth4U (22-dic, PR #211)**. Hechos en
+  el proyecto Remotion ~/rianex-videos (voz Álvaro, ~1 min cada uno), uno
+  por caso: Hospital Capilar, Growth4U, Monzo, Kintai, Teros, Hulahoop y
+  Dozen, siempre rotulados «con Growth4U», sin costes ni datos personales.
+  Cuatro animaciones nuevas (Monzo, Kintai, Hulahoop, Dozen) en
+  src/visuals/casos-g4u.tsx. Conectados en el campo `video` de casos.ts:
+  la ficha añade sola la sección «El caso en vídeo» y el VideoObject.
+  Versión LinkedIn (4:5 con subtítulos) renderizada en ~/rianex-videos/out.
+
 - **Schema y enlazado interno de las páginas nuevas, auditados (21-dic, Fase 2)**.
   Repasado `/agentes-ia` y las páginas por provincia. Ya estaban bien: las
   provinciales con `Service` + `FAQPage` + `BreadcrumbList` y hub-and-spoke
