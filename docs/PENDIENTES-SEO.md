@@ -689,6 +689,17 @@ Por orden de impacto:
 
 ## Hecho
 
+- **Fotogramas de los vídeos en la lista de /servicios (22-dic, PR #214).**
+  Las tarjetas de /servicios con vídeo muestran el fotograma con el rótulo
+  «Míralo en un minuto», como las de /agentes-ia, en ES y EN. Lazy, sin
+  descargar el vídeo. Los ocho vídeos 4:5 (7 casos G4U + outbound) quedaron
+  además programados en la página de LinkedIn de Rianex (22-dic a 5-ene).
+
+- **Logo de Hospital Capilar aclarado (22-dic, PR #212).**
+  El PNG llevaba la transparencia a medias y se veía gris sobre el fondo
+  oscuro. Curva gamma sobre el alpha; vídeo del caso re-renderizado con su
+  poster.
+
 - **Anclas internas de «proyectos de IA a medida» limpiadas (22-dic, PR #213).**
   La página `/blog/proyectos-de-ia-a-medida-ejemplos-plazos-precio` está en
   posición 7-15 para «proyectos de ia a medida» (239 impresiones en 90 días,
