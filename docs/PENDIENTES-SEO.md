@@ -689,6 +689,11 @@ Por orden de impacto:
 
 ## Hecho
 
+- **Fotogramas de los vídeos en la home (22-dic, PR #217).**
+  Cada uno de los cuatro trabajos de la portada muestra el fotograma de su
+  vídeo más representativo (agente de WhatsApp, outbound, procesos, IA
+  selectiva) con «Míralo en un minuto», enlazado a la ficha. ES y EN, lazy.
+
 - **Fotogramas de los vídeos en la lista de /casos-de-exito (22-dic, PR #216).**
   Cada caso con vídeo (los 7 de Growth4U, EB y Tribeca) muestra en la lista el
   fotograma enlazado a su ficha con el rótulo «Míralo en un minuto», en ES y
