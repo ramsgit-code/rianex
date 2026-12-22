@@ -1,10 +1,21 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Play } from "lucide-react";
 import { useLang } from "@/components/LanguageProvider";
 import { portada } from "@/lib/portada";
 import { H2, SectionLabel, WRAP } from "@/components/sections/SectionLabel";
+import { SERVICIO_VIDEO } from "@/lib/servicio-media";
+
+// El video que mejor enseña cada trabajo, como en /agentes-ia. El fotograma
+// enlaza a la ficha del servicio, que es donde se reproduce.
+const JOB_VIDEO: Record<string, string> = {
+  atender: "agente-ia-whatsapp",
+  seguimiento: "outbound-b2b",
+  operaciones: "automatizacion-procesos-ia",
+  responsable: "ia-selectiva",
+};
 
 // «01 | Qué automatizamos»: los cuatro trabajos en una lista numerada. Cada
 // fila es el nombre, su resultado en una frase y las tareas concretas que se
@@ -36,6 +47,8 @@ export function Services() {
             const num = String(n + 1).padStart(2, "0");
             const top = job.id === "responsable";
             const pieces = k.pieces[job.id] ?? [];
+            const videoSlug = JOB_VIDEO[job.id];
+            const video = videoSlug ? SERVICIO_VIDEO[videoSlug] : undefined;
             return (
               <li
                 key={job.id}
@@ -55,6 +68,25 @@ export function Services() {
                         {job.title}
                       </Link>
                     </h3>
+                    {video && (
+                      <Link
+                        href={localize(`/servicios/${videoSlug}`)}
+                        className={`group relative mt-6 block aspect-video w-full max-w-sm overflow-hidden border ${top ? "border-ink/25" : "border-paper/15"}`}
+                      >
+                        <Image
+                          src={video.poster}
+                          alt=""
+                          fill
+                          sizes="(max-width: 640px) 100vw, 384px"
+                          loading="lazy"
+                          className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                        />
+                        <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 bg-ink/80 px-2.5 py-1 font-display text-[11px] font-bold uppercase tracking-[0.12em] text-paper">
+                          <Play size={10} aria-hidden className="fill-current" />
+                          {c.servicios.video}
+                        </span>
+                      </Link>
+                    )}
                   </div>
                   <div className="lg:col-span-7">
                     <p className={`max-w-[38rem] text-pretty text-lg leading-relaxed ${top ? "font-semibold" : "text-paper/75"}`}>
