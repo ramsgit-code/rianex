@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Play } from "lucide-react";
 import { PageShell } from "@/components/layout/PageShell";
 import { JsonLd } from "@/components/JsonLd";
 import { Reveal } from "@/components/Reveal";
 import { Preguntas } from "@/components/ui/Preguntas";
 import { ORGANIZATION_ID, SITE_URL, withBrand } from "@/lib/seo";
 import { CYL_PATH, NUEVE_PROVINCIAS, PROVINCIA_PATH, type Provincia } from "@/lib/provincias";
+import { SERVICIO_VIDEO } from "@/lib/servicio-media";
 
 // Página local de una provincia de Castilla y León. Componente de servidor:
 // todo el texto va en el HTML. Lo propio de cada provincia sale de
@@ -113,10 +115,29 @@ export function ProvinciaView({ p }: { p: Provincia }) {
             <section>
               <h2 className="h-section text-foreground">{p.ejemplosTitulo}</h2>
               <ol className="mt-6 grid border-y border-border max-sm:divide-y max-sm:divide-border sm:mt-8 sm:grid-cols-3 sm:gap-5 sm:border-y-0">
-                {p.ejemplos.map((e, i) => (
+                {p.ejemplos.map((e, i) => {
+                  const video = SERVICIO_VIDEO[e.href.replace("/servicios/", "")];
+                  return (
                   <li key={e.titulo} className="flex flex-col py-5 sm:border sm:border-border sm:bg-card sm:p-6">
                     <span className="font-display text-[13px] font-bold tabular-nums tracking-[0.14em] text-accent-text">0{i + 1}</span>
                     <h3 className="mt-2 h-card text-foreground">{e.titulo}</h3>
+                    {/* Fotograma del video de la ficha, como en /servicios. */}
+                    {video && (
+                      <Link href={e.href} className="group relative mt-4 block aspect-video w-full overflow-hidden border border-border">
+                        <Image
+                          src={video.poster}
+                          alt=""
+                          fill
+                          sizes="(max-width: 640px) 100vw, 33vw"
+                          loading="lazy"
+                          className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                        />
+                        <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 bg-ink/80 px-2.5 py-1 font-display text-[11px] font-bold uppercase tracking-[0.12em] text-paper">
+                          <Play size={10} aria-hidden className="fill-current" />
+                          Míralo en un minuto
+                        </span>
+                      </Link>
+                    )}
                     <p className="mt-2 text-[15px] leading-relaxed text-foreground-muted">{e.texto}</p>
                     <Link
                       href={e.href}
@@ -126,7 +147,8 @@ export function ProvinciaView({ p }: { p: Provincia }) {
                       <ArrowRight size={15} aria-hidden />
                     </Link>
                   </li>
-                ))}
+                  );
+                })}
               </ol>
             </section>
           </Reveal>
