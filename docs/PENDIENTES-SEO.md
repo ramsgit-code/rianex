@@ -689,6 +689,11 @@ Por orden de impacto:
 
 ## Hecho
 
+- **Fotogramas de los vídeos en las páginas de provincias (22-dic, PR #218).**
+  En las ocho páginas /automatizacion-ia-*, cada ejemplo cuyo servicio tiene
+  vídeo muestra el fotograma con «Míralo en un minuto», enlazado a la ficha.
+  Los ejemplos de desarrollo a medida y Kit IA no tienen vídeo y quedan igual.
+
 - **Fotogramas de los vídeos en la home (22-dic, PR #217).**
   Cada uno de los cuatro trabajos de la portada muestra el fotograma de su
   vídeo más representativo (agente de WhatsApp, outbound, procesos, IA
