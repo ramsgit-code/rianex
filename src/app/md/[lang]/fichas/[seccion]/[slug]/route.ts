@@ -26,6 +26,7 @@ export async function GET(
   return new Response(md, {
     headers: {
       "Content-Type": "text/markdown; charset=utf-8",
+      Vary: "Accept",
       Link: `<${fichaUrl(seccion as Seccion, slug, lang as Lang)}>; rel="canonical"`,
     },
   });

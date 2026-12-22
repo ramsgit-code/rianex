@@ -44,6 +44,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ lang: s
   return new Response(md, {
     headers: {
       "Content-Type": "text/markdown; charset=utf-8",
+      Vary: "Accept",
       Link: `<${url}>; rel="canonical"`,
     },
   });

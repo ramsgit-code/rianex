@@ -186,7 +186,8 @@ export function pageMetadata(path: keyof typeof PAGES, lang: Lang): Metadata {
  * servicios, sectores, casos, /ofertas y la portada. Se anuncia como los articulos, con
  * <link rel="alternate" type="text/markdown">.
  */
-const CON_MARKDOWN = /^\/(?:ofertas|(?:servicios|soluciones|casos-de-exito)\/[^/]+)$/;
+const CON_MARKDOWN =
+  /^\/(?:ofertas|servicios|soluciones|casos-de-exito|blog|agentes-ia|automatizacion-ia-[a-z-]+|(?:servicios|soluciones|casos-de-exito)\/[^/]+)$/;
 
 function markdownAlternate(alt: Metadata["alternates"], path: string, url: string): Metadata["alternates"] {
   // La portada no puede añadir «.md» a su URL: la suya es /index.md (y /en/index.md).

@@ -7,7 +7,9 @@ import { LINEAS, ofertasDeLinea, precioTexto } from "@/lib/ofertas";
 import { MANTENIMIENTO } from "@/lib/mantenimiento";
 import { fuentesSector, fuentesServicio } from "@/lib/fuentes";
 import { LASTMOD } from "@/lib/lastmod";
-import { getPost } from "@/lib/blog";
+import { getAllPosts, getPost } from "@/lib/blog";
+import { AGENTES_PATH, PRODUCTOS_POR_IDIOMA } from "@/lib/agentes";
+import { CYL_PATH, NUEVE_PROVINCIAS, PROVINCIA_PATH, PROVINCIA_SLUGS, getProvincia } from "@/lib/provincias";
 import { PAGES, SITE_URL } from "@/lib/seo";
 import { portada } from "@/lib/portada";
 
@@ -23,26 +25,48 @@ import { portada } from "@/lib/portada";
 // mantener. Solo el contenido: sin video, sin navegacion y sin "otros
 // servicios".
 
-export type Seccion = "servicios" | "soluciones" | "casos-de-exito" | "ofertas" | "portada";
+export type Seccion =
+  | "servicios"
+  | "soluciones"
+  | "casos-de-exito"
+  | "ofertas"
+  | "portada"
+  | "blog"
+  | "agentes-ia"
+  | "provincias";
 
 /** Las ofertas y la portada son una sola pagina: su "slug" en la ruta interna es este. */
 export const OFERTAS_SLUG = "index";
 
 export function markdownParams(): { lang: Lang; seccion: Seccion; slug: string }[] {
   const langs: Lang[] = ["es", "en"];
-  return langs.flatMap((lang) => [
+  const params: { lang: Lang; seccion: Seccion; slug: string }[] = langs.flatMap((lang) => [
     ...SERVICIO_SLUGS.map((slug) => ({ lang, seccion: "servicios" as const, slug })),
     ...SECTOR_SLUGS.map((slug) => ({ lang, seccion: "soluciones" as const, slug })),
     ...CASO_SLUGS.map((slug) => ({ lang, seccion: "casos-de-exito" as const, slug })),
     { lang, seccion: "ofertas" as const, slug: OFERTAS_SLUG },
     { lang, seccion: "portada" as const, slug: OFERTAS_SLUG },
+    // Indices de seccion (18-dic no los tenian; 22-dic-2026).
+    { lang, seccion: "servicios" as const, slug: "index" },
+    { lang, seccion: "soluciones" as const, slug: "index" },
+    { lang, seccion: "casos-de-exito" as const, slug: "index" },
+    { lang, seccion: "blog" as const, slug: "index" },
+    { lang, seccion: "agentes-ia" as const, slug: "index" },
   ]);
+  // Las paginas de Castilla y Leon solo existen en castellano.
+  for (const slug of ["castilla-y-leon", ...PROVINCIA_SLUGS]) {
+    params.push({ lang: "es", seccion: "provincias", slug });
+  }
+  return params;
 }
 
 /** Ruta sin idioma de la pagina HTML de una ficha. */
 export function fichaPath(seccion: Seccion, slug: string) {
   if (seccion === "portada") return "/";
-  return seccion === "ofertas" ? "/ofertas" : `/${seccion}/${slug}`;
+  if (seccion === "ofertas") return "/ofertas";
+  if (seccion === "provincias") return slug === "castilla-y-leon" ? CYL_PATH : PROVINCIA_PATH(slug);
+  if (slug === "index") return seccion === "agentes-ia" ? AGENTES_PATH : `/${seccion}`;
+  return `/${seccion}/${slug}`;
 }
 
 /** URL absoluta de la pagina HTML (la canonica). */
@@ -413,19 +437,206 @@ function portadaMd(lang: Lang): string {
 }
 
 
+// ─── Indices y paginas de diciembre (22-dic-2026) ───────────────────────────
+//
+// Mismo principio que las fichas: salen de los mismos datos que pintan las
+// paginas (content.ts, agentes.ts, provincias.ts, blog), sin un segundo texto
+// que mantener.
+
+function serviciosIndexMd(lang: Lang): string {
+  const c = content[lang];
+  const pagina = PAGES["/servicios"][lang];
+  const trabajos = c.servicios.groups
+    .map((g) => {
+      const items = g.slugs
+        .map((slug) => c.servicios.items.find((i) => i.slug === slug))
+        .filter((i) => i !== undefined)
+        .map((i) => `- [${i.title}](${enlace(`/servicios/${i.slug}`, lang)}): ${i.tagline}`);
+      const cuerpo = [g.result ? `**${g.result}**` : "", g.desc ?? "", items.join("\n")].filter(Boolean).join("\n\n");
+      return seccion(g.title, cuerpo);
+    })
+    .join("\n\n");
+  return [
+    cabecera(pagina.title, pagina.description, fichaUrl("servicios", "index", lang), LASTMOD.servicios, lang),
+    trabajos,
+    seccion(
+      lang === "es" ? "Las dos líneas" : "The two lines",
+      lang === "es"
+        ? `Automatización (los cuatro trabajos de arriba) y [agentes de IA por producto](${enlace(AGENTES_PATH, lang)}). Precios cerrados en [ofertas](${enlace("/ofertas", lang)}).`
+        : `Automation (the four jobs above) and [AI agents by product](${enlace(AGENTES_PATH, lang)}). Fixed prices on the [offers page](${enlace("/ofertas", lang)}).`
+    ),
+    pie(lang),
+  ]
+    .filter(Boolean)
+    .join("\n\n");
+}
+
+function sectoresIndexMd(lang: Lang): string {
+  const pagina = PAGES["/soluciones"][lang];
+  const items = SECTOR_SLUGS.map((slug) => {
+    const d = getSector(slug, lang);
+    return d ? `- [${d.h1}](${enlace(`/soluciones/${slug}`, lang)}): ${d.answer.split(". ")[0]}.` : null;
+  }).filter((x) => x !== null);
+  return [
+    cabecera(pagina.title, pagina.description, fichaUrl("soluciones", "index", lang), LASTMOD.soluciones, lang),
+    lista(items as string[]),
+    pie(lang),
+  ].join("\n\n");
+}
+
+function casosIndexMd(lang: Lang): string {
+  const c = content[lang];
+  const pagina = PAGES["/casos-de-exito"][lang];
+  const conG4U = ["Hospital Capilar", "Monzo", "Kintai", "Teros", "Hulahoop", "Dozen"];
+  const linea = (i: (typeof c.cases.items)[number]) =>
+    `- [${i.client}](${enlace(`/casos-de-exito/${i.slug}`, lang)}) (${i.sector}): ${i.tag}. ${i.metric} ${i.metricLabel}.`;
+  const propios = c.cases.items.filter((i) => !conG4U.includes(i.client)).map(linea);
+  const g4u = c.cases.items.filter((i) => conG4U.includes(i.client)).map(linea);
+  const notaG4U =
+    lang === "es"
+      ? "Growth4U es cliente de Rianex. Dentro de su equipo hemos trabajado en estos clientes de la agencia; no son clientes directos de Rianex."
+      : "Growth4U is a Rianex client. Inside its team we worked on these clients of the agency; they are not direct Rianex clients.";
+  return [
+    cabecera(pagina.title, pagina.description, fichaUrl("casos-de-exito", "index", lang), LASTMOD.casos, lang),
+    lista(propios),
+    seccion(lang === "es" ? "Con Growth4U" : "With Growth4U", `${notaG4U}\n\n${lista(g4u)}`),
+    pie(lang),
+  ].join("\n\n");
+}
+
+function blogIndexMd(lang: Lang): string {
+  const pagina = PAGES["/blog"][lang];
+  const dia = (d: Date) => d.toISOString().slice(0, 10);
+  const posts = getAllPosts(lang).map(
+    (p) => `- ${dia(p.updatedAt)} · [${p.title}](${enlace(`/blog/${p.slug}`, lang)}): ${p.description}`
+  );
+  const nota =
+    lang === "es"
+      ? "Cada artículo tiene versión Markdown añadiendo .md a su URL."
+      : "Each article has a Markdown version: append .md to its URL.";
+  return [
+    cabecera(pagina.title, pagina.description, fichaUrl("blog", "index", lang), LASTMOD.home, lang),
+    nota,
+    lista(posts),
+    pie(lang),
+  ].join("\n\n");
+}
+
+function agentesMd(lang: Lang): string {
+  // La pagina no esta en PAGES: su titulo vive en AGENTES_COPY (AgentesView).
+  const pagina =
+    lang === "es"
+      ? {
+          title: "Agentes de IA que te dejan el trabajo hecho",
+          description:
+            "Los agentes de IA de Rianex, por el trabajo que dejan hecho: vender, operar, atender, planta, sala y legal. Qué consigue cada uno y qué servicios lleva dentro.",
+        }
+      : {
+          title: "AI agents that get the work done",
+          description:
+            "Rianex's AI agents, by the work they get done: selling, operations, patient care, plant, hospitality and legal. What each achieves and what is inside.",
+        };
+  const productos = PRODUCTOS_POR_IDIOMA[lang]
+    .map((pr) =>
+      seccion(
+        `${pr.nombre} — ${pr.para}`,
+        [
+          `**${pr.tagline}**`,
+          pr.resumen,
+          lista(pr.piezas.map((x) => `[${x.nombre}](${enlace(x.href, lang)}): ${x.texto}`)),
+        ].join("\n\n")
+      )
+    )
+    .join("\n\n");
+  return [
+    cabecera(pagina.title, pagina.description, fichaUrl("agentes-ia", "index", lang), "2026-12-22", lang),
+    productos,
+    pie(lang),
+  ].join("\n\n");
+}
+
+function provinciaMd(slug: string): string | null {
+  const lang: Lang = "es";
+  if (slug === "castilla-y-leon") {
+    const provincias = NUEVE_PROVINCIAS.map((x) => `- [${x.nombre}](${enlace(x.href, lang)})`);
+    return [
+      cabecera(
+        "Automatización con IA en Castilla y León",
+        "Automatización con IA para empresas de las nueve provincias de Castilla y León, desde Ávila: consultoría gratis, implantación a precio cerrado y operación mensual.",
+        fichaUrl("provincias", slug, lang),
+        "2026-12-22",
+        lang
+      ),
+      seccion("Las nueve provincias", lista(provincias)),
+      pie(lang),
+    ].join("\n\n");
+  }
+  const d = getProvincia(slug);
+  if (!d) return null;
+  const ejemplos = d.ejemplos
+    .map((e, i) => `${i + 1}. **${e.titulo}.** ${e.texto} ([${e.enlace}](${enlace(e.href, lang)}))`)
+    .join("\n");
+  return [
+    cabecera(d.h1, d.metaDescription, fichaUrl("provincias", slug, lang), "2026-12-22", lang),
+    d.lead.join("\n\n"),
+    seccion(d.ejemplosTitulo, ejemplos),
+    seccion(L[lang].faq, faqs(d.faq)),
+    seccion(
+      "Las demás provincias",
+      lista(NUEVE_PROVINCIAS.filter((x) => x.href !== PROVINCIA_PATH(slug)).map((x) => `[${x.nombre}](${enlace(x.href, lang)})`))
+    ),
+    pie(lang),
+  ].join("\n\n");
+}
+
+/**
+ * Markdown de cualquier pagina publicada con version Markdown, por su ruta
+ * HTML sin idioma ("/", "/servicios/outbound-b2b", "/automatizacion-ia-burgos",
+ * "/blog" ...). Para el MCP (leer_pagina); los articulos del blog van aparte
+ * porque su Markdown sale del .mdx.
+ */
+export function rutaASeccion(path: string): { seccion: Seccion; slug: string } | null {
+  const limpio = path.replace(/\/+$/, "") || "/";
+  if (limpio === "/") return { seccion: "portada", slug: OFERTAS_SLUG };
+  if (limpio === "/ofertas") return { seccion: "ofertas", slug: OFERTAS_SLUG };
+  if (limpio === AGENTES_PATH) return { seccion: "agentes-ia", slug: "index" };
+  if (limpio === CYL_PATH) return { seccion: "provincias", slug: "castilla-y-leon" };
+  const prov = limpio.match(/^\/automatizacion-ia-([a-z-]+)$/);
+  if (prov) return { seccion: "provincias", slug: prov[1] };
+  if (limpio === "/servicios" || limpio === "/soluciones" || limpio === "/casos-de-exito" || limpio === "/blog")
+    return { seccion: limpio.slice(1) as Seccion, slug: "index" };
+  const ficha = limpio.match(/^\/(servicios|soluciones|casos-de-exito)\/([a-z0-9-]+)$/);
+  if (ficha) return { seccion: ficha[1] as Seccion, slug: ficha[2] };
+  return null;
+}
+
 /** Markdown de una ficha, o null si no existe. */
 export function fichaMarkdown(lang: Lang, sec: string, slug: string): string | null {
   const md =
-    sec === "servicios"
-      ? servicioMd(slug, lang)
-      : sec === "soluciones"
-        ? sectorMd(slug, lang)
-        : sec === "casos-de-exito"
-          ? casoMd(slug, lang)
-          : sec === "ofertas" && slug === OFERTAS_SLUG
-            ? ofertasMd(lang)
-            : sec === "portada" && slug === OFERTAS_SLUG
-              ? portadaMd(lang)
-              : null;
+    sec === "provincias"
+      ? lang === "es"
+        ? provinciaMd(slug)
+        : null
+      : sec === "agentes-ia" && slug === "index"
+        ? agentesMd(lang)
+        : sec === "blog" && slug === "index"
+          ? blogIndexMd(lang)
+          : slug === "index" && sec === "servicios"
+            ? serviciosIndexMd(lang)
+            : slug === "index" && sec === "soluciones"
+              ? sectoresIndexMd(lang)
+              : slug === "index" && sec === "casos-de-exito"
+                ? casosIndexMd(lang)
+                : sec === "servicios"
+                  ? servicioMd(slug, lang)
+                  : sec === "soluciones"
+                    ? sectorMd(slug, lang)
+                    : sec === "casos-de-exito"
+                      ? casoMd(slug, lang)
+                      : sec === "ofertas" && slug === OFERTAS_SLUG
+                        ? ofertasMd(lang)
+                        : sec === "portada" && slug === OFERTAS_SLUG
+                          ? portadaMd(lang)
+                          : null;
   return md ? `${absolutos(md).trim()}\n` : null;
 }

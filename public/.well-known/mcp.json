@@ -1,13 +1,13 @@
 {
   "name": "rianex",
   "title": "Rianex",
-  "description": "Servidor MCP de Rianex, agencia de automatización con IA (Ávila, España): consultar servicios, ofertas y precios, ver huecos para la consultoría gratuita de 30 minutos y pedirla en nombre de una persona.",
+  "description": "Servidor MCP de Rianex, agencia de automatización con IA (Ávila, España): consultar servicios, ofertas y precios, listar casos, agentes de IA y páginas por provincia, leer cualquier página en Markdown, ver huecos para la consultoría gratuita de 30 minutos y pedirla en nombre de una persona.",
   "version": "1.0.0",
   "websiteUrl": "https://www.rianex.es",
   "endpoint": "https://www.rianex.es/mcp",
   "transport": "streamable-http",
   "authentication": "none",
-  "tools": ["consultar_servicios", "ver_huecos_consultoria", "pedir_consultoria"],
+  "tools": ["consultar_servicios", "ver_huecos_consultoria", "pedir_consultoria", "listar_casos", "listar_agentes_ia", "listar_provincias", "leer_pagina"],
   "documentation": "https://www.rianex.es/llms.txt",
   "contact": "hola@rianex.es"
 }
