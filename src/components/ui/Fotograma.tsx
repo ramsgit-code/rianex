@@ -25,7 +25,12 @@ type Props = {
   className?: string;
 };
 
-export function PantallaServicio({ src, lang, sizes, eager = false, className = "" }: Props) {
+type PropsPantalla = Props & {
+  /** Rótulo propio (la ficha pone «Ver el vídeo · 0:56»); sin él, «Así funciona». */
+  label?: React.ReactNode;
+};
+
+export function PantallaServicio({ src, lang, sizes, eager = false, className = "", label }: PropsPantalla) {
   return (
     <span className={`media aspect-[4/3] w-full ${className}`}>
       <Image
@@ -38,7 +43,7 @@ export function PantallaServicio({ src, lang, sizes, eager = false, className = 
       />
       <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 bg-ink/85 px-2.5 py-1 font-display text-[11px] font-bold uppercase tracking-[0.12em] text-paper">
         <Play size={10} aria-hidden className="fill-current" />
-        {ROTULO[lang].servicio}
+        {label ?? ROTULO[lang].servicio}
       </span>
     </span>
   );

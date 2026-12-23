@@ -17,6 +17,7 @@ import { LASTMOD } from "@/lib/lastmod";
 import { fuentesServicio } from "@/lib/fuentes";
 import { PageSources } from "@/components/PageSources";
 import { Answer } from "@/components/ui/Answer";
+import { VideoProducto } from "@/components/ui/VideoProducto";
 import { Preguntas } from "@/components/ui/Preguntas";
 import { Plegado } from "@/components/ui/Plegado";
 import { RotuloCaso } from "@/components/ui/Fotograma";
@@ -316,15 +317,14 @@ export function ServicioView({ slug, lang }: { slug: string; lang: Lang }) {
               <section className="grid gap-8 md:grid-cols-[1.45fr_1fr] md:items-start">
                 <div>
                   <SmallTitle>{t.video}</SmallTitle>
-                  <video
-                    controls
-                    playsInline
-                    preload="none"
+                  <VideoProducto
+                    src={video.src}
+                    ui={video.ui}
                     poster={video.poster}
-                    className="mt-3 aspect-video w-full rounded-lg bg-ink"
-                  >
-                    <source src={video.src} type="video/mp4" />
-                  </video>
+                    duration={video.duration}
+                    title={base.title}
+                    lang={lang}
+                  />
                   {(video.note || video.demo || t.videoNote) && (
                     <p className="mt-2 text-xs text-muted">
                       {video.note ? video.note[lang] : video.demo ? t.videoDemo : t.videoNote}
