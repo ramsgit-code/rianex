@@ -91,20 +91,17 @@ export function Hero() {
         </div>
         <p className="mt-4 text-sm text-paper/60">{h.note}</p>
 
-        <div className="mt-14 border border-paper/15 sm:mt-20">
-          <ul className="grid grid-cols-2 lg:grid-cols-4">
-            {h.proofs.map((p, i) => (
-              <li
-                key={p.metric}
-                className={`border-paper/15 ${i % 2 === 1 ? "border-l" : ""} ${i >= 2 ? "border-t lg:border-t-0" : ""} ${i === 2 ? "lg:border-l" : ""}`}
-              >
-                <Link href={localize(p.href)} className="group flex h-full flex-col p-5 sm:p-7">
-                  <span aria-hidden className="h-0.5 w-7 bg-accent" />
-                  <span className="mt-4 whitespace-nowrap font-display text-[clamp(2.25rem,4.6vw,3.75rem)] font-extrabold leading-none tabular-nums">
+        {/* Cifras al aire, sin panel ni celdas (23-dic: fuera las cajas). */}
+        <div className="mt-14 sm:mt-20">
+          <ul className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4 lg:gap-x-10">
+            {h.proofs.map((p) => (
+              <li key={p.metric}>
+                <Link href={localize(p.href)} className="group flex h-full flex-col">
+                  <span className="whitespace-nowrap font-display text-[clamp(2.75rem,5.4vw,4.5rem)] font-extrabold leading-none tabular-nums text-accent">
                     {p.metric}
                   </span>
-                  <span className="mt-3 text-sm leading-snug text-paper/70">{p.label}</span>
-                  <span className="mt-auto flex items-center gap-1 pt-4 text-sm font-semibold group-hover:text-accent">
+                  <span className="mt-3 max-w-[16rem] text-[15px] leading-snug text-paper/75">{p.label}</span>
+                  <span className="mt-2 flex items-center gap-1 text-sm font-semibold text-paper/60 group-hover:text-accent">
                     {p.client}
                     <ArrowUpRight size={14} aria-hidden />
                   </span>
@@ -112,7 +109,7 @@ export function Hero() {
               </li>
             ))}
           </ul>
-          <div className="flex flex-wrap items-center gap-x-10 gap-y-4 border-t border-paper/15 px-5 py-5 sm:px-7">
+          <div className="mt-12 flex flex-wrap items-center gap-x-10 gap-y-4 sm:mt-16">
             <span className="font-display text-[12px] font-bold uppercase tracking-[0.14em] text-paper/50">{h.logosLabel}</span>
             {clientLogos.map((logo) => (
               <a

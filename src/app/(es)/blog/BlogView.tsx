@@ -97,14 +97,14 @@ export function BlogView({ posts }: { posts: Post[] }) {
             </form>
 
             {visibles.length === 0 ? (
-              <div className="border border-border p-6 sm:p-8">
+              <div className="border-t border-border pt-6 sm:pt-8">
                 <p className="measure text-lg leading-relaxed text-foreground">{b.searchNone}</p>
                 <button type="button" onClick={() => setQuery("")} className="btn-primary mt-6">
                   {b.searchAll}
                 </button>
               </div>
             ) : (
-              <ul className="grid grid-cols-1 gap-5 md:grid-cols-2">
+              <ul className="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2">
                 {visibles.map(({ post, orden, title, description, tags }) => (
                   <li key={post.slug}>
                     {/* Las dos primeras tarjetas se ven al cargar: sin animacion. El
@@ -113,9 +113,9 @@ export function BlogView({ posts }: { posts: Post[] }) {
                         orden tras filtrar: asi una tarjeta no cambia de modo de
                         animacion mientras se escribe en el buscador. */}
                     <Reveal priority={orden < 2} delay={(orden % 4) * 0.05} className="h-full">
-                      <Link href={localize(`/blog/${post.slug}`)} className="card group flex h-full flex-col !p-0">
+                      <Link href={localize(`/blog/${post.slug}`)} className="group flex h-full flex-col">
                         {post.cover && (
-                          <span className="relative block aspect-video w-full overflow-hidden border-b border-border">
+                          <span className="media aspect-video w-full">
                             <Image
                               src={post.cover}
                               alt=""
@@ -126,11 +126,11 @@ export function BlogView({ posts }: { posts: Post[] }) {
                             />
                           </span>
                         )}
-                        <span className="flex flex-1 flex-col p-6">
+                        <span className="flex flex-1 flex-col pt-4">
                         <h2 className="h-card text-foreground transition-colors group-hover:text-accent-text">
                           {title}
                         </h2>
-                        <p className="mb-4 mt-2 flex-1 text-sm leading-relaxed text-foreground-muted">{description}</p>
+                        <p className="mb-4 mt-2 line-clamp-2 text-sm leading-relaxed text-foreground-muted">{description}</p>
                         <p className="text-xs text-muted">
                           {post.publishedAt
                             ? new Date(post.publishedAt).toLocaleDateString(lang === "en" ? "en-GB" : "es-ES", {

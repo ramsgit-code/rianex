@@ -89,10 +89,10 @@ export function SobreMiView() {
         <p className="mb-4 eyebrow">
           {a.stackLabel}
         </p>
-        <div className="flex flex-wrap gap-2.5">
+        <div className="flex flex-wrap gap-x-5 gap-y-2">
           {a.stack.map((tech, i) => (
             <Reveal as="span" key={tech} delay={i * 0.03}>
-              <span className="inline-flex items-center border border-border bg-card px-3 py-1.5 text-sm text-foreground-muted">
+              <span className="inline-flex items-center text-sm text-foreground-muted">
                 {tech}
               </span>
             </Reveal>

@@ -689,6 +689,8 @@ Por orden de impacto:
 
 ## Hecho
 
+- **Web sin cajas y con menos texto (23-dic, PR #228).** Ramiro: «no me gusta tanta caja, necesito menos texto». `.card`, `.tag` y `.data-tag` pierden el recuadro en globals.css (bloque abierto con una línea fina arriba) y hay clase `.media` para fotogramas sin marco. Portada: cifras al aire sin panel, entradilla y rótulos de cifras más cortos. /servicios: fotogramas grandes sin caja, servicios sin vídeo en filas, párrafo largo y «qué te contamos cada mes» plegados en `<details>`. /casos-de-exito: una fila por caso (logo, frase, cifra, fotograma), sin recuadro de cifra ni Reto/Solución en la lista; la tabla citable, plegada. Fichas de servicio, sector, caso, ofertas, provincias, agentes, blog y landings: fuera recuadros; «En resumen» enseña la primera frase y pliega el resto (sigue en el HTML). No devolver bordes enteros ni rellenos de tarjeta.
+
 - **Portadas del blog en 3D, revertidas (23-dic, PR #226 y #227).** Se probaron renders 3D y a Ramiro no le gustaron; el blog vuelve a las portadas planas del PR #225. La composicion 3D (`portada-3d`) queda en ~/rianex-videos por si se retoma con otra direccion de arte.
 
 - **Portadas del blog (23-dic, PR #225).** 52 portadas diseñadas en Remotion (composición `portada-blog` en ~/rianex-videos, `scripts/portadas-blog.mjs`): un motivo por cluster (flujo, chat, embudo, sobres, kanban) con el acento de cada tema y variación determinista por slug. WebP 1280×720 en public/blog/portadas/ (314 KB las 52). Salen en las tarjetas de /blog (lazy) y bajo la cabecera de cada artículo; `blogCover()` en lib/blog.ts. Para un artículo nuevo: añadirlo al blog y ejecutar `node scripts/portadas-blog.mjs <slug>` en ~/rianex-videos.

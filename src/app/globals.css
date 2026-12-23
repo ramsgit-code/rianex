@@ -320,8 +320,9 @@ a {
   }
 
   /* ---------- Rótulo pequeño (chip de sector, etiqueta de lista) ---------- */
+  /* Desde el 23-dic sin recuadro: Ramiro veia demasiada caja. */
   .tag {
-    @apply mb-3 inline-flex w-fit items-center border border-foreground/25 px-2 py-1 font-display text-[12px] font-bold
+    @apply mb-3 inline-flex w-fit items-center font-display text-[12px] font-bold
            uppercase tracking-[0.1em] text-foreground-muted;
   }
 
@@ -330,16 +331,24 @@ a {
     @apply font-display text-[13px] font-bold uppercase tracking-[0.14em] text-muted;
   }
 
-  /* ---------- Tarjeta: sin relleno, línea fina, recta ---------- */
+  /* ---------- Bloque abierto (antes tarjeta con recuadro) ----------
+     Desde el 23-dic las tarjetas no llevan caja: una linea fina arriba y el
+     contenido al aire, como las listas de la portada. No devolver el borde
+     entero ni el relleno: Ramiro no quiere «tanta caja». */
   .card {
-    @apply relative overflow-hidden border border-border bg-card p-6 transition-colors duration-200;
+    @apply relative border-t border-border py-5 transition-colors duration-200;
   }
-  .card:hover {
-    @apply border-foreground/40;
+  a.card:hover {
+    @apply border-accent;
   }
 
   .glass {
-    @apply border border-border bg-card;
+    @apply border-t border-border;
+  }
+
+  /* Fotograma o video: sin marco, esquinas suaves. */
+  .media {
+    @apply relative block overflow-hidden rounded-lg;
   }
 
   /* ---------- Titulares: minúscula, ancho normal, tamaño contenido ---------- */
@@ -371,7 +380,7 @@ a {
   }
 
   .data-tag {
-    @apply inline-flex items-center gap-1.5 border border-border bg-card px-2 py-1
+    @apply inline-flex items-center gap-1.5
            font-mono text-[11px] font-medium tracking-tight text-foreground-muted;
   }
 }

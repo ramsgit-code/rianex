@@ -34,7 +34,7 @@ export const AGENTES_COPY = {
       "Los agentes de IA de Rianex, por el trabajo que dejan hecho: vender, operar, atender, planta, sala y legal. Qué consigue cada uno y qué servicios lleva dentro.",
     tag: "Agentes de IA",
     h1: "Agentes de IA que te dejan el trabajo hecho",
-    lead: "Lo que compras no es el agente: es el trabajo hecho. Aquí está cada uno por lo que consigue —vender, atender, operar— y, dentro, los servicios que lo componen, ya funcionando en clientes. Pincha uno y mira qué lleva dentro.",
+    lead: "Lo que compras no es el agente: es el trabajo hecho. Pincha uno y mira qué lleva dentro.",
     cta: "Pide el mapa de tu proceso",
     verDentro: "Ver qué lleva dentro",
     loHace: "Lo hace",
@@ -55,7 +55,7 @@ export const AGENTES_COPY = {
       "Rianex's AI agents, by the work they get done: selling, operations, patient care, plant, hospitality and legal. What each achieves and what is inside.",
     tag: "AI agents",
     h1: "AI agents that get the work done",
-    lead: "What you buy is not the agent: it is the work done. Here is each one by what it achieves — selling, answering customers, operations — with the services that make it up, already running at clients. Click one and see what is inside.",
+    lead: "What you buy is not the agent: it is the work done. Click one and see what is inside.",
     cta: "Get your free process map",
     verDentro: "See what is inside",
     loHace: "Done by",
@@ -122,15 +122,15 @@ export function AgentesView({ lang }: { lang: Lang }) {
         <div className="flex flex-col gap-14 sm:gap-20">
           {/* Las tarjetas: una por producto, enlazan a su sección. */}
           <Reveal priority>
-            <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 sm:gap-5">
+            <ul className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
               {productos.map((p) => (
                 <li key={p.slug}>
                   <Link
                     href={`#${p.slug}`}
-                    className="group flex h-full flex-col border border-border bg-card transition-colors hover:border-accent"
+                    className="group flex h-full flex-col"
                   >
                     {SERVICIO_VIDEO[PRODUCTO_VIDEO[p.slug]] && (
-                      <span className="relative block aspect-video w-full overflow-hidden border-b border-border">
+                      <span className="media aspect-video w-full">
                         <Image
                           src={SERVICIO_VIDEO[PRODUCTO_VIDEO[p.slug]].poster}
                           alt=""
@@ -145,7 +145,7 @@ export function AgentesView({ lang }: { lang: Lang }) {
                         </span>
                       </span>
                     )}
-                    <span className="flex flex-1 flex-col p-6">
+                    <span className="flex flex-1 flex-col pt-4">
                     <span className="eyebrow">{p.para}</span>
                     {/* El resultado manda; el nombre del producto es «quién lo hace». */}
                     <span className="mt-3 text-xl font-bold leading-snug tracking-[-0.02em] text-foreground">
@@ -154,7 +154,7 @@ export function AgentesView({ lang }: { lang: Lang }) {
                     <span className="mt-2 text-sm font-semibold text-foreground-muted">
                       {t.loHace} {p.nombre}
                     </span>
-                    <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-foreground underline decoration-accent decoration-2 underline-offset-4 group-hover:text-accent-text">
+                    <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-semibold text-foreground underline decoration-accent decoration-2 underline-offset-4 group-hover:text-accent-text">
                       {t.verDentro}
                       <ArrowRight size={15} aria-hidden />
                     </span>
@@ -180,7 +180,7 @@ export function AgentesView({ lang }: { lang: Lang }) {
                     return (
                       <figure className="lg:col-span-5">
                         {/* preload=none: solo carga el fotograma hasta que se pulsa. */}
-                        <video controls playsInline preload="none" poster={v.poster} className="aspect-video w-full border border-border bg-card">
+                        <video controls playsInline preload="none" poster={v.poster} className="aspect-video w-full rounded-lg bg-card">
                           <source src={v.src} type="video/mp4" />
                         </video>
                         {nota && <figcaption className="mt-2 text-xs text-muted">{nota}</figcaption>}
@@ -189,9 +189,9 @@ export function AgentesView({ lang }: { lang: Lang }) {
                   })()}
                 </div>
 
-                <ul className="mt-7 grid border-y border-border max-sm:divide-y max-sm:divide-border sm:grid-cols-2 sm:gap-5 sm:border-y-0">
+                <ul className="mt-7 grid border-t border-border sm:grid-cols-2 sm:gap-x-10">
                   {p.piezas.map((pieza) => (
-                    <li key={pieza.href} className="py-4 sm:border sm:border-border sm:bg-card sm:p-5">
+                    <li key={pieza.href} className="border-b border-border py-4 sm:py-5">
                       <h3 className="font-semibold text-foreground">{pieza.nombre}</h3>
                       <p className="mt-1.5 text-sm leading-relaxed text-foreground-muted">{pieza.texto}</p>
                       <Link

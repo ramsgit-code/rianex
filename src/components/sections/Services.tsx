@@ -71,7 +71,7 @@ export function Services() {
                     {video && (
                       <Link
                         href={localize(`/servicios/${videoSlug}`)}
-                        className={`group relative mt-6 block aspect-video w-full max-w-sm overflow-hidden border ${top ? "border-ink/25" : "border-paper/15"}`}
+                        className="group media mt-6 aspect-video w-full max-w-sm"
                       >
                         <Image
                           src={video.poster}
