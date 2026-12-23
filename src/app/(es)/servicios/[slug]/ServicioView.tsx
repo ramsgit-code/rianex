@@ -19,6 +19,7 @@ import { PageSources } from "@/components/PageSources";
 import { Answer } from "@/components/ui/Answer";
 import { Preguntas } from "@/components/ui/Preguntas";
 import { Plegado } from "@/components/ui/Plegado";
+import { RotuloCaso } from "@/components/ui/Fotograma";
 
 // Pagina de un servicio. Componente de servidor a proposito: todo el texto
 // (respuesta directa, FAQ, metodo) tiene que estar en el HTML que leen los
@@ -48,6 +49,7 @@ const LABELS = {
     forWho: "¿Para quién es?",
     includes: "¿Qué incluye?",
     moreDetail: "Más detalle",
+    kind: "Servicio",
     problemWho: "¿Qué problema resuelve y para quién es?",
     fitTitle: "¿Encaja con tu empresa?",
     moreFaqs: "Ver las demás preguntas",
@@ -84,6 +86,7 @@ const LABELS = {
     forWho: "Who is it for?",
     includes: "What is included?",
     moreDetail: "More detail",
+    kind: "Service",
     problemWho: "What problem does it solve and who is it for?",
     fitTitle: "Is it a fit for your company?",
     moreFaqs: "See the other questions",
@@ -272,31 +275,34 @@ export function ServicioView({ slug, lang }: { slug: string; lang: Lang }) {
         <JsonLd key={i} data={data} />
       ))}
       <PageShell tag={c.servicios.tag} title={base.title} description={base.tagline}
+        // Qué es esta página, antes del titular: un servicio (y de qué trabajo).
+        kicker={
+          <p className="eyebrow flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span className="text-foreground">{t.kind}</span>
+            {job && (
+              <>
+                <span aria-hidden className="h-4 w-px bg-foreground/30" />
+                {/* El trabajo del que es pieza, enlazado a su bloque en /servicios. */}
+                <Link href={`${href("/servicios")}#${job.id}`} className="inline-flex items-center gap-1 hover:text-foreground">
+                  {job.title}
+                  <ArrowUpRight size={13} aria-hidden />
+                </Link>
+              </>
+            )}
+          </p>
+        }
         // Sin este botón la ficha no tenía ninguna llamada a la consultoría
         // hasta el pie, y en móvil el del menú va escondido.
         cta={{ href: href("/diagnostico"), label: c.pageCta.button }}
       >
         <div className="flex flex-col gap-14 sm:gap-20">
-          {/* Volver y, en la misma línea, el trabajo del que este servicio es pieza. */}
-          <div className="-mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
-            <Link
-              href={href("/servicios")}
-              className="inline-flex items-center gap-1.5 text-foreground-muted hover:text-foreground"
-            >
-              <ArrowLeft size={15} />
-              {t.back}
-            </Link>
-            {job && (
-              <Link
-                href={`${href("/servicios")}#${job.id}`}
-                className="inline-flex items-center gap-1 text-foreground-muted hover:text-foreground"
-              >
-                {c.servicios.partOf}:
-                <span className="font-semibold text-foreground">{job.title}</span>
-                <ArrowUpRight size={14} aria-hidden />
-              </Link>
-            )}
-          </div>
+          <Link
+            href={href("/servicios")}
+            className="-mt-4 inline-flex items-center gap-1.5 self-start text-sm text-foreground-muted hover:text-foreground"
+          >
+            <ArrowLeft size={15} />
+            {t.back}
+          </Link>
 
           {/* Respuesta directa: lo primero que extrae un buscador o un asistente. */}
           {/* priority: en movil es lo mas grande del primer pantallazo (LCP). */}
@@ -427,7 +433,9 @@ export function ServicioView({ slug, lang }: { slug: string; lang: Lang }) {
                     <li key={cs} className="py-6">
                       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                         <div>
-                          <p className="eyebrow">{ficha.sector}</p>
+                          <p>
+                            <RotuloCaso lang={lang}>{ficha.sector}</RotuloCaso>
+                          </p>
                           <h3 className="h-sub mt-2 text-foreground">{ficha.client}</h3>
                           <p className="mt-1 text-sm font-medium text-accent">{ficha.tag}</p>
                         </div>

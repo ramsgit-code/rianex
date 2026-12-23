@@ -1,6 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Check, Play } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { PageShell } from "@/components/layout/PageShell";
 import { JsonLd } from "@/components/JsonLd";
 import { Reveal } from "@/components/Reveal";
@@ -8,6 +7,7 @@ import { AGENTES_PATH, PRODUCTOS_POR_IDIOMA } from "@/lib/agentes";
 import { SERVICIO_VIDEO } from "@/lib/servicio-media";
 import { localizePath, type Lang } from "@/lib/i18n";
 import { ORGANIZATION_ID, SITE_URL } from "@/lib/seo";
+import { PantallaServicio } from "@/components/ui/Fotograma";
 
 // Agentes de IA de Rianex como productos con nombre (21-dic-2026, idea de
 // Ramiro): Rianex Growth, Ops, Care, Industry, Resto y Legal. Arriba, las
@@ -130,20 +130,11 @@ export function AgentesView({ lang }: { lang: Lang }) {
                     className="group flex h-full flex-col"
                   >
                     {SERVICIO_VIDEO[PRODUCTO_VIDEO[p.slug]] && (
-                      <span className="media aspect-video w-full">
-                        <Image
-                          src={SERVICIO_VIDEO[PRODUCTO_VIDEO[p.slug]].poster}
-                          alt=""
-                          fill
-                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                          loading="lazy"
-                          className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-                        />
-                        <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 bg-ink/80 px-2.5 py-1 font-display text-[11px] font-bold uppercase tracking-[0.12em] text-paper">
-                          <Play size={10} aria-hidden className="fill-current" />
-                          {t.video}
-                        </span>
-                      </span>
+                      <PantallaServicio
+                        src={SERVICIO_VIDEO[PRODUCTO_VIDEO[p.slug]].ui}
+                        lang={lang}
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      />
                     )}
                     <span className="flex flex-1 flex-col pt-4">
                     <span className="eyebrow">{p.para}</span>

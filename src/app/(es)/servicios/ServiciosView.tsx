@@ -1,15 +1,15 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Play } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { useLang } from "@/components/LanguageProvider";
 import { PageShell } from "@/components/layout/PageShell";
 import { SERVICIO_VIDEO } from "@/lib/servicio-media";
+import { PantallaServicio, RotuloCaso } from "@/components/ui/Fotograma";
 import { sectoresDe, sectoresRotulo } from "@/lib/content";
 
 export function ServiciosView() {
-  const { c, localize } = useLang();
+  const { c, lang, localize } = useLang();
   const s = c.servicios;
 
   return (
@@ -38,9 +38,12 @@ export function ServiciosView() {
                     {group.proof.metric}
                   </span>
                   <span className="text-sm leading-snug text-foreground-muted">
+                    <span className="mb-1 block">
+                      <RotuloCaso lang={lang}>{group.proof.client}</RotuloCaso>
+                    </span>
                     {group.proof.label}
                     <span className="mt-1 flex items-center gap-1 font-semibold text-foreground group-hover:text-accent">
-                      {group.proof.client}
+                      {lang === "en" ? "Read the case" : "Ver el caso"}
                       <ArrowUpRight size={13} aria-hidden />
                     </span>
                   </span>
@@ -62,20 +65,11 @@ export function ServiciosView() {
                       {conVideo.map((item) => (
                         <li key={item.slug} id={item.slug} className="scroll-mt-24">
                           <Link href={localize(`/servicios/${item.slug}`)} className="group block">
-                            <span className="media aspect-video w-full">
-                              <Image
-                                src={SERVICIO_VIDEO[item.slug].poster}
-                                alt=""
-                                fill
-                                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                                loading="lazy"
-                                className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-                              />
-                              <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 bg-ink/80 px-2.5 py-1 font-display text-[11px] font-bold uppercase tracking-[0.12em] text-paper">
-                                <Play size={10} aria-hidden className="fill-current" />
-                                {s.video}
-                              </span>
-                            </span>
+                            <PantallaServicio
+                              src={SERVICIO_VIDEO[item.slug].ui}
+                              lang={lang}
+                              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                            />
                             <span className="mt-4 flex items-start justify-between gap-3">
                               <span className="h-item text-foreground group-hover:text-accent">{item.title}</span>
                               <ArrowUpRight size={18} aria-hidden className="mt-0.5 shrink-0 text-muted group-hover:text-accent" />

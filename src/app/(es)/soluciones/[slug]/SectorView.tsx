@@ -1,6 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Play } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { PageShell } from "@/components/layout/PageShell";
 import { Reveal } from "@/components/Reveal";
 import { JsonLd } from "@/components/JsonLd";
@@ -18,6 +17,7 @@ import { LASTMOD } from "@/lib/lastmod";
 import { fuentesSector } from "@/lib/fuentes";
 import { PageSources } from "@/components/PageSources";
 import { Answer } from "@/components/ui/Answer";
+import { FotogramaCaso, RotuloCaso } from "@/components/ui/Fotograma";
 
 // Pagina de un sector. Componente de servidor por lo mismo que la de cada
 // servicio: el texto tiene que estar en el HTML que leen los rastreadores.
@@ -31,9 +31,7 @@ const LABELS = {
     after: "Y después, lo operamos nosotros",
     afterText:
       "Por una cuota mensual revisamos lo que hacen los agentes, corregimos los fallos, controlamos lo que cuesta la IA y cada mes te contamos el resultado contra lo que medimos al empezar. Tu equipo no tiene que aprender ni vigilar ninguna herramienta. Si un día lo dejas, te llevas el sistema documentado.",
-    caseLabel: "Caso real",
     readCase: "Leer el caso completo",
-    caseVideo: "Míralo en un minuto",
     moreDetail: "Más detalle",
     faq: "Preguntas frecuentes",
     moreFaqs: "Ver las demás preguntas",
@@ -48,9 +46,7 @@ const LABELS = {
     after: "After that, we run it",
     afterText:
       "For a monthly fee we review what the agents do, fix failures, keep the AI bill under control and report every month on the result against what we measured at the start. Your team does not have to learn or watch over any tool. If you ever leave, you take the documented system with you.",
-    caseLabel: "Real case",
     readCase: "Read the full case study",
-    caseVideo: "Watch it in a minute",
     moreDetail: "More detail",
     faq: "Frequently asked questions",
     moreFaqs: "See the other questions",
@@ -277,8 +273,8 @@ export function SectorView({ slug, lang }: { slug: string; lang: Lang }) {
             <Reveal>
               <section className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
                 <div className={casoVideo ? "lg:col-span-5" : "lg:col-span-12"}>
-                  <p className="eyebrow">
-                    {t.caseLabel} · {caso.sector}
+                  <p>
+                    <RotuloCaso lang={lang}>{caso.sector}</RotuloCaso>
                   </p>
                   <h2 className="h-sub mt-2 text-foreground">{caso.client}</h2>
                   <p className="mt-5 font-display text-6xl font-extrabold leading-none tabular-nums text-accent sm:text-7xl">
@@ -296,19 +292,9 @@ export function SectorView({ slug, lang }: { slug: string; lang: Lang }) {
                 {casoVideo && (
                   <Link
                     href={href(`/casos-de-exito/${caso.slug}`)}
-                    className="group media aspect-video w-full lg:col-span-7"
+                    className="group block w-full lg:col-span-7"
                   >
-                    <Image
-                      src={casoVideo.poster}
-                      alt=""
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 700px"
-                      className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-                    />
-                    <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 bg-ink/80 px-2.5 py-1 font-display text-[11px] font-bold uppercase tracking-[0.12em] text-paper">
-                      <Play size={10} aria-hidden className="fill-current" />
-                      {t.caseVideo}
-                    </span>
+                    <FotogramaCaso src={casoVideo.poster} lang={lang} sizes="(max-width: 1024px) 100vw, 700px" />
                   </Link>
                 )}
               </section>
