@@ -1,0 +1,112 @@
+---
+title: "Automatizar pedidos y albaranes con IA sin cambiar de ERP"
+description: "Leer cada pedido y albarán, cargarlos en tu ERP y casarlos con la factura, dejando para una persona solo lo que no cuadra. Cómo funciona y qué mirar."
+date: "2026-12-23"
+tags: ["automatización", "ia", "pedidos", "albaranes", "erp", "distribución"]
+cluster: "automatizacion-ia"
+author: "Ramiro Pérez Rodero"
+linkPolicy: "follow"
+draft: false
+---
+
+Automatizar pedidos y albaranes con IA es, en la práctica, dejar de teclear. Un pedido llega por correo, por WhatsApp o en un PDF, y en vez de que alguien copie el cliente, las referencias y las cantidades en el ERP, el sistema lo lee y lo deja cargado. Cuando llega el albarán, lo cruza con ese pedido. Cuando llega la factura del proveedor, la cruza con los dos. A una persona solo le llega lo que no cuadra. No hace falta cambiar de ERP: el flujo se monta sobre el que ya usas.
+
+Esto importa sobre todo en distribución, en mayoristas y en fábricas, donde cada día entran decenas de pedidos con formatos distintos y donde cuadrar lo que pediste, lo que llegó y lo que te facturan se hace a mano, línea por línea.
+
+## Los tres documentos que no cuadran solos
+
+El trabajo pesado no es leer un pedido. Es que un pedido, un albarán y una factura hablan del mismo envío y casi nunca dicen lo mismo, y comprobarlo a mano es lento y se escapa.
+
+Un ejemplo que verá cualquiera que trabaje en una distribuidora. Pides 100 cajas. El albarán que llega con la mercancía dice que han entrado 98, porque faltaban dos. La factura del proveedor, en cambio, te cobra 100. Si nadie cruza los tres documentos, pagas dos cajas que no recibiste. Multiplica eso por cientos de pedidos al mes y el dinero que se escapa deja de ser una anécdota.
+
+Cruzar pedido, albarán y factura es lo que en inglés llaman three-way matching, y es justo lo que una persona hace con la vista cansada al final del mes. La IA lo hace en cada documento, en cuanto entra: compara cantidades, referencias y precios entre los tres, da por bueno lo que coincide dentro de la tolerancia que tú fijes, y aparta lo que no, con el motivo. Lo que llega bien se registra solo. Lo que no, lo ve una persona con los tres documentos delante.
+
+Aquí está casi todo el valor de automatizar esta parte. Leer el pedido ahorra tecleo; casar los tres documentos ahorra dinero.
+
+## Cómo funciona el flujo, de principio a fin
+
+El recorrido tiene cinco tramos, y el último es de una persona.
+
+**Entrada.** Los pedidos llegan por donde ya llegan: correo, WhatsApp, un PDF adjunto, una hoja de cálculo, o por EDI si trabajas así. El flujo recoge cada uno, venga como venga.
+
+**Lectura.** La IA lee el documento y saca los datos a nivel de cabecera y de línea: cliente o proveedor, referencias, cantidades, precios, fechas de entrega. Aguanta que cada proveedor use su formato, porque entiende lo que pone, no una plantilla fija.
+
+**Comprobación contra tu catálogo.** Antes de cargar nada, el flujo comprueba los datos contra los maestros de tu ERP: que la referencia exista, que el precio sea el pactado, que el cliente esté dado de alta. Una referencia que no está en tu catálogo se marca en vez de inventarse.
+
+**Casado y registro.** El pedido se carga en el ERP. Cuando llega el albarán, se cruza con el pedido; cuando llega la factura, con los dos. Lo que cuadra se registra con su rastro, y la cantidad que confirma el albarán actualiza la recepción y el stock, para que las existencias reflejen lo que de verdad entró.
+
+**Revisión de lo que no cuadra.** Las discrepancias, una cantidad que no coincide, un precio distinto, una referencia desconocida, un posible duplicado, paran en manos de una persona, con todo el contexto delante para decidir en segundos. No se trata de quitar la revisión, sino de que caiga solo donde hay algo que mirar.
+
+Los pedidos suelen entrar por correo, así que este flujo se apoya en el de [clasificar el correo de la empresa](/blog/clasificar-correo-con-ia), que decide que un correo es un pedido y lo manda aquí. Y la factura que cierra el casado se procesa como contamos en [automatizar facturas con IA](/blog/automatizar-facturas-con-ia). Son tres piezas del mismo engranaje.
+
+## ¿Un módulo del ERP, un software de pedidos o un flujo a medida?
+
+Lo primero es no montar a medida lo que una herramienta estándar ya hace bien.
+
+Si tu ERP ya captura los pedidos de forma decente y tus proveedores te mandan todo en el mismo formato, puede que su módulo te baste. No montes nada encima para resolver lo que una casilla ya resuelve.
+
+Si encajas en un software de gestión de pedidos de los que se venden cerrados, y su forma de trabajar se parece a la tuya, es una opción válida. Pruébalo antes de construir.
+
+Un flujo a medida empieza a compensar cuando los pedidos llegan en muchos formatos distintos, cuando hay que casarlos con albaranes y facturas, y cuando el proceso cruza sistemas que no se hablan entre sí: el correo por un lado, el ERP por otro, una hoja de cálculo de stock en medio. Ahí un módulo estándar se queda corto, porque resuelve la captura pero no el recorrido completo ni el casado entre documentos.
+
+La forma barata de decidir es medir antes. Cuántos pedidos y albaranes entran al día, cuánto tarda alguien en teclear cada uno y en cuadrarlos, cuántos errores de más o de menos se cuelan en un mes. Con esos números sabes si el problema da para automatizarlo. Lo contamos en [cómo medir un proceso antes de automatizarlo](/blog/medir-un-proceso-antes-de-automatizarlo).
+
+Conviene saber además que las facturas de proveedor van camino de ser electrónicas y estructuradas. El [calendario de la factura electrónica de la AEAT](https://sede.agenciatributaria.gob.es/Sede/iva/factura-electronica/calendario-implantacion.html) marca su obligatoriedad entre 2027 y 2028. Cuando una factura llega en formato estructurado, el casado con el albarán y el pedido es aún más fiable, porque los datos ya vienen marcados y no hay que interpretarlos.
+
+## Qué puede salir mal, y cómo lo evitamos
+
+Automatizar pedidos y albaranes tiene fallos propios. Estos son los que vemos.
+
+La IA lee mal una cantidad o una referencia. Pasa con documentos de mala calidad o escritos a mano. Por eso nada se carga sin comprobar contra tu catálogo y sin que los números cuadren; lo dudoso se aparta para revisión.
+
+Una referencia no existe en tu catálogo. En vez de crear una línea inventada, el sistema la marca para que una persona decida si es un alta nueva o un error.
+
+Se cuela un pedido o un albarán duplicado. Se comprueba contra lo ya registrado antes de crear nada, y un duplicado se detiene antes de llegar al ERP, con aviso de con qué documento choca.
+
+Una discrepancia pasa desapercibida. Es el fallo que cuesta dinero, y es justo el que este flujo ataca: lo que no casa entre pedido, albarán y factura no se registra solo, va a una persona.
+
+El coste de la IA se dispara. Leer miles de documentos al mes con el modelo más potente sale caro y pocas veces hace falta. Se mide el gasto, se usa el modelo justo para cada tarea y se pone un tope.
+
+## Lo que montamos en Rianex
+
+En Rianex esto es parte de operaciones y papeleo: que el trabajo de oficina salga solo con las herramientas que ya tienes. No vendemos otro ERP ni otro software de pedidos. Montamos el flujo que lee pedidos y albaranes, los carga en tu ERP y los casa con la factura, lo operamos nosotros y respondemos de que funcione. Cada mes te decimos cuántos documentos entraron solos, cuántos fueron a revisión y qué discrepancias se cazaron.
+
+Para distribución e industria lo tratamos en [software de operaciones para industria y logística](/soluciones/industria-logistica), donde montamos la aplicación que sustituye a la hoja de cálculo y la conectamos con tu ERP. Y cuando la herramienta que hace falta no existe, la [desarrollamos a medida](/servicios/desarrollo-software-a-medida).
+
+Para ver la parte de lectura sin montar nada, hicimos una herramienta con diez correos de una distribuidora, pedidos y albaranes incluidos. Puedes [probar el clasificador de correo](/herramientas/clasificador-correo-distribuidora) y ver qué haría con cada uno.
+
+Para mirar tu caso, el primer paso es una consultoría gratuita de 30 minutos: dibujamos tu proceso, te decimos qué automatizar primero y cuánto costaría, y el mapa te lo quedas. Lo tienes también en nuestro servicio de [automatización de procesos con IA](/servicios/automatizacion-procesos-ia).
+
+## Preguntas frecuentes
+
+### ¿Qué pedidos puede leer la IA: los de correo, WhatsApp, PDF, EDI?
+
+Todos esos. El flujo recoge el pedido venga como venga, y saca los datos aunque cada proveedor use su propio formato. Si ya trabajas por EDI, se integra con él.
+
+### ¿Necesito cambiar de ERP para usarlo?
+
+No. El flujo se monta sobre el ERP que ya usas y carga en él. Cambiar de ERP es una decisión aparte que tomas tú si quieres.
+
+### ¿Qué es casar el albarán con la factura y por qué importa?
+
+Es comprobar que lo que pediste, lo que te entregaron y lo que te facturan coinciden. Importa porque, cuando no coinciden y nadie lo ve, pagas cosas que no recibiste. El sistema lo cruza en cada documento y aparta lo que no cuadra.
+
+### ¿Qué pasa si llega menos de lo pedido o el precio no cuadra?
+
+El flujo lo detecta al casar los tres documentos y lo aparta como discrepancia, con el detalle, para que una persona decida. No se registra como si cuadrara.
+
+### ¿Y si la diferencia acaba en una devolución o una nota de abono?
+
+Cuando el albarán confirma que llegó de menos y la factura cobra de más, la discrepancia se aparta con el detalle para reclamarla al proveedor. Si procede una nota de abono, queda anotada contra el pedido, y el casado se cierra cuando el abono entra. Así la diferencia ni se pierde ni se paga de más.
+
+### ¿Y si la IA lee mal una cantidad o una referencia?
+
+Se comprueba contra tu catálogo y contra el resto de documentos antes de cargar nada. Lo que no cuadra no entra solo; lo revisa una persona.
+
+### ¿Sirve para una distribuidora pequeña o solo para grandes?
+
+Sirve a partir de un volumen que justifique montarlo, no de un tamaño de empresa. La forma de saberlo es medir cuántos pedidos y albaranes tecleas al mes y cuánto tiempo se va en cuadrarlos.
+
+### ¿Qué mueve el precio?
+
+Sobre todo tres cosas: cuántos pedidos y albaranes entran al mes, cuántos formatos distintos usan tus proveedores y cuántos sistemas hay que conectar. Con eso medido, el precio va cerrado por escrito y la implantación suele llevar unas semanas.

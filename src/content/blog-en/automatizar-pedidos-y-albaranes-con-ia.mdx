@@ -1,0 +1,113 @@
+---
+title: "Automating orders and delivery notes with AI without changing your ERP"
+seoTitle: "Automating orders and delivery notes with AI"
+description: "Read every order and delivery note, load them into your ERP and match them to the invoice, leaving a person only what does not add up. How it works."
+date: "2026-12-23"
+tags: ["automation", "ai", "orders", "delivery notes", "erp", "distribution"]
+cluster: "automatizacion-ia"
+author: "Ramiro Pérez Rodero"
+linkPolicy: "follow"
+draft: false
+---
+
+Automating orders and delivery notes with AI means, in practice, no more typing. An order arrives by email, on WhatsApp or as a PDF, and instead of someone copying the customer, the product codes and the quantities into the ERP, the system reads it and loads it. When the delivery note arrives, it matches it against that order. When the supplier's invoice arrives, it matches it against both. A person only gets what does not add up. You do not need to change your ERP: the workflow is built on top of the one you already use.
+
+This matters most in distribution, wholesale and manufacturing, where dozens of orders in different formats come in every day and where checking what you ordered, what arrived and what you are being invoiced for is done by hand, line by line.
+
+## The three documents that never match on their own
+
+The heavy work is not reading an order. It is that an order, a delivery note and an invoice describe the same shipment and almost never say the same thing, and checking that by hand is slow and things slip through.
+
+Here is an example anyone who works at a distributor will recognise. You order 100 boxes. The delivery note that comes with the goods says 98 arrived, because two were missing. The supplier's invoice, on the other hand, charges you for 100. If nobody cross-checks the three documents, you pay for two boxes you never received. Multiply that by hundreds of orders a month and the money slipping away stops being an anecdote.
+
+Cross-checking order, delivery note and invoice is what is called three-way matching, and it is exactly what a person does with tired eyes at the end of the month. AI does it on every document, as soon as it comes in: it compares quantities, product codes and prices across the three, accepts what matches within the tolerance you set, and sets aside what does not, with the reason. What arrives correct is recorded automatically. What does not is seen by a person with the three documents in front of them.
+
+This is where almost all the value of automating this part lies. Reading the order saves typing; matching the three documents saves money.
+
+## How the workflow runs, start to finish
+
+The process has five stages, and the last one belongs to a person.
+
+**Intake.** Orders come in the way they already do: email, WhatsApp, an attached PDF, a spreadsheet, or EDI if that is how you work. The workflow picks up each one, however it arrives.
+
+**Reading.** The AI reads the document and pulls out the data at header and line level: customer or supplier, product codes, quantities, prices, delivery dates. It copes with each supplier using its own format, because it understands what the document says rather than relying on a fixed template.
+
+**Checking against your catalogue.** Before loading anything, the workflow checks the data against your ERP's master data: that the product code exists, that the price is the agreed one, that the customer is set up. A product code that is not in your catalogue is flagged instead of being made up.
+
+**Matching and recording.** The order is loaded into the ERP. When the delivery note arrives, it is matched against the order; when the invoice arrives, against both. What matches is recorded with its audit trail, and the quantity confirmed by the delivery note updates the goods receipt and the stock, so inventory reflects what actually came in.
+
+**Review of what does not match.** Discrepancies (a quantity that does not match, a different price, an unknown product code, a possible duplicate) stop with a person, with all the context in front of them to decide in seconds. The point is not to remove the review, but to make it land only where there is something to look at.
+
+Orders usually come in by email, so this workflow builds on the one that [classifies the company's email](/en/blog/clasificar-correo-con-ia), which decides that an email is an order and sends it here. And the invoice that closes the match is processed as we describe in [automating invoices with AI](/en/blog/automatizar-facturas-con-ia). They are three parts of the same machine.
+
+## An ERP module, order management software or a custom workflow?
+
+The first rule is not to build custom what a standard tool already does well.
+
+If your ERP already captures orders reasonably well and your suppliers send everything in the same format, its module may be enough. Do not build anything on top to solve what a checkbox already solves.
+
+If you fit an off-the-shelf order management package, and the way it works resembles the way you work, it is a valid option. Try it before building.
+
+A custom workflow starts to pay off when orders arrive in many different formats, when they have to be matched with delivery notes and invoices, and when the process crosses systems that do not talk to each other: email on one side, the ERP on the other, a stock spreadsheet in the middle. That is where a standard module falls short, because it handles capture but not the full process or the matching between documents.
+
+The cheap way to decide is to measure first. How many orders and delivery notes come in each day, how long it takes someone to type each one and reconcile them, how many over or under errors get through in a month. With those numbers you know whether the problem is big enough to automate. We cover it in [how to measure a process before automating it](/en/blog/medir-un-proceso-antes-de-automatizarlo).
+
+It is also worth knowing that supplier invoices are on their way to being electronic and structured. The [AEAT's e-invoicing timetable](https://sede.agenciatributaria.gob.es/Sede/iva/factura-electronica/calendario-implantacion.html) makes it mandatory between 2027 and 2028. When an invoice arrives in a structured format, matching it with the delivery note and the order is even more reliable, because the data already comes tagged and does not need interpreting.
+
+## What can go wrong, and how we prevent it
+
+Automating orders and delivery notes has its own failure points. These are the ones we see.
+
+The AI misreads a quantity or a product code. It happens with poor-quality or handwritten documents. That is why nothing is loaded without checking it against your catalogue and without the numbers adding up; anything doubtful is set aside for review.
+
+A product code does not exist in your catalogue. Instead of creating a made-up line, the system flags it so a person can decide whether it is a new item or a mistake.
+
+A duplicate order or delivery note gets in. Everything is checked against what is already recorded before anything is created, and a duplicate is stopped before it reaches the ERP, with an alert saying which document it clashes with.
+
+A discrepancy goes unnoticed. This is the failure that costs money, and it is exactly the one this workflow targets: anything that does not match between order, delivery note and invoice is not recorded automatically, it goes to a person.
+
+The AI bill runs away. Reading thousands of documents a month with the most powerful model is expensive and rarely necessary. We measure the spend, use the right model for each task and set a cap.
+
+## What we build at Rianex
+
+At Rianex this is part of operations and paperwork: making office work run on its own with the tools you already have. We do not sell another ERP or another order management package. We build the workflow that reads orders and delivery notes, loads them into your ERP and matches them with the invoice, we run it and we are answerable for it working. Every month we tell you how many documents went through on their own, how many went to review and which discrepancies were caught.
+
+For distribution and manufacturing we cover it in [operations software for industry and logistics](/en/soluciones/industria-logistica), where we build the application that replaces the spreadsheet and connect it to your ERP. And when the tool you need does not exist, we [build it to measure](/en/servicios/desarrollo-software-a-medida).
+
+So you can see the reading part without setting anything up, we made a tool with ten emails from a distributor, orders and delivery notes included. You can [try the email classifier](/en/herramientas/clasificador-correo-distribuidora) and see what it would do with each one.
+
+To look at your case, the first step is a free 30-minute consultation: we map your process, tell you what to automate first and what it would cost, and you keep the map. It is also part of our [AI process automation](/en/servicios/automatizacion-procesos-ia) service.
+
+## Frequently asked questions
+
+### Which orders can the AI read: email, WhatsApp, PDF, EDI?
+
+All of those. The workflow picks up the order however it arrives, and extracts the data even if each supplier uses its own format. If you already work with EDI, it integrates with it.
+
+### Do I need to change my ERP to use it?
+
+No. The workflow is built on the ERP you already use and loads data into it. Changing ERP is a separate decision you make yourself if you want to.
+
+### What does matching the delivery note with the invoice mean, and why does it matter?
+
+It means checking that what you ordered, what was delivered and what you are invoiced for all agree. It matters because, when they do not and nobody notices, you pay for things you did not receive. The system cross-checks every document and sets aside what does not match.
+
+### What happens if less arrives than was ordered or the price does not match?
+
+The workflow detects it when matching the three documents and sets it aside as a discrepancy, with the details, so a person can decide. It is not recorded as if it matched.
+
+### And if the difference ends in a return or a credit note?
+
+When the delivery note confirms that less arrived and the invoice overcharges, the discrepancy is set aside with the details so you can claim it from the supplier. If a credit note is due, it is logged against the order, and the match closes when the credit note comes in. That way the difference is neither lost nor overpaid.
+
+### And if the AI misreads a quantity or a product code?
+
+It is checked against your catalogue and against the other documents before anything is loaded. What does not match does not go in automatically; a person reviews it.
+
+### Does it work for a small distributor or only for large ones?
+
+It works from a volume that justifies building it, not from a company size. The way to find out is to measure how many orders and delivery notes you type each month and how much time goes into reconciling them.
+
+### What drives the price?
+
+Mainly three things: how many orders and delivery notes come in each month, how many different formats your suppliers use and how many systems need connecting. With that measured, the price is fixed in writing and implementation usually takes a few weeks.

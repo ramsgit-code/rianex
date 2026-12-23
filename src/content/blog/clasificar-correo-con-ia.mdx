@@ -1,0 +1,120 @@
+---
+title: "Clasificar el correo de tu empresa con IA"
+description: "Enrutar el correo operativo de los buzones compartidos (info@, pedidos@, facturas@) al sitio correcto y convertirlo en tarea, sin cambiar de correo ni de CRM."
+date: "2026-12-23"
+tags: ["automatización", "ia", "correo", "clasificación", "buzones compartidos"]
+cluster: "automatizacion-ia"
+author: "Ramiro Pérez Rodero"
+linkPolicy: "follow"
+draft: false
+---
+
+Clasificar el correo de tu empresa con IA no es ordenar tu bandeja personal de Gmail. Es coger el correo operativo que entra en los buzones compartidos, el info@, el pedidos@, el facturas@, y decidir, correo a correo, de qué va, de qué cliente es, si corre prisa y qué hay que hacer con él. Abrir una tarea, cargar un pedido, pasar el asunto a la persona que lo resuelve. La IA hace esa primera lectura y el reparto. Tu equipo deja de distribuir el correo a mano y pasa a resolver lo que le llega ya ordenado.
+
+La diferencia con lo que hace un filtro de toda la vida es grande. Un filtro mueve correos según palabras fijas en el asunto o el remitente. La IA entiende lo que pone dentro, aunque cada cliente lo escriba a su manera, y por eso acierta donde una regla rígida falla.
+
+## Qué es clasificar el correo con IA, y qué no es
+
+Hay tres cosas distintas que se llaman parecido, y conviene separarlas antes de seguir.
+
+Organizar tu Gmail personal con IA es ponerte etiquetas y resúmenes en tu propia bandeja. Es útil para ti, pero no resuelve el trabajo de una empresa.
+
+Clasificar tickets de soporte es lo que ya hace un programa de atención al cliente como un helpdesk: ordena las consultas que entran por su canal. Si atiendes mucho soporte y ya tienes una de esas herramientas, esa parte la hace ella.
+
+Clasificar el correo operativo de la empresa es otra cosa: el correo compartido que dispara trabajo en varios sitios. Un pedido que hay que cargar en el ERP, una factura que va a contabilidad, un cambio de dirección que toca actualizar en el CRM, una queja que necesita a una persona hoy. Ese correo no vive en un solo programa, y ahí es donde un flujo a medida gana. El resto de este artículo va de este tercer caso.
+
+## Qué decide la IA en cada correo
+
+Un clasificador útil no se limita a poner una etiqueta. En cada correo decide cuatro cosas.
+
+De qué trata. Si es un pedido, una factura, un cobro, una incidencia, una consulta comercial o un cambio de datos.
+
+De quién es. Qué cliente o proveedor lo manda, para asociarlo a su ficha sin buscarlo a mano.
+
+Cuánta prisa corre. Un correo que dice que una entrega no ha llegado no es lo mismo que una consulta de catálogo, y el sistema lo nota por lo que pone.
+
+Qué hay que hacer. La acción concreta: abrir una tarea con su plazo, cargar los datos en el sistema que toque, o avisar a una persona.
+
+Un ejemplo. Entra un correo que dice «no me ha llegado el pedido 4480». El sistema lo marca como incidencia, lo asocia al cliente de ese pedido, lo trata como urgente y abre una tarea para quien lleva la logística, en vez de dejarlo en la cola con los demás.
+
+Para ver esto sin montar nada, hicimos una herramienta con diez correos reales de una distribuidora. Puedes [probar el clasificador de correo](/herramientas/clasificador-correo-distribuidora) sin registrarte y ver qué haría con cada uno: una factura, un pedido, un cobro, un cambio de dirección. Enseña también lo que no hace sin ampliarlo, que es tan importante como lo que sí.
+
+## Cómo funciona el flujo, de principio a fin
+
+El recorrido completo tiene cinco tramos, y en uno de ellos manda una persona.
+
+**Entrada.** El flujo vigila los buzones compartidos acordados y recoge cada correo nuevo, con sus adjuntos.
+
+**Clasificación.** La IA lee el correo y decide las cuatro cosas de antes: tipo, cliente, urgencia y acción. Lo hace con lo que pone el texto, no con reglas fijas, así que aguanta que cada remitente escriba distinto.
+
+**Enrutado.** Con esa clasificación, tus reglas deciden dónde va cada correo. Un pedido abre una tarea en el CRM y, si procede, se carga en el ERP. Una factura entra en el flujo de contabilidad. Una incidencia urgente avisa a la persona de guardia. Las reglas las pones tú; la IA solo decide a cuál se parece cada correo.
+
+**Acción y registro.** Lo que el sistema tiene claro se convierte en la tarea o el registro que corresponde, con su rastro de qué correo lo originó.
+
+**Revisión humana.** Lo que no está claro, lo sensible o lo que supere un umbral que tú marques queda en manos de una persona, con el correo y la propuesta delante. Y si el sistema redacta una respuesta, la deja en borrador para que alguien la apruebe antes de salir, no la envía a ciegas. Empezar por borradores y no por el envío automático es la forma sensata de arrancar, y luego se amplía lo que demuestre acertar.
+
+El resultado no es un buzón vacío por arte de magia. Es que el correo llega repartido, con la tarea abierta, y tu equipo mira primero lo urgente y lo dudoso en vez de abrirlo todo para ver qué cae.
+
+## ¿Un plugin de correo, un helpdesk o un flujo a medida?
+
+Lo primero es no montar a medida lo que una herramienta estándar ya resuelve.
+
+Si lo que quieres es ordenar una bandeja personal, un complemento de IA para Gmail u Outlook te vale y es barato. No hace falta más.
+
+Si atiendes un volumen alto de soporte por correo y quieres clasificar y responder consultas de clientes, un programa de helpdesk con IA está pensado para eso. Si ya tienes uno, aprovéchalo antes de montar nada.
+
+Un flujo a medida compensa cuando el correo operativo dispara trabajo en varios sistemas a la vez y hay que enrutarlo por cliente y por tipo: el correo entra, y de ahí salen una tarea en el CRM, una línea en el ERP y un aviso a una persona. Eso ni un plugin de Gmail ni un helpdesk lo hacen, porque viven dentro de su propia herramienta y tu operación vive repartida entre varias.
+
+La forma barata de decidir es medir antes. Cuántos correos operativos entran al día, cuánto tarda alguien en leerlos y repartirlos, cuántos se traspapelan o se contestan tarde. Haz el cálculo con tus números: si repartir cada correo lleva dos minutos y entran doscientos al día, es más de seis horas diarias de alguien repartiendo correo. Lo contamos en [cómo medir un proceso antes de automatizarlo](/blog/medir-un-proceso-antes-de-automatizarlo).
+
+## Qué puede salir mal, y cómo lo evitamos
+
+Clasificar correo con IA tiene fallos propios, y vale más conocerlos que taparlos.
+
+La IA clasifica mal un correo. Pasa, sobre todo con correos ambiguos o escritos a medias. Por eso lo dudoso no se enruta a ciegas: se aparta para que lo mire una persona, y el sistema aprende de las correcciones. Lo que no entiende, lo pregunta.
+
+Un correo importante se entierra. Es el miedo real de quien tiene un buzón lleno. Se evita con dos cosas: que lo urgente dispare un aviso aparte, no solo una etiqueta, y que nada se dé por cerrado sin registrar. Un correo mal clasificado sigue estando, con su tarea, no desaparecido.
+
+Los datos de clientes acaban donde no deben. El correo lleva datos de terceros, y clasificarlo es tratarlos, así que entra dentro del RGPD. Hay que saber qué proveedor de IA lee cada correo y dónde. La [Agencia Española de Protección de Datos](https://www.aepd.es/) marca las obligaciones cuando hay tratamiento de datos personales, y lo aterrizamos a la automatización en [RGPD y automatización con IA](/blog/rgpd-y-automatizacion-con-ia).
+
+El coste de la IA se dispara. Leer miles de correos al mes con el modelo más potente sale caro y casi nunca hace falta. Se mide el gasto, se usa el modelo justo para cada tarea y se pone un tope.
+
+## Dónde entra Rianex
+
+En Rianex esto es parte de operaciones y papeleo, el trabajo de que la oficina salga sola con las herramientas que ya tienes. No te pedimos cambiar de correo ni de CRM. Montamos el flujo que lee los buzones compartidos, clasifica, enruta y abre la tarea donde toca, lo operamos nosotros y respondemos de que funcione. Cada mes te decimos cuántos correos se clasificaron solos, cuántos fueron a revisión y qué errores hubo.
+
+Lo hemos visto funcionar. En [Eventos Barcelona](/casos-de-exito/eventos-barcelona), de 50 oportunidades de venta nuevas en siete semanas, 17 las creó el clasificador de IA que lee el correo. Es el mismo mecanismo: un correo que llega, una lectura que decide qué es, y un sistema donde queda la acción sin que nadie teclee.
+
+Las facturas que llegan por correo son una de las categorías que este clasificador reparte; cómo se procesan después lo contamos en [automatizar facturas con IA](/blog/automatizar-facturas-con-ia). Y si quieres ver la idea en treinta segundos, prueba el [clasificador de correo](/herramientas/clasificador-correo-distribuidora) con los diez correos de la distribuidora.
+
+Para mirar tu caso, el primer paso es una consultoría gratuita de 30 minutos: dibujamos tu proceso, te decimos qué automatizar primero y cuánto costaría, y el mapa te lo quedas. Puedes verlo también en nuestro servicio de [automatización de procesos con IA](/servicios/automatizacion-procesos-ia).
+
+## Preguntas frecuentes
+
+### ¿Qué correos puede clasificar la IA: los de clientes, los internos, todos?
+
+Los que tú decidas. Lo habitual es empezar por los buzones operativos compartidos (pedidos, facturas, atención), que son los que generan trabajo repetido. Los internos rara vez hacen falta.
+
+### ¿Necesito cambiar de correo o de CRM para usarlo?
+
+No. El flujo se monta sobre el correo (Gmail, Outlook) y el CRM que ya usas, y registra en ellos. Cambiar de herramienta es una decisión aparte que tomas tú si quieres.
+
+### ¿La IA contesta sola o solo clasifica?
+
+Puede hacer las dos, pero lo sensato es empezar clasificando y enrutando, y dejar que redacte respuestas en borrador para que una persona las apruebe. El envío automático se amplía solo donde demuestre acertar.
+
+### ¿En qué se diferencia de los filtros que ya tiene mi correo?
+
+Un filtro mueve correos según palabras fijas en el asunto o el remitente. La IA entiende lo que pone dentro, aunque cada cliente lo escriba distinto, y por eso clasifica bien correos que una regla no acierta y además decide la acción, no solo la carpeta.
+
+### ¿Es seguro para los datos de los clientes?
+
+Es tratamiento de datos personales, así que se monta cumpliendo el RGPD: saber qué proveedor lee cada correo, dónde se procesa y con qué base. La revisión humana en lo sensible va incluida en el diseño.
+
+### ¿Y si clasifica mal un correo importante?
+
+Lo dudoso se aparta para revisión en vez de enrutarse a ciegas, y lo urgente dispara un aviso aparte. Un correo mal clasificado sigue registrado con su tarea; no se pierde.
+
+### ¿Cuánto se tarda en tenerlo funcionando?
+
+Unas semanas para un buzón y sus categorías principales. Lo que más pesa es cuántos sistemas hay que conectar al otro lado: abrir una tarea en el CRM es rápido, escribir en un ERP antiguo lleva más. El precio se cierra por escrito después de medir cuántos correos entran y de qué tipo.

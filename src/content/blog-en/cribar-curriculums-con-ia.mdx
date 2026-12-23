@@ -1,0 +1,94 @@
+---
+title: "Screening CVs with AI without letting the machine decide"
+description: "AI can read, sort and summarise applications and save hours, but a person decides. What the AI Act requires, what the AEPD expects and how to set it up."
+date: "2026-12-23"
+tags: ["automation", "ai", "hr", "recruitment", "ai act", "gdpr"]
+cluster: "automatizacion-ia"
+author: "Ramiro Pérez Rodero"
+linkPolicy: "follow"
+draft: false
+---
+
+Screening CVs with AI can be done within the law if the AI does the reading, a person makes the decision and the data protection safeguards are met. AI can read two hundred applications, pull out of each one the experience, the qualifications and the requirements the job asks for, and hand you a sorted summary so you review the best fits first. What it should not do is reject candidates on its own or score people without anyone assessing that result. EU law treats CV screening software as a high-risk use, and the Spanish Data Protection Agency (AEPD) has already said which safeguards it expects.
+
+## What AI can do with CVs and what it should not do
+
+In a small business, what takes the most time after posting a job is usually reading the CVs, not interviewing. One or two hundred come in, in different formats, many unrelated to the job, and someone has to open them one by one to find the ten worth a call.
+
+AI helps a lot with that reading. When screening CVs with AI, the system can extract from each CV the data that matters for the job: years of experience in a role, qualifications, languages, driving licence, availability, location. It can check the objective requirements you have set, such as a mandatory qualification or a work permit, and show which ones are met and which do not appear. And it can summarise each application in a few lines so the review goes faster.
+
+What it should not do is decide. Automatically rejecting anyone who fails a filter, scoring people with a number nobody reviews, or inferring traits that have nothing to do with the job. That is where the risks of discrimination and of breaching the GDPR shoot up. The rule we follow when designing these workflows is simple: the AI sorts and summarises, a person reads and decides, and nobody is left out without someone having looked at their application.
+
+## What the law says: AI Act and AEPD
+
+Two sources set the ground rules, and it is worth reading them in the official source.
+
+The first is the EU Artificial Intelligence Regulation, the AI Act. The [European Commission](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai) lists AI tools for employment among high-risk uses, and gives as an example software that sorts CVs in recruitment processes. That includes a system that only sorts applications even if a person makes the final decision: human oversight is one of the high-risk obligations, not a way out of them. The regulation applies generally from 2 August 2026, but the obligations for high-risk systems in areas such as employment apply from 2 December 2027, following the postponement in the so-called AI Omnibus, in force since 27 July 2026. Many guides still give August 2026 as the date for CV screening; according to the Commission, that is no longer the date that applies in this case. The August 2026 transparency rules, which are not the screening rules, cover other uses, such as telling someone they are talking to an AI, and we explain them in [what the AI Act requires of a chatbot](/en/blog/ai-act-chatbot-decir-que-es-ia).
+
+The second is data protection. On 23 September 2026 the AEPD [reported a warning](https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/agencia-recuerda-garantias-para-utilizar-ia-en-analisis-curriculums) issued to a company that was considering introducing a tool to score applications, not yet in use. It is a preventive measure under article 58.2.a of the GDPR, which does not mean an infringement has been declared, but it makes the agency's expectations clear. It asked that whoever decides be able to assess the system's score critically rather than simply accept it, that an impact assessment be carried out beforehand if the processing may involve a high risk, that data protection be built in from the design stage, and that candidates and employees receive clear information about the tool.
+
+On top of that comes the right the GDPR gives not to be subject to decisions based solely on automated processing when they produce legal effects or similarly significantly affect the person. The AEPD points out that whether it applies depends on how the tool works and on how much a person really intervenes. And if your company has employee representatives, the [Estatuto de los Trabajadores](https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430) (Workers' Statute) gives them the right to be informed of the rules on which an AI system affecting access to employment is based. We put this into practice in [GDPR and automation with AI](/en/blog/rgpd-y-automatizacion-con-ia). This article is not legal advice: before launching AI screening, review it with your employment adviser and, if you have one, with your data protection officer.
+
+## How a well-built AI CV screening works
+
+A screening workflow that respects all of the above has five stages.
+
+**Intake.** Applications come in where they already do: a jobs inbox, a form or a job portal. The workflow picks up each CV and links it to the job posting. If they arrive by email, it builds on the workflow that [classifies the company's email](/en/blog/clasificar-correo-con-ia).
+
+**Reading.** The AI reads the CV, but only extracts and uses for sorting the data relevant to the job. It does not extract or use data that is not needed to assess the application, such as age, photo or marital status, even if they appear in the document.
+
+**Checking objective requirements.** The system marks which of the requirements you set are met, which are not and which do not appear. The result shows up as one more column in the table the person reviews; nobody drops off the list for failing one.
+
+**Summary and order.** Each application is summarised in a few lines, with a reference to where each piece of data sits in the original CV, so the person can check it. The order is there to give you somewhere to start reading, not to decide who goes through.
+
+**Human decision.** A person reviews the applications, opens whichever CVs they want, corrects what the AI misread and decides whom to call. There is a record of who decided and with what information. This is the stage the AEPD looks at most closely, so it pays to design it so that reviewing is easy and not a box-ticking click. We go into more detail in [AI agents with human approval](/en/blog/agentes-de-ia-con-aprobacion-humana).
+
+## Bias, which does not go away because you use AI
+
+AI does not remove prejudice from recruitment. A model learns from texts written by people and can repeat their biases, for example by favouring career paths similar to those of whoever already holds the job. And a badly designed filter can discriminate more systematically than a person, because it applies the same mistake to every application.
+
+That is why, in screening like this, the AI sticks to objective data tied to the job, whatever should not influence the outcome is left out of what is extracted, samples of how the system sorts are reviewed, and the decision stays with a person. That lowers the risk and, above all, makes it visible.
+
+## HR software or a custom workflow?
+
+If you already use HR software or a job portal that includes AI screening, check how it works before building anything. Ask whether it rejects candidates automatically, what data it uses for sorting, whether it lets you review and correct each result, and whether it signs a data processing agreement with you. If it answers those questions well, it may be enough.
+
+A custom workflow pays off when you receive many applications through channels that do not talk to each other, when you want to control exactly which data is extracted and which is not, or when the result has to end up in your own system and not in a vendor's. The way to know whether it is worth automating is to measure first: how many applications you get per job posting, how many postings a year and how many hours go into reading CVs. We explain it in [how to measure a process before automating it](/en/blog/medir-un-proceso-antes-de-automatizarlo).
+
+One warning before you choose: from December 2027, a company that commissions a custom screening system to use under its own name may have the obligations of a provider of a high-risk system, and a company that uses software it has bought has the obligations of a deployer. They are different burdens, so review it with your adviser before deciding.
+
+## What we do at Rianex, and what we do not
+
+We do not yet have a published recruitment case, and we are not going to make one up. What we do every day is read documents that arrive in different formats, extract their data and leave it in order for a person to decide, with human review at the centre of the design. It is the same thing we do with emails, orders or invoices, with one difference: in recruitment, the law requires human review.
+
+If you receive a lot of applications and want to see which part of the screening AI can do and which should stay with a person, we start with a free 30-minute consultation. We map your process, tell you what makes sense to automate and what does not, and you keep the map. It is also part of our [AI process automation](/en/servicios/automatizacion-procesos-ia) service.
+
+## Frequently asked questions
+
+### Is it legal to use AI to screen CVs in Spain?
+
+It can be, with safeguards. AI can help read and sort applications, but a person must genuinely assess the result and decide. If the processing involves a high risk, the GDPR requires a prior impact assessment, as the AEPD has pointed out.
+
+### Can AI reject candidates on its own?
+
+No. That is what creates the most legal risk: the GDPR gives people the right not to be subject to decisions based solely on automated processing when they produce legal effects or similarly significantly affect them, and being left out of a recruitment process can be one of those.
+
+### From when do the AI Act obligations apply to CV screening?
+
+According to the European Commission, the high-risk obligations in the area of employment apply from 2 December 2027, following the postponement in the AI Omnibus. The AI Act transparency rules, in force since August 2026, cover other uses, such as a chatbot that deals with candidates; the duty to inform candidates about the use of their data already exists today under the GDPR. It is worth confirming the current timetable on the Commission's website, because it has already moved once.
+
+### Do I have to tell candidates that I use AI?
+
+The AEPD asks that candidates and employees receive clear, accessible and understandable information when a tool is involved in assessing applications. In practice, the way to do it is to state it in the job posting and in the data protection notice. If there are employee representatives, they also have the right to be informed.
+
+### Which CV data should the AI not use?
+
+Anything unrelated to the job: age, photo, marital status, nationality when it is not a legal requirement, and any data that could lead to discrimination. The workflow reads the CV, but only extracts and uses the data needed to assess the application.
+
+### Does AI remove bias from recruitment?
+
+No. It can reduce some biases and amplify others. That is why it has to be limited to objective criteria, how it sorts has to be reviewed, and the decision has to stay with a person.
+
+### What do I need to get started?
+
+To know how many applications you receive and where they come in, and to review with your adviser the obligations that apply to you. With that, we measure the process and give you a fixed price in writing.

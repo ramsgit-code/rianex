@@ -1,0 +1,120 @@
+---
+title: "Classifying your company's email with AI"
+description: "Route operational email from shared inboxes (info@, orders@, invoices@) to the right place and turn it into a task, without changing your email or CRM."
+date: "2026-12-23"
+tags: ["automation", "ai", "email", "classification", "shared inboxes"]
+cluster: "automatizacion-ia"
+author: "Ramiro Pérez Rodero"
+linkPolicy: "follow"
+draft: false
+---
+
+Classifying your company's email with AI is not about tidying your personal Gmail inbox. It is about taking the operational email that comes into the shared inboxes, the info@, the orders@, the invoices@, and deciding, email by email, what it is about, which customer it is from, whether it is urgent and what needs to be done with it. Opening a task, entering an order, passing the matter to the person who deals with it. The AI does that first read and the sorting. Your team stops distributing email by hand and gets on with resolving what reaches them already in order.
+
+The difference from what an ordinary filter does is large. A filter moves emails based on fixed words in the subject or the sender. AI understands what is written inside, even when every customer writes it their own way, and that is why it gets right what a rigid rule gets wrong.
+
+## What classifying email with AI is, and what it is not
+
+There are three different things with similar names, and it is worth separating them before going further.
+
+Organising your personal Gmail with AI means labels and summaries in your own inbox. It is useful to you, but it does not solve a company's work.
+
+Classifying support tickets is what customer service software such as a helpdesk already does: it sorts the queries that come in through its channel. If you handle a lot of support and already have one of those tools, it takes care of that part.
+
+Classifying a company's operational email is something else: the shared email that triggers work in several places. An order that has to be entered in the ERP, an invoice that goes to accounting, a change of address that needs updating in the CRM, a complaint that needs a person today. That email does not live in a single program, and that is where a custom workflow wins. The rest of this article is about this third case.
+
+## What the AI decides for each email
+
+A useful classifier does more than add a label. For each email it decides four things.
+
+What it is about. Whether it is an order, an invoice, a payment, an issue, a sales enquiry or a change of details.
+
+Who it is from. Which customer or supplier sent it, so it can be linked to their record without looking it up by hand.
+
+How urgent it is. An email saying a delivery has not arrived is not the same as a catalogue enquiry, and the system can tell from what it says.
+
+What needs to be done. The specific action: open a task with its deadline, load the data into the relevant system, or alert a person.
+
+An example. An email comes in saying "order 4480 hasn't arrived". The system marks it as an issue, links it to the customer on that order, treats it as urgent and opens a task for whoever handles logistics, instead of leaving it in the queue with the rest.
+
+To show this without building anything, we made a tool with ten real emails from a distributor. You can [try the email classifier](/en/herramientas/clasificador-correo-distribuidora) without signing up and see what it would do with each one: an invoice, an order, a payment, a change of address. It also shows what it does not do without being extended, which matters as much as what it does.
+
+## How the workflow runs, from start to finish
+
+The full route has five stages, and in one of them a person is in charge.
+
+**Intake.** The workflow watches the agreed shared inboxes and picks up each new email, with its attachments.
+
+**Classification.** The AI reads the email and decides the four things above: type, customer, urgency and action. It works from what the text says, not from fixed rules, so it copes with every sender writing differently.
+
+**Routing.** With that classification, your rules decide where each email goes. An order opens a task in the CRM and, where appropriate, is loaded into the ERP. An invoice goes into the accounting workflow. An urgent issue alerts the person on call. You set the rules; the AI only decides which one each email fits.
+
+**Action and record.** Whatever the system is clear about becomes the matching task or record, with a trace of which email it came from.
+
+**Human review.** Anything unclear, anything sensitive or anything above a threshold you set stays with a person, who has the email and the proposal in front of them. And if the system drafts a reply, it leaves it as a draft for someone to approve before it goes out; it does not send it blindly. Starting with drafts rather than automatic sending is the sensible way to begin, and then you extend whatever proves accurate.
+
+The result is not an inbox that empties by magic. It is that email arrives already distributed, with the task open, and your team looks at the urgent and the doubtful first instead of opening everything to see what turns up.
+
+## An email plugin, a helpdesk or a custom workflow?
+
+The first rule is not to build custom what a standard tool already solves.
+
+If what you want is to tidy a personal inbox, an AI add-on for Gmail or Outlook will do and is cheap. You do not need more.
+
+If you handle a high volume of support by email and want to classify and answer customer queries, AI helpdesk software is designed for exactly that. If you already have one, make the most of it before building anything.
+
+A custom workflow pays off when operational email triggers work in several systems at once and has to be routed by customer and by type: the email comes in, and from it come a task in the CRM, a line in the ERP and an alert to a person. Neither a Gmail plugin nor a helpdesk does that, because they live inside their own tool and your operation is spread across several.
+
+The cheap way to decide is to measure first. How many operational emails come in each day, how long it takes someone to read and distribute them, how many get lost or answered late. Do the sums with your own numbers: if distributing each email takes two minutes and two hundred come in a day, that is more than six hours a day of someone sorting email. We explain how in [how to measure a process before automating it](/en/blog/medir-un-proceso-antes-de-automatizarlo).
+
+## What can go wrong, and how we prevent it
+
+Classifying email with AI has its own failure points, and it is better to know them than to cover them up.
+
+The AI misclassifies an email. It happens, especially with ambiguous or half-written emails. That is why doubtful emails are not routed blindly: they are set aside for a person to look at, and the system learns from the corrections. What it does not understand, it asks about.
+
+An important email gets buried. This is the real fear of anyone with a full inbox. Two things prevent it: urgent emails trigger a separate alert, not just a label, and nothing is treated as closed without being recorded. A misclassified email is still there, with its task, not lost.
+
+Customer data ends up where it should not. Email contains third-party data, and classifying it means processing that data, so it falls under the GDPR. You need to know which AI provider reads each email and where. The [Agencia Española de Protección de Datos](https://www.aepd.es/) (the Spanish data protection authority, AEPD) sets out the obligations when personal data is processed, and we apply them to automation in [GDPR and automation with AI](/en/blog/rgpd-y-automatizacion-con-ia).
+
+AI costs run away. Reading thousands of emails a month with the most powerful model is expensive and almost never necessary. Spending is measured, each task gets the model it actually needs and a cap is set.
+
+## Where Rianex comes in
+
+At Rianex this is part of operations and paperwork, the work of making the office run on its own with the tools you already have. We do not ask you to change your email or your CRM. We build the workflow that reads the shared inboxes, classifies, routes and opens the task in the right place, we run it ourselves and we answer for it working. Every month we tell you how many emails were classified on their own, how many went to review and what errors there were.
+
+We have seen it work. At [Eventos Barcelona](/en/casos-de-exito/eventos-barcelona), of 50 new sales opportunities in seven weeks, 17 were created by the AI classifier that reads the email. It is the same mechanism: an email that arrives, a reading that decides what it is, and a system where the action is recorded without anyone typing.
+
+Invoices that arrive by email are one of the categories this classifier sorts; how they are processed afterwards is covered in [automating invoices with AI](/en/blog/automatizar-facturas-con-ia). And if you want to see the idea in thirty seconds, try the [email classifier](/en/herramientas/clasificador-correo-distribuidora) with the distributor's ten emails.
+
+To look at your case, the first step is a free 30-minute consultation: we map your process, tell you what to automate first and what it would cost, and you keep the map. You can also see it in our [AI process automation](/en/servicios/automatizacion-procesos-ia) service.
+
+## Frequently asked questions
+
+### Which emails can the AI classify: customers', internal ones, all of them?
+
+The ones you decide. The usual approach is to start with the shared operational inboxes (orders, invoices, customer service), which are the ones that generate repetitive work. Internal emails are rarely needed.
+
+### Do I need to change my email or CRM to use it?
+
+No. The workflow is built on top of the email (Gmail, Outlook) and the CRM you already use, and records into them. Changing tools is a separate decision for you to make if you want to.
+
+### Does the AI reply on its own or only classify?
+
+It can do both, but the sensible approach is to start by classifying and routing, and let it draft replies for a person to approve. Automatic sending is extended only where it proves accurate.
+
+### How is this different from the filters my email already has?
+
+A filter moves emails based on fixed words in the subject or the sender. AI understands what is written inside, even when every customer writes it differently, so it correctly classifies emails a rule gets wrong and also decides the action, not just the folder.
+
+### Is it safe for customer data?
+
+It is processing of personal data, so it is set up in line with the GDPR: knowing which provider reads each email, where it is processed and on what legal basis. Human review of sensitive items is built into the design.
+
+### What if it misclassifies an important email?
+
+Doubtful emails are set aside for review instead of being routed blindly, and urgent ones trigger a separate alert. A misclassified email is still recorded with its task; it is not lost.
+
+### How long does it take to get it running?
+
+A few weeks for one inbox and its main categories. What weighs most is how many systems need connecting on the other side: opening a task in the CRM is quick, writing to an old ERP takes longer. The price is fixed in writing after measuring how many emails come in and of what type.
