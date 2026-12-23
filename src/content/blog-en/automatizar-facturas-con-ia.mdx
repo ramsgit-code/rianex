@@ -1,0 +1,113 @@
+---
+title: "Automating invoices with AI: the workflow, not new software"
+description: "Automating invoices with AI is not about switching software. It is a workflow that reads, checks and records each supplier invoice in the tools you already use."
+date: "2026-12-23"
+tags: ["automation", "ai", "invoices", "accounting", "verifactu", "e-invoicing"]
+cluster: "automatizacion-ia"
+author: "Ramiro Pérez Rodero"
+linkPolicy: "follow"
+draft: false
+---
+
+Automating invoices with AI almost never means changing your invoicing software. It means building a workflow that reads every invoice that comes in, pulls out the data, checks it and records it in the accounting program or ERP you already use, without anyone typing it. The part that eats the hours is not issuing your own invoices, which your software already does, but processing the ones your suppliers send you. That is where a person opens the PDF, copies the amount, the tax ID, the date and the description, and enters it into the system by hand, one at a time.
+
+## Issuing invoices and processing invoices are different problems
+
+When you issue an invoice, your invoicing software already knows the customer, the products and the prices. You fill in a few fields and it goes out. AI adds little there.
+
+When you receive an invoice from a supplier, the document arrives in any format: a PDF attached to an email, a photo taken on a phone, a file left in a shared folder, each supplier with its own layout. Nobody in your company controls how it comes. What has to be done with that document is always the same: read what it says, check that it adds up and record it in the right place. It is repetitive work, it follows rules and it costs money when it goes wrong, because a badly recorded invoice means a duplicate payment, VAT deducted incorrectly or a supplier chasing you.
+
+That is why, when we talk about automating invoices with AI in an SMB, we are almost always talking about supplier invoices. The rest of this article is about those.
+
+## How the workflow runs, from start to finish
+
+An invoice processing workflow has five stages. You do not need to understand the technology behind each one, only what happens at each point and where a person decides.
+
+**Intake.** Invoices arrive at an agreed place: a mailbox such as invoices@yourcompany, a Drive or SharePoint folder, or an inbox inside the CRM. The workflow watches that place and picks up each new document.
+
+**Reading.** This is where AI comes in. A model reads the document, whether it is a PDF, an image or a structured file, and extracts the fields: supplier, tax ID (NIF), invoice number, date, taxable base, VAT, total and, if you need them, the line items. This is what traditional document readers used to do, but a current model copes better with odd formats and with descriptions written in plain language.
+
+**Checking.** The workflow applies your rules before accepting anything. That the total matches the base plus VAT. That the tax ID exists and belongs to a registered supplier. That the invoice has not already been recorded, so it is not duplicated. That the amount is within what is expected for that supplier. What passes the rules moves on; what does not is set aside.
+
+**Approval.** Anything the system is unsure about, or anything above an amount you decide, stops with a person who has the invoice in front of them and the proposed entry already filled in. They approve or correct it in seconds. We design it this way on purpose, because an invoice is money and money gets a human sign-off.
+
+**Recording.** What is approved goes into the accounting program or ERP: Holded, Sage, A3, Odoo, whichever you use, through its API or whatever import method it offers. The entry, the file and the record of who approved what and when are all kept.
+
+The result is not that the person disappears. It is that they stop typing and start reviewing exceptions. From opening a hundred PDFs a month to looking at the ten the system flags.
+
+## Buy software with AI or build a custom workflow?
+
+This is the decision almost nobody puts to you honestly, because whoever sells software will tell you to buy the software.
+
+Many accounting programs already include AI invoice capture. If you are a small business, receive few invoices and they all end up in the same software, that built-in feature is probably enough. Do not build anything custom to solve a problem that a setting in your program already solves.
+
+Building your own workflow starts to pay off when several of these are true: you receive a high volume of invoices, they arrive in very different formats, you work with tools that do not talk to each other (email in one place, the CRM in another, accounting in another, a spreadsheet in the middle), or you need checking and approval rules that the standard program does not let you configure. That is where built-in capture falls short, because it handles the reading but not the full route between your systems.
+
+The cheap way to decide is to measure first. How many invoices a month, how long a person takes to process each one today, how many errors slip through. Do the sums with your own numbers: if recording an invoice takes three minutes and you receive three hundred a month, that is fifteen hours of someone's time every month; if you receive thirty, it is an hour and a half that may not be worth touching. With those three figures you know whether the problem is worth automating and how much you can spend on it. We explain how in [how to measure a process before automating it](/en/blog/medir-un-proceso-antes-de-automatizarlo), and it is the step that saves the most money, because it stops you building a system to save half an hour a month.
+
+## The law: Verifactu and B2B e-invoicing
+
+Two Spanish rules change the ground for invoices over the next few years, and it is worth knowing them before you build anything, because they affect what you will receive and in what format.
+
+The first is Verifactu, the Agencia Tributaria's (Spanish tax agency) system for invoicing software. According to the [official AEAT information](https://sede.agenciatributaria.gob.es/Sede/iva/sistemas-informaticos-facturacion-verifactu.html), taxpayers must have adapted their invoicing systems before 6 October 2028. That deadline was set by Real Decreto-ley 43/2026 of 24 November, which extended the earlier dates. I point this out because many guides still repeat 2027 dates that are no longer in force; the correct one is on the AEAT site.
+
+The second is mandatory electronic invoicing between businesses, which comes from the Ley Crea y Crece. The [AEAT implementation timetable](https://sede.agenciatributaria.gob.es/Sede/iva/factura-electronica/calendario-implantacion.html) sets the obligation to issue and receive electronic invoices on 6 October 2027 for companies with a VAT turnover above 8 million euros, and on 6 October 2028 for all other companies and self-employed professionals. These dates depend on Real Decreto 238/2026 and Orden HAC/1028/2026.
+
+For automation, mandatory e-invoicing is good news: when an invoice arrives in a structured format, the system reads it with no room for error, because the data is already tagged and there is no PDF to interpret. During the transition both worlds will coexist, structured invoices and loose PDFs, so a well-built workflow has to handle both. The dates for these rules have moved more than once, so before making a compliance decision, confirm the current timetable with the AEAT.
+
+## What can go wrong, and how we prevent it
+
+Automating invoices has its own failure points, and hiding them would be selling smoke. These are the ones we see and how they are kept in check.
+
+The AI misreads a field. It happens, especially with poor-quality invoices or unusual layouts. That is why the workflow records nothing blindly: it checks that the total adds up and sets aside anything doubtful for a person to look at. Review does not disappear; it only happens where it is needed.
+
+A duplicate invoice slips in. Before creating anything, the system checks the invoice number and supplier against what has already been recorded. A duplicate is flagged, not booked.
+
+Someone approves without looking. A human sign-off only works if the person sees what they are approving. The workflow puts the document and the proposed entry in front of them, not a bare button, and keeps a record of who approved each invoice.
+
+Data ends up where it should not. An invoice contains third-party data, and that falls under the GDPR. You need to know where each document is processed and which AI provider handles it. We cover this in [GDPR and automation with AI](/en/blog/rgpd-y-automatizacion-con-ia).
+
+AI costs run away. Reading thousands of documents a month with the most powerful model is expensive and almost never necessary. Spending is measured, each task gets the model it actually needs and a cap is set. It is part of the job, not a surprise at the end of the month.
+
+## How we do it at Rianex
+
+At Rianex this is part of what we call operations and paperwork: making office work run on its own, with the tools you already have. We do not sell another accounting program. We build the workflow that connects your email, your folders and your accounting, we run it ourselves and we answer for it working.
+
+We build the workflow with human approval where it belongs, with AI spending controls in writing, and on top of the software you already use, without asking you to change systems. Every month we tell you how many invoices went through on their own, how many went to review and what errors there were, so you can see whether the system earns what it costs.
+
+We already have the mechanism of reading an email and turning it into clean data inside your system running in production, even if it is for something else. At [Eventos Barcelona](/en/casos-de-exito/eventos-barcelona), 17 of 50 new sales opportunities entered the CRM on their own in seven weeks, created by the AI that reads the email. They are leads, not invoices, but the path is the same: a document that arrives, data that is extracted and a system where it is recorded without typing.
+
+If you receive a lot of supplier invoices and want to see which part could be automated in your case, the first step is a free 30-minute consultation. We map your process, tell you what to automate first and what it would cost, and you keep the map even if we do not work together. You can also see it in our [AI process automation](/en/servicios/automatizacion-procesos-ia) service, and when the tool you need does not exist, we [build it to order](/en/servicios/desarrollo-software-a-medida).
+
+## Frequently asked questions
+
+### Which invoices can be automated, the ones I issue or the ones I receive?
+
+Mainly the ones you receive from suppliers, which arrive in different formats and have to be typed in by hand. Your invoicing software already handles issuing your own.
+
+### Do I need to change my accounting software to use AI?
+
+No. A custom workflow is built on top of the software you already use (Holded, Sage, A3, Odoo or another) and records into it. Changing software is a separate decision, not a requirement.
+
+### How much does it cost to automate supplier invoices?
+
+It depends on the volume, how many different formats you receive and which tools need connecting. That is why we measure the process first and give a fixed price in writing. Automating half a dozen invoices a month rarely pays off; hundreds, almost always.
+
+### Is it legal to automate accounting with AI?
+
+Yes, as long as the invoicing system complies with the applicable rules (Verifactu, with a deadline of 6 October 2028 according to the AEAT) and the data processing respects the GDPR. The AI prepares and records; your software and your tax adviser still take care of the tax obligations.
+
+### What happens if the AI gets an amount wrong?
+
+The workflow checks that the numbers add up and sets aside anything doubtful for a person to review. Anything above an amount you set always goes through human approval before it is recorded.
+
+### How long does it take to set up?
+
+Implementing a specific process like this one usually takes a few weeks, with a measurable goal and a fixed price. After that it is run every month and adjusted based on what comes up.
+
+---
+
+**Sources**
+
+- Agencia Tributaria, [Sistemas informáticos de facturación y Veri*factu](https://sede.agenciatributaria.gob.es/Sede/iva/sistemas-informaticos-facturacion-verifactu.html) (invoicing systems and Verifactu, updated 22 December 2026).
+- Agencia Tributaria, [Factura electrónica: calendario de implantación](https://sede.agenciatributaria.gob.es/Sede/iva/factura-electronica/calendario-implantacion.html) (e-invoicing implementation timetable, updated 13 October 2026).

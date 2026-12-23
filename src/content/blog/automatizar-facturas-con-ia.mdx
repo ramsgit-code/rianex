@@ -1,0 +1,113 @@
+---
+title: "Automatizar facturas con IA: el flujo, no otro programa"
+description: "Automatizar facturas con IA no es cambiar de programa: es montar el flujo que lee, comprueba y registra cada factura de proveedor en lo que ya usas."
+date: "2026-12-23"
+tags: ["automatización", "ia", "facturas", "contabilidad", "verifactu", "factura electrónica"]
+cluster: "automatizacion-ia"
+author: "Ramiro Pérez Rodero"
+linkPolicy: "follow"
+draft: false
+---
+
+Automatizar facturas con IA casi nunca significa cambiar de programa de facturación. Significa montar un flujo que lee cada factura que entra, le saca los datos, los comprueba y los deja registrados en el programa de contabilidad o el ERP que ya usas, sin que nadie los teclee. La parte que se come las horas no es emitir tus facturas, que tu software ya hace, sino procesar las que recibes de los proveedores. Ahí es donde una persona abre el PDF, copia el importe, el NIF, la fecha y el concepto, y lo mete a mano en el sistema, una por una.
+
+## Emitir facturas y procesar facturas no son el mismo problema
+
+Cuando tú emites una factura, tu programa de facturación ya conoce al cliente, los productos y los precios. Rellenas unos campos y sale. La IA aporta poco ahí.
+
+Cuando recibes una factura de un proveedor, el documento llega en cualquier formato: un PDF adjunto en un correo, una foto hecha con el móvil, un archivo que te deja en una carpeta compartida, cada proveedor con su diseño. Nadie en tu empresa controla cómo viene. Lo que hay que hacer con ese documento siempre es lo mismo: leer qué pone, comprobar que cuadra y registrarlo donde toca. Es trabajo repetitivo, sigue reglas y cuesta dinero cuando falla, porque una factura mal registrada es un pago duplicado, un IVA mal deducido o un proveedor que reclama.
+
+Por eso, cuando hablamos de automatizar facturas con IA en una pyme, casi siempre hablamos de las de proveedores. El resto de este artículo va de eso.
+
+## Cómo funciona el flujo, de principio a fin
+
+Un flujo de procesamiento de facturas tiene cinco tramos. No hace falta entender la tecnología de cada uno, sino saber qué pasa en cada punto y dónde decide una persona.
+
+**Entrada.** Las facturas llegan a un sitio acordado: un buzón de correo del tipo facturas@tuempresa, una carpeta de Drive o SharePoint, o una bandeja dentro del CRM. El flujo vigila ese sitio y recoge cada documento nuevo.
+
+**Lectura.** Aquí entra la IA. Un modelo lee el documento, sea PDF, imagen o archivo estructurado, y saca los campos: proveedor, NIF, número de factura, fecha, base imponible, IVA, total y, si lo necesitas, las líneas de detalle. Esto es lo que antes hacía el lector de documentos tradicional, pero un modelo actual aguanta mejor los formatos raros y los conceptos escritos en lenguaje normal.
+
+**Comprobación.** El flujo aplica tus reglas antes de dar nada por bueno. Que el total cuadre con base más IVA. Que el NIF exista y corresponda a un proveedor dado de alta. Que esa factura no esté ya registrada, para no duplicarla. Que el importe no se salga de lo esperado para ese proveedor. Lo que pasa las reglas sigue; lo que no, se aparta.
+
+**Aprobación.** Lo que el sistema no tiene claro, o lo que supera un importe que tú decidas, para en manos de una persona con la factura delante y la propuesta ya rellena. Aprueba o corrige en segundos. Lo diseñamos así a propósito, porque una factura es dinero y el dinero lleva un visto bueno humano.
+
+**Registro.** Lo aprobado entra en el programa de contabilidad o el ERP: Holded, Sage, A3, Odoo, el que uses, por su API o por el método de importación que ofrezca. Queda el asiento, el archivo y el rastro de quién aprobó qué y cuándo.
+
+El resultado no es que desaparezca la persona. Es que deja de teclear y pasa a revisar excepciones. De abrir cien PDF al mes a mirar los diez que el sistema marca.
+
+## ¿Comprar un programa con IA o montar un flujo a medida?
+
+Esta es la decisión que casi nadie te plantea con honestidad, porque quien vende un programa te dirá que compres el programa.
+
+Muchos programas de contabilidad ya traen captura de facturas con IA incorporada. Si eres un negocio pequeño, recibes pocas facturas y todas acaban en el mismo software, esa función integrada probablemente te baste. No montes nada a medida para resolver un problema que una casilla de tu programa ya resuelve.
+
+Montar un flujo propio empieza a compensar cuando se cumplen varias de estas: recibes un volumen alto de facturas, te llegan en formatos muy distintos, trabajas con herramientas que no se hablan entre sí (el correo por un lado, el CRM por otro, la contabilidad por otro, una hoja de cálculo en medio), o necesitas reglas de comprobación y aprobación que el programa estándar no deja configurar. Ahí la captura integrada se queda corta, porque resuelve la lectura pero no el recorrido completo entre tus sistemas.
+
+La forma barata de decidir es medir antes. Cuántas facturas al mes, cuánto tarda hoy una persona en procesar cada una, cuántos errores se cuelan. Haz el cálculo con tus números: si registrar una factura lleva tres minutos y recibes trescientas al mes, son quince horas de alguien cada mes; si recibes treinta, es hora y media que quizá no valga la pena tocar. Con esos tres datos sabes si el problema da para automatizarlo y cuánto puedes gastar en hacerlo. Lo contamos en [cómo medir un proceso antes de automatizarlo](/blog/medir-un-proceso-antes-de-automatizarlo), y es el paso que más dinero ahorra, porque evita montar un sistema para ahorrar media hora al mes.
+
+## La ley: Verifactu y la factura electrónica entre empresas
+
+Dos normas españolas cambian el terreno de las facturas en los próximos años, y conviene conocerlas antes de montar nada, porque afectan a qué recibirás y en qué formato.
+
+La primera es Verifactu, el sistema de la Agencia Tributaria para los programas de facturación. Según la [información oficial de la AEAT](https://sede.agenciatributaria.gob.es/Sede/iva/sistemas-informaticos-facturacion-verifactu.html), los obligados tributarios deberán tener adaptados sus sistemas informáticos de facturación antes del 6 de octubre de 2028. Ese plazo lo fijó el Real Decreto-ley 43/2026, de 24 de noviembre, que amplió las fechas anteriores. Lo señalo porque muchas guías todavía repiten fechas de 2027 que ya no están vigentes; la buena está en la AEAT.
+
+La segunda es la factura electrónica obligatoria entre empresas, que viene de la Ley Crea y Crece. El [calendario de implantación de la AEAT](https://sede.agenciatributaria.gob.es/Sede/iva/factura-electronica/calendario-implantacion.html) marca la obligación de emitir y recibir factura electrónica el 6 de octubre de 2027 para las empresas con un volumen de operaciones a efectos del IVA superior a 8 millones de euros, y el 6 de octubre de 2028 para el resto de empresas y profesionales. Estas fechas dependen del Real Decreto 238/2026 y de la Orden HAC/1028/2026.
+
+Para automatizar, la factura electrónica obligatoria es una buena noticia: cuando una factura llega en formato estructurado, el sistema la lee sin margen de error, porque los datos ya vienen marcados y no hay que interpretar un PDF. Durante la transición convivirán los dos mundos, facturas estructuradas y PDF sueltos, así que un flujo bien montado tiene que saber tratar ambos. Las fechas de estas normas se han movido más de una vez, de modo que, antes de tomar una decisión de cumplimiento, confirma el calendario vigente en la AEAT.
+
+## Qué puede salir mal, y cómo lo evitamos
+
+Automatizar facturas tiene fallos propios, y esconderlos sería vender humo. Estos son los que vemos y cómo se controlan.
+
+La IA lee mal un dato. Pasa, sobre todo con facturas de mala calidad o diseños extraños. Por eso el flujo no registra nada a ciegas: comprueba que el total cuadre y aparta lo dudoso para que lo mire una persona. La revisión no desaparece; cae solo donde hace falta.
+
+Se cuela una factura duplicada. El sistema comprueba número de factura y proveedor contra lo ya registrado antes de crear nada. Un duplicado se marca, no se contabiliza.
+
+Alguien aprueba sin mirar. El visto bueno humano solo sirve si la persona ve lo que aprueba. El flujo le pone delante el documento y la propuesta, no un botón suelto, y guarda quién aprobó cada factura.
+
+Los datos salen de donde no deben. Una factura lleva datos de terceros, y eso entra dentro del RGPD. Conviene saber dónde se procesa cada documento y qué proveedor de IA lo toca. Lo tratamos en [RGPD y automatización con IA](/blog/rgpd-y-automatizacion-con-ia).
+
+El coste de la IA se dispara. Leer miles de documentos al mes con el modelo más potente sale caro y casi nunca hace falta. Se mide el gasto, se usa el modelo justo para cada tarea y se pone un tope. Es parte del trabajo, no una sorpresa de final de mes.
+
+## Cómo lo hacemos en Rianex
+
+En Rianex esto es parte de lo que llamamos operaciones y papeleo: que el trabajo de oficina salga solo, con las herramientas que ya tienes. No vendemos otro programa de contabilidad. Montamos el flujo que conecta tu correo, tus carpetas y tu contabilidad, lo operamos nosotros y respondemos de que funcione.
+
+Montamos el flujo con aprobación humana donde toca, con control del gasto en IA por escrito, y sobre el software que ya usas, sin pedirte que cambies de sistema. Cada mes te decimos cuántas facturas pasaron solas, cuántas fueron a revisión y qué errores hubo, para que veas si el sistema gana lo que cuesta.
+
+El mecanismo de leer un correo y convertirlo en un dato limpio dentro de tu sistema ya lo tenemos en producción, aunque sea para otra cosa. En [Eventos Barcelona](/casos-de-exito/eventos-barcelona), 17 de 50 oportunidades de venta nuevas entraron solas en el CRM en siete semanas, creadas por la IA que lee el correo. Son leads, no facturas, pero el camino es el mismo: un documento que llega, unos datos que se sacan y un sistema donde quedan registrados sin teclear.
+
+Si recibes muchas facturas de proveedores y quieres ver qué parte se puede automatizar en tu caso, el primer paso es una consultoría gratuita de 30 minutos. Dibujamos tu proceso, te decimos qué automatizar primero y cuánto costaría, y el mapa te lo quedas aunque no trabajemos juntos. Puedes verlo también en nuestro servicio de [automatización de procesos con IA](/servicios/automatizacion-procesos-ia), y cuando la herramienta que hace falta no existe, la [desarrollamos a medida](/servicios/desarrollo-software-a-medida).
+
+## Preguntas frecuentes
+
+### ¿Qué facturas se pueden automatizar, las que emito o las que recibo?
+
+Sobre todo las que recibes de proveedores, que son las que llegan en formatos distintos y hay que teclear a mano. Emitir las tuyas ya lo hace tu programa de facturación.
+
+### ¿Necesito cambiar de programa de contabilidad para usar IA?
+
+No. Un flujo a medida se monta sobre el software que ya usas (Holded, Sage, A3, Odoo u otro) y registra en él. Cambiar de programa es una decisión aparte, no un requisito.
+
+### ¿Cuánto cuesta automatizar las facturas de proveedores?
+
+Depende del volumen, de cuántos formatos distintos recibes y de las herramientas que haya que conectar. Por eso medimos antes el proceso y damos un precio cerrado por escrito. Automatizar media docena de facturas al mes rara vez compensa; cientos, casi siempre.
+
+### ¿Es legal automatizar la contabilidad con IA?
+
+Sí, siempre que el sistema de facturación cumpla la normativa que corresponda (Verifactu, con plazo hasta el 6 de octubre de 2028 según la AEAT) y que el tratamiento de datos respete el RGPD. La IA prepara y registra; las obligaciones fiscales las sigue cumpliendo tu software y tu asesoría.
+
+### ¿Qué pasa si la IA se equivoca en un importe?
+
+El flujo comprueba que los números cuadren y aparta lo dudoso para que una persona lo revise. Lo que supera un importe que tú fijes siempre pasa por aprobación humana antes de registrarse.
+
+### ¿Cuánto se tarda en montarlo?
+
+Una implantación de un proceso concreto como este suele llevar unas semanas, con un objetivo medible y precio cerrado. Después se opera cada mes y se ajusta con lo que vaya saliendo.
+
+---
+
+**Fuentes**
+
+- Agencia Tributaria, [Sistemas informáticos de facturación y Veri*factu](https://sede.agenciatributaria.gob.es/Sede/iva/sistemas-informaticos-facturacion-verifactu.html) (actualizada el 22 de diciembre de 2026).
+- Agencia Tributaria, [Factura electrónica: calendario de implantación](https://sede.agenciatributaria.gob.es/Sede/iva/factura-electronica/calendario-implantacion.html) (actualizada el 13 de octubre de 2026).

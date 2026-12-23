@@ -1,0 +1,94 @@
+---
+title: "Cribar currículums con IA sin dejar que decida la máquina"
+description: "Usar IA para leer, ordenar y resumir candidaturas ahorra horas, pero la decisión es de una persona. Qué exige el AI Act, qué pide la AEPD y cómo montarlo."
+date: "2026-12-23"
+tags: ["automatización", "ia", "rrhh", "selección de personal", "ai act", "rgpd"]
+cluster: "automatizacion-ia"
+author: "Ramiro Pérez Rodero"
+linkPolicy: "follow"
+draft: false
+---
+
+Cribar currículums con IA puede hacerse dentro de la ley si la IA hace el trabajo de lectura, la decisión la toma una persona y se cumplen las garantías de protección de datos. La IA puede leer doscientas candidaturas, sacar de cada una la experiencia, la formación y los requisitos que pide el puesto, y entregarte un resumen ordenado para que revises primero lo que encaja. Lo que no debe hacer es descartar candidatos por su cuenta ni puntuar personas sin que alguien valore ese resultado. La normativa europea trata el software de cribado de CV como un uso de alto riesgo, y la Agencia Española de Protección de Datos ya ha dicho qué garantías espera.
+
+## Qué puede hacer la IA con los currículums y qué no debe hacer
+
+En una pyme, lo que más tiempo se lleva al publicar una oferta suele ser leer los currículums, no entrevistar. Llegan cien o doscientos en formatos distintos, muchos sin relación con el puesto, y alguien tiene que abrirlos uno a uno para encontrar los diez que merecen una llamada.
+
+En esa lectura la IA ayuda mucho. Al cribar CV con IA, el sistema puede extraer de cada currículum los datos que importan para el puesto: años de experiencia en una función, titulación, idiomas, carné, disponibilidad, ubicación. Puede comprobar los requisitos objetivos que tú has fijado, como una titulación obligatoria o un permiso de trabajo, y señalar cuáles se cumplen y cuáles no constan. Y puede resumir cada candidatura en unas líneas para que la revisión sea más rápida.
+
+Lo que no debe hacer es decidir. Descartar automáticamente a quien no pasa un filtro, puntuar a las personas con un número que nadie revisa, o inferir rasgos que no tienen nada que ver con el puesto. Ahí se disparan los riesgos de discriminación y de vulnerar el RGPD. El criterio que seguimos al diseñar estos flujos es sencillo: la IA ordena y resume, una persona lee y decide, y nadie queda fuera sin que alguien haya mirado su candidatura.
+
+## Lo que dice la ley: AI Act y AEPD
+
+Dos fuentes marcan el terreno, y conviene leerlas en la fuente oficial.
+
+La primera es el Reglamento europeo de Inteligencia Artificial. La [Comisión Europea](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai) incluye entre los usos de alto riesgo las herramientas de IA para el empleo, y pone como ejemplo el software que ordena currículums en procesos de selección. Eso incluye un sistema que solo ordena candidaturas aunque la decisión final la tome una persona: la supervisión humana es una de las obligaciones del alto riesgo, y no una forma de salir de él. El reglamento se aplica con carácter general desde el 2 de agosto de 2026, pero las obligaciones de los sistemas de alto riesgo en ámbitos como el empleo se aplican desde el 2 de diciembre de 2027, tras el aplazamiento del llamado AI Omnibus, en vigor desde el 27 de julio de 2026. Muchas guías todavía repiten agosto de 2026 como fecha para el cribado de CV; según la Comisión, ya no es la vigente para este caso. Las reglas de transparencia de agosto de 2026, que no son las del cribado, afectan a otros usos, como avisar a alguien de que habla con una IA, y las contamos en [qué exige el AI Act a un chatbot](/blog/ai-act-chatbot-decir-que-es-ia).
+
+La segunda es la protección de datos. El 23 de septiembre de 2026 la AEPD [informó de una advertencia](https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/agencia-recuerda-garantias-para-utilizar-ia-en-analisis-curriculums) a una empresa que estudiaba implantar una herramienta para puntuar candidaturas, todavía sin poner en marcha. Es una medida preventiva del artículo 58.2.a del RGPD, que no supone declarar una infracción, pero deja claras sus expectativas. Pidió que quien decide pueda valorar críticamente la puntuación del sistema sin limitarse a asumirla, que se haga antes una evaluación de impacto si el tratamiento puede suponer un alto riesgo, que la protección de datos se integre desde el diseño y que candidatos y trabajadores reciban información clara sobre la herramienta.
+
+A eso se suma el derecho que da el RGPD a no ser objeto de decisiones basadas únicamente en un tratamiento automatizado cuando produzcan efectos jurídicos o afecten de forma significativa a la persona. La AEPD recuerda que su aplicación depende de cómo funcione la herramienta y de cuánto intervenga de verdad una persona. Y si en tu empresa hay representantes de los trabajadores, el [Estatuto de los Trabajadores](https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430) les da derecho a ser informados de las reglas en que se basa un sistema de IA que afecte al acceso al empleo. Lo aterrizamos en [RGPD y automatización con IA](/blog/rgpd-y-automatizacion-con-ia). Este artículo no es asesoramiento jurídico: antes de poner en marcha un cribado con IA, revísalo con tu asesoría laboral y, si lo tienes, con tu delegado de protección de datos.
+
+## Cómo funciona un cribado de CV con IA bien montado
+
+Un flujo de cribado que respeta todo lo anterior tiene cinco tramos.
+
+**Entrada.** Las candidaturas llegan donde ya llegan: un buzón de empleo, un formulario o un portal. El flujo recoge cada CV y lo asocia a la oferta. Si llegan por correo, se apoya en el de [clasificar el correo de la empresa](/blog/clasificar-correo-con-ia).
+
+**Lectura.** La IA lee el CV, pero solo extrae y usa para ordenar los datos relevantes para el puesto. No extrae ni usa datos que no hacen falta para valorar la candidatura, como la edad, la foto o el estado civil, aunque vengan en el documento.
+
+**Comprobación de requisitos objetivos.** El sistema marca qué requisitos fijados por ti se cumplen, cuáles no y cuáles no constan. El resultado aparece como una columna más en la tabla que revisa la persona; nadie sale de la lista por no cumplir uno.
+
+**Resumen y orden.** Cada candidatura se resume en unas líneas, con la referencia a dónde está cada dato en el CV original, para que la persona pueda comprobarlo. El orden sirve para empezar a leer por algún sitio, no para decidir quién sigue.
+
+**Decisión humana.** Una persona revisa las candidaturas, abre los CV que quiera, corrige lo que la IA leyó mal y decide a quién llama. Queda registro de quién decidió y con qué información. Es el tramo que la AEPD mira con más atención, y por eso conviene diseñarlo para que revisar sea fácil y no un clic de trámite. Lo contamos con más detalle en [agentes de IA con aprobación humana](/blog/agentes-de-ia-con-aprobacion-humana).
+
+## El sesgo, que no desaparece por usar IA
+
+La IA no elimina los prejuicios en la selección. Un modelo aprende de textos escritos por personas y puede repetir sus sesgos, por ejemplo favoreciendo trayectorias parecidas a las de quien ya está en el puesto. Y un filtro mal planteado puede discriminar de forma más sistemática que una persona, porque aplica el mismo error a todas las candidaturas.
+
+Por eso, en un cribado así, la IA se limita a datos objetivos ligados al puesto, lo que no debe influir se deja fuera de lo que se extrae, se revisan muestras de cómo ordena el sistema y la decisión se queda en manos de una persona. Con eso el riesgo baja y, sobre todo, se ve.
+
+## ¿Un programa de RRHH o un flujo a medida?
+
+Si ya usas un programa de gestión de personas o un portal de empleo que incluye cribado con IA, revisa cómo trabaja antes de montar nada. Pregunta si descarta candidatos automáticamente, qué datos usa para ordenar, si permite revisar y corregir cada resultado, y si firma contigo un contrato de encargado del tratamiento. Si responde bien a esas preguntas, puede bastarte.
+
+Un flujo a medida compensa cuando recibes muchas candidaturas por canales que no se hablan entre sí, cuando quieres controlar exactamente qué datos se extraen y cuáles no, o cuando el resultado tiene que acabar en tu propio sistema y no en el de un proveedor. La forma de saber si da para automatizar es medir antes: cuántas candidaturas recibes por oferta, cuántas ofertas al año y cuántas horas se van en leer CV. Lo explicamos en [cómo medir un proceso antes de automatizarlo](/blog/medir-un-proceso-antes-de-automatizarlo).
+
+Una advertencia antes de elegir: a partir de diciembre de 2027, quien encarga un sistema de cribado a medida para usarlo con su nombre puede tener obligaciones de proveedor de un sistema de alto riesgo, y quien usa un programa comprado tiene las de quien lo despliega. Son cargas distintas, así que revísalo con tu asesoría antes de decidir.
+
+## Qué hacemos en Rianex, y qué no
+
+No tenemos todavía un caso publicado de selección de personal, y no vamos a inventarlo. Lo que sí hacemos a diario es leer documentos que llegan en formatos distintos, sacar sus datos y dejarlos ordenados para que una persona decida, con la revisión humana en el centro del diseño. Es lo mismo que hacemos con correos, pedidos o facturas, con una diferencia: en selección de personal la revisión humana la exige la ley.
+
+Si recibes muchas candidaturas y quieres ver qué parte del cribado puede hacer la IA y qué debe quedarse en manos de una persona, empezamos con una consultoría gratuita de 30 minutos. Dibujamos tu proceso, te decimos qué tiene sentido automatizar y qué no, y el mapa te lo quedas. Lo tienes también en nuestro servicio de [automatización de procesos con IA](/servicios/automatizacion-procesos-ia).
+
+## Preguntas frecuentes
+
+### ¿Es legal usar IA para cribar currículums en España?
+
+Puede serlo, con garantías. La IA puede ayudar a leer y ordenar candidaturas, pero una persona debe valorar realmente el resultado y decidir. Si el tratamiento supone un alto riesgo, el RGPD exige una evaluación de impacto previa, como ha recordado la AEPD.
+
+### ¿La IA puede descartar candidatos sola?
+
+No. Es lo que más riesgo legal genera: el RGPD da derecho a no ser objeto de decisiones basadas únicamente en un tratamiento automatizado cuando producen efectos jurídicos o afectan de forma significativa a la persona, y quedar fuera de un proceso de selección puede serlo.
+
+### ¿Desde cuándo aplican las obligaciones del AI Act al cribado de CV?
+
+Según la Comisión Europea, las obligaciones de alto riesgo en el ámbito del empleo se aplican desde el 2 de diciembre de 2027, tras el aplazamiento del AI Omnibus. Las reglas de transparencia del AI Act, en vigor desde agosto de 2026, afectan a otros usos, como un chatbot que atienda a los candidatos; el deber de informar a los candidatos sobre el uso de sus datos ya existe hoy por el RGPD. Conviene confirmar el calendario vigente en la web de la Comisión, porque ya se ha movido una vez.
+
+### ¿Tengo que avisar a los candidatos de que uso IA?
+
+La AEPD pide que candidatos y trabajadores reciban información clara, accesible y comprensible cuando una herramienta interviene en la valoración de candidaturas. Lo práctico es indicarlo en la oferta y en la información de protección de datos. Si hay representantes de los trabajadores, también tienen derecho a ser informados.
+
+### ¿Qué datos del currículum no debería usar la IA?
+
+Los que no tienen que ver con el puesto: edad, foto, estado civil, nacionalidad cuando no es un requisito legal, y cualquier dato que pueda llevar a discriminar. El flujo lee el CV, pero solo extrae y usa los datos necesarios para valorar la candidatura.
+
+### ¿La IA elimina los sesgos en la selección?
+
+No. Puede reducir algunos y amplificar otros. Por eso hay que limitarla a criterios objetivos, revisar cómo ordena y mantener la decisión en manos de una persona.
+
+### ¿Qué hace falta para empezar?
+
+Saber cuántas candidaturas recibes y por dónde llegan, y revisar con tu asesoría las obligaciones que te tocan. Con eso medimos el proceso y te damos un precio cerrado por escrito.
