@@ -20,6 +20,12 @@ const BLOG_DIRS: Record<Lang, string> = {
   en: path.join(process.cwd(), "src/content/blog-en"),
 };
 
+/** Portada del articulo (out de Remotion, public/blog/portadas/<slug>.webp), o null si no existe. */
+export function blogCover(slug: string): string | null {
+  const f = path.join(process.cwd(), "public/blog/portadas", `${slug}.webp`);
+  return fs.existsSync(f) ? `/blog/portadas/${slug}.webp` : null;
+}
+
 export type BlogPost = {
   slug: string;
   title: string;

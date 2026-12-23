@@ -19,6 +19,8 @@ type Post = {
   /** Politica de los enlaces externos que no traen marca propia. */
   linkPolicy?: LinkPolicy;
   video?: { src: string; poster: string } | null;
+  /** Portada del articulo, bajo la cabecera. */
+  cover?: string | null;
 };
 
 // Las fechas del blog son dias sin hora (medianoche UTC). Sin fijar la zona,
@@ -83,6 +85,11 @@ export function BlogPostContent({ post }: { post: Post }) {
               </span>
             )}
           </div>
+          {post.cover && (
+            <span className="relative mt-8 block aspect-video w-full overflow-hidden rounded-xl border border-border">
+              <Image src={post.cover} alt="" fill priority sizes="(max-width: 768px) 100vw, 768px" className="object-cover" />
+            </span>
+          )}
         </div>
         {post.video && (
           <video

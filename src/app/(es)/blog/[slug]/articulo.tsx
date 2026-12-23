@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/JsonLd";
 import { BlogPostContent } from "./BlogPostContent";
-import { getPost, getPostFaqs, getRelatedPosts, hasTranslation } from "@/lib/blog";
+import { blogCover, getPost, getPostFaqs, getRelatedPosts, hasTranslation } from "@/lib/blog";
 import { CLUSTERS, CLUSTERS_EN } from "@/lib/blog-schema";
 import { PERSON_ID, ORGANIZATION_ID, RAMIRO, SITE_URL, withBrand } from "@/lib/seo";
 import type { Lang } from "@/lib/i18n";
@@ -165,6 +165,7 @@ export function Articulo({ slug, lang }: { slug: string; lang: Lang }) {
           related,
           linkPolicy: post.linkPolicy,
           video: post.video,
+          cover: blogCover(slug),
         }}
       />
     </>

@@ -1,4 +1,4 @@
-import { getAllPosts, getPost } from "@/lib/blog";
+import { blogCover, getAllPosts, getPost } from "@/lib/blog";
 import { BlogView } from "./BlogView";
 import { ListingJsonLd } from "@/components/ListingJsonLd";
 import type { Lang } from "@/lib/i18n";
@@ -19,6 +19,7 @@ export function Blog({ lang }: { lang: Lang }) {
     publishedAt: p.publishedAt.toISOString(),
     tags: p.tags,
     tagsEn: en?.tags ?? null,
+    cover: blogCover(p.slug),
     };
   });
 
