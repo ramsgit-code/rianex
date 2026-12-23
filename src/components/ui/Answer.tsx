@@ -9,9 +9,10 @@ const CORTE = /(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡])/;
 
 function partir(texto: string): [string, string] {
   const frases = texto.split(CORTE);
-  if (frases.length < 3) return [texto, ""];
   // Una primera frase muy corta no dice nada sola: se le suma la segunda.
   const n = frases[0].length < 70 ? 2 : 1;
+  // Si con eso ya se ve todo, no hay nada que plegar.
+  if (n >= frases.length) return [texto, ""];
   return [frases.slice(0, n).join(" "), frases.slice(n).join(" ")];
 }
 

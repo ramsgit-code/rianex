@@ -1,16 +1,19 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, AlertTriangle } from "lucide-react";
+import Image from "next/image";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Play } from "lucide-react";
 import { PageShell } from "@/components/layout/PageShell";
 import { Reveal } from "@/components/Reveal";
 import { JsonLd } from "@/components/JsonLd";
 import { content } from "@/lib/content";
 import { localizePath, type Lang } from "@/lib/i18n";
 import { getSector } from "@/lib/sectores";
+import { CASOS } from "@/lib/casos";
 import { getPost } from "@/lib/blog";
 import { ORGANIZATION_ID, RAMIRO, SITE_URL } from "@/lib/seo";
 import { OFERTAS_POR_SECTOR, ofertasDe } from "@/lib/oferta-enlaces";
 import { OfertaPrecio, faqCoste } from "@/components/OfertaPrecio";
-import { ListaPlegada, Preguntas } from "@/components/ui/Preguntas";
+import { Preguntas } from "@/components/ui/Preguntas";
+import { ListaDetalle, MasDetalle, Plegado } from "@/components/ui/Plegado";
 import { LASTMOD } from "@/lib/lastmod";
 import { fuentesSector } from "@/lib/fuentes";
 import { PageSources } from "@/components/PageSources";
@@ -30,7 +33,10 @@ const LABELS = {
       "Por una cuota mensual revisamos lo que hacen los agentes, corregimos los fallos, controlamos lo que cuesta la IA y cada mes te contamos el resultado contra lo que medimos al empezar. Tu equipo no tiene que aprender ni vigilar ninguna herramienta. Si un día lo dejas, te llevas el sistema documentado.",
     caseLabel: "Caso real",
     readCase: "Leer el caso completo",
+    caseVideo: "Míralo en un minuto",
+    moreDetail: "Más detalle",
     faq: "Preguntas frecuentes",
+    moreFaqs: "Ver las demás preguntas",
     services: "¿Qué servicios lo resuelven?",
     guides: "Guías relacionadas",
   },
@@ -44,7 +50,10 @@ const LABELS = {
       "For a monthly fee we review what the agents do, fix failures, keep the AI bill under control and report every month on the result against what we measured at the start. Your team does not have to learn or watch over any tool. If you ever leave, you take the documented system with you.",
     caseLabel: "Real case",
     readCase: "Read the full case study",
+    caseVideo: "Watch it in a minute",
+    moreDetail: "More detail",
     faq: "Frequently asked questions",
+    moreFaqs: "See the other questions",
     services: "Which services solve it?",
     guides: "Related guides",
   },
@@ -69,6 +78,7 @@ export function SectorView({ slug, lang }: { slug: string; lang: Lang }) {
   const caso = d.caseClient
     ? c.cases.items.find((i) => i.client === d.caseClient)
     : undefined;
+  const casoVideo = caso ? CASOS[caso.slug]?.video : undefined;
   const servicios = d.services
     .map((s) => c.servicios.items.find((i) => i.slug === s))
     .filter((s) => s !== undefined);
@@ -252,166 +262,55 @@ export function SectorView({ slug, lang }: { slug: string; lang: Lang }) {
             </Reveal>
           )}
 
-          <Reveal>
-            <section>
-              <SectionTitle>{d.painsTitle}</SectionTitle>
-              <div className="mt-6 grid gap-x-10 border-t border-border sm:grid-cols-2">
-                {d.pains.map((p) => (
-                  <div key={p.title} className="border-b border-border py-5">
-                    <h3 className="h-card text-foreground">{p.title}</h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-foreground-muted">{p.desc}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-          </Reveal>
-
+          {/* Qué se automatiza: solo los títulos; cada explicación se abre al pulsar. */}
           <Reveal>
             <section>
               <SectionTitle>{d.automationsTitle}</SectionTitle>
-              <ol className="mt-6 flex flex-col divide-y divide-border border-y border-border">
-                {d.automations.map((a, i) => (
-                  <li key={a.title} className="flex gap-4 py-5">
-                    <span className="font-display text-[13px] font-bold tabular-nums tracking-[0.14em] text-accent-text">0{i + 1}</span>
-                    <div>
-                      <h3 className="font-semibold text-foreground">{a.title}</h3>
-                      <p className="mt-1 text-sm leading-relaxed text-foreground-muted">{a.desc}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </section>
-          </Reveal>
-
-          {/* Como se empieza: pasos numerados con el plazo y el precio ya
-              publicados en una etiqueta de cinta. */}
-          {d.ways && (
-            <Reveal>
-              <section>
-                <SectionTitle>{d.ways.title}</SectionTitle>
-                {d.ways.lead && (
-                  <p className="measure mt-4 text-pretty leading-relaxed text-foreground-muted">{d.ways.lead}</p>
-                )}
-                <ol className="mt-6 flex flex-col divide-y divide-border border-y border-border">
-                  {d.ways.items.map((w, i) => (
-                    <li key={w.title} className="grid gap-3 py-6 sm:grid-cols-[4.5rem_1fr] sm:gap-6">
-                      <span className="font-display text-4xl font-extrabold leading-[0.9] tabular-nums text-foreground/35 sm:text-5xl">
-                        0{i + 1}
-                      </span>
-                      <div>
-                        <h3 className="h-card text-foreground">
-                          {w.title}
-                        </h3>
-                        <p className="mt-2 font-display text-[13px] font-bold uppercase tracking-[0.1em] text-accent">
-                          {w.meta}
-                        </p>
-                        <p className="mt-3 text-sm leading-relaxed text-foreground-muted">{w.desc}</p>
-                      </div>
-                    </li>
-                  ))}
-                </ol>
-              </section>
-            </Reveal>
-          )}
-
-          {/* Para quien compra para sus clientes (agencias). */}
-          {d.forClients && (
-            <Reveal>
-              <section className="border-l-2 border-accent pl-5 sm:pl-8">
-                <SectionTitle>{d.forClients.title}</SectionTitle>
-                <p className="measure mt-4 text-pretty leading-relaxed text-foreground">{d.forClients.text}</p>
-                <ul className="mt-5 flex flex-col gap-3">
-                  {d.forClients.items.map((x) => (
-                    <li key={x} className="flex items-start gap-2.5 text-sm leading-relaxed text-foreground-muted">
-                      <Check size={16} className="mt-0.5 shrink-0 text-accent-text" />
-                      {x}
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            </Reveal>
-          )}
-
-          {/* De donde viene el metodo cuando no hay caso de cliente. La nota
-              que lo aclara va siempre debajo, no en letra pequena. */}
-          {d.background && (
-            <Reveal>
-              <section>
-                <SectionTitle>{d.background.title}</SectionTitle>
-                <div className="mt-6 grid gap-5 md:grid-cols-3">
-                  {d.background.items.map((b) => (
-                    <div key={b.title} className="card">
-                      <h3 className="h-card text-foreground">{b.title}</h3>
-                      <p className="mt-2 text-sm leading-relaxed text-foreground-muted">{b.desc}</p>
-                    </div>
-                  ))}
-                </div>
-                <p className="mt-5 border-l-2 border-accent pl-4 text-sm leading-relaxed text-foreground">
-                  {d.background.note}
-                </p>
-              </section>
-            </Reveal>
-          )}
-
-          {d.care && (
-            <Reveal>
-              <section className="card">
-                <h2 className="flex items-center gap-2 h-card text-foreground">
-                  <AlertTriangle size={18} className="text-accent-text" />
-                  {d.care.title}
-                </h2>
-                <ul className="mt-4 flex flex-col gap-3">
-                  {d.care.items.map((x) => (
-                    <li key={x} className="flex items-start gap-2.5 text-sm leading-relaxed text-foreground-muted">
-                      <Check size={16} className="mt-0.5 shrink-0 text-accent-text" />
-                      {x}
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            </Reveal>
-          )}
-
-          <Reveal>
-            <section className="grid gap-5 md:grid-cols-[1.4fr_1fr]">
-              <div className="card">
-                <h2 className="h-card text-foreground">{d.metricsTitle}</h2>
-                <ul className="mt-3 flex flex-col gap-2.5">
-                  {d.metrics.map((m) => (
-                    <li key={m} className="flex items-start gap-2.5 text-sm leading-relaxed text-foreground-muted">
-                      <Check size={16} className="mt-0.5 shrink-0 text-accent-text" />
-                      {m}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="card">
-                <h2 className="h-card text-foreground">{t.timeline}</h2>
-                <p className="mt-3 text-sm leading-relaxed text-foreground-muted">{d.timeline}</p>
-                <h2 className="mt-6 h-card text-foreground">{t.after}</h2>
-                <p className="mt-3 text-sm leading-relaxed text-foreground-muted">{t.afterText}</p>
+              <div className="mt-6">
+                <ListaDetalle items={d.automations} />
               </div>
             </section>
           </Reveal>
 
+          {/* El caso real, con su cifra y el fotograma del vídeo. */}
           {caso && (
             <Reveal>
-              <section className="card">
-                <p className="eyebrow">
-                  {t.caseLabel} · {caso.sector}
-                </p>
-                <h2 className="h-card mt-2 text-foreground">
-                  {caso.client}: <span className="text-accent-text">{caso.metric}</span>{" "}
-                  {caso.metricLabel}
-                </h2>
-                <p className="measure mt-3 text-sm leading-relaxed text-foreground-muted">{caso.solution}</p>
-                <Link
-                  href={href(`/casos-de-exito/${caso.slug}`)}
-                  className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-foreground underline decoration-accent decoration-2 underline-offset-4 hover:text-accent-text"
-                >
-                  {t.readCase}
-                  <ArrowRight size={15} />
-                </Link>
+              <section className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
+                <div className={casoVideo ? "lg:col-span-5" : "lg:col-span-12"}>
+                  <p className="eyebrow">
+                    {t.caseLabel} · {caso.sector}
+                  </p>
+                  <h2 className="h-sub mt-2 text-foreground">{caso.client}</h2>
+                  <p className="mt-5 font-display text-6xl font-extrabold leading-none tabular-nums text-accent sm:text-7xl">
+                    {caso.metric}
+                  </p>
+                  <p className="mt-3 max-w-[30ch] text-[15px] leading-snug text-foreground-muted">{caso.metricLabel}</p>
+                  <Link
+                    href={href(`/casos-de-exito/${caso.slug}`)}
+                    className="mt-6 inline-flex items-center gap-1.5 text-[15px] font-semibold text-foreground underline decoration-accent decoration-2 underline-offset-4 hover:text-accent-text"
+                  >
+                    {t.readCase}
+                    <ArrowRight size={15} aria-hidden />
+                  </Link>
+                </div>
+                {casoVideo && (
+                  <Link
+                    href={href(`/casos-de-exito/${caso.slug}`)}
+                    className="group media aspect-video w-full lg:col-span-7"
+                  >
+                    <Image
+                      src={casoVideo.poster}
+                      alt=""
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 700px"
+                      className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                    />
+                    <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 bg-ink/80 px-2.5 py-1 font-display text-[11px] font-bold uppercase tracking-[0.12em] text-paper">
+                      <Play size={10} aria-hidden className="fill-current" />
+                      {t.caseVideo}
+                    </span>
+                  </Link>
+                )}
               </section>
             </Reveal>
           )}
@@ -420,11 +319,133 @@ export function SectorView({ slug, lang }: { slug: string; lang: Lang }) {
             <OfertaPrecio ofertas={ofertas} lang={lang} />
           </Reveal>
 
+          {/* Lo demás, plegado: sigue en el HTML, pero la página no lo enseña todo a la vez. */}
+          <Reveal>
+            <MasDetalle label={t.moreDetail}>
+              <Plegado title={d.painsTitle}>
+                <div className="grid gap-x-10 gap-y-5 sm:grid-cols-2">
+                  {d.pains.map((p) => (
+                    <div key={p.title}>
+                      <h3 className="font-semibold text-foreground">{p.title}</h3>
+                      <p className="mt-1.5 text-sm leading-relaxed text-foreground-muted">{p.desc}</p>
+                    </div>
+                  ))}
+                </div>
+              </Plegado>
+
+              {/* Como se empieza: pasos numerados con el plazo y el precio ya publicados. */}
+              {d.ways && (
+                <Plegado title={d.ways.title}>
+                  {d.ways.lead && (
+                    <p className="measure text-pretty leading-relaxed text-foreground-muted">{d.ways.lead}</p>
+                  )}
+                  <ol className="mt-4 flex flex-col divide-y divide-border">
+                    {d.ways.items.map((w, i) => (
+                      <li key={w.title} className="grid gap-2 py-5 sm:grid-cols-[3rem_1fr] sm:gap-6">
+                        <span className="font-display text-2xl font-extrabold leading-none tabular-nums text-foreground/35">
+                          0{i + 1}
+                        </span>
+                        <div>
+                          <h3 className="font-semibold text-foreground">{w.title}</h3>
+                          <p className="mt-1 text-sm font-semibold text-accent">{w.meta}</p>
+                          <p className="mt-2 text-sm leading-relaxed text-foreground-muted">{w.desc}</p>
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
+                </Plegado>
+              )}
+
+              {/* Para quien compra para sus clientes (agencias). */}
+              {d.forClients && (
+                <Plegado title={d.forClients.title}>
+                  <p className="measure text-pretty leading-relaxed text-foreground">{d.forClients.text}</p>
+                  <ul className="mt-4 flex flex-col gap-3">
+                    {d.forClients.items.map((x) => (
+                      <li key={x} className="flex items-start gap-2.5 text-sm leading-relaxed text-foreground-muted">
+                        <Check size={16} className="mt-0.5 shrink-0 text-accent-text" />
+                        {x}
+                      </li>
+                    ))}
+                  </ul>
+                </Plegado>
+              )}
+
+              {/* De donde viene el metodo cuando no hay caso de cliente. La nota
+                  que lo aclara va siempre debajo, no en letra pequena. */}
+              {d.background && (
+                <Plegado title={d.background.title}>
+                  <div className="grid gap-x-10 gap-y-5 md:grid-cols-3">
+                    {d.background.items.map((b) => (
+                      <div key={b.title}>
+                        <h3 className="font-semibold text-foreground">{b.title}</h3>
+                        <p className="mt-1.5 text-sm leading-relaxed text-foreground-muted">{b.desc}</p>
+                      </div>
+                    ))}
+                  </div>
+                  <p className="mt-5 border-l-2 border-accent pl-4 text-sm leading-relaxed text-foreground">
+                    {d.background.note}
+                  </p>
+                </Plegado>
+              )}
+
+              {d.care && (
+                <Plegado title={d.care.title}>
+                  <ul className="flex flex-col gap-3">
+                    {d.care.items.map((x) => (
+                      <li key={x} className="flex items-start gap-2.5 text-sm leading-relaxed text-foreground-muted">
+                        <Check size={16} className="mt-0.5 shrink-0 text-accent-text" />
+                        {x}
+                      </li>
+                    ))}
+                  </ul>
+                </Plegado>
+              )}
+
+              <Plegado title={d.metricsTitle}>
+                <ul className="flex flex-col gap-2.5">
+                  {d.metrics.map((m) => (
+                    <li key={m} className="flex items-start gap-2.5 text-sm leading-relaxed text-foreground-muted">
+                      <Check size={16} className="mt-0.5 shrink-0 text-accent-text" />
+                      {m}
+                    </li>
+                  ))}
+                </ul>
+              </Plegado>
+
+              <Plegado title={t.timeline}>
+                <p className="measure text-sm leading-relaxed text-foreground-muted">{d.timeline}</p>
+              </Plegado>
+
+              <Plegado title={t.after}>
+                <p className="measure text-sm leading-relaxed text-foreground-muted">{t.afterText}</p>
+              </Plegado>
+
+              {posts.length > 0 && (
+                <Plegado title={t.guides}>
+                  <ul className="flex flex-col divide-y divide-border">
+                    {posts.map((p) => (
+                      <li key={p.slug}>
+                        <Link
+                          href={`${lang === "en" ? "/en" : ""}/blog/${p.slug}`}
+                          className="group flex items-start justify-between gap-4 py-3 font-semibold text-foreground hover:text-accent-text"
+                        >
+                          <h3>{p.title}</h3>
+                          <ArrowRight size={16} aria-hidden className="mt-1 shrink-0 text-muted group-hover:text-accent-text" />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </Plegado>
+              )}
+            </MasDetalle>
+          </Reveal>
+
           <Reveal>
             <section>
               <SectionTitle>{t.faq}</SectionTitle>
               <div className="mt-6">
-                <Preguntas items={faqs} />
+                <Preguntas items={faqs} visibles={4} more={t.moreFaqs} />
               </div>
             </section>
           </Reveal>
@@ -447,31 +468,6 @@ export function SectorView({ slug, lang }: { slug: string; lang: Lang }) {
               </ul>
             </section>
           </Reveal>
-
-          {posts.length > 0 && (
-            <Reveal>
-              <section>
-                <SectionTitle>{t.guides}</SectionTitle>
-                <ListaPlegada
-                  className="mt-6"
-                  items={posts}
-                  visibles={4}
-                  more={lang === "es" ? "Ver todas las guías" : "See all guides"}
-                  render={(p) => (
-                    <li key={p.slug}>
-                      <Link
-                        href={`${lang === "en" ? "/en" : ""}/blog/${p.slug}`}
-                        className="group flex items-start justify-between gap-4 py-4 font-semibold text-foreground hover:text-accent-text"
-                      >
-                        <h3>{p.title}</h3>
-                        <ArrowRight size={16} aria-hidden className="mt-1 shrink-0 text-muted group-hover:text-accent-text" />
-                      </Link>
-                    </li>
-                  )}
-                />
-              </section>
-            </Reveal>
-          )}
 
           <PageSources lang={lang} updated={LASTMOD.soluciones} sources={fuentes} />
         </div>

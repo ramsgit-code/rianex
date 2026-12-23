@@ -13,7 +13,7 @@ import { RAMIRO, SITE_URL } from "@/lib/seo";
 import { LASTMOD } from "@/lib/lastmod";
 import { PageSources } from "@/components/PageSources";
 import { Answer } from "@/components/ui/Answer";
-import { ListaPlegada } from "@/components/ui/Preguntas";
+import { ListaDetalle, MasDetalle, Plegado } from "@/components/ui/Plegado";
 
 // Pagina de un caso de exito. Componente de servidor: la historia completa
 // (contexto, que se monto, resultado y cita del cliente) tiene que estar en el
@@ -37,7 +37,6 @@ const LABELS = {
     back: "Todos los casos",
     answer: "En resumen",
     keyFigures: "Cifras clave",
-    usedServices: "Servicios usados",
     context: "¿Qué problema tenía {c}?",
     built: "¿Qué montó Rianex para {c}?",
     results: "¿Qué cambió en {c}?",
@@ -49,14 +48,14 @@ const LABELS = {
     videoNote: "",
     tasks: "Tarea a tarea",
     tasksLead: "Lo que hicimos con {c}, en orden, sacado de nuestras sesiones de trabajo con Claude.",
-    tasksMore: "Ver las demás tareas",
+    moreDetail: "Más detalle",
+    moreResults: "Más resultados",
   },
   en: {
     home: "Home",
     back: "All case studies",
     answer: "In short",
     keyFigures: "Key figures",
-    usedServices: "Services used",
     context: "What problem did {c} have?",
     built: "What did Rianex build for {c}?",
     results: "What changed at {c}?",
@@ -68,7 +67,8 @@ const LABELS = {
     videoNote: "Narrated in Spanish.",
     tasks: "Task by task",
     tasksLead: "What we did with {c}, in order, taken from our working sessions with Claude.",
-    tasksMore: "See the other tasks",
+    moreDetail: "More detail",
+    moreResults: "More results",
   },
 } as const;
 
@@ -185,151 +185,65 @@ export function CasoView({ slug, lang }: { slug: string; lang: Lang }) {
             <Answer label={t.answer} more={lang === "en" ? "Read more" : "Leer más"}>{d.answer}</Answer>
           </Reveal>
 
-          {/* Cifras clave y servicios arriba, antes de la historia: es lo que
-              busca quien compara proveedores (modelo de venta, punto 4). Sale
-              de los resultados del caso, sin datos nuevos. */}
+          {/* Lo primero, el resultado: la cifra grande y las tres cifras clave
+              a un lado, el vídeo al otro. Es lo que busca quien compara
+              proveedores (modelo de venta, punto 4). */}
           <Reveal>
-            <section aria-label={t.keyFigures}>
-              <p className="eyebrow">
-                {t.keyFigures}
-              </p>
-              <ul className="mt-3 grid border-t border-border sm:grid-cols-3 sm:gap-x-8">
-                {d.results.slice(0, 3).map((r) => (
-                  <li key={r} className="flex gap-2 border-b border-border py-3 text-[15px] leading-snug text-foreground">
-                    <Check size={16} aria-hidden className="mt-0.5 shrink-0 text-accent-text" />
-                    <span>{r}</span>
-                  </li>
-                ))}
-              </ul>
-              {servicios.length > 0 && (
-                <p className="mt-4 flex flex-wrap items-center gap-2 text-sm text-foreground-muted">
-                  <span className="font-semibold text-foreground">{t.usedServices}:</span>
-                  {servicios.map((sv) => (
-                    <Link
-                      key={sv.slug}
-                      href={href(`/servicios/${sv.slug}`)}
-                      className="font-semibold text-foreground underline decoration-accent decoration-2 underline-offset-4 transition-colors hover:text-accent-text"
-                    >
-                      {sv.title}
-                    </Link>
-                  ))}
+            <section aria-label={t.keyFigures} className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
+              <div className={d.video ? "lg:col-span-5" : "lg:col-span-12"}>
+                <h2 className="eyebrow">{t.results.replace("{c}", d.client)}</h2>
+                <p className="mt-3 font-display text-6xl font-extrabold leading-none tabular-nums text-accent sm:mt-4 sm:text-7xl">
+                  {ficha.metric}
                 </p>
+                <p className="mt-3 max-w-[30ch] text-[15px] leading-snug text-foreground-muted">{ficha.metricLabel}</p>
+                <ul className="mt-6 border-t border-border">
+                  {d.results.slice(0, 3).map((r) => (
+                    <li key={r} className="flex gap-2 border-b border-border py-3 text-[15px] leading-snug text-foreground">
+                      <Check size={16} aria-hidden className="mt-0.5 shrink-0 text-accent-text" />
+                      <span>{r}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              {d.video && (
+                <div className="lg:col-span-7">
+                  <video
+                    controls
+                    playsInline
+                    preload="none"
+                    poster={d.video.poster}
+                    aria-label={t.video}
+                    className="aspect-video w-full rounded-lg bg-card"
+                  >
+                    <source src={d.video.src} type="video/mp4" />
+                  </video>
+                  {t.videoNote && <p className="mt-2 text-xs text-muted">{t.videoNote}</p>}
+                </div>
               )}
             </section>
           </Reveal>
 
-          {d.video && (
-            <Reveal>
-              <section>
-                <SectionTitle>{t.video}</SectionTitle>
-                <video
-                  controls
-                  playsInline
-                  preload="none"
-                  poster={d.video.poster}
-                  className="mt-5 aspect-video w-full rounded-lg bg-card"
-                >
-                  <source src={d.video.src} type="video/mp4" />
-                </video>
-                {t.videoNote && <p className="mt-2 text-xs text-muted">{t.videoNote}</p>}
-              </section>
-            </Reveal>
-          )}
-
-          <Reveal>
-            <section className="grid gap-8 md:grid-cols-[1.4fr_1fr] md:items-center">
-              <div>
-                <SectionTitle>{t.context.replace("{c}", d.client)}</SectionTitle>
-                <div className="mt-4 flex flex-col gap-3">
-                  {d.context.map((p) => (
-                    <p key={p} className="leading-relaxed text-foreground-muted">{p}</p>
-                  ))}
-                </div>
-              </div>
-              <div className="flex flex-col justify-center border-l-2 border-accent pl-5 sm:pl-8">
-                <p className="eyebrow">{t.results.replace("{c}", d.client)}</p>
-                <p className="mt-3 font-display text-5xl font-extrabold leading-none tabular-nums text-accent sm:mt-4 sm:text-7xl">
-                  {ficha.metric}
-                </p>
-                <p className="mt-3 text-[15px] leading-snug text-foreground-muted">{ficha.metricLabel}</p>
-              </div>
-            </section>
-          </Reveal>
-
+          {/* Qué se montó: solo los títulos; cada explicación se abre al pulsar. */}
           <Reveal>
             <section>
               <SectionTitle>{t.built.replace("{c}", d.client)}</SectionTitle>
-              <ol className="mt-5 grid border-t border-border sm:mt-6 sm:grid-cols-2 sm:gap-x-10">
-                {d.built.map((b, i) => (
-                  <li key={b.title} className="border-b border-border py-5">
-                    <span className="font-display text-[13px] font-bold tabular-nums tracking-[0.14em] text-accent-text">0{i + 1}</span>
-                    <h3 className="mt-2 h-card text-foreground">{b.title}</h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-foreground-muted">{b.desc}</p>
-                  </li>
-                ))}
-              </ol>
+              <div className="mt-5 sm:mt-6">
+                <ListaDetalle items={d.built} />
+              </div>
               {ficha.stack.length > 0 && (
-                <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1">
-                  <span className="mr-1 eyebrow">{t.stack}</span>
-                  {ficha.stack.map((tool) => (
-                    <span
-                      key={tool}
-                      className="text-[13px] text-foreground-muted"
-                    >
-                      {tool}
-                    </span>
-                  ))}
-                </div>
+                <p className="mt-4 text-[13px] leading-relaxed text-foreground-muted">
+                  <span className="mr-2 eyebrow">{t.stack}</span>
+                  {ficha.stack.join(" · ")}
+                </p>
               )}
             </section>
           </Reveal>
 
-          {/* Las tres primeras ya salen en «Cifras clave»: aquí solo el resto. */}
-          {d.results.length > 3 && (
-          <Reveal>
-            <section>
-              <SectionTitle>{t.results.replace("{c}", d.client)}</SectionTitle>
-              <ul className="mt-5 flex flex-col gap-3">
-                {d.results.slice(3).map((r) => (
-                  <li key={r} className="flex items-start gap-2.5 leading-relaxed text-foreground-muted">
-                    <Check size={18} className="mt-0.5 shrink-0 text-accent-text" />
-                    {r}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          </Reveal>
-          )}
-
-          {d.tasks && d.tasks.length > 0 && (
-            <Reveal>
-              <section>
-                <SectionTitle>{t.tasks}</SectionTitle>
-                <p className="measure mt-3 leading-relaxed text-foreground-muted">{t.tasksLead.replace("{c}", d.client)}</p>
-                <ListaPlegada
-                  className="mt-6"
-                  items={d.tasks}
-                  visibles={5}
-                  more={`${t.tasksMore} (${d.tasks.length - 5})`}
-                  render={(tk) => (
-                    <li key={`${tk.date}-${tk.title}`} className="grid gap-1 py-4 sm:grid-cols-[7rem_1fr] sm:gap-6">
-                      <span className="eyebrow pt-0.5 tabular-nums">{mes(tk.date, lang)}</span>
-                      <div>
-                        <h3 className="font-semibold text-foreground">{tk.title}</h3>
-                        <p className="mt-1 text-sm leading-relaxed text-foreground-muted">{tk.desc}</p>
-                      </div>
-                    </li>
-                  )}
-                />
-              </section>
-            </Reveal>
-          )}
-
           {d.quote && (
             <Reveal>
-              <figure className="card">
-                <Quote size={22} className="text-accent-text" />
-                <blockquote className="mt-3 text-lg leading-relaxed text-foreground">
+              <figure className="border-l-2 border-accent pl-5 sm:pl-8">
+                <Quote size={22} aria-hidden className="text-accent-text" />
+                <blockquote className="measure mt-3 text-lg leading-relaxed text-foreground sm:text-xl">
                   {d.quote.text}
                 </blockquote>
                 <figcaption className="mt-4 text-sm text-foreground-muted">
@@ -339,17 +253,80 @@ export function CasoView({ slug, lang }: { slug: string; lang: Lang }) {
             </Reveal>
           )}
 
+          {/* Lo demás, plegado: sigue en el HTML, pero la ficha no lo enseña todo a la vez. */}
+          <Reveal>
+            <MasDetalle label={t.moreDetail}>
+              <Plegado title={t.context.replace("{c}", d.client)}>
+                <div className="flex flex-col gap-3">
+                  {d.context.map((p) => (
+                    <p key={p} className="measure leading-relaxed text-foreground-muted">{p}</p>
+                  ))}
+                </div>
+              </Plegado>
+
+              {/* Las tres primeras ya salen arriba: aquí solo el resto. */}
+              {d.results.length > 3 && (
+                <Plegado title={t.moreResults}>
+                  <ul className="flex flex-col gap-3">
+                    {d.results.slice(3).map((r) => (
+                      <li key={r} className="flex items-start gap-2.5 leading-relaxed text-foreground-muted">
+                        <Check size={18} className="mt-0.5 shrink-0 text-accent-text" />
+                        {r}
+                      </li>
+                    ))}
+                  </ul>
+                </Plegado>
+              )}
+
+              {d.tasks && d.tasks.length > 0 && (
+                <Plegado title={`${t.tasks} (${d.tasks.length})`}>
+                  <p className="measure text-sm leading-relaxed text-foreground-muted">{t.tasksLead.replace("{c}", d.client)}</p>
+                  <ul className="mt-4 flex flex-col divide-y divide-border">
+                    {d.tasks.map((tk) => (
+                      <li key={`${tk.date}-${tk.title}`} className="grid gap-1 py-4 sm:grid-cols-[7rem_1fr] sm:gap-6">
+                        <span className="eyebrow pt-0.5 tabular-nums">{mes(tk.date, lang)}</span>
+                        <div>
+                          <h3 className="font-semibold text-foreground">{tk.title}</h3>
+                          <p className="mt-1 text-sm leading-relaxed text-foreground-muted">{tk.desc}</p>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </Plegado>
+              )}
+
+              {posts.length > 0 && (
+                <Plegado title={t.guides}>
+                  <ul className="flex flex-col divide-y divide-border">
+                    {posts.map((p) => (
+                      <li key={p.slug}>
+                        <Link
+                          href={`${lang === "en" ? "/en" : ""}/blog/${p.slug}`}
+                          className="group flex items-start justify-between gap-4 py-3 font-semibold text-foreground hover:text-accent-text"
+                        >
+                          <h3>{p.title}</h3>
+                          <ArrowRight size={16} aria-hidden className="mt-1 shrink-0 text-muted group-hover:text-accent-text" />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </Plegado>
+              )}
+            </MasDetalle>
+          </Reveal>
+
           <Reveal>
             <section>
               <SectionTitle>{t.services}</SectionTitle>
-              <ul className="mt-5 grid gap-4 md:grid-cols-3">
+              <ul className="mt-5 grid gap-x-10 border-t border-border md:grid-cols-2">
                 {servicios.map((s) => (
-                  <li key={s.slug}>
-                    <Link href={href(`/servicios/${s.slug}`)} className="card group block h-full">
-                      <h3 className="font-semibold text-foreground group-hover:text-accent-text">
-                        {s.title}
-                      </h3>
-                      <p className="mt-1.5 text-sm leading-relaxed text-foreground-muted">{s.tagline}</p>
+                  <li key={s.slug} className="border-b border-border">
+                    <Link href={href(`/servicios/${s.slug}`)} className="group flex h-full items-start justify-between gap-4 py-4">
+                      <div>
+                        <h3 className="font-semibold text-foreground group-hover:text-accent-text">{s.title}</h3>
+                        <p className="mt-0.5 text-sm leading-relaxed text-foreground-muted">{s.tagline}</p>
+                      </div>
+                      <ArrowRight size={16} aria-hidden className="mt-1 shrink-0 text-muted group-hover:text-accent-text" />
                     </Link>
                   </li>
                 ))}
@@ -365,26 +342,6 @@ export function CasoView({ slug, lang }: { slug: string; lang: Lang }) {
               )}
             </section>
           </Reveal>
-
-          {posts.length > 0 && (
-            <Reveal>
-              <section>
-                <SectionTitle>{t.guides}</SectionTitle>
-                <ul className="mt-5 grid gap-4 md:grid-cols-2">
-                  {posts.map((p) => (
-                    <li key={p.slug}>
-                      <Link href={`${lang === "en" ? "/en" : ""}/blog/${p.slug}`} className="card group block h-full">
-                        <h3 className="font-semibold text-foreground group-hover:text-accent-text">
-                          {p.title}
-                        </h3>
-                        <p className="mt-1.5 text-sm leading-relaxed text-foreground-muted">{p.description}</p>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            </Reveal>
-          )}
 
           <PageSources lang={lang} updated={LASTMOD.casos} />
         </div>

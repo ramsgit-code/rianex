@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Minus, Play, Plus } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Minus, Play } from "lucide-react";
 import { PageShell } from "@/components/layout/PageShell";
 import { Reveal } from "@/components/Reveal";
 import { JsonLd } from "@/components/JsonLd";
@@ -18,6 +18,7 @@ import { fuentesServicio } from "@/lib/fuentes";
 import { PageSources } from "@/components/PageSources";
 import { Answer } from "@/components/ui/Answer";
 import { Preguntas } from "@/components/ui/Preguntas";
+import { Plegado } from "@/components/ui/Plegado";
 
 // Pagina de un servicio. Componente de servidor a proposito: todo el texto
 // (respuesta directa, FAQ, metodo) tiene que estar en el HTML que leen los
@@ -114,20 +115,6 @@ function SectionTitle({ children }: { children: React.ReactNode }) {
     <h2 className="h-section text-foreground">
       {children}
     </h2>
-  );
-}
-
-// Fila plegada del bloque «Más detalle». Grupo con nombre para que el «+» no
-// gire por un <details> de dentro.
-function Plegado({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <details className="group/pleg border-t border-border [&_summary::-webkit-details-marker]:hidden">
-      <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-4 text-foreground transition-colors hover:text-accent-text sm:py-5">
-        <h2 className="text-base font-semibold sm:text-lg">{title}</h2>
-        <Plus size={22} aria-hidden className="mt-0.5 shrink-0 text-accent transition-transform duration-300 group-open/pleg:rotate-45" />
-      </summary>
-      <div className="pb-8 pt-1">{children}</div>
-    </details>
   );
 }
 
