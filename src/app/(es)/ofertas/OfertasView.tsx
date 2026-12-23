@@ -8,6 +8,7 @@ import { localizePath, type Lang } from "@/lib/i18n";
 import { ORGANIZATION_ID, SITE_URL } from "@/lib/seo";
 import { LASTMOD } from "@/lib/lastmod";
 import { PageSources } from "@/components/PageSources";
+import { Preguntas } from "@/components/ui/Preguntas";
 import {
   LINEAS,
   OFERTAS,
@@ -31,10 +32,10 @@ const LABELS = {
     tag: "Ofertas",
     title: "Ofertas cerradas",
     description:
-      "Un ejemplo de cada uno de los cuatro trabajos que hacemos por ti, con lo que entregamos, cuánto tarda y desde cuánto cuesta, y la prueba que lo respalda.",
+      "Qué entregamos, en cuánto tiempo y desde cuánto cuesta.",
     answer: "En resumen",
     answerText:
-      "Diez ofertas con alcance, plazo y precio de partida publicados, agrupadas en los cuatro trabajos que hacemos por ti: atender y agendar, seguimiento comercial, operaciones y papeleo, y responsable de IA externo. De cada trabajo enseñamos una oferta entera y el resto quedan plegadas debajo. Casi todas tienen dos partes: una implantación a precio cerrado y una cuota mensual con la que operamos el sistema, lo vigilamos y lo mejoramos, para que tu equipo no tenga que hacerlo. Las auditorías son trabajos cerrados, sin cuota. Todos los precios son sin IVA. El precio exacto lo cerramos por escrito tras la consultoría gratuita de 30 minutos, antes de empezar.",
+      "Diez ofertas con alcance, plazo y precio de partida publicados, agrupadas en los cuatro trabajos que hacemos por ti: atender y agendar, seguimiento comercial, operaciones y papeleo, y responsable de IA externo. Cada una se abre para ver qué entregamos, el plazo y la prueba que la respalda. Casi todas tienen dos partes: una implantación a precio cerrado y una cuota mensual con la que operamos el sistema, lo vigilamos y lo mejoramos, para que tu equipo no tenga que hacerlo. Las auditorías son trabajos cerrados, sin cuota. Todos los precios son sin IVA. El precio exacto lo cerramos por escrito tras la consultoría gratuita de 30 minutos, antes de empezar.",
     index: "Ir a un trabajo",
     more: "Otras ofertas de este trabajo",
     open: "Ver la oferta",
@@ -48,7 +49,7 @@ const LABELS = {
     cta: "Pedir esta oferta",
     closingTitle: "Si tu caso no encaja en ninguna",
     closingText:
-      "Estas diez tienen alcance y precio publicados; un trabajo completo, con varias piezas, lo presupuestamos según el volumen. En la consultoría gratuita dibujamos contigo el proceso y te decimos qué haríamos, en cuánto tiempo y por cuánto. Te quedas el mapa.",
+      "Un trabajo completo, con varias piezas, lo presupuestamos según el volumen en la consultoría gratuita.",
     closingCta: "Pide el mapa de tu proceso",
     services: "Ver todos los servicios",
     catalog: "Ofertas cerradas de Rianex",
@@ -62,6 +63,8 @@ const LABELS = {
     tablePrice: "Precio de partida",
     tableMonthly: "Operación",
     tableTimeline: "Plazo",
+    tools: "Herramientas gratis",
+    moreFaqs: "Ver las demás preguntas",
     tableNote: "Precios sin IVA, actualizados el 16 de diciembre de 2026. El precio exacto se confirma por escrito tras la consultoría gratuita.",
     roiLink: "Calculadora de ROI y ahorro de automatización",
     roiText: "Estima horas liberadas, neto el primer año y meses de payback antes de pedir presupuesto.",
@@ -75,10 +78,10 @@ const LABELS = {
     tag: "Offers",
     title: "Fixed-price offers",
     description:
-      "One example of each of the four jobs we do for you, with what we deliver, how long it takes and the starting price, and the proof behind it.",
+      "What we deliver, how long it takes and the starting price.",
     answer: "In short",
     answerText:
-      "Ten offers with published scope, timeline and starting price, grouped under the four jobs we do for you: answering and booking, sales follow-up, operations and paperwork, and outsourced head of AI. For each job we show one offer in full and the rest are folded underneath. Most have two parts: a fixed-price implementation and a monthly fee for us to run the system, monitor it and improve it, so your team doesn't have to. Audits are one-off pieces of work with no fee. All prices exclude VAT. We confirm the exact price in writing after the free 30-minute consultation, before any work starts.",
+      "Ten offers with published scope, timeline and starting price, grouped under the four jobs we do for you: answering and booking, sales follow-up, operations and paperwork, and outsourced head of AI. Each one opens to show what we deliver, the timeline and the proof behind it. Most have two parts: a fixed-price implementation and a monthly fee for us to run the system, monitor it and improve it, so your team doesn't have to. Audits are one-off pieces of work with no fee. All prices exclude VAT. We confirm the exact price in writing after the free 30-minute consultation, before any work starts.",
     index: "Jump to a job",
     more: "Other offers for this job",
     open: "See the offer",
@@ -92,7 +95,7 @@ const LABELS = {
     cta: "Ask for this offer",
     closingTitle: "If your case fits none of them",
     closingText:
-      "These ten have published scope and prices; a whole job, with several pieces, we quote according to volume. In the free consultation we map the process with you and tell you what we would do, how long it would take and what it would cost. You keep the map.",
+      "A whole job, with several pieces, we quote according to volume in the free consultation.",
     closingCta: "Get your process map",
     services: "See all services",
     catalog: "Rianex fixed-price offers",
@@ -106,6 +109,8 @@ const LABELS = {
     tablePrice: "Starting price",
     tableMonthly: "Operation",
     tableTimeline: "Timeline",
+    tools: "Free tools",
+    moreFaqs: "See the other questions",
     tableNote: "Prices exclude VAT, updated 16 December 2026. The exact price is confirmed in writing after the free consultation.",
     roiLink: "AI automation ROI and savings calculator",
     roiText: "Estimate hours freed, first-year net and payback months before asking for a quote.",
@@ -366,40 +371,43 @@ export function OfertasView({ lang }: { lang: Lang }) {
           {/* Respuesta directa: lo primero que extrae un buscador o un asistente. */}
           <Answer label={t.answer} more={lang === "en" ? "Read more" : "Leer más"}>{t.answerText}</Answer>
 
-          {/* Indice: las cuatro lineas con sus ofertas */}
-          <nav aria-label={t.index}>
-            <p className="eyebrow">{t.index}</p>
-            <div className="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {LINEAS.map((linea) => (
-                <div key={linea.id} className="border-t border-border pt-3">
-                  <a
-                    href={`#${linea.id}`}
-                    className="text-base font-bold leading-snug text-foreground hover:text-accent-text"
-                  >
-                    {linea[lang].name}
-                  </a>
-                  <ul className="mt-3 flex flex-col gap-1.5">
-                    {ofertasDeLinea(linea.id).filter((o) => o.destacada).map((o) => (
-                      <li key={o.slug}>
-                        <a
-                          href={`#${o.slug}`}
-                          className="text-sm text-foreground-muted underline decoration-border decoration-2 underline-offset-4 hover:text-foreground hover:decoration-accent"
-                        >
-                          {o[lang].name}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </nav>
+          {/* Desde el 23-dic (Ramiro: página más corta) cada oferta es una fila
+              que se abre: nombre, precio y plazo a la vista; alcance y prueba,
+              dentro. Sigue todo en el HTML. */}
+          {LINEAS.map((linea) => (
+            <section key={linea.id} id={linea.id} className="scroll-mt-28">
+              <Reveal>
+                <h2 className="h-section text-foreground">{linea[lang].name}</h2>
+              </Reveal>
+              <div className="mt-5 flex flex-col border-t border-border sm:mt-6">
+                {ofertasDeLinea(linea.id).map((o) => (
+                  <details key={o.slug} id={o.slug} className="group scroll-mt-28 border-b border-border">
+                    <summary className="flex cursor-pointer list-none flex-col gap-1.5 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6 sm:py-5 [&::-webkit-details-marker]:hidden">
+                      <h3 className="h-item text-foreground group-hover:text-accent-text">{o[lang].name}</h3>
+                      <span className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+                        <span className="font-semibold text-foreground">{precioTexto(o, lang)}</span>
+                        <span className="text-foreground-muted">{o[lang].timeline}</span>
+                        <span className="font-semibold underline decoration-accent decoration-2 underline-offset-4 group-open:hidden">
+                          {t.open}
+                        </span>
+                      </span>
+                    </summary>
+                    <div className="pb-6">
+                      <OfertaCard o={o} lang={lang} anchor={false} />
+                    </div>
+                  </details>
+                ))}
+              </div>
+            </section>
+          ))}
 
-          {/* Tabla citable: lo que leen las comparativas y los asistentes. */}
-          <section>
-            <h2 className="h-section text-foreground">
+          <p className="-mt-4 text-xs text-foreground-muted">{t.tableNote}</p>
+
+          {/* Tabla citable, plegada: lo que leen las comparativas y los asistentes. */}
+          <details className="[&>summary::-webkit-details-marker]:hidden">
+            <summary className="inline-flex cursor-pointer list-none font-semibold text-foreground underline decoration-accent decoration-2 underline-offset-4 hover:text-accent-text">
               {t.tableTitle}
-            </h2>
+            </summary>
             <div className="mt-6 overflow-x-auto border-t border-border">
               <table className="w-full min-w-[720px] text-left text-sm">
                 <thead>
@@ -413,7 +421,7 @@ export function OfertasView({ lang }: { lang: Lang }) {
                 </thead>
                 <tbody>
                   {OFERTAS.map((o) => (
-                    <tr key={o.slug} className="border-b border-border last:border-b-0">
+                    <tr key={o.slug} className="border-b border-border">
                       <th scope="row" className="p-3 font-semibold text-foreground">
                         <a href={`#${o.slug}`} className="underline decoration-accent decoration-2 underline-offset-4 hover:text-accent-text">
                           {o[lang].name}
@@ -428,118 +436,49 @@ export function OfertasView({ lang }: { lang: Lang }) {
                 </tbody>
               </table>
             </div>
-            <p className="mt-3 text-xs text-foreground-muted">{t.tableNote}</p>
-            <Link href={href("/herramientas/calculadora-roi-automatizacion")} className="card group mt-6 block">
-              <span className="font-semibold text-foreground group-hover:text-accent-text">
-                {t.roiLink} <ArrowRight size={15} className="inline" />
-              </span>
-              <span className="mt-1 block text-sm text-foreground-muted">{t.roiText}</span>
-            </Link>
-            <Link href={href("/herramientas/calculadora-ausencias-clinica")} className="card group mt-4 block">
-              <span className="font-semibold text-foreground group-hover:text-accent-text">
-                {t.ausenciasLink} <ArrowRight size={15} className="inline" />
-              </span>
-              <span className="mt-1 block text-sm text-foreground-muted">{t.ausenciasText}</span>
-            </Link>
-            <Link href={href("/herramientas/clasificador-correo-distribuidora")} className="card group mt-4 block">
-              <span className="font-semibold text-foreground group-hover:text-accent-text">
-                {t.clasificadorLink} <ArrowRight size={15} className="inline" />
-              </span>
-              <span className="mt-1 block text-sm text-foreground-muted">{t.clasificadorText}</span>
-            </Link>
-            {lang === "es" && (
-              <Link href="/herramientas/plantilla-presupuesto-eventos" className="card group mt-4 block">
-                <span className="font-semibold text-foreground group-hover:text-accent-text">
-                  Plantilla de presupuesto para empresas de eventos <ArrowRight size={15} className="inline" />
-                </span>
-                <span className="mt-1 block text-sm text-foreground-muted">
-                  Partidas a coste, margen sobre venta e IVA por partida, con el presupuesto del cliente listo para
-                  copiar o imprimir. Gratis, sin registro.
-                </span>
-              </Link>
-            )}
-          </section>
+          </details>
 
-          {LINEAS.map((linea) => (
-            <section key={linea.id} id={linea.id} className="scroll-mt-28">
-              <Reveal>
-                <div className="border-t border-border" aria-hidden />
-                <h2 className="mt-5 h-section sm:mt-6 text-foreground">
-                  {linea[lang].name}
-                </h2>
-                <p className="measure mt-3 text-base leading-relaxed text-foreground-muted sm:text-lg sm:leading-relaxed">{linea[lang].summary}</p>
-              </Reveal>
-              <div className="mt-6 flex flex-col gap-6 sm:mt-8 sm:gap-8">
-                {ofertasDeLinea(linea.id)
-                  .filter((o) => o.destacada)
-                  .map((o) => (
-                    <OfertaCard key={o.slug} o={o} lang={lang} />
-                  ))}
-              </div>
-              {ofertasDeLinea(linea.id).some((o) => !o.destacada) && (
-                <div className="mt-6">
-                  <p className="eyebrow">
-                    {t.more}
-                  </p>
-                  <div className="mt-3 flex flex-col border-t border-border">
-                    {ofertasDeLinea(linea.id)
-                      .filter((o) => !o.destacada)
-                      .map((o) => (
-                        <details key={o.slug} id={o.slug} className="group scroll-mt-28 border-b border-border">
-                          <summary className="flex cursor-pointer list-none flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6 [&::-webkit-details-marker]:hidden">
-                            <h3 className="h-item text-foreground group-hover:text-accent-text">
-                              {o[lang].name}
-                            </h3>
-                            <span className="flex shrink-0 items-center gap-3 text-sm">
-                              <span className="font-semibold text-foreground">{precioTexto(o, lang)}</span>
-                              <span className="font-semibold underline decoration-accent decoration-2 underline-offset-4 group-open:hidden">
-                                {t.open}
-                              </span>
-                            </span>
-                          </summary>
-                          <div className="pb-6">
-                            <OfertaCard o={o} lang={lang} anchor={false} />
-                          </div>
-                        </details>
-                      ))}
-                  </div>
-                </div>
-              )}
-            </section>
-          ))}
+          {/* Herramientas gratis, en una línea. */}
+          <p className="text-sm leading-relaxed text-foreground-muted">
+            <span className="font-semibold text-foreground">{t.tools}: </span>
+            {[
+              { href: href("/herramientas/calculadora-roi-automatizacion"), label: t.roiLink },
+              { href: href("/herramientas/calculadora-ausencias-clinica"), label: t.ausenciasLink },
+              { href: href("/herramientas/clasificador-correo-distribuidora"), label: t.clasificadorLink },
+              ...(lang === "es"
+                ? [{ href: "/herramientas/plantilla-presupuesto-eventos", label: "Plantilla de presupuesto para empresas de eventos" }]
+                : []),
+            ].map((x, k) => (
+              <span key={x.href}>
+                {k > 0 && " · "}
+                <Link
+                  href={x.href}
+                  className="font-semibold text-foreground underline decoration-accent decoration-2 underline-offset-4 hover:text-accent-text"
+                >
+                  {x.label}
+                </Link>
+              </span>
+            ))}
+          </p>
 
           <section>
-            <h2 className="h-section text-foreground">
-              {t.faqTitle}
-            </h2>
-            <div className="mt-6 flex flex-col divide-y divide-border border-y border-border">
-              {preguntas(lang).map((f) => (
-                <div key={f.key} className="py-5">
-                  <h3 className="text-lg font-semibold text-foreground">
-                    <a href={`#${f.slug}`} className="hover:text-accent-text">
-                      {f.q}
-                    </a>
-                  </h3>
-                  <p className="measure mt-2 text-sm leading-relaxed text-foreground-muted">{f.a}</p>
-                </div>
-              ))}
+            <h2 className="h-section text-foreground">{t.faqTitle}</h2>
+            <div className="mt-6">
+              <Preguntas items={preguntas(lang)} visibles={4} more={t.moreFaqs} />
             </div>
           </section>
 
-          <section className="border-t border-border pt-10">
-            <h2 className="h-section text-foreground">
-              {t.closingTitle}
-            </h2>
-            <p className="measure mt-4 text-lg leading-relaxed text-foreground-muted">{t.closingText}</p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <Link href={href("/diagnostico")} className="btn-tape">
-                {t.closingCta}
-                <ArrowRight size={16} aria-hidden />
-              </Link>
-              <Link href={href("/servicios")} className="btn-secondary">
+          <section className="border-t border-border pt-8">
+            <h2 className="h-sub text-foreground">{t.closingTitle}</h2>
+            <p className="measure mt-3 leading-relaxed text-foreground-muted">
+              {t.closingText}{" "}
+              <Link
+                href={href("/servicios")}
+                className="font-semibold text-foreground underline decoration-accent decoration-2 underline-offset-4 hover:text-accent-text"
+              >
                 {t.services}
               </Link>
-            </div>
+            </p>
           </section>
 
           <PageSources lang={lang} updated={LASTMOD.ofertas} />
