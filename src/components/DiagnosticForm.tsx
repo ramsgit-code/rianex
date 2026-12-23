@@ -13,6 +13,7 @@ import { getForm } from "@/lib/formContent";
 import { HONEYPOT_FIELD } from "@/lib/lead-schema";
 import { leerOrigen } from "@/lib/origen";
 import { GRACIAS_PATH, guardarSolicitud, leerSolicitud, type Solicitud } from "@/lib/solicitud";
+import { registrarWebMcpDiagnostico } from "@/lib/webmcp";
 
 const TOTAL_STEPS = 5;
 
@@ -66,6 +67,9 @@ export function DiagnosticForm({ landing }: { landing?: string } = {}) {
   // botón aún bloqueado. Si el visitante vuelve atrás y el navegador restaura
   // esta página tal cual la dejó (bfcache), se le enseña la confirmación en
   // vez del formulario bloqueado, para que no lo mande otra vez.
+  // WebMCP: una herramienta para agentes del navegador atada a /api/leads.
+  useEffect(() => registrarWebMcpDiagnostico(lang, landing), [lang, landing]);
+
   useEffect(() => {
     const alVolver = (e: PageTransitionEvent) => {
       if (!e.persisted) return;
@@ -286,7 +290,15 @@ export function DiagnosticForm({ landing }: { landing?: string } = {}) {
         </div>
       </div>
 
-      <form onSubmit={handleSubmit(onSubmit)}>
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        {...({
+          tooldescription:
+            lang === "es"
+              ? "Formulario de diagnóstico para pedir la consultoría gratuita de 30 minutos de Rianex. Para agentes: usa la herramienta solicitar_consultoria_rianex en vez de rellenar los campos."
+              : "Diagnostic form to request Rianex's free 30-minute consultancy. Agents: use the solicitar_consultoria_rianex tool instead of filling the fields.",
+        } as Record<string, string>)}
+      >
         {/*
           Campo trampa contra bots. Va fuera de la pantalla en lugar de con
           display:none porque muchos bots ignoran los campos ocultos, y con

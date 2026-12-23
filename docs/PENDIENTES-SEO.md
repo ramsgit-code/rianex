@@ -689,6 +689,7 @@ Por orden de impacto:
 
 ## Hecho
 
+- **WebMCP en /diagnostico (23-dic, PR #223).** Herramienta imperativa `solicitar_consultoria_rianex` (atada a /api/leads, consentimiento RGPD obligatorio, `consequentialHint`, sin tocar el honeypot) registrada mientras el formulario está montado, y `tooldescription` en el `<form>`. Solo la ven navegadores con WebMCP (ChatGPT escritorio, Chrome/Edge en origin trial); en el resto no hace nada. Con esto la auditoría agent-friendly queda completa.
 - **ai-catalog.json y security.txt (22-dic, PR #222).** `/.well-known/ai-catalog.json` (ARD 1.0, validado sin errores: una entrada con el servidor MCP) con línea `Agentmap:` en robots.txt y mención en llms.txt, y `/.well-known/security.txt` (RFC 9116: contacto hola@rianex.es, caduca 22-dic-2027 — renovarlo antes). De la auditoría agent-friendly quedan solo: anotar /diagnostico para WebMCP y repetir Lighthouse Agentic con cuota.
 - **llms-full.txt y /en/llms.txt (22-dic, PR #221).**
   /llms-full.txt con todo el contenido comercial (portada, ofertas, servicios,
