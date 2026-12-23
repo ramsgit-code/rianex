@@ -166,7 +166,7 @@ export const content = {
           challenge:
             "Su plataforma KEYWORKERS tenía un agente que leía las campañas de Meta Ads pero no actuaba sobre ellas: sin Google Ads, sin creatividades y sin saber cuánto gastaba en IA ni cuándo fallaba.",
           solution:
-            "Construimos el Performance Agent, que revisa Meta y Google Ads, propone pausar, bajar presupuesto o crear campañas y lo ejecuta solo con aprobación humana, y genera creatividades nuevas cuando un anuncio se fatiga. Ahora construimos el Content Agent.",
+            "Construimos el Performance Agent, que revisa Meta y Google Ads, propone pausar, bajar presupuesto o crear campañas y lo ejecuta solo con aprobación humana, y genera creatividades nuevas cuando un anuncio se fatiga. El Content Agent tiene sus dos primeras líneas desplegadas.",
           stack: ["Python", "FastAPI", "PostgreSQL", "Claude", "Meta Ads", "Google Ads API", "GPT Image 2"],
           metric: "0",
           metricLabel: "acciones sobre campañas sin aprobación humana",
@@ -304,13 +304,13 @@ export const content = {
         "Rangos de referencia del sector. El alcance exacto —y el precio— se confirma en la consultoría gratuita, no antes.",
       tiers: [
         {
-          name: "Implementación",
+          name: "Implantación",
           range: "5.000 € – 25.000 €",
           desc: "Diseño, construcción y despliegue del sistema completo en producción, a precio cerrado.",
         },
         {
           name: "Operación gestionada",
-          range: "1.000 € – 5.000 €/mes",
+          range: "1.000 € – 5.000 €/mes (proyectos grandes)",
           desc: "Operamos los agentes por ti: revisamos lo que hacen, corregimos fallos, controlamos el coste de la IA y te contamos el resultado cada mes.",
         },
       ],
@@ -413,7 +413,7 @@ export const content = {
         { href: "/servicios", label: "Servicios" },
         { href: "/casos-de-exito", label: "Casos de éxito" },
         { href: "/testimonios", label: "Testimonios" },
-        { href: "/soluciones", label: "Soluciones" },
+        { href: "/soluciones", label: "Sectores" },
         { href: "/agentes-ia", label: "Agentes de IA" },
         { href: "/consultoria-ia-avila", label: "Consultoría de IA en Ávila" },
         { href: "/automatizacion-ia-castilla-y-leon", label: "Automatización en Castilla y León" },
@@ -1404,7 +1404,7 @@ export const content = {
         },
         {
           name: "Managed operation",
-          range: "€1,000 – €5,000/mo",
+          range: "€1,000 – €5,000/mo (larger projects)",
           desc: "We run the agents for you: we review what they do, fix failures, keep the AI bill under control and report the result every month.",
         },
       ],
@@ -1481,7 +1481,7 @@ export const content = {
         },
         {
           q: "What if it's not a fit for my business?",
-          a: "We tell you on the free 30-minute diagnosis, no cost or commitment. If it doesn't make sense to work together, we say so directly.",
+          a: "We tell you on the free 30-minute consultation, no cost or commitment. If it doesn't make sense to work together, we say so directly.",
         },
       ],
     },
@@ -1507,9 +1507,9 @@ export const content = {
         { href: "/servicios", label: "Services" },
         { href: "/casos-de-exito", label: "Case studies" },
         { href: "/testimonios", label: "Testimonials" },
-        { href: "/soluciones", label: "Solutions" },
+        { href: "/soluciones", label: "Industries" },
         { href: "/agentes-ia", label: "AI agents" },
-        { href: "/sobre-mi", label: "About" },
+        { href: "/sobre-mi", label: "About us" },
         { href: "/blog", label: "Blog" },
         { href: "/diagnostico", label: "Free process map" },
         { href: "/herramientas/calculadora-fuga-de-leads", label: "Lead leakage calculator" },
@@ -1585,6 +1585,7 @@ export const content = {
             { label: "Proposals and documents" },
             { label: "n8n, Make or Zapier workflows" },
             { label: "Internal assistants" },
+            { label: "How the savings are worked out", href: "/blog/reducir-gasto-tokens-ia-selectiva" },
           ],
         },
         {
@@ -2146,7 +2147,7 @@ export const content = {
           "Hosting and maintenance, so you do not have to deal with any of it.",
         ],
       },
-      howTitle: "How the free process automation assessment works",
+      howTitle: "How the free consultation works",
       how: [
         {
           title: "The form",

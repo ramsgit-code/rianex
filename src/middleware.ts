@@ -23,6 +23,7 @@ function rutaMarkdown(pathname: string): string | null {
     return `/md/${lang}/fichas/${path.slice(1)}/index`;
   if (path === "/agentes-ia") return `/md/${lang}/fichas/agentes-ia/index`;
   // Provincias de Castilla y Leon: solo en castellano.
+  if (!en && path === "/consultoria-ia-avila") return `/md/es/fichas/provincias/avila`;
   const prov = !en && path.match(/^\/automatizacion-ia-([a-z-]+)$/);
   if (prov) return `/md/es/fichas/provincias/${prov[1] === "castilla-y-leon" ? "castilla-y-leon" : prov[1]}`;
   const blog = path.match(/^\/blog\/([a-z0-9-]+)$/);
@@ -79,6 +80,7 @@ export const config = {
     "/agentes-ia",
     "/en/agentes-ia",
     "/automatizacion-ia-:resto",
+    "/consultoria-ia-avila",
     "/blog/:slug",
     "/en/blog/:slug",
     "/servicios/:slug",

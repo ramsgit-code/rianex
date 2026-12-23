@@ -83,7 +83,7 @@ const DEFAULTS = {
   hourly: 25,
   automatable: 50,
   setup: 5000,
-  monthly: 150,
+  monthly: 190,
 };
 
 type Key = keyof typeof DEFAULTS;

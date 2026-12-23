@@ -46,7 +46,7 @@ export const MANTENIMIENTO: Record<Lang, Mantenimiento> = {
       },
     ],
     price:
-      "Es la operación gestionada de la tabla de inversión: de 1.000 € a 5.000 € al mes, según cuántos flujos y agentes tengas en producción. El precio exacto se confirma en la consultoría gratuita.",
+      "Es la operación gestionada de la tabla de inversión: de 1.000 € a 5.000 € al mes en los proyectos grandes, según cuántos flujos y agentes tengas en producción. El precio exacto se confirma en la consultoría gratuita.",
     link: { href: "/blog/coste-agente-de-ia-en-produccion", label: "Cómo se mide y se limita el coste de un agente" },
   },
   en: {
@@ -73,7 +73,7 @@ export const MANTENIMIENTO: Record<Lang, Mantenimiento> = {
       },
     ],
     price:
-      "This is the managed operation in the investment table: €1,000 to €5,000 a month, depending on how many workflows and agents you have in production. The exact price is confirmed in the free consultation.",
+      "This is the managed operation in the investment table: €1,000 to €5,000 a month on larger projects, depending on how many workflows and agents you have in production. The exact price is confirmed in the free consultation.",
     link: { href: "/blog/coste-agente-de-ia-en-produccion", label: "How to measure and cap an agent's cost" },
   },
 };

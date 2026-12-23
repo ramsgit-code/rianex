@@ -52,15 +52,19 @@ The llms.txt was already generated from the content, but I wrote the "updated" d
 
 MCP ([Model Context Protocol](https://modelcontextprotocol.io/)) is the standard AI assistants use to connect to external tools. Claude, ChatGPT and others support remote MCP connectors: you give them an address and the assistant sees which actions it offers and when to use them.
 
-Rianex's is at `https://www.rianex.es/mcp`, with no sign-up or key, and it offers three actions:
+Rianex's is at `https://www.rianex.es/mcp`, with no sign-up or key, and it offers seven actions:
 
 | Action | What it does | Does it change anything? |
 |---|---|---|
 | `consultar_servicios` | Returns the four jobs, how we work, the fixed-price offers and the reference price ranges, in Spanish or English | No |
 | `ver_huecos_consultoria` | Reads the free slots in the calendar for the free 30-minute consultation, in the requested time zone | No |
+| `listar_casos` | The 9 case studies with their published figures | No |
+| `listar_agentes_ia` | The 6 AI-agent products, with their pages | No |
+| `listar_provincias` | The automation pages for each Castilla y León province | No |
+| `leer_pagina` | Returns any page of the site as Markdown | No |
 | `pedir_consultoria` | Requests the consultation on behalf of a person: name, company, email, phone and what they want to automate | Yes: it creates the request |
 
-The third one is what makes the difference. If someone tells their assistant "find an agency that can automate our WhatsApp customer service and ask them for a meeting", the assistant can look up what we do, see when there's a slot and request the consultation, all without opening the website.
+The last one is what makes the difference. If someone tells their assistant "find an agency that can automate our WhatsApp customer service and ask them for a meeting", the assistant can look up what we do, see when there's a slot and request the consultation, all without opening the website.
 
 ## How I kept it from being misused
 
@@ -70,7 +74,7 @@ An action that creates contacts and sends emails, open to anyone, needs some tho
 - **Explicit consent.** The action requires the agent to state that the person has accepted the privacy policy, and its description tells the agent to use it only if that person asked for it.
 - **One request per email address every 24 hours,** whether it comes from the form or from MCP. That way nobody can use it to flood someone else's inbox with confirmation emails.
 - **A request limit per connection,** as on the form.
-- **The other two actions only read.** They expose nothing that isn't already published on the site, except the free calendar slots, which are also visible on the booking link.
+- **The other six actions only read.** They expose nothing that isn't already published on the site, except the free calendar slots, which are also visible on the booking link.
 
 I tested it in production with a test address. The request reached the CRM with its source tag, the confirmation email went out within seconds, and a second request with the same address did not create another. Then I deleted the test record.
 

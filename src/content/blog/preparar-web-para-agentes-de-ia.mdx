@@ -52,15 +52,19 @@ El llms.txt ya se generaba solo a partir del contenido, pero la fecha de «actua
 
 MCP ([Model Context Protocol](https://modelcontextprotocol.io/)) es el estándar con el que los asistentes de IA se conectan a herramientas externas. Claude, ChatGPT y otros admiten conectores MCP remotos: les das una dirección y el asistente ve qué acciones ofrece y cuándo usarlas.
 
-El de Rianex está en `https://www.rianex.es/mcp`, sin registro ni clave, y ofrece tres acciones:
+El de Rianex está en `https://www.rianex.es/mcp`, sin registro ni clave, y ofrece siete acciones:
 
 | Acción | Qué hace | ¿Cambia algo? |
 |---|---|---|
 | `consultar_servicios` | Devuelve los cuatro trabajos, cómo trabajamos, las ofertas con precio cerrado y los rangos de referencia, en español o en inglés | No |
 | `ver_huecos_consultoria` | Lee los huecos libres del calendario para la consultoría gratuita de 30 minutos, en la zona horaria que se le pida | No |
+| `listar_casos` | Los 9 casos de éxito con sus cifras publicadas | No |
+| `listar_agentes_ia` | Los 6 productos de agentes de IA, con su página | No |
+| `listar_provincias` | Las páginas de automatización por provincia de Castilla y León | No |
+| `leer_pagina` | Devuelve cualquier página de la web en Markdown | No |
 | `pedir_consultoria` | Pide la consultoría en nombre de una persona: nombre, empresa, correo, teléfono y qué quiere automatizar | Sí: crea la solicitud |
 
-La tercera es la que cambia las cosas. Si alguien le dice a su asistente «busca una agencia que me automatice la atención por WhatsApp y pídeles una reunión», el asistente puede consultar qué hacemos, ver cuándo hay hueco y pedir la consultoría, todo sin abrir la web.
+La última es la que cambia las cosas. Si alguien le dice a su asistente «busca una agencia que me automatice la atención por WhatsApp y pídeles una reunión», el asistente puede consultar qué hacemos, ver cuándo hay hueco y pedir la consultoría, todo sin abrir la web.
 
 ## Cómo evité que se use mal
 
@@ -70,7 +74,7 @@ Una acción que crea contactos y manda correos, abierta a cualquiera, hay que pe
 - **Consentimiento explícito.** La acción exige que el agente indique que la persona ha aceptado la política de privacidad, y la descripción le dice que solo la use si esa persona se lo ha pedido.
 - **Una solicitud por correo cada 24 horas,** venga del formulario o del MCP. Así nadie puede usarlo para llenar de correos de confirmación el buzón de otra persona.
 - **Límite de peticiones por conexión,** como en el formulario.
-- **Las otras dos acciones solo leen.** No exponen nada que no esté ya publicado en la web, salvo los huecos libres del calendario, que también se ven en el enlace de reserva.
+- **Las otras seis acciones solo leen.** No exponen nada que no esté ya publicado en la web, salvo los huecos libres del calendario, que también se ven en el enlace de reserva.
 
 Lo probé en producción con un correo de pruebas. La solicitud entró en el CRM con la etiqueta de origen, el correo de confirmación salió a los pocos segundos y una segunda petición con el mismo correo ya no creó otra. Después borré el registro de prueba.
 

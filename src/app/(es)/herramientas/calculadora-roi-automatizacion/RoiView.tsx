@@ -36,7 +36,7 @@ export const ROI_COPY = {
     ],
     defaultsTitle: "De dónde salen los valores por defecto",
     defaults:
-      "Son un ejemplo prudente, no una media del sector: 2 personas, 5 horas a la semana cada una, 25 €/hora de coste real, 40% automatizable, 5.000 € de implantación y 150 €/mes. La implantación de referencia sale de lo que Rianex publica: ofertas cerradas desde 1.500 € + IVA y proyectos completos de 5.000 a 25.000 € + IVA. Cámbialos por tus números: si no conoces las horas, mide el proceso una semana antes de automatizarlo.",
+      "Son un ejemplo prudente, no una media del sector: 2 personas, 8 horas a la semana cada una, 25 €/hora de coste real, 50 % automatizable, 5.000 € de implantación y 190 €/mes, la cuota publicada más baja. La implantación de referencia sale de lo que Rianex publica: ofertas cerradas desde 1.500 € + IVA y proyectos completos de 5.000 a 25.000 € + IVA. Cámbialos por tus números: si no conoces las horas, mide el proceso una semana antes de automatizarlo.",
     whyTitle: "Valor del tiempo no es ahorro en caja",
     why:
       "Liberar horas solo vale dinero si ese tiempo se dedica a vender, atender mejor o dejar de contratar horas extra. Si el equipo sigue haciendo lo mismo con menos prisa, el retorno es capacidad y calidad, no caja. Por eso la calculadora habla de valor del tiempo liberado y por eso, en la consultoría gratuita, medimos el punto de partida antes de prometer nada: horas, tiempo de respuesta y errores, comparados después con el resultado.",
@@ -86,7 +86,7 @@ export const ROI_COPY = {
     ],
     defaultsTitle: "Where the default values come from",
     defaults:
-      "They are a prudent example, not an industry average: 2 people, 5 hours a week each, €25/hour real cost, 40% automatable, €5,000 implementation and €150/month. The implementation reference comes from what Rianex publishes: fixed-price offers from €1,500 + VAT and full projects from €5,000 to €25,000 + VAT. Replace them with your numbers: if you do not know the hours, measure the process for a week before automating it.",
+      "They are a prudent example, not an industry average: 2 people, 8 hours a week each, €25/hour real cost, 50% automatable, €5,000 implementation and €190/month, the lowest published fee. The implementation reference comes from what Rianex publishes: fixed-price offers from €1,500 + VAT and full projects from €5,000 to €25,000 + VAT. Replace them with your numbers: if you do not know the hours, measure the process for a week before automating it.",
     whyTitle: "Value of time is not cash saved",
     why:
       "Freeing hours is only worth money if that time goes into selling, serving clients better or avoiding overtime. If the team does the same work with less rush, the return is capacity and quality, not cash. That is why the calculator talks about the value of time freed, and why in the free consultation we measure the starting point before promising anything: hours, response time and errors, compared with the result afterwards.",

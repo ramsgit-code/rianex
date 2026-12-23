@@ -164,7 +164,7 @@ export const CASOS: Record<string, Caso> = {
       results: [
         "Las propuestas pasaron de 1-3 días a unos 8 minutos desde el final de la llamada.",
         "En siete semanas (28-sep a 15-nov), 50 oportunidades nuevas: 25 desde la web, 17 creadas por el clasificador de IA y 8 a mano.",
-        "LinkedIn: 1.298 invitaciones, 477 aceptadas (37%) y 62 conversaciones abiertas.",
+        "LinkedIn: 1.298 invitaciones, 477 aceptadas (37 %) y 62 conversaciones abiertas.",
         "El equipo dejó de maquetar documentos y de leer correo a mano, y dedica ese tiempo al seguimiento.",
       ],
       quote: {
@@ -232,7 +232,7 @@ export const CASOS: Record<string, Caso> = {
       ],
       built: [
         { title: "Auditoría técnica", desc: "16 horas sobre ocho repositorios y el servidor en producción: 3 hallazgos críticos, 9 altos y 6 medios, con dos salidas para cada uno (asumir el riesgo por escrito o corregirlo), arquitectura objetivo y un plan de cinco sprints." },
-        { title: "Coste de la IA", desc: "El 64% de las llamadas iba al modelo más caro y el 73% de los tokens no estaba asignado a ningún cliente. Desde entonces cada llamada e imagen queda registrada con su coste, con tope de gasto." },
+        { title: "Coste de la IA", desc: "El 64 % de las llamadas iba al modelo más caro y el 73 % de los tokens no estaba asignado a ningún cliente. Desde entonces cada llamada e imagen queda registrada con su coste, con tope de gasto." },
         { title: "Plan a precio cerrado y revisión independiente", desc: "Bloques de corrección con criterio de aceptación comprobable. Cuando el equipo de Tribeca hizo parte del plan por su cuenta, revisamos su trabajo y dejamos nueve puntos abiertos, cada uno con responsable." },
         { title: "Observabilidad y escalado", desc: "Chequeos de salud con avisos, logs sin credenciales, clientes procesados en paralelo, copia de seguridad fuera del servidor y 135 tests en el bloque de observabilidad." },
         { title: "Performance Agent en Meta y Google Ads", desc: "Lee las campañas, detecta lo que deja de funcionar y propone pausar, bajar presupuesto o crear campañas nuevas, que nacen en pausa. Nada se ejecuta sin el visto bueno de una persona; las aprobaciones caducan a las 24 horas y una bajada de presupuesto se puede deshacer." },
@@ -279,7 +279,7 @@ export const CASOS: Record<string, Caso> = {
       ],
       // Reseña pública de Antonio en Sortlist (25-nov-2026), traducida.
       quote: {
-        text: "Working with Ramiro has been outstanding.",
+        text: "Working with Ramiro is outstanding.",
         author: "Antonio",
         role: "Country Manager · Tribeca Media",
       },
@@ -303,7 +303,7 @@ export const CASOS: Record<string, Caso> = {
         "Para Growth4U: piezas de su plataforma de agentes de IA, funnel en GoHighLevel, listas B2B verificadas y outbound en LinkedIn para sus clientes.",
       h1: "Growth4U: piezas de su plataforma de agentes de IA, su proceso comercial y el outbound de sus clientes",
       answer:
-        "Growth4U es una agencia de growth de Madrid que trabaja con una plataforma propia de agentes de IA. Con su equipo técnico construimos piezas de esa plataforma: la conexión de los agentes con el CRM y las reuniones, el cobro de APIs de terceros con el saldo de cada marca, la biblioteca de documentos y la producción de vídeo que encarga un agente. Además montamos su funnel en GoHighLevel y hemos trabajado en ocho de sus clientes, de Monzo a Hospital Capilar: cada uno tiene su caso en esta web.",
+        "Growth4U es una agencia de growth de Madrid que trabaja con una plataforma propia de agentes de IA. Con su equipo técnico construimos piezas de esa plataforma: la conexión de los agentes con el CRM y las reuniones, el cobro de APIs de terceros con el saldo de cada marca, la biblioteca de documentos y la producción de vídeo que encarga un agente. Además montamos su funnel en GoHighLevel y hemos trabajado en ocho de sus clientes, de Monzo a Hospital Capilar: seis tienen su caso en esta web.",
       context: [
         "La agencia trabaja con una plataforma propia de agentes de IA que hace el onboarding de clientes, el contenido y las métricas. Cada pieza nueva tiene que poder usarla un agente sin ver más datos de los necesarios ni gastar sin control.",
         "La captación de la propia agencia era manual, sin cualificación ni seguimiento sistemático, y en el CRM no se sabía de dónde venía cada contacto.",
@@ -315,7 +315,7 @@ export const CASOS: Record<string, Caso> = {
         { title: "Biblioteca de documentos", desc: "La biblioteca de entregables pasó a base de datos en menos de la mitad del plazo previsto, con visor de presentaciones y subida de archivos grandes que no pasan por el modelo y se reanudan si se corta la conexión." },
         { title: "Vídeo que encarga un agente", desc: "Un servicio que convierte piezas HTML animadas en vídeo y las herramientas para que el agente de vídeo lo encargue sin nadie en medio. El navegador que renderiza no tiene salida a internet." },
         { title: "Funnel en GoHighLevel", desc: "14 workflows, 15 plantillas de WhatsApp y 10 correos, con scoring y seguimiento automático." },
-        { title: "Auditoría de atribución", desc: "En 622 contactos no había ningún campo de origen y el 37% tenía el origen vacío. Propuesta de siete campos y atribución automática con un control diario." },
+        { title: "Auditoría de atribución", desc: "En 622 contactos no había ningún campo de origen y el 37 % tenía el origen vacío. Propuesta de siete campos y atribución automática con un control diario." },
         { title: "Enriquecimiento de listas B2B", desc: "Decisores, emails y móviles cruzando varias fuentes (Clay, Treg, ColdIQ, ContactOut, el BORME y verificación de teléfonos), con cada dato verificado antes de usarlo." },
         { title: "LinkedIn y llamadas en caliente", desc: "Campañas en LinkedIn con Valley y, cuando alguien acepta la invitación, una tarea de llamada para el comercial en HubSpot." },
         { title: "Clientes de la agencia", desc: "Trabajo dentro del equipo de Growth4U para Hospital Capilar, Monzo, Kintai, Teros, Hulahoop y Dozen (cada uno con su caso), y apoyo puntual a Paymatico, en su captación en GoHighLevel, y a Viday, al conectar su CRM y Meta Ads a la plataforma de agentes." },
@@ -323,7 +323,7 @@ export const CASOS: Record<string, Caso> = {
       results: [
         "El primer vídeo que encargó el agente, sin nadie en medio, se renderizó en 86 segundos y lo aprobó el agente revisor.",
         "La migración de la biblioteca se hizo en algo más de una semana, con tres previstas.",
-        "En la lista de 584 empresas de Kintai, los contactos con móvil pasaron del 9% al 26% en un día.",
+        "En la lista de 584 empresas de Kintai, los contactos con móvil pasaron del 9 % al 26 % en un día.",
         "En la de Teros, email de trabajo para el 63% de los contactos y 144 emails válidos de 167 verificados.",
       ],
       quote: {
@@ -338,7 +338,7 @@ export const CASOS: Record<string, Caso> = {
         "For Growth4U: parts of its AI agent platform, a GoHighLevel funnel, verified B2B lists and LinkedIn outbound for its clients.",
       h1: "Growth4U: parts of its AI agent platform, its sales process and its clients' outbound",
       answer:
-        "Growth4U is a growth agency in Madrid that works with its own AI agent platform. Together with its tech team we built parts of that platform: connecting the agents to the CRM and meetings, charging third-party APIs to each brand's balance, the document library and video production ordered by an agent. We also built its GoHighLevel funnel and have worked on eight of its clients, from Monzo to Hospital Capilar: each one has its own case on this site.",
+        "Growth4U is a growth agency in Madrid that works with its own AI agent platform. Together with its tech team we built parts of that platform: connecting the agents to the CRM and meetings, charging third-party APIs to each brand's balance, the document library and video production ordered by an agent. We also built its GoHighLevel funnel and have worked on eight of its clients, from Monzo to Hospital Capilar: six have their own case on this site.",
       context: [
         "The agency works with its own AI agent platform that handles client onboarding, content and metrics. Every new part has to be usable by an agent without seeing more data than it needs or spending without control.",
         "The agency's own lead capture was manual, with no qualification or systematic follow-up, and the CRM did not show where each contact came from.",
@@ -479,12 +479,12 @@ export const CASOS: Record<string, Caso> = {
         { title: "Email en cascada con doble verificación", desc: "Varios proveedores en orden, y cada correo verificado dos veces antes de darlo por bueno." },
         { title: "Móviles verificados", desc: "Varios proveedores de teléfono y una comprobación de cada número para quedarse solo con móviles españoles reales." },
         { title: "Lista preparada para enviar", desc: "Cada contacto clasificado en enviar, revisar o no subir, con una regla de limpieza de nombres y las listas de no contactar." },
-        { title: "Cruce con HubSpot y LinkedIn", desc: "Los contactos de las campañas de LinkedIn cruzados con HubSpot: 668 nuevos, 61 que ya estaban y 33 dudosos para revisar a mano. Y los interesados de LinkedIn, en una lista para llamar." },
+        { title: "Cruce con HubSpot y LinkedIn", desc: "Los contactos de las campañas de LinkedIn cruzados con HubSpot: 666 nuevos, 65 que ya estaban y 31 dudosos para revisar a mano. Y los interesados de LinkedIn, en una lista para llamar." },
       ],
       results: [
         "Contactos con móvil del 9 % al 26 % en un día.",
         "325 emails válidos para contactos que no tenían ninguno.",
-        "668 contactos nuevos listos para HubSpot sin duplicar los 61 que ya existían.",
+        "666 contactos nuevos listos para HubSpot sin duplicar los 65 que ya existían.",
       ],
       tasks: [
         { date: "2026-10", title: "Enriquecimiento de la lista inicial", desc: "Decisores, emails y teléfonos para 584 empresas con Clay, Treg y ColdIQ, sin tocar ninguna celda original: de las 183 empresas sin contacto, 158 pasaron a tener un decisor con nombre. El método quedó escrito para repetirlo." },
@@ -518,12 +518,12 @@ export const CASOS: Record<string, Caso> = {
         { title: "Cascading email with double verification", desc: "Several providers in order, and every email verified twice before it counts." },
         { title: "Verified mobiles", desc: "Several phone providers and a check of every number to keep only real Spanish mobiles." },
         { title: "A list ready to send", desc: "Every contact classified as send, review or do not upload, with a name clean-up rule and the do-not-contact lists." },
-        { title: "Matched with HubSpot and LinkedIn", desc: "Contacts from the LinkedIn campaigns matched against HubSpot: 668 new, 61 already there and 33 doubtful ones to review by hand. And the interested people from LinkedIn, in a list to call." },
+        { title: "Matched with HubSpot and LinkedIn", desc: "Contacts from the LinkedIn campaigns matched against HubSpot: 666 new, 65 already there and 31 doubtful ones to review by hand. And the interested people from LinkedIn, in a list to call." },
       ],
       results: [
         "Contacts with a mobile from 9% to 26% in one day.",
         "325 valid emails for contacts that had none.",
-        "668 new contacts ready for HubSpot without duplicating the 61 that already existed.",
+        "666 new contacts ready for HubSpot without duplicating the 65 that already existed.",
       ],
       tasks: [
         { date: "2026-10", title: "Enriching the starting list", desc: "Decision-makers, emails and phones for 584 companies with Clay, Treg and ColdIQ, without touching any original cell: of the 183 companies with no contact, 158 got a named decision-maker. The method was written down to repeat it." },
@@ -652,7 +652,7 @@ export const CASOS: Record<string, Caso> = {
       ],
       built: [
         { title: "Atribución automática", desc: "Cada lead nuevo recibe en GoHighLevel su canal y su fuente, y una revisión diaria avisa en el canal del cliente si alguno se queda sin origen." },
-        { title: "UTM en las campañas de LinkedIn", desc: "Revisión de 3.878 mensajes sin enviar de 17 campañas: 1.371 llevaban un enlace que había que cambiar. Se cambiaron por código, releyendo cada mensaje antes y después y con opción de deshacer." },
+        { title: "UTM en las campañas de LinkedIn", desc: "Revisión de 3.878 mensajes sin enviar de 17 campañas: 1.371 llevaban un enlace que había que cambiar y se cambiaron 1.252 por código, releyendo cada mensaje antes y después y con opción de deshacer." },
         { title: "Comprobación independiente", desc: "Una revisión aparte del cambio dio 1.380 de 1.381 comprobaciones correctas antes de darlo por bueno." },
         { title: "Comparativa de proveedores de datos", desc: "Una muestra de 150 contactos por nicho pasada por Clay, Treg y ColdIQ para ver cuál encuentra más decisores." },
         { title: "CRM y correo", desc: "Plantillas de correo con foto y firma, dominio y DNS de envío en la subcuenta, y flujos de alta por socio." },

@@ -69,6 +69,7 @@ const businessJsonLd = (lang: Lang) => ({
     "@type": "ContactPoint",
     contactType: "sales",
     email: "hola@rianex.es",
+    telephone: "+34 614 694 802",
     url: `${SITE_URL}${LD[lang].prefix}/diagnostico`,
     availableLanguage: ["es", "en"],
   },

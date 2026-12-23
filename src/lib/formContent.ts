@@ -148,7 +148,7 @@ export const formContent = {
       ],
     },
     success: {
-      title: "Recibido. Te escribimos en menos de 24 h.",
+      title: "Recibido. Te escribimos en menos de 24 h laborables.",
       body: "Hemos recibido tu solicitud. Si quieres avanzar más rápido, puedes agendar directamente en nuestro calendario.",
       button: "Reserva tu hueco ahora",
       note: "O espera nuestro email. Revisaremos tu solicitud hoy mismo.",
@@ -304,7 +304,7 @@ export const formContent = {
       ],
     },
     success: {
-      title: "Got it. We'll write to you within 24 h.",
+      title: "Got it. We'll write to you within one business day.",
       body: "We've received your request. If you want to move faster, you can book directly on our calendar.",
       button: "Book your slot now",
       note: "Or wait for our email. We'll review your request today.",
