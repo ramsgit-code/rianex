@@ -13,6 +13,9 @@ type PageShellProps = {
   /** Titular algo más pequeño, para H1 largos (fichas de caso): en el móvil
    *  ocupaban seis líneas. */
   compact?: boolean;
+  /** Rótulo sobre el titular que dice qué tipo de página es (fichas de
+   *  servicio y de caso): sin él, las dos empezaban igual. */
+  kicker?: React.ReactNode;
 };
 
 export function PageShell({
@@ -22,6 +25,7 @@ export function PageShell({
   wide = false,
   cta,
   compact = false,
+  kicker,
 }: PageShellProps) {
   const widthClass = wide ? "section-wide" : "section";
 
@@ -33,6 +37,7 @@ export function PageShell({
         <Reveal priority>
           {/* el rótulo de sección (tag) ya no se pinta encima del titular: lo
               dice el propio H1 y el menú. Se conserva la prop por compatibilidad. */}
+          {kicker && <div className="mb-5 sm:mb-6">{kicker}</div>}
           <h1
             className={`${compact ? "text-balance text-[clamp(1.85rem,4.4vw,3.5rem)] font-extrabold leading-[1.06] tracking-[-0.03em] max-w-[24ch]" : "h-page max-w-[20ch]"} text-foreground`}
           >

@@ -2,10 +2,11 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Play } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useLang } from "@/components/LanguageProvider";
 import { PageShell } from "@/components/layout/PageShell";
 import { CASOS, CON_GROWTH4U } from "@/lib/casos";
+import { FotogramaCaso } from "@/components/ui/Fotograma";
 
 const LOGO_DIMENSIONS: Record<string, { width: number; height: number }> = {
   "/logos/hospital-capilar.png": { width: 396, height: 117 },
@@ -104,20 +105,14 @@ export function CasosView() {
               {video && (
                 <Link
                   href={localize(`/casos-de-exito/${item.slug}`)}
-                  className="group media aspect-video w-full lg:col-span-7"
+                  className="group block w-full lg:col-span-7"
                 >
-                  <Image
+                  <FotogramaCaso
                     src={video.poster}
-                    alt=""
-                    fill
+                    lang={lang}
                     sizes="(max-width: 1024px) 100vw, 700px"
-                    loading={g === 0 && i === 0 ? "eager" : "lazy"}
-                    className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                    eager={g === 0 && i === 0}
                   />
-                  <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 bg-ink/80 px-2.5 py-1 font-display text-[11px] font-bold uppercase tracking-[0.12em] text-paper">
-                    <Play size={10} aria-hidden className="fill-current" />
-                    {L.video}
-                  </span>
                 </Link>
               )}
             </article>

@@ -14,6 +14,7 @@ import { LASTMOD } from "@/lib/lastmod";
 import { PageSources } from "@/components/PageSources";
 import { Answer } from "@/components/ui/Answer";
 import { ListaDetalle, MasDetalle, Plegado } from "@/components/ui/Plegado";
+import { RotuloCaso } from "@/components/ui/Fotograma";
 
 // Pagina de un caso de exito. Componente de servidor: la historia completa
 // (contexto, que se monto, resultado y cita del cliente) tiene que estar en el
@@ -158,33 +159,37 @@ export function CasoView({ slug, lang }: { slug: string; lang: Lang }) {
         <JsonLd key={i} data={data} />
       ))}
       <PageShell tag={`${c.casos.tag} · ${ficha.sector}`} title={d.h1}
-        // Sin este botón la ficha no tenía ninguna llamada a la consultoría
-        // hasta el pie, y en móvil el del menú va escondido.
-        cta={{ href: href("/diagnostico"), label: c.pageCta.button }}
-        compact
-      >
-        <div className="flex flex-col gap-12 sm:gap-20">
-          <div className="-mt-4 flex flex-wrap items-center justify-between gap-4">
-            <Link
-              href={href("/casos-de-exito")}
-              className="inline-flex items-center gap-1.5 text-sm text-foreground-muted hover:text-foreground"
-            >
-              <ArrowLeft size={15} />
-              {t.back}
-            </Link>
+        // Qué es esta página, antes del titular: un caso real, con el logo del cliente.
+        kicker={
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
             {ficha.logo && dim && (
               <Image
                 src={ficha.logo}
                 alt={d.client}
                 width={dim.width}
                 height={dim.height}
-                // 32 px de alto: sin sizes se bajaba la version de 1920 px.
-                sizes="170px"
+                // 36 px de alto: sin sizes se bajaba la version de 1920 px.
+                sizes="190px"
                 loading="eager"
-                className="h-8 w-auto max-w-[170px] object-contain opacity-90"
+                className="h-9 w-auto max-w-[190px] object-contain"
               />
             )}
+            <RotuloCaso lang={lang}>{ficha.sector}</RotuloCaso>
           </div>
+        }
+        // Sin este botón la ficha no tenía ninguna llamada a la consultoría
+        // hasta el pie, y en móvil el del menú va escondido.
+        cta={{ href: href("/diagnostico"), label: c.pageCta.button }}
+        compact
+      >
+        <div className="flex flex-col gap-12 sm:gap-20">
+          <Link
+            href={href("/casos-de-exito")}
+            className="-mt-4 inline-flex items-center gap-1.5 self-start text-sm text-foreground-muted hover:text-foreground"
+          >
+            <ArrowLeft size={15} />
+            {t.back}
+          </Link>
 
           {/* priority: en movil es lo mas grande del primer pantallazo (LCP). */}
           <Reveal priority>

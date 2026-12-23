@@ -18,6 +18,9 @@
 export type ServicioVideo = {
   src: string;
   poster: string;
+  /** Pantalla del producto, recortada del vídeo (4:3): la imagen del
+   *  servicio en las listas. La carátula (`poster`) queda para el reproductor. */
+  ui: string;
   /** ISO 8601 */
   duration: string;
   /** ISO 8601 con zona horaria, lo exige Google */
@@ -33,6 +36,7 @@ const SUBIDO = "2026-11-07T10:30:00+01:00";
 const v = (name: string, duration: string, uploadDate = SUBIDO): ServicioVideo => ({
   src: `/videos/${name}.mp4`,
   poster: `/videos/${name}.jpg`,
+  ui: `/videos/${name}-ui.webp`,
   duration,
   uploadDate,
 });

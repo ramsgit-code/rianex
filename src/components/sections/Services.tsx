@@ -1,12 +1,12 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Play } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useLang } from "@/components/LanguageProvider";
 import { portada } from "@/lib/portada";
 import { H2, SectionLabel, WRAP } from "@/components/sections/SectionLabel";
 import { SERVICIO_VIDEO } from "@/lib/servicio-media";
+import { PantallaServicio } from "@/components/ui/Fotograma";
 
 // El video que mejor enseña cada trabajo, como en /agentes-ia. El fotograma
 // enlaza a la ficha del servicio, que es donde se reproduce.
@@ -71,20 +71,9 @@ export function Services() {
                     {video && (
                       <Link
                         href={localize(`/servicios/${videoSlug}`)}
-                        className="group media mt-6 aspect-video w-full max-w-sm"
+                        className="group mt-6 block w-full max-w-sm"
                       >
-                        <Image
-                          src={video.poster}
-                          alt=""
-                          fill
-                          sizes="(max-width: 640px) 100vw, 384px"
-                          loading="lazy"
-                          className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-                        />
-                        <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 bg-ink/80 px-2.5 py-1 font-display text-[11px] font-bold uppercase tracking-[0.12em] text-paper">
-                          <Play size={10} aria-hidden className="fill-current" />
-                          {c.servicios.video}
-                        </span>
+                        <PantallaServicio src={video.ui} lang={lang} sizes="(max-width: 640px) 100vw, 384px" />
                       </Link>
                     )}
                   </div>
