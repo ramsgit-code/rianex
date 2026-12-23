@@ -25,7 +25,7 @@ export function GET() {
 > AI automation agency for B2B companies (AI Workflow & Business Automation).
 > We sell the work done (service as software): we do four jobs for the client,
 > answering and booking, sales follow-up, operations and paperwork, and acting
-> as external AI lead. Each job ships in a few weeks at a fixed price and
+> as your outsourced head of AI. Each job ships in a few weeks at a fixed price and
 > Rianex then runs it for a monthly fee. The data, the code and the accounts
 > belong to the client.
 
@@ -79,11 +79,14 @@ Updated: ${formatDate(LASTMOD.home, "en")}.`);
   secciones.push(`## For AI agents
 The home page (${BASE}/index.md), the section indexes (/servicios, /soluciones, /casos-de-exito, /blog), /agentes-ia, every service, sector and case page and /ofertas have a Markdown version: append \`.md\` to the URL, or request the page with \`Accept: text/markdown\`.
 Full Spanish content in one file: ${ROOT}/llms-full.txt. Spanish index: ${ROOT}/llms.txt.
-MCP server at ${ROOT}/mcp (Streamable HTTP, no auth; description at ${ROOT}/.well-known/mcp.json). Tools: consultar_servicios, ver_huecos_consultoria, pedir_consultoria, listar_casos, listar_agentes_ia, listar_provincias, leer_pagina. They all answer in English with \`idioma: "en"\`.`);
+MCP server at ${ROOT}/mcp (Streamable HTTP, no auth; description at ${ROOT}/.well-known/mcp.json). Tools: consultar_servicios, ver_huecos_consultoria, pedir_consultoria, listar_casos, listar_agentes_ia, listar_provincias, leer_pagina. They all answer in English with \`idioma: "en"\`. ARD catalog at ${ROOT}/.well-known/ai-catalog.json.
+
+Industry pages (clinics, agencies, industry and more): ${BASE}/soluciones — Markdown at ${BASE}/soluciones.md. All 18 services: ${BASE}/servicios.md. Free tools (ROI calculator and more): ${BASE}/herramientas. The Castilla y León province pages (${ROOT}/automatizacion-ia-castilla-y-leon and the free consultation in Ávila, ${ROOT}/consultoria-ia-avila) exist in Spanish only.`);
 
   secciones.push(`## Contact
 - [Free 30-minute consultation](${BASE}/diagnostico)
-- Email: hola@rianex.es`);
+- Email: hola@rianex.es
+- Phone: +34 614 694 802`);
 
   return new Response(secciones.join("\n\n") + "\n", {
     headers: {

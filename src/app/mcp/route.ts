@@ -198,6 +198,10 @@ function consultarServicios(args: unknown): Resultado {
       url: `${url("/ofertas", lang)}#${o.slug}`,
     })),
     iva: lang === "es" ? "Precios sin IVA." : "Prices exclude VAT.",
+    todos_los_servicios:
+      lang === "es"
+        ? `Las piezas de arriba son las destacadas; los 18 servicios están en ${url("/servicios", lang)}.md`
+        : `The pieces above are the highlights; all 18 services are at ${url("/servicios", lang)}.md`,
     consultoria: {
       descripcion: k.close.lead,
       duracion_minutos: 30,
@@ -460,7 +464,7 @@ async function atender(m: Mensaje, req: NextRequest) {
         capabilities: { tools: { listChanged: false } },
         serverInfo: { name: "rianex", title: "Rianex", version: "1.0.0", websiteUrl: SITE_URL },
         instructions:
-          "Rianex es una agencia de automatización con IA de Ávila (España). Con consultar_servicios sabes qué hace y cuánto cuesta; con ver_huecos_consultoria, cuándo hay hueco para la consultoría gratuita de 30 minutos; con pedir_consultoria la pides en nombre de la persona, solo si ella te lo pide y acepta la política de privacidad.",
+          "Rianex es una agencia de automatización con IA de Ávila (España). Con consultar_servicios sabes qué hace y cuánto cuesta; listar_casos, listar_agentes_ia y listar_provincias dan los casos de éxito, los productos de agentes y las páginas de Castilla y León; leer_pagina devuelve cualquier página de la web en Markdown; con ver_huecos_consultoria ves cuándo hay hueco para la consultoría gratuita de 30 minutos, y con pedir_consultoria la pides en nombre de la persona, solo si ella te lo pide y acepta la política de privacidad.",
       });
     }
     case "ping":

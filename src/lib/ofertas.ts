@@ -5,9 +5,10 @@ import type { Lang } from "@/lib/i18n";
 //
 // Fuente unica de precios, plazos y pruebas: el posicionamiento decidido por
 // Ramiro el 25-nov-2026. Precios recomendados, sin IVA, pendientes de su
-// validacion. Las pruebas usan solo las cifras aprobadas y solo estos
-// nombres: Eventos Barcelona, Tribeca Media, Growth4U y Hospital Capilar.
-// Nunca clientes de esas empresas.
+// validacion. Las pruebas usan solo cifras ya publicadas en /casos-de-exito.
+// Desde el 18-dic se pueden nombrar los clientes de Growth4U (Hospital
+// Capilar, Monzo, Kintai, Teros, Hulahoop, Dozen), siempre «con Growth4U».
+// Nunca costes ni presupuestos de esos clientes.
 //
 // Las lineas van en el mismo orden que en la web, LinkedIn y el bot. El slug
 // de cada oferta es su ancla: /ofertas#auditoria-agentes-ia.
@@ -317,7 +318,7 @@ export const OFERTAS: Oferta[] = [
       ],
       timeline: "A fijar en la consultoría gratuita",
       proof:
-        "Eventos Barcelona: 1.298 invitaciones, 477 aceptadas (37 %) y 62 conversaciones. Growth4U: los contactos con móvil pasaron del 9 % al 26 % en un día, y 144 de 167 emails salieron válidos.",
+        "Eventos Barcelona: 1.298 invitaciones, 477 aceptadas (37 %) y 62 conversaciones. Kintai, con Growth4U: los contactos con móvil pasaron del 9 % al 26 % en un día. Teros, con Growth4U: 144 de 167 emails salieron válidos.",
       links: [
         { label: "Leer el caso de Eventos Barcelona", href: CASO_EB },
         { label: "Servicio de outbound en LinkedIn", href: "/servicios/outbound-linkedin" },
@@ -338,7 +339,7 @@ export const OFERTAS: Oferta[] = [
       ],
       timeline: "Agreed in the free consultation",
       proof:
-        "Eventos Barcelona: 1,298 invitations, 477 accepted (37%) and 62 conversations. Growth4U: contacts with a mobile number went from 9% to 26% in one day, and 144 of 167 emails came back valid.",
+        "Eventos Barcelona: 1,298 invitations, 477 accepted (37%) and 62 conversations. Kintai, with Growth4U: contacts with a mobile number went from 9% to 26% in one day. Teros, with Growth4U: 144 of 167 emails came back valid.",
       links: [
         { label: "Read the Eventos Barcelona case", href: CASO_EB },
         { label: "LinkedIn outbound service", href: "/servicios/outbound-linkedin" },

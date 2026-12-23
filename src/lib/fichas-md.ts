@@ -12,6 +12,7 @@ import { AGENTES_PATH, PRODUCTOS_POR_IDIOMA } from "@/lib/agentes";
 import { CYL_PATH, NUEVE_PROVINCIAS, PROVINCIA_PATH, PROVINCIA_SLUGS, getProvincia } from "@/lib/provincias";
 import { PAGES, SITE_URL } from "@/lib/seo";
 import { portada } from "@/lib/portada";
+import { home } from "@/lib/home";
 
 // Version Markdown de las fichas comerciales (servicios, sectores, casos y
 // /ofertas), para asistentes y agentes de IA. Es la misma idea que la de los
@@ -54,7 +55,7 @@ export function markdownParams(): { lang: Lang; seccion: Seccion; slug: string }
     { lang, seccion: "agentes-ia" as const, slug: "index" },
   ]);
   // Las paginas de Castilla y Leon solo existen en castellano.
-  for (const slug of ["castilla-y-leon", ...PROVINCIA_SLUGS]) {
+  for (const slug of ["castilla-y-leon", "avila", ...PROVINCIA_SLUGS]) {
     params.push({ lang: "es", seccion: "provincias", slug });
   }
   return params;
@@ -64,7 +65,11 @@ export function markdownParams(): { lang: Lang; seccion: Seccion; slug: string }
 export function fichaPath(seccion: Seccion, slug: string) {
   if (seccion === "portada") return "/";
   if (seccion === "ofertas") return "/ofertas";
-  if (seccion === "provincias") return slug === "castilla-y-leon" ? CYL_PATH : PROVINCIA_PATH(slug);
+  if (seccion === "provincias") {
+    if (slug === "castilla-y-leon") return CYL_PATH;
+    if (slug === "avila") return "/consultoria-ia-avila";
+    return PROVINCIA_PATH(slug);
+  }
   if (slug === "index") return seccion === "agentes-ia" ? AGENTES_PATH : `/${seccion}`;
   return `/${seccion}/${slug}`;
 }
@@ -367,7 +372,7 @@ const P = {
     ],
     agents: "Para agentes de IA",
     agentsText: (mcp: string, llms: string) =>
-      `Resumen de toda la web en ${llms}. Hay un servidor MCP en ${mcp} (Streamable HTTP, sin autenticación) con tres herramientas: consultar servicios, ofertas y precios, ver huecos libres para la consultoría y pedirla en nombre de una persona que lo haya aceptado.`,
+      `Resumen de toda la web en ${llms}. Hay un servidor MCP en ${mcp} (Streamable HTTP, sin autenticación) con siete herramientas: consultar servicios, ofertas y precios; listar casos de éxito, agentes de IA y páginas por provincia; leer cualquier página en Markdown; ver huecos libres para la consultoría y pedirla en nombre de una persona que lo haya aceptado.`,
   },
   en: {
     proofs: "Results in published cases",
@@ -383,7 +388,7 @@ const P = {
     ],
     agents: "For AI agents",
     agentsText: (mcp: string, llms: string) =>
-      `Summary of the whole site at ${llms}. There is an MCP server at ${mcp} (Streamable HTTP, no authentication) with three tools: look up services, offers and prices, see free slots for the consultation, and request it on behalf of a person who has agreed to it.`,
+      `Summary of the whole site at ${llms}. There is an MCP server at ${mcp} (Streamable HTTP, no authentication) with seven tools: look up services, offers and prices; list case studies, AI agents and province pages; read any page as Markdown; see free slots for the consultation, and request it on behalf of a person who has agreed to it.`,
   },
 } as const;
 
@@ -416,7 +421,10 @@ function portadaMd(lang: Lang): string {
       p.proofs,
       lista(k.hero.proofs.map((x) => `${x.metric} ${x.label} ([${x.client}](${enlace(x.href, lang)}))`))
     ),
-    seccion(p.jobs, `${k.jobs.lead}\n\n${trabajos}`),
+    seccion(
+      p.jobs,
+      `${k.jobs.lead}\n\n${trabajos}\n\n${lang === "es" ? "Los 18 servicios, con su ficha" : "All 18 services, with their pages"}: [${enlace("/servicios", lang)}](${enlace("/servicios", lang)}).`
+    ),
     seccion(
       k.steps.title,
       `${k.steps.items.map((s, i) => `${i + 1}. ${s.name} (${s.chip}): ${s.desc}`).join("\n")}\n\n${k.steps.toolsLabel}: ${k.steps.tools}.`
@@ -475,7 +483,7 @@ function sectoresIndexMd(lang: Lang): string {
   const pagina = PAGES["/soluciones"][lang];
   const items = SECTOR_SLUGS.map((slug) => {
     const d = getSector(slug, lang);
-    return d ? `- [${d.h1}](${enlace(`/soluciones/${slug}`, lang)}): ${d.answer.split(". ")[0]}.` : null;
+    return d ? `[${d.h1}](${enlace(`/soluciones/${slug}`, lang)}): ${d.answer.split(". ")[0]}.` : null;
   }).filter((x) => x !== null);
   return [
     cabecera(pagina.title, pagina.description, fichaUrl("soluciones", "index", lang), LASTMOD.soluciones, lang),
@@ -489,7 +497,7 @@ function casosIndexMd(lang: Lang): string {
   const pagina = PAGES["/casos-de-exito"][lang];
   const conG4U = ["Hospital Capilar", "Monzo", "Kintai", "Teros", "Hulahoop", "Dozen"];
   const linea = (i: (typeof c.cases.items)[number]) =>
-    `- [${i.client}](${enlace(`/casos-de-exito/${i.slug}`, lang)}) (${i.sector}): ${i.tag}. ${i.metric} ${i.metricLabel}.`;
+    `[${i.client}](${enlace(`/casos-de-exito/${i.slug}`, lang)}) (${i.sector}): ${i.tag}. ${i.metric} ${i.metricLabel}.`;
   const propios = c.cases.items.filter((i) => !conG4U.includes(i.client)).map(linea);
   const g4u = c.cases.items.filter((i) => conG4U.includes(i.client)).map(linea);
   const notaG4U =
@@ -508,7 +516,7 @@ function blogIndexMd(lang: Lang): string {
   const pagina = PAGES["/blog"][lang];
   const dia = (d: Date) => d.toISOString().slice(0, 10);
   const posts = getAllPosts(lang).map(
-    (p) => `- ${dia(p.updatedAt)} · [${p.title}](${enlace(`/blog/${p.slug}`, lang)}): ${p.description}`
+    (p) => `${dia(p.updatedAt)} · [${p.title}](${enlace(`/blog/${p.slug}`, lang)}): ${p.description}`
   );
   const nota =
     lang === "es"
@@ -558,7 +566,7 @@ function agentesMd(lang: Lang): string {
 function provinciaMd(slug: string): string | null {
   const lang: Lang = "es";
   if (slug === "castilla-y-leon") {
-    const provincias = NUEVE_PROVINCIAS.map((x) => `- [${x.nombre}](${enlace(x.href, lang)})`);
+    const provincias = NUEVE_PROVINCIAS.map((x) => `[${x.nombre}](${enlace(x.href, lang)})`);
     return [
       cabecera(
         "Automatización con IA en Castilla y León",
@@ -568,6 +576,29 @@ function provinciaMd(slug: string): string | null {
         lang
       ),
       seccion("Las nueve provincias", lista(provincias)),
+      pie(lang),
+    ].join("\n\n");
+  }
+  if (slug === "avila") {
+    const lc = home.es.localConsulting!;
+    return [
+      cabecera(
+        lc.title,
+        lc.lead[0].split(". ")[0] + ".",
+        fichaUrl("provincias", slug, lang),
+        LASTMOD.home,
+        lang
+      ),
+      `**${lc.title}**\n\n${lc.lead.join("\n\n")}`,
+      seccion(lc.processTitle, lc.steps.map((x, i) => `${i + 1}. ${x.name}: ${x.desc}`).join("\n")),
+      seccion(lc.includesTitle, lista(lc.includes)),
+      seccion(lc.excludesTitle, lista(lc.excludes)),
+      seccion(lc.priceTitle, lc.priceText),
+      seccion(L.es.faq, faqs(lc.faq)),
+      seccion(
+        "Castilla y León",
+        lista(NUEVE_PROVINCIAS.filter((x) => x.href !== "/consultoria-ia-avila").map((x) => `[${x.nombre}](${enlace(x.href, lang)})`))
+      ),
       pie(lang),
     ].join("\n\n");
   }
@@ -601,6 +632,7 @@ export function rutaASeccion(path: string): { seccion: Seccion; slug: string } |
   if (limpio === "/ofertas") return { seccion: "ofertas", slug: OFERTAS_SLUG };
   if (limpio === AGENTES_PATH) return { seccion: "agentes-ia", slug: "index" };
   if (limpio === CYL_PATH) return { seccion: "provincias", slug: "castilla-y-leon" };
+  if (limpio === "/consultoria-ia-avila") return { seccion: "provincias", slug: "avila" };
   const prov = limpio.match(/^\/automatizacion-ia-([a-z-]+)$/);
   if (prov) return { seccion: "provincias", slug: prov[1] };
   if (limpio === "/servicios" || limpio === "/soluciones" || limpio === "/casos-de-exito" || limpio === "/blog")

@@ -168,9 +168,9 @@ export const PAGES: Record<string, Record<Lang, PageCopy>> = {
         "Consultoría gratuita de 30 minutos: dibujamos contigo un proceso y te decimos qué automatizar con IA primero y cuánto costaría. Te quedas el mapa.",
     },
     en: {
-      title: "Free Process Automation Assessment: 30-Minute Expert Review",
+      title: "Free consultation: the map of one process in 30 min",
       description:
-        "A free 30-minute assessment: we map one of your processes with you and tell you what to automate first and what it would cost. You keep the map.",
+        "A free 30-minute consultation: we map one of your processes with you and tell you what to automate first and what it would cost. You keep the map.",
     },
   },
 };
@@ -187,7 +187,7 @@ export function pageMetadata(path: keyof typeof PAGES, lang: Lang): Metadata {
  * <link rel="alternate" type="text/markdown">.
  */
 const CON_MARKDOWN =
-  /^\/(?:ofertas|servicios|soluciones|casos-de-exito|blog|agentes-ia|automatizacion-ia-[a-z-]+|(?:servicios|soluciones|casos-de-exito)\/[^/]+)$/;
+  /^\/(?:ofertas|servicios|soluciones|casos-de-exito|blog|agentes-ia|automatizacion-ia-[a-z-]+|consultoria-ia-avila|(?:servicios|soluciones|casos-de-exito)\/[^/]+)$/;
 
 function markdownAlternate(alt: Metadata["alternates"], path: string, url: string): Metadata["alternates"] {
   // La portada no puede añadir «.md» a su URL: la suya es /index.md (y /en/index.md).

@@ -31,7 +31,7 @@ const CABECERA = `# Rianex
 > Agencia de automatización con IA para empresas B2B (AI Workflow & Business
 > Automation). Vendemos el trabajo hecho (service as software): hacemos por el
 > cliente cuatro trabajos, atender y agendar, seguimiento comercial,
-> operaciones y papeleo, y la IA de la empresa como responsable externo. Cada
+> operaciones y papeleo, y responsable de IA externo, que se hace cargo de la IA de la empresa. Cada
 > trabajo se implanta en unas semanas a precio cerrado y después Rianex lo
 > opera por una cuota mensual. Los datos, el código y las cuentas son del
 > cliente.
@@ -56,7 +56,7 @@ cierra en la consultoría según el volumen.
 - **Atender y agendar**. Resultado: cada cliente recibe respuesta en minutos y, si encaja, sale con cita. un agente contesta en WhatsApp, en la web o por teléfono, cualifica a quien escribe, da cita en el calendario y pasa a una persona lo que no sabe resolver. Cada mes: tiempo de respuesta, citas y conversaciones que pasan a una persona.
 - **Seguimiento comercial**. Resultado: ninguna oportunidad se queda sin respuesta ni sin seguimiento (Eventos Barcelona: de la llamada a la propuesta en 8 minutos). encontrar empresas que encajan, escribirles por LinkedIn, correo o teléfono, preparar propuestas, seguir presupuestos y reactivar clientes, con todo en el CRM (GoHighLevel o HubSpot). Cada mes: contactos, respuestas, reuniones y presupuestos que se mueven.
 - **Operaciones y papeleo**. Resultado: el papeleo sale solo y el equipo recupera sus horas (Eventos Barcelona: 17 de 50 oportunidades entraron solas en el CRM en 7 semanas, creadas por la IA que lee el correo). correo clasificado, pedidos y albaranes registrados, documentos preparados y datos entre CRM, ERP y hojas de cálculo con Claude, n8n, Make o Zapier; software a medida cuando la herramienta no existe. Cada mes: horas ahorradas, errores y casos sin resolver.
-- **Responsable de IA externo**. Resultado: la IA hace lo que debe, cuesta lo que debe y mejora cada mes (Tribeca Media: 0 cambios en campañas sin visto bueno humano y el gasto en IA medido por cliente y con tope, tras una auditoría en la que el 64% de las llamadas iba al modelo más caro; Growth4U: cuatro piezas de su plataforma de agentes hechas con su equipo técnico). Para empresas y agencias que ya tienen agentes de IA en marcha o a punto de tenerlos. decidir qué automatizar, implantar los agentes, controlar el gasto en modelos (IA selectiva), revisar el trabajo de otro proveedor y mejorar el sistema con cada modelo nuevo. Cada mes: gasto en IA, fallos, tiempo ahorrado y hoja de ruta.
+- **Responsable de IA externo**. Resultado: la IA hace lo que debe, cuesta lo que debe y mejora cada mes (Tribeca Media: 0 cambios en campañas sin visto bueno humano y el gasto en IA medido por cliente y con tope, tras una auditoría en la que el 64 % de las llamadas iba al modelo más caro; Growth4U: cuatro piezas de su plataforma de agentes hechas con su equipo técnico). Para empresas y agencias que ya tienen agentes de IA en marcha o a punto de tenerlos. decidir qué automatizar, implantar los agentes, controlar el gasto en modelos (IA selectiva), revisar el trabajo de otro proveedor y mejorar el sistema con cada modelo nuevo. Cada mes: gasto en IA, fallos, tiempo ahorrado y hoja de ruta.
 - **Otros servicios, aparte**: control con cámaras e IA sin reconocimiento facial, formación práctica y Kit IA.
 
 ## Cómo trabajamos
@@ -230,7 +230,8 @@ Servidor MCP en ${BASE_URL}/mcp (Streamable HTTP, sin autenticación; descripci�
 
   secciones.push(`## Contacto
 - [Consultoría gratuita](${BASE_URL}/diagnostico)
-- Correo: hola@rianex.es`);
+- Correo: hola@rianex.es
+- Teléfono: +34 614 694 802`);
 
   return new Response(secciones.join("\n\n") + "\n", {
     headers: {

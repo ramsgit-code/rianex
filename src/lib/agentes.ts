@@ -61,7 +61,7 @@ export const PRODUCTOS_AGENTES: ProductoAgente[] = [
     slug: "care",
     nombre: "Rianex Care",
     para: "Clínicas y centros de salud",
-    tagline: "Atiende por WhatsApp, da la cita y recuerda que existe.",
+    tagline: "Atiende por WhatsApp, da la cita y envía el recordatorio.",
     resumen:
       "El agente de recepción: contesta por WhatsApp a cualquier hora, cualifica al paciente, le da la cita en vuestro programa, manda el recordatorio y recupera a quien se quedó a medias. La recepción deja de ser un cuello de botella. Hacerlo con una persona cuesta el sueldo de una recepcionista, unos 1.500 € al mes, y solo en su horario.",
     piezas: [
@@ -189,7 +189,7 @@ const PRODUCTOS_AGENTES_EN: ProductoAgente[] = [
   {
     slug: "legal",
     nombre: "Rianex Legal",
-    para: "Law firms, advisors and agencies",
+    para: "Law firms, accounting and tax advisory firms",
     tagline: "The inbox sorted, deadlines watched and the standard drafts done.",
     resumen:
       "The firm's agent: it classifies the email by client and matter, opens the task with its deadline, prepares the documents that are always the same and answers routine questions so the team works on what bills.",
@@ -199,7 +199,7 @@ const PRODUCTOS_AGENTES_EN: ProductoAgente[] = [
       { nombre: "AI Kit for companies", texto: "Claude or ChatGPT on company accounts and an assistant trained on your draft templates.", href: "/servicios/kit-ia" },
       { nombre: "AI training by role", texto: "Each role in the firm learns what it will actually use, on your own cases.", href: "/servicios/formacion-ia-empresas" },
     ],
-    caso: { texto: "At Monzo, with Growth4U, we validated 535 law-firm mobiles in one session for its SDR.", href: "/casos-de-exito/monzo" },
+    caso: { texto: "At Monzo, with Growth4U, we validated 535 accountancy-firm mobiles in one session for its SDR.", href: "/casos-de-exito/monzo" },
   },
 ];
 

@@ -100,7 +100,7 @@ type Servicio = {
 };
 
 const PRECIO_ES =
-  "Depende del alcance: la implementación completa va de 5.000 € a 25.000 € y después la operación gestionada, en la que operamos y mejoramos el sistema, se paga con una cuota mensual. El precio exacto se confirma por escrito tras la consultoría gratuita de 30 minutos, no antes.";
+  "Depende del alcance: la implantación completa va de 5.000 € a 25.000 € y después la operación gestionada, en la que operamos y mejoramos el sistema, se paga con una cuota mensual. El precio exacto se confirma por escrito tras la consultoría gratuita de 30 minutos, no antes.";
 const PRECIO_EN =
   "It depends on scope: a full build runs from €5,000 to €25,000, and after that managed operation, where we run and improve the system, is a monthly fee. The exact price is confirmed in writing after the free 30-minute consultation, not before.";
 
@@ -2520,7 +2520,7 @@ export const SERVICIOS: Record<string, Servicio> = {
         },
         {
           q: "¿Cuánto cuesta?",
-          a: "El seguimiento mensual va de 1.000 € a 5.000 € al mes según el alcance. El mapa de procesos y la hoja de ruta del arranque van dentro de la primera cuota y no se cobran aparte. El precio exacto se confirma por escrito tras la consultoría gratuita.",
+          a: "El seguimiento mensual va de 1.000 € a 5.000 € al mes en los proyectos grandes, según el alcance. El mapa de procesos y la hoja de ruta del arranque van dentro de la primera cuota y no se cobran aparte. El precio exacto se confirma por escrito tras la consultoría gratuita.",
         },
       ],
     },
@@ -2578,7 +2578,7 @@ export const SERVICIOS: Record<string, Servicio> = {
         },
         {
           q: "How much does it cost?",
-          a: "Monthly follow-up runs from €1,000 to €5,000 a month depending on scope. The initial process map and roadmap are included in the first monthly fee and are not charged separately. The exact price is confirmed in writing after the free consultation.",
+          a: "Monthly follow-up runs from €1,000 to €5,000 a month on larger projects, depending on scope. The initial process map and roadmap are included in the first monthly fee and are not charged separately. The exact price is confirmed in writing after the free consultation.",
         },
       ],
     },

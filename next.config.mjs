@@ -76,6 +76,7 @@ const nextConfig = {
         ]),
         // Provincias (solo en castellano); cubre tambien castilla-y-leon.
         { source: "/automatizacion-ia-:slug.md", destination: "/md/es/fichas/provincias/:slug" },
+      { source: "/consultoria-ia-avila.md", destination: "/md/es/fichas/provincias/avila" },
       ],
     };
   },
