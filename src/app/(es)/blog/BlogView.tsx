@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Search, X } from "lucide-react";
 import { useLang } from "@/components/LanguageProvider";
 import { PageShell } from "@/components/layout/PageShell";
@@ -16,6 +17,7 @@ type Post = {
   publishedAt: string | null;
   tags: string[];
   tagsEn?: string[] | null;
+  cover?: string | null;
 };
 
 /** Sin acentos ni mayúsculas: «automatizacion» encuentra «Automatización». */
@@ -111,7 +113,20 @@ export function BlogView({ posts }: { posts: Post[] }) {
                         orden tras filtrar: asi una tarjeta no cambia de modo de
                         animacion mientras se escribe en el buscador. */}
                     <Reveal priority={orden < 2} delay={(orden % 4) * 0.05} className="h-full">
-                      <Link href={localize(`/blog/${post.slug}`)} className="card group flex h-full flex-col">
+                      <Link href={localize(`/blog/${post.slug}`)} className="card group flex h-full flex-col !p-0">
+                        {post.cover && (
+                          <span className="relative block aspect-video w-full overflow-hidden border-b border-border">
+                            <Image
+                              src={post.cover}
+                              alt=""
+                              fill
+                              sizes="(max-width: 768px) 100vw, 50vw"
+                              loading={orden < 2 ? "eager" : "lazy"}
+                              className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                            />
+                          </span>
+                        )}
+                        <span className="flex flex-1 flex-col p-6">
                         <h2 className="h-card text-foreground transition-colors group-hover:text-accent-text">
                           {title}
                         </h2>
@@ -124,6 +139,7 @@ export function BlogView({ posts }: { posts: Post[] }) {
                             : ""}
                           {tags.length > 0 && ` · ${tags.slice(0, 2).join(", ")}`}
                         </p>
+                        </span>
                       </Link>
                     </Reveal>
                   </li>
