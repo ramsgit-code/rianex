@@ -45,6 +45,13 @@ type Caso = {
   posts: string[];
   /** Video del caso (narrado en castellano). */
   video?: Video;
+  /**
+   * Posición en `results` (desde 0, igual en los dos idiomas) del resultado
+   * que repite la cifra grande de la ficha. La página no lo enseña entre las
+   * cifras clave, para no decir lo mismo dos veces seguidas; va plegado en
+   * «Más resultados» y sigue entero en la versión Markdown.
+   */
+  metricResult?: number;
   es: CasoDetalle;
   en: CasoDetalle;
 };
@@ -55,6 +62,7 @@ export const CASOS_PUBLICADOS = "2026-10-03";
 export const CASOS: Record<string, Caso> = {
   "hospital-capilar": {
     client: "Hospital Capilar",
+    metricResult: 1,
     sector: "clinicas",
     services: ["agente-ia-whatsapp", "integracion-gohighlevel-hubspot", "implementacion-crm-gohighlevel"],
     posts: ["como-cualificar-leads-automaticamente", "automatizacion-para-clinicas-captacion-y-agenda"],
@@ -132,6 +140,7 @@ export const CASOS: Record<string, Caso> = {
 
   "eventos-barcelona": {
     client: "Eventos Barcelona",
+    metricResult: 0,
     sector: "eventos",
     services: ["generador-de-propuestas", "automatizacion-procesos-ia", "outbound-linkedin", "implementacion-crm-gohighlevel"],
     posts: ["propuestas-comerciales-automaticas", "reducir-gasto-tokens-ia-selectiva"],
@@ -209,6 +218,7 @@ export const CASOS: Record<string, Caso> = {
 
   "tribeca-media": {
     client: "Tribeca Media",
+    metricResult: 2,
     sector: "agencias-de-marketing",
     services: ["asesoramiento-ia", "ia-selectiva", "automatizacion-procesos-ia", "desarrollo-software-a-medida"],
     posts: ["revisar-sistema-de-agentes-ia-antes-de-escalar", "coste-agente-de-ia-en-produccion", "agente-ia-meta-ads-google-ads", "agentes-de-ia-con-aprobacion-humana", "reducir-gasto-tokens-ia-selectiva", "que-es-gtm-engineering"],
@@ -378,6 +388,7 @@ export const CASOS: Record<string, Caso> = {
 
   monzo: {
     client: "Monzo",
+    metricResult: 1,
     services: ["outbound-b2b", "outbound-linkedin", "automatizacion-procesos-ia", "cold-calling"],
     posts: ["prospeccion-b2b-outbound-con-ia", "clay-treg-coldiq-enriquecimiento-prospeccion-b2b"],
     video: {
@@ -454,6 +465,7 @@ export const CASOS: Record<string, Caso> = {
 
   kintai: {
     client: "Kintai",
+    metricResult: 0,
     services: ["outbound-b2b", "outbound-linkedin", "integracion-gohighlevel-hubspot"],
     posts: ["clay-treg-coldiq-enriquecimiento-prospeccion-b2b", "prospeccion-b2b-outbound-con-ia"],
     video: {
@@ -544,6 +556,7 @@ export const CASOS: Record<string, Caso> = {
 
   teros: {
     client: "Teros",
+    metricResult: 0,
     services: ["outbound-b2b", "outbound-linkedin", "cold-calling", "integracion-gohighlevel-hubspot"],
     posts: ["clay-treg-coldiq-enriquecimiento-prospeccion-b2b", "prospeccion-b2b-outbound-con-ia"],
     video: {
@@ -630,6 +643,7 @@ export const CASOS: Record<string, Caso> = {
 
   hulahoop: {
     client: "Hulahoop",
+    metricResult: 1,
     services: ["integracion-gohighlevel-hubspot", "outbound-linkedin", "outbound-b2b", "email-marketing"],
     posts: ["clay-treg-coldiq-enriquecimiento-prospeccion-b2b", "prospeccion-b2b-outbound-con-ia"],
     video: {
@@ -718,6 +732,7 @@ export const CASOS: Record<string, Caso> = {
 
   dozen: {
     client: "Dozen",
+    metricResult: 0,
     services: ["embudo-de-captacion", "automatizacion-procesos-ia"],
     posts: ["agentes-de-ia-con-aprobacion-humana"],
     video: {
@@ -794,7 +809,7 @@ export const CASO_SLUGS = Object.keys(CASOS);
 export function getCaso(slug: string, lang: Lang) {
   const c = CASOS[slug];
   if (!c) return null;
-  return { ...c[lang], client: c.client, sector: c.sector, services: c.services, posts: c.posts, video: c.video };
+  return { ...c[lang], client: c.client, sector: c.sector, services: c.services, posts: c.posts, video: c.video, metricResult: c.metricResult };
 }
 
 /**

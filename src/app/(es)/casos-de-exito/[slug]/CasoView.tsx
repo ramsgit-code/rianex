@@ -106,6 +106,12 @@ export function CasoView({ slug, lang }: { slug: string; lang: Lang }) {
   const sector = d.sector ? getSector(d.sector, lang) : null;
   const posts = d.posts.map((s) => getPost(s, lang) ?? getPost(s)).filter((p) => p !== null);
 
+  // Cifras clave: hasta tres resultados, sin el que repite la cifra grande
+  // (ese y los que no caben van plegados en «Más resultados»).
+  const sinRepetida = d.results.filter((_, i) => i !== d.metricResult);
+  const cifrasClave = sinRepetida.slice(0, 3);
+  const masResultados = d.results.filter((r) => !cifrasClave.includes(r));
+
   const jsonLd: Record<string, unknown>[] = [
     {
       "@context": "https://schema.org",
@@ -197,7 +203,7 @@ export function CasoView({ slug, lang }: { slug: string; lang: Lang }) {
                 </p>
                 <p className="mt-3 max-w-[30ch] text-[15px] leading-snug text-foreground-muted">{ficha.metricLabel}</p>
                 <ul className="mt-6 border-t border-border">
-                  {d.results.slice(0, 3).map((r) => (
+                  {cifrasClave.map((r) => (
                     <li key={r} className="flex gap-2 border-b border-border py-3 text-[15px] leading-snug text-foreground">
                       <Check size={16} aria-hidden className="mt-0.5 shrink-0 text-accent-text" />
                       <span>{r}</span>
@@ -264,11 +270,11 @@ export function CasoView({ slug, lang }: { slug: string; lang: Lang }) {
                 </div>
               </Plegado>
 
-              {/* Las tres primeras ya salen arriba: aquí solo el resto. */}
-              {d.results.length > 3 && (
+              {/* Las cifras clave ya salen arriba: aquí el resto, con el que repite la cifra grande. */}
+              {masResultados.length > 0 && (
                 <Plegado title={t.moreResults}>
                   <ul className="flex flex-col gap-3">
-                    {d.results.slice(3).map((r) => (
+                    {masResultados.map((r) => (
                       <li key={r} className="flex items-start gap-2.5 leading-relaxed text-foreground-muted">
                         <Check size={18} className="mt-0.5 shrink-0 text-accent-text" />
                         {r}
