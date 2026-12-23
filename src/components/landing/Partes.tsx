@@ -118,7 +118,7 @@ export function Hero({
               playsInline
               preload="none"
               poster={video.poster}
-              className="aspect-video w-full border border-border bg-ink"
+              className="aspect-video w-full rounded-lg bg-ink"
             >
               <source src={video.src} type="video/mp4" />
             </video>
@@ -128,7 +128,7 @@ export function Hero({
             </p>
           </>
         ) : (
-          <div className="border border-border bg-background p-5 sm:p-6">
+          <div className="border-t border-border pt-5">
             <div className="flex items-center justify-between gap-3">
               <p className="h-item">Así funciona</p>
               <span className="data-tag">Ejemplo ilustrativo</span>
@@ -147,7 +147,7 @@ export function FlowList({ flow }: { flow: FlowStep[] }) {
   return (
     <ol className="flex flex-col gap-3">
       {flow.map((f, i) => (
-        <li key={f.label} className="flex border border-border bg-card">
+        <li key={f.label} className="flex">
           <span aria-hidden className={`w-2 shrink-0 ${FLOW_BAR[i] ?? "bg-accent"}`} />
           <div className="px-4 py-3">
             <p className="eyebrow">
@@ -173,9 +173,9 @@ export function FlowSection({ flow, white = true }: { flow: FlowStep[]; white?: 
         </div>
         <ol className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {flow.map((f, i) => (
-            <li key={f.label} className="flex flex-col border border-border bg-background">
+            <li key={f.label} className="flex flex-col">
               <span aria-hidden className={`block h-0.5 w-full ${FLOW_BAR[i] ?? "bg-accent"}`} />
-              <div className="p-5">
+              <div className="pb-2 pr-5 pt-4">
                 <p className="eyebrow">
                   <span className="font-mono text-xs font-medium text-accent-text">0{i + 1}</span> {f.label}
                 </p>

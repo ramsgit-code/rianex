@@ -114,16 +114,16 @@ export function ProvinciaView({ p }: { p: Provincia }) {
           <Reveal>
             <section>
               <h2 className="h-section text-foreground">{p.ejemplosTitulo}</h2>
-              <ol className="mt-6 grid border-y border-border max-sm:divide-y max-sm:divide-border sm:mt-8 sm:grid-cols-3 sm:gap-5 sm:border-y-0">
+              <ol className="mt-6 grid gap-y-2 sm:mt-8 sm:grid-cols-3 sm:gap-x-8">
                 {p.ejemplos.map((e, i) => {
                   const video = SERVICIO_VIDEO[e.href.replace("/servicios/", "")];
                   return (
-                  <li key={e.titulo} className="flex flex-col py-5 sm:border sm:border-border sm:bg-card sm:p-6">
+                  <li key={e.titulo} className="flex flex-col border-t border-border py-5">
                     <span className="font-display text-[13px] font-bold tabular-nums tracking-[0.14em] text-accent-text">0{i + 1}</span>
                     <h3 className="mt-2 h-card text-foreground">{e.titulo}</h3>
                     {/* Fotograma del video de la ficha, como en /servicios. */}
                     {video && (
-                      <Link href={e.href} className="group relative mt-4 block aspect-video w-full overflow-hidden border border-border">
+                      <Link href={e.href} className="group media mt-4 aspect-video w-full">
                         <Image
                           src={video.poster}
                           alt=""
@@ -179,9 +179,9 @@ export function ProvinciaView({ p }: { p: Provincia }) {
           <Reveal>
             <section>
               <h2 className="h-section text-foreground">Lo que ya funciona en otras empresas</h2>
-              <ul className="mt-6 grid border-y border-border max-sm:divide-y max-sm:divide-border sm:mt-8 sm:grid-cols-3 sm:gap-5 sm:border-y-0">
+              <ul className="mt-6 grid gap-y-2 sm:mt-8 sm:grid-cols-3 sm:gap-x-8">
                 {PRUEBAS.map((x) => (
-                  <li key={x.cliente} className="py-5 sm:border sm:border-border sm:p-6">
+                  <li key={x.cliente} className="border-t border-border py-5">
                     <p className="font-display text-5xl font-extrabold leading-none tabular-nums text-accent">{x.cifra}</p>
                     <p className="mt-3 text-[15px] leading-snug text-foreground-muted">{x.texto}</p>
                     <Link href={x.href} className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-foreground hover:text-accent-text">

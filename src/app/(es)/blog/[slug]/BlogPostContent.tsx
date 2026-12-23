@@ -86,7 +86,7 @@ export function BlogPostContent({ post }: { post: Post }) {
             )}
           </div>
           {post.cover && (
-            <span className="relative mt-8 block aspect-video w-full overflow-hidden rounded-xl border border-border">
+            <span className="media mt-8 aspect-video w-full">
               <Image src={post.cover} alt="" fill priority sizes="(max-width: 768px) 100vw, 768px" className="object-cover" />
             </span>
           )}
@@ -97,7 +97,7 @@ export function BlogPostContent({ post }: { post: Post }) {
             playsInline
             preload="none"
             poster={post.video.poster}
-            className="mb-10 aspect-video w-full border border-border bg-card"
+            className="mb-10 aspect-video w-full rounded-lg bg-card"
           >
             <source src={post.video.src} type="video/mp4" />
           </video>

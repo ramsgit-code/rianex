@@ -44,7 +44,7 @@ export function ConsultoriaAvilaView() {
             </h3>
             <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {lc.steps.map((step) => (
-                <li key={step.name} className="border border-border bg-card p-5 sm:p-6">
+                <li key={step.name} className="border-t border-border pt-5">
                   <span className="block text-base font-bold leading-snug text-foreground">
                     {step.name}
                   </span>

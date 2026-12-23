@@ -180,7 +180,7 @@ export function renderMarkdown(
       // Tabla GFM: primera fila cabecera, segunda el separador |---|.
       const [head, , ...rows] = table;
       out.push(
-        <div key={`tb-${key++}`} className="my-8 overflow-x-auto border border-border">
+        <div key={`tb-${key++}`} className="my-8 overflow-x-auto border-t border-border">
           <table className="w-full min-w-[32rem] border-collapse text-left text-[15px]">
             <thead className="bg-surface">
               <tr>

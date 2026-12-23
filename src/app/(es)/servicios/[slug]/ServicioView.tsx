@@ -153,7 +153,7 @@ export function ServicioView({ slug, lang }: { slug: string; lang: Lang }) {
     <li key={o.slug}>
       <Link
         href={href(`/servicios/${o.slug}`)}
-        className="inline-flex items-center gap-1.5 border border-foreground/25 px-3.5 py-1.5 text-sm font-semibold text-foreground transition-colors hover:border-accent hover:text-accent"
+        className="inline-flex items-center gap-1.5 py-1 text-sm font-semibold text-foreground underline decoration-accent decoration-2 underline-offset-4 transition-colors hover:text-accent-text"
       >
         {o.title}
         {SERVICIO_VIDEO[o.slug] && <Play size={11} aria-hidden className="fill-current text-muted" />}
@@ -286,7 +286,7 @@ export function ServicioView({ slug, lang }: { slug: string; lang: Lang }) {
           {job && (
             <Link
               href={`${href("/servicios")}#${job.id}`}
-              className="group -mt-6 block border border-border p-5 transition-colors hover:border-accent sm:p-6"
+              className="group -mt-6 block border-l-2 border-accent pl-5"
             >
               <span className="eyebrow">
                 {c.servicios.partOf}: {job.title}
@@ -301,7 +301,7 @@ export function ServicioView({ slug, lang }: { slug: string; lang: Lang }) {
           {/* Respuesta directa: lo primero que extrae un buscador o un asistente. */}
           {/* priority: en movil es lo mas grande del primer pantallazo (LCP). */}
           <Reveal priority>
-            <Answer label={t.answer}>{d.answer}</Answer>
+            <Answer label={t.answer} more={lang === "en" ? "Read more" : "Leer más"}>{d.answer}</Answer>
           </Reveal>
 
           {/* Video (si lo hay) y lo que consigue el cliente */}
@@ -315,7 +315,7 @@ export function ServicioView({ slug, lang }: { slug: string; lang: Lang }) {
                     playsInline
                     preload="none"
                     poster={video.poster}
-                    className="mt-3 aspect-video w-full border border-border bg-ink"
+                    className="mt-3 aspect-video w-full rounded-lg bg-ink"
                   >
                     <source src={video.src} type="video/mp4" />
                   </video>
@@ -325,13 +325,13 @@ export function ServicioView({ slug, lang }: { slug: string; lang: Lang }) {
                     </p>
                   )}
                 </div>
-                <div className="border border-border bg-card p-6 sm:p-7">
+                <div>
                   <SmallTitle>{t.outcomes}</SmallTitle>
                   <div className="mt-5">{outcomesList}</div>
                 </div>
               </section>
             ) : (
-              <section className="border border-border bg-card p-6 sm:p-8">
+              <section className="border-t border-border pt-6">
                 <SmallTitle>{t.outcomes}</SmallTitle>
                 <div className="mt-5">{outcomesList}</div>
               </section>
@@ -347,9 +347,9 @@ export function ServicioView({ slug, lang }: { slug: string; lang: Lang }) {
               </div>
               <ol className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 {d.flow.map((f, i) => (
-                  <li key={f.label} className="relative flex flex-col border border-border bg-card">
+                  <li key={f.label} className="relative flex flex-col">
                     <span aria-hidden className={`block h-0.5 w-full ${FLOW_BAR[i] ?? "bg-accent"}`} />
-                    <div className="flex flex-1 flex-col p-5">
+                    <div className="flex flex-1 flex-col pb-2 pr-5 pt-4">
                       <p className="font-display text-[13px] font-bold uppercase tracking-[0.1em] text-foreground">
                         <span className="tabular-nums text-accent-text">0{i + 1}</span>{" "}
                         {f.label}
@@ -360,7 +360,7 @@ export function ServicioView({ slug, lang }: { slug: string; lang: Lang }) {
                       <ArrowRight
                         size={18}
                         aria-hidden
-                        className="absolute -right-[15px] top-1/2 z-10 hidden -translate-y-1/2 bg-background text-muted lg:block"
+                        className="absolute -right-[3px] top-4 z-10 hidden text-muted lg:block"
                       />
                     )}
                   </li>
@@ -376,9 +376,9 @@ export function ServicioView({ slug, lang }: { slug: string; lang: Lang }) {
                 <SectionTitle>{t.uses}</SectionTitle>
                 <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                   {d.uses.map((u) => (
-                    <li key={u.title} className="flex flex-col border border-border bg-card">
+                    <li key={u.title} className="flex flex-col">
                       <span aria-hidden className={`block h-0.5 w-full ${u.href ? "bg-go" : "bg-border"}`} />
-                      <div className="flex flex-1 flex-col p-5">
+                      <div className="flex flex-1 flex-col pb-2 pr-5 pt-4">
                         <p className="h-item text-foreground">
                           {u.title}
                         </p>
@@ -507,7 +507,7 @@ export function ServicioView({ slug, lang }: { slug: string; lang: Lang }) {
           {/* Mantenimiento mensual: lo que incluye el retainer, en las fichas de agentes y automatizaciones. */}
           {mant && (
             <Reveal>
-              <section className="border border-border bg-card p-6 sm:p-8">
+              <section className="border-t border-border pt-8">
                 <span className="data-tag">{mant.tag}</span>
                 <div className="mt-4">
                   <SectionTitle>{mant.title}</SectionTitle>
@@ -628,13 +628,13 @@ export function ServicioView({ slug, lang }: { slug: string; lang: Lang }) {
 
           <nav aria-label={t.others}>
             <h2 className="eyebrow">{job && hermanos.length > 0 ? `${t.siblings} ${job.title}` : t.others}</h2>
-            <ul className="mt-3 flex flex-wrap gap-2">{otrosVisibles.map(chip)}</ul>
+            <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2">{otrosVisibles.map(chip)}</ul>
             {otrosPlegados.length > 0 && (
               <details className="[&>summary::-webkit-details-marker]:hidden">
                 <summary className="mt-4 inline-flex cursor-pointer list-none items-center gap-2 text-sm font-semibold text-foreground underline decoration-accent decoration-2 underline-offset-4 hover:text-accent-text">
                   {t.allServices}
                 </summary>
-                <ul className="mt-4 flex flex-wrap gap-2">{otrosPlegados.map(chip)}</ul>
+                <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2">{otrosPlegados.map(chip)}</ul>
               </details>
             )}
           </nav>

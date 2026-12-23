@@ -431,7 +431,7 @@ export const content = {
       tag: "Servicios",
       title: "Servicios de automatización con IA",
       description:
-        "Cuatro resultados de los que respondemos cada mes. Cada uno se implanta en unas semanas a precio cerrado y después lo operamos nosotros. Debajo, las piezas con las que lo hacemos.",
+        "Cuatro trabajos que montamos a precio cerrado y operamos cada mes.",
       problemLabel: "Problema:",
       forWhoLabel: "Para quién:",
       cta: "Pide el mapa de tu proceso",
@@ -444,6 +444,7 @@ export const content = {
       proofLabel: "Caso real",
       partOf: "Este servicio es una pieza de",
       pieces: "Con qué lo hacemos",
+      howItWorks: "Cómo funciona y qué te contamos cada mes",
       outcomeLabel: "Lo que medimos",
       workPrice: "Precio: lo cerramos en la consultoría, según el volumen.",
       // Los cuatro TRABAJOS que vende Rianex (16-dic-2026, service as software),
@@ -923,7 +924,7 @@ export const content = {
       tag: "Casos de éxito",
       title: "Sistemas que funcionan hoy",
       description:
-        "Agencias de marketing, eventos, clínicas, banca, fintech y software: el cuello de botella que tenían, lo que montamos y lo que cambió, con cifras. Y cómo controlamos lo que hace la IA.",
+        "Lo que montamos en cada empresa y lo que cambió, con cifras.",
       stackLabel: "Stack implementado",
       control: {
         title: "Cómo controlamos lo que hace la IA",
@@ -1523,7 +1524,7 @@ export const content = {
       tag: "Services",
       title: "AI automation services",
       description:
-        "Four results we answer for every month. Each one is implemented in a few weeks at a fixed price and then we run it. Underneath, the pieces we do it with.",
+        "Four jobs we build at a fixed price and run every month.",
       problemLabel: "Problem:",
       forWhoLabel: "For whom:",
       cta: "Get your process map",
@@ -1536,6 +1537,7 @@ export const content = {
       proofLabel: "Real case",
       partOf: "This service is one piece of",
       pieces: "What we do it with",
+      howItWorks: "How it works and what we report each month",
       outcomeLabel: "What we measure",
       workPrice: "Price: agreed in the consultation, depending on volume.",
       groups: [
@@ -2010,7 +2012,7 @@ export const content = {
       tag: "Case studies",
       title: "Systems that work today",
       description:
-        "Marketing agencies, events, clinics, banking, fintech and software: the bottleneck they had, what we built and what changed, in numbers. And how we keep the AI under control.",
+        "What we built at each company and what changed, in numbers.",
       stackLabel: "Stack we built",
       control: {
         title: "How we keep the AI under control",

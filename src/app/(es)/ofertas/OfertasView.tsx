@@ -256,9 +256,9 @@ function OfertaCard({ o, lang, anchor = true }: { o: Oferta; lang: Lang; anchor?
   return (
     <article
       id={anchor ? o.slug : undefined}
-      className="grid scroll-mt-28 border border-border bg-card md:grid-cols-[1.5fr_1fr]"
+      className="grid scroll-mt-28 border-t border-border md:grid-cols-[1.5fr_1fr] md:gap-x-10"
     >
-      <div className="flex flex-col p-5 sm:p-8">
+      <div className="flex flex-col py-6 sm:py-8">
         {/* Plegada, el título ya está en el <summary>. */}
         {anchor && (
           <h3 className="h-sub text-foreground">
@@ -294,7 +294,7 @@ function OfertaCard({ o, lang, anchor = true }: { o: Oferta; lang: Lang; anchor?
         </div>
       </div>
 
-      <aside className="flex flex-col border-t border-border bg-background p-5 sm:p-8 md:border-l md:border-t-0">
+      <aside className="flex flex-col border-t border-border py-6 sm:py-8 md:border-l md:border-t-0 md:pl-10">
         <dl className="grid grid-cols-2 gap-4 sm:grid-cols-1 sm:gap-5">
           <div>
             <dt className="eyebrow">
@@ -364,7 +364,7 @@ export function OfertasView({ lang }: { lang: Lang }) {
       <PageShell tag={t.tag} title={t.title} description={t.description} wide>
         <div className="flex flex-col gap-12 sm:gap-16">
           {/* Respuesta directa: lo primero que extrae un buscador o un asistente. */}
-          <Answer label={t.answer}>{t.answerText}</Answer>
+          <Answer label={t.answer} more={lang === "en" ? "Read more" : "Leer más"}>{t.answerText}</Answer>
 
           {/* Indice: las cuatro lineas con sus ofertas */}
           <nav aria-label={t.index}>
@@ -400,7 +400,7 @@ export function OfertasView({ lang }: { lang: Lang }) {
             <h2 className="h-section text-foreground">
               {t.tableTitle}
             </h2>
-            <div className="mt-6 overflow-x-auto border border-border bg-card">
+            <div className="mt-6 overflow-x-auto border-t border-border">
               <table className="w-full min-w-[720px] text-left text-sm">
                 <thead>
                   <tr className="border-b border-border">
@@ -526,7 +526,7 @@ export function OfertasView({ lang }: { lang: Lang }) {
             </div>
           </section>
 
-          <section className="border border-border bg-card p-6 sm:p-10">
+          <section className="border-t border-border pt-10">
             <h2 className="h-section text-foreground">
               {t.closingTitle}
             </h2>

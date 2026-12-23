@@ -168,7 +168,7 @@ export function SectorView({ slug, lang }: { slug: string; lang: Lang }) {
 
           {/* priority: en movil es lo mas grande del primer pantallazo (LCP). */}
           <Reveal priority>
-            <Answer label={t.answer}>{d.answer}</Answer>
+            <Answer label={t.answer} more={lang === "en" ? "Read more" : "Leer más"}>{d.answer}</Answer>
           </Reveal>
 
           {/* Cifras de casos ya publicadas, cada una enlazada a su ficha: el
@@ -179,17 +179,14 @@ export function SectorView({ slug, lang }: { slug: string; lang: Lang }) {
                 <h2 className="h-section text-foreground">
                   {d.proofs.title}
                 </h2>
-                <ul className="mt-8 grid grid-cols-1 border border-border lg:grid-cols-3">
-                  {d.proofs.items.map((p, i) => (
-                    <li
-                      key={p.metric + p.client}
-                      className={`border-border ${i > 0 ? "border-t lg:border-l lg:border-t-0" : ""}`}
-                    >
+                <ul className="mt-8 grid grid-cols-1 gap-y-8 border-t border-border pt-8 lg:grid-cols-3 lg:gap-x-10">
+                  {d.proofs.items.map((p) => (
+                    <li key={p.metric + p.client}>
                       <Link
                         href={href(p.href)}
-                        className="group flex h-full gap-5 p-5 sm:p-7 lg:flex-col lg:gap-0"
+                        className="group flex h-full gap-5 lg:flex-col lg:gap-0"
                       >
-                        <span className="w-[6.5rem] shrink-0 whitespace-nowrap font-display text-5xl font-extrabold leading-[0.9] tabular-nums text-foreground lg:w-auto lg:text-6xl">
+                        <span className="w-[6.5rem] shrink-0 whitespace-nowrap font-display text-5xl font-extrabold leading-[0.9] tabular-nums text-accent lg:w-auto lg:text-6xl">
                           {p.metric}
                         </span>
                         <span className="flex min-w-0 flex-col lg:contents">
@@ -305,7 +302,7 @@ export function SectorView({ slug, lang }: { slug: string; lang: Lang }) {
                         <h3 className="h-card text-foreground">
                           {w.title}
                         </h3>
-                        <p className="mt-3 inline-block border border-accent/60 px-2.5 py-1 font-display text-[13px] font-bold uppercase tracking-[0.1em] text-accent">
+                        <p className="mt-2 font-display text-[13px] font-bold uppercase tracking-[0.1em] text-accent">
                           {w.meta}
                         </p>
                         <p className="mt-3 text-sm leading-relaxed text-foreground-muted">{w.desc}</p>
