@@ -15,6 +15,7 @@ import { PageSources } from "@/components/PageSources";
 import { Answer } from "@/components/ui/Answer";
 import { ListaDetalle, MasDetalle, Plegado } from "@/components/ui/Plegado";
 import { RotuloCaso } from "@/components/ui/Fotograma";
+import { ServiciosPantalla } from "@/components/ui/ServiciosPantalla";
 
 // Pagina de un caso de exito. Componente de servidor: la historia completa
 // (contexto, que se monto, resultado y cita del cliente) tiene que estar en el
@@ -329,19 +330,7 @@ export function CasoView({ slug, lang }: { slug: string; lang: Lang }) {
           <Reveal>
             <section>
               <SectionTitle>{t.services}</SectionTitle>
-              <ul className="mt-5 grid gap-x-10 border-t border-border md:grid-cols-2">
-                {servicios.map((s) => (
-                  <li key={s.slug} className="border-b border-border">
-                    <Link href={href(`/servicios/${s.slug}`)} className="group flex h-full items-start justify-between gap-4 py-4">
-                      <div>
-                        <h3 className="font-semibold text-foreground group-hover:text-accent-text">{s.title}</h3>
-                        <p className="mt-0.5 text-sm leading-relaxed text-foreground-muted">{s.tagline}</p>
-                      </div>
-                      <ArrowRight size={16} aria-hidden className="mt-1 shrink-0 text-muted group-hover:text-accent-text" />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+              <ServiciosPantalla servicios={servicios} lang={lang} />
               {sector && d.sector && (
                 <Link
                   href={href(`/soluciones/${d.sector}`)}

@@ -17,8 +17,8 @@ import { LASTMOD } from "@/lib/lastmod";
 import { fuentesSector } from "@/lib/fuentes";
 import { PageSources } from "@/components/PageSources";
 import { Answer } from "@/components/ui/Answer";
-import { FotogramaCaso, PantallaServicio, RotuloCaso } from "@/components/ui/Fotograma";
-import { SERVICIO_VIDEO } from "@/lib/servicio-media";
+import { FotogramaCaso, RotuloCaso } from "@/components/ui/Fotograma";
+import { ServiciosPantalla } from "@/components/ui/ServiciosPantalla";
 
 // Pagina de un sector. Componente de servidor por lo mismo que la de cada
 // servicio: el texto tiene que estar en el HTML que leen los rastreadores.
@@ -79,8 +79,6 @@ export function SectorView({ slug, lang }: { slug: string; lang: Lang }) {
   const servicios = d.services
     .map((s) => c.servicios.items.find((i) => i.slug === s))
     .filter((s) => s !== undefined);
-  const serviciosConPantalla = servicios.filter((s) => SERVICIO_VIDEO[s.slug]);
-  const serviciosSinPantalla = servicios.filter((s) => !SERVICIO_VIDEO[s.slug]);
   const posts = d.posts.map((s) => getPost(s, lang) ?? getPost(s)).filter((p) => p !== null);
 
   const fuentes = fuentesSector(slug, lang);
@@ -442,43 +440,7 @@ export function SectorView({ slug, lang }: { slug: string; lang: Lang }) {
           <Reveal>
             <section>
               <SectionTitle>{t.services}</SectionTitle>
-              {/* Con vídeo: la pantalla del producto, como en /servicios (23-dic). */}
-              {serviciosConPantalla.length > 0 && (
-                <ul className="mt-8 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-                  {serviciosConPantalla.map((s) => (
-                    <li key={s.slug}>
-                      <Link href={href(`/servicios/${s.slug}`)} className="group block">
-                        <PantallaServicio
-                          src={SERVICIO_VIDEO[s.slug].ui}
-                          lang={lang}
-                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 300px"
-                        />
-                        <span className="mt-4 flex items-start justify-between gap-3">
-                          <h3 className="font-semibold text-foreground group-hover:text-accent-text">{s.title}</h3>
-                          <ArrowUpRight size={16} aria-hidden className="mt-1 shrink-0 text-muted group-hover:text-accent-text" />
-                        </span>
-                        <span className="mt-1 block text-sm leading-relaxed text-foreground-muted">{s.tagline}</span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              )}
-              {/* Sin vídeo: una fila por servicio. */}
-              {serviciosSinPantalla.length > 0 && (
-                <ul className={`border-t border-border ${serviciosConPantalla.length > 0 ? "mt-10" : "mt-6"}`}>
-                  {serviciosSinPantalla.map((s) => (
-                    <li key={s.slug} className="border-b border-border">
-                      <Link href={href(`/servicios/${s.slug}`)} className="group flex h-full items-start justify-between gap-4 py-4">
-                        <div>
-                          <h3 className="font-semibold text-foreground group-hover:text-accent-text">{s.title}</h3>
-                          <p className="mt-0.5 text-sm leading-relaxed text-foreground-muted">{s.tagline}</p>
-                        </div>
-                        <ArrowRight size={16} aria-hidden className="mt-1 shrink-0 text-muted group-hover:text-accent-text" />
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              )}
+              <ServiciosPantalla servicios={servicios} lang={lang} />
             </section>
           </Reveal>
 
