@@ -71,6 +71,13 @@ export const SERVICIO_VIDEO: Record<string, ServicioVideo> = {
       en: "Example with a fictional company, person and document. Narrated in Spanish.",
     },
   },
+  "formacion-ia-empresas": {
+    ...v("servicio-formacion-ia-empresas", "PT1M", "2026-12-24T16:00:00+01:00"),
+    note: {
+      es: "Ejemplo de taller con un cliente y unas cifras ficticios.",
+      en: "Example workshop with a fictional client and figures. Narrated in Spanish.",
+    },
+  },
   "agente-ia-whatsapp": {
     ...v("agente-voz-whatsapp-cita", "PT1M25S", "2026-11-03T08:00:00+01:00"),
     demo: true,
