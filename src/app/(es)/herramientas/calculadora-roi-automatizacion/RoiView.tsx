@@ -48,7 +48,7 @@ export const ROI_COPY = {
       },
       {
         q: "¿En cuánto tiempo se recupera la inversión?",
-        a: "Depende de las horas que consuma el proceso y de qué parte se pueda automatizar. Con la calculadora de arriba: un proceso de 10 horas a la semana entre dos personas, al 40% automatizable, libera unas 208 horas al año; a 25 €/hora son unos 5.200 € de valor anual, así que una implantación de 5.000 € con 150 €/mes se recupera en torno a 18 meses. Si el payback sale a más de dos años, ese proceso no es el primero a automatizar.",
+        a: "Depende de las horas que consuma el proceso y de qué parte se pueda automatizar. Con la calculadora de arriba: un proceso de 10 horas a la semana entre dos personas, al 40% automatizable, libera unas 208 horas al año; a 25 €/hora son unos 5.200 € de valor anual, así que una implantación de 5.000 € con 190 €/mes, la cuota más baja que publicamos, se recupera en torno a 21 meses. Si el payback sale a más de dos años, ese proceso no es el primero a automatizar.",
       },
       {
         q: "¿Qué proceso conviene automatizar primero?",
@@ -98,7 +98,7 @@ export const ROI_COPY = {
       },
       {
         q: "How long does the investment take to pay back?",
-        a: "It depends on how many hours the process eats and how much of it can be automated. With the calculator above: a process taking 10 hours a week across two people, 40% automatable, frees about 208 hours a year; at €25/hour that is roughly €5,200 of annual value, so a €5,000 implementation with €150/month pays back in around 18 months. If payback comes out beyond two years, that process is not the first one to automate.",
+        a: "It depends on how many hours the process eats and how much of it can be automated. With the calculator above: a process taking 10 hours a week across two people, 40% automatable, frees about 208 hours a year; at €25/hour that is roughly €5,200 of annual value, so a €5,000 implementation with €190/month, the lowest fee we publish, pays back in around 21 months. If payback comes out beyond two years, that process is not the first one to automate.",
       },
       {
         q: "Which process should be automated first?",
@@ -121,9 +121,9 @@ export const ROI_COPY = {
 } as const;
 
 const POSTS = [
-  "ejemplos-automatizacion-procesos-con-ia",
+  "roi-automatizacion-procesos-ia",
   "medir-un-proceso-antes-de-automatizarlo",
-  "proyectos-de-ia-a-medida-ejemplos-plazos-precio",
+  "ejemplos-automatizacion-procesos-con-ia",
 ];
 
 export function RoiView({ lang }: { lang: Lang }) {
