@@ -1,0 +1,109 @@
+---
+title: "AI vs RPA: how they differ and which one your business needs"
+seoTitle: "AI vs RPA: how they differ and which one you need"
+description: "AI vs RPA: RPA repeats clicks with fixed steps, while AI reads messy information and decides. Before choosing, check whether your software has an API."
+date: "2026-12-23"
+tags: ["rpa", "ai", "automation", "ai agents", "api", "n8n"]
+cluster: "automatizacion-ia"
+author: "Ramiro Pérez Rodero"
+linkPolicy: "follow"
+draft: false
+---
+
+The difference between AI and RPA is what each one does. RPA is a software robot that repeats on screen what a person would do with the mouse and keyboard, always with the same steps: open a program, copy a figure, paste it into another one, press save. AI reads information that arrives in a messy form, such as an email, a PDF or a message written in the sender's own way, and decides what it is and what needs to happen to it. One carries out and the other interprets. For a small or medium-sized business there is a question that comes before both: whether the software it uses has an API, because if it does, a screen robot is rarely needed.
+
+Most of what gets published about AI and RPA is written by companies that sell one of them, or both together, and it tends to end by recommending their platform. Here we tell it from the side of the people who build these flows for small and medium-sized companies, with what we actually run into.
+
+## The difference, in a table
+
+Besides RPA and AI, there is a third way to automate a process: connecting programs through their API. It is the one we use most and the one that comes up least in comparisons.
+
+| | RPA | API connection | AI |
+|---|---|---|---|
+| What it does | Imitates a person on screen: clicks, keystrokes, copy and paste | Passes data from one program to another through the door the program provides for that | Reads text, documents or audio and decides what they are |
+| What information it works with | What is visible on screen, always in the same place | Data in fields: the customer, the amount, the date | Messy information: emails, PDFs, free-form messages |
+| How it fails | It stops when the screen, a button or a field changes | It fails less and nearly always returns an error saying what happened | It is confidently wrong: it gives a bad answer as if it were a good one |
+| What upkeep it needs | A lot: every change to the application can break the robot | Little: watching credentials and the changes the provider announces | Reviewing a sample of what it decides and adjusting the instructions |
+| How you pay | A licence per robot, plus development and maintenance | The connection tool and the development | Each call to the model, plus the development |
+
+If you are interested in the broader distinction between rule-based automation and AI automation, we cover it in [automating processes with AI: where to start](/en/blog/automatizar-procesos-con-ia-por-donde-empezar). Here we focus on RPA, which is where we see the most confusion.
+
+## What RPA is, without the jargon
+
+RPA stands for *robotic process automation*. The name is misleading, because there is no physical robot. It is a program installed on a computer or a server that operates other applications just as a person sitting in front of them would: it opens the ERP, goes to the orders screen, types the customer code into the box at the top left, moves down three fields and pastes the amount.
+
+There are attended robots, which a person starts from their own desk, and unattended ones, which run on their own on a server at a set time, for example every night. In both cases they follow a script that someone has recorded or programmed step by step.
+
+Its advantage is that it works with almost any program, whether or not it has a way to be connected to from the inside. The problem comes from the same place. The robot depends on the screen being exactly as it was when the script was recorded. If the software provider moves a button, renames a field or adds a pop-up, the robot stops or, worse, writes the figure in the wrong place. So an RPA project does not end the day it goes live: someone has to watch it and fix it every time one of the applications it touches changes.
+
+## What AI adds
+
+RPA understands nothing of what it moves. If the order arrives in the body of an email, written by each customer in their own way, the robot does not know which part is the reference and which is the quantity. That is where AI comes in: a language model reads the email or the PDF, works out what it is about and pulls out the data needed, even though nobody put it in boxes.
+
+AI also makes decisions that do not fit a fixed rule. For example, whether an email is a new order, a complaint or an invoice, whether it is urgent, or which person on the team should handle it.
+
+AI works with probabilities. Most of the time it gets things right, and when it gets them wrong it rarely says so: it returns a misread figure with the same confidence as a correct one. In a well-built flow, AI never works alone. Whatever can be checked is checked (that the amounts add up, that the customer exists), anything doubtful is set aside for a person to look at, and anything with consequences goes through an approval. We go into more detail in [AI agents for businesses: when they pay off](/en/blog/agentes-de-ia-para-empresas-cuando-compensan).
+
+## The option almost nobody mentions: connecting by API
+
+An API is the door a program leaves open so that other programs can send it or ask it for data without going through the screen. Most of the software a small business uses today has one: the CRM, the cloud invoicing program, Gmail or Outlook, the online shop, the booking calendar or the WhatsApp Business Platform (the API, which is different from the phone app).
+
+When there is an API, connecting two programs with a tool such as n8n or Make is cheaper to build and far more stable than a screen robot. It does not depend on where a button is, and if something fails it returns an error saying what happened. We compare those tools in [n8n vs Make vs Zapier](/en/blog/n8n-vs-make-vs-zapier).
+
+That is why, when a company asks us whether RPA or AI suits it better, the first thing we look at is which programs the process touches and whether they have an API. RPA is plan B for what does not: an old desktop ERP, an application built in-house fifteen years ago, a supplier's or a public administration's portal that you can only enter with a username and password. There a screen robot may be the only way out, and it is fine to use one knowing the upkeep it needs.
+
+## How they work together, with a real process
+
+In practice, AI and RPA share out the same job. An example we see often in distribution companies is the order that arrives by email.
+
+First, AI reads the email and the attached PDF, identifies the customer, the references and the quantities, and maps them to the codes in your catalogue. Then an API connection creates the order in the management system, if the system has an API. If it is an old ERP with no API, that step is done by an RPA robot that types the order into its screen. Anything that does not add up, such as a reference that does not exist or an odd quantity, goes to a person before it goes in. The full flow, including matching the order, the delivery note and the invoice, is in [automating orders and delivery notes with AI](/en/blog/automatizar-pedidos-y-albaranes-con-ia).
+
+The same split works for supplier invoices, which we explain in [automating invoices with AI](/en/blog/automatizar-facturas-con-ia), and for the email that lands in shared inboxes, in [classifying your company's email with AI](/en/blog/clasificar-correo-con-ia).
+
+## How to choose: four questions
+
+Before talking about tools, answer these four questions about the process you want to automate.
+
+**Do the programs it touches have an API or a connector?** If the answer is yes, start there. RPA only makes sense for the stretch that does not.
+
+**Does the information arrive tidy or messy?** If it arrives in fixed fields (a form, a row in a spreadsheet), you do not need AI. If it arrives in emails, PDFs or messages written by hand, you do.
+
+**Do the screens change often?** An RPA robot on a cloud program that updates every month can break with any of those updates. On a desktop program that has looked the same for years, it holds up.
+
+**How much does a mistake cost?** If getting a figure wrong is cheap and easy to fix, almost everything can be automated. If it is expensive, such as paying an invoice twice or turning a customer away, you need a human review at that point, whether you use AI or not.
+
+And there are cases where the best thing is not to automate yet. If the process happens a few times a month, if each person does it their own way and nobody could explain the steps, or if you are going to change software in a few months, automating it now is throwing money away. Before deciding, it is worth [measuring the process](/en/blog/medir-un-proceso-antes-de-automatizarlo): how often it happens, how long it takes and where time is lost.
+
+## What we do at Rianex
+
+Our way of working follows the order of this article. We connect programs by API with n8n whenever we can and add AI only in the steps where something has to be read or decided. Where a mistake costs money, we leave a human review. We turn to a screen robot only when there is no other option, and then we tell you in advance what upkeep it will need.
+
+In the sales system for [Eventos Barcelona](/en/casos-de-exito/eventos-barcelona) there is no screen robot at all. The incoming email is cleaned up, the contact is found or created and the opportunity is opened in the CRM, all by API, and the AI model decides in two of the eight steps that run from the email to the proposal follow-up: who is writing and whether it is a new project. In seven weeks, 17 of the 50 new opportunities were created by that classifier.
+
+This is what we do in [AI process automation](/en/servicios/automatizacion-procesos-ia): we measure the process and give you a fixed price in writing. Then we run it every month. We publish the price ranges in [how much it costs to automate processes with AI in a small business](/en/blog/cuanto-cuesta-automatizar-procesos-ia-pyme).
+
+## Frequently asked questions
+
+### Will AI replace RPA?
+
+Not entirely. For stable processes, with screens that do not change and tidy data, an RPA robot is still cheap per task and very predictable. What we see is that pure RPA makes less sense where programs already have an API, and that AI takes care of the reading and deciding that RPA never could do.
+
+### What is intelligent automation?
+
+The name usually refers to combining RPA and AI in the same flow: AI interprets the information and the robot carries out the work. We also include API connections, which in a small business more often do the carrying out. People also talk about IPA, *intelligent process automation*. In practice it is what we describe in the example of the order that arrives by email.
+
+### Is an AI agent the same as an RPA robot?
+
+No. An RPA robot follows a fixed script step by step. An AI agent receives a goal and decides for itself which steps to take and which tools to use to reach it. The difference between a fixed-step flow and an agent is well explained by [Anthropic in its guide to agents](https://www.anthropic.com/engineering/building-effective-agents). There are already agents that operate the screen like an RPA robot, and they inherit its fragility with the added risk that they can make mistakes. RPA platforms now include AI steps too, so the line between the two has narrowed. Some vendors sell as an agent what is really an RPA robot or an ordinary chatbot, so it is worth asking what the system decides on its own and what it does not.
+
+### Which is cheaper, RPA or AI?
+
+It depends on the volume and on how stable the process is. RPA is paid for mainly through the robot licence and maintenance, and each task costs almost nothing. AI is paid for per call to the model, so it costs more per task, but the reading part does not depend on what the screen looks like. Often the cheapest option is neither: an API connection with a simple rule.
+
+### Do you need to know how to code to use RPA or AI?
+
+For a simple case, no: there are visual tools for recording robots and for connecting programs with AI steps. For a process that moves money or customer data, you do need someone who knows how to build it, test it and watch it, because the hard part is keeping it working months later.
+
+### What happens to my customers' data if I use AI?
+
+Sending an email or a document to an AI model is data processing, and the GDPR applies just as it does to any other. You need to know where it is processed, with which provider and under what contract. We explain it in [GDPR and AI automation](/en/blog/rgpd-y-automatizacion-con-ia).
