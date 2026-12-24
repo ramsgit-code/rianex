@@ -1,0 +1,127 @@
+---
+title: "Automating with AI without coding: what you can build yourself"
+seoTitle: "Automating with AI without coding: how far you get alone"
+description: "What you can automate with AI without coding, a first workflow step by step, how to test it with real cases and the signs that you now need someone else."
+date: "2026-12-24"
+tags: ["automation", "ai", "no-code", "without coding", "n8n", "make", "zapier"]
+cluster: "automatizacion-ia"
+author: "Ramiro Pérez Rodero"
+linkPolicy: "follow"
+draft: false
+---
+
+Yes, you can automate with AI without coding, and for short workflows it works well. With visual tools such as Zapier, Make or n8n, or with the automation your CRM already includes, you can build in an afternoon a workflow that picks something up, passes it to an AI model to read or classify, and does something with the result. Building it is the easy part. What takes effort is knowing whether it gets things right, noticing when it stops working and having someone fix it.
+
+We write this from the other side: at Rianex we build and run these workflows for companies, so we know where they tend to fail.
+
+## What you can build without coding
+
+Almost every AI workflow that a non-technical person can build follows the same three-part pattern.
+
+**A trigger.** Something that starts the workflow: an email reaches an inbox, someone fills in a form, a row is added to a spreadsheet or a contact enters the CRM.
+
+**An AI step.** The model reads what has arrived and returns something specific: a category, a summary, data pulled out of a PDF or a draft reply.
+
+**An action.** With what the model returns, the workflow does something: adds a tag, creates a record, adds a row or alerts someone.
+
+With that pattern you can build, without coding, things like tagging the emails in a shared inbox by topic, summarising every contact form and creating the record in the CRM, pulling data out of a PDF into a spreadsheet or preparing a draft reply that a person reviews before sending. We go over the tools for each part in [AI tools for automating processes](/en/blog/herramientas-ia-para-automatizar-procesos), and choosing the connector in [n8n vs Make vs Zapier](/en/blog/n8n-vs-make-vs-zapier).
+
+## A first workflow, step by step
+
+A good first workflow is the contact form on your website. It comes in often, carries little risk and you can tell quickly whether it works. The steps are the same in any tool.
+
+**1. The trigger.** Connect the form. Most forms and CRMs have a direct connector; if not, almost all of them can send each submission to a web address the automation tool gives you, known as a webhook. In Zapier, that trigger is only on paid plans.
+
+**2. The instructions for the model.** Add an AI step and write what you want it to do, with closed options. For example: "Read this message. Reply only with a type, chosen from quote, support, supplier or other; an urgency, high or normal; and a one-sentence summary. If you are not sure of the type, reply other." The more closed the options, the easier it is for the next step to know what to do. Also ask for the answer to come back as separate fields, type, urgency and summary, because the following steps depend on them. Most tools have an option for that; if yours does not, use one AI step per field.
+
+**3. The action.** Create or update the record in the CRM with the type and the summary, and assign it by type: quotes to sales, support to whoever handles it.
+
+**4. The alert.** If urgency is high, send a message to the team channel. If the model replied other, do the same, so a person looks at it.
+
+**5. Nothing goes out on its own.** In this first workflow the AI tags, summarises and prepares, but does not reply to the customer. If you want an automatic reply, make it a draft that someone approves.
+
+## How to test it before switching it on
+
+The step most people skip with their first workflow is testing. They try two or three made-up messages, it works, and they switch it on. Then a real message written differently arrives and the workflow does something odd without anyone noticing.
+
+**Gather real cases.** Take between 30 and 50 messages from the last month, real ones, including the odd ones: the one with no subject, the one that mixes two requests, the one in another language.
+
+**Write down the right answer for each one.** Before running them through the workflow, decide yourself what type and urgency each one has. That sheet is your test set.
+
+**Run them and compare.** Look at the failures one by one, not just the percentage. A failure that sends a quote to support matters more than one that confuses supplier with other.
+
+**Repeat every time you change something.** A small change to the instructions can fix one case and break others, and you only see it if you run the test set again. The email classifier at [Eventos Barcelona](/en/casos-de-exito/eventos-barcelona) has 211 test cases built from real emails. When a review found clients filed as suppliers, we measured the fix on 122 real emails: it changed 19 decisions, all for the better. In December another rule went in and was tested against 51 real emails without breaking a single decision.
+
+## What breaks it and how to watch it
+
+These are the things that most often break a workflow once it is running.
+
+**Credentials expire.** The connection to the email or the CRM drops when someone changes a password, leaves the company or a permission expires. The workflow stops receiving data and sometimes does not warn you.
+
+**Software changes.** Someone renames a CRM field or changes the form, and the workflow writes where it no longer should.
+
+**The plan runs short.** Cloud plans charge by tasks, credits or executions. If volume rises, the workflow stops mid-month or the bill grows without anyone deciding it.
+
+**The model gets it wrong quietly.** When an AI model makes a mistake, the tool does not flag any error: the bad answer comes out in the same format as a good one.
+
+Turn on the tool's error alerts and make sure they reach a specific person. Zapier and Make alert you by email; in n8n you need to set up an error workflow. In the Eventos Barcelona classifier, every failure arrives as a Telegram alert. Review a sample of what the model has decided every week at first and every month after that. And write down what the workflow does, which accounts it is connected to and who watches it, because on the day it fails, whoever built it may be on holiday.
+
+## Your customers' data
+
+Passing an email or a form through an AI model is almost always processing personal data, and the GDPR applies just as it does to any other processing. Before connecting anything with customer data, check four things. Use the model under business terms, whether a business plan or its API, that exclude using your data for training. Make sure there is a data processing agreement and, if the data is processed outside the European Economic Area, that the transfer is covered. Look at the automation tool too: the data passes through it and stays in its execution history, so check where it is stored and for how long. And send the model only what it needs for the task. We explain it in more detail in [GDPR and AI automation](/en/blog/rgpd-y-automatizacion-con-ia).
+
+## Where "without coding" ends
+
+These are the signs that a workflow is no longer something to build on your own.
+
+**Exceptions take over the workflow.** If every week you add a new branch for a case you had not foreseen and nobody knows any more why each one is there, the process needs a design before it needs more branches.
+
+**A mistake costs money or a customer.** If the workflow pays, invoices, replies to customers or decides something that cannot be undone, it needs checks that go beyond what you build by dragging boxes, and someone who answers when it fails.
+
+**Volume has grown.** With thousands of executions a month, paying per task gets expensive and failures can no longer be reviewed by hand.
+
+**One of the programs has no connector.** If you have to get into an old program or a portal that can only be operated through its screen, you are in RPA territory, which we compare in [AI vs RPA](/en/blog/ia-vs-rpa).
+
+**Several workflows are chained and only one person understands how.** The day that person leaves, the company depends on something nobody knows how to fix.
+
+None of these signs means throwing away what you have. Often the workflow someone on the team built is the best starting point, because it already shows which cases matter.
+
+## What is not worth automating yet
+
+Some tasks are not worth automating, with or without code. If the process happens a few times a month, the time you save does not make up for building and watching it. If each person does it their own way and nobody could explain the steps, you first need to decide how it is done. And if you are going to change software in a few months, wait. The mistakes that cost most when starting out are in [automating processes with AI: where to start](/en/blog/automatizar-procesos-con-ia-por-donde-empezar). To decide with numbers, [measure the process](/en/blog/medir-un-proceso-antes-de-automatizarlo) for a week before touching anything.
+
+## Building it yourself, training the team or commissioning it
+
+| | When it fits | What you get |
+|---|---|---|
+| Build it yourself | The workflow is short, stays inside the company, does not touch money or health or other sensitive data, and someone is going to watch it | The best way to learn what can be automated |
+| Train the team | Several people are going to use AI in their work and you want them to do it in an orderly way | Workshops with your company's tasks and documents, with a technical track for whoever is going to build workflows |
+| Commission it | One of the signs above appears | The process measured, built, tested with real cases and run every month |
+
+If the tool is n8n, in [what n8n is and when to hire someone](/en/blog/que-es-n8n-cuando-contratar) we explain what it costs and what keeping it running involves. The training is our [AI training for teams](/en/servicios/formacion-ia-empresas), and commissioning it is what we do in [AI process automation](/en/servicios/automatizacion-procesos-ia).
+
+## Frequently asked questions
+
+### Which no-code tool is best to start with?
+
+The one you already have. If your CRM includes automations with AI steps, start there. If you need to connect several tools, Zapier is the easiest to start with, Make allows more complex workflows and n8n can be hosted on your own server. We compare them in [n8n vs Make vs Zapier](/en/blog/n8n-vs-make-vs-zapier).
+
+### Do you need to know about AI to write the instructions?
+
+No. You need to be able to explain the task as you would to someone new: what to look at, what the options are and what to do when in doubt. Instructions with closed options and an example of each case work better than long ones.
+
+### How much does it cost to automate with AI without coding?
+
+The automation tool is paid by plan, according to executions or tasks per month, and the AI model is paid by use, or in the tool's tasks or credits if you use the AI step it includes. For a small workflow, both usually stay at a low monthly cost. What costs most is the time to build, test and watch it, which also has to be counted.
+
+### Can I build an AI agent without coding?
+
+Some tools allow it. An agent decides for itself which steps to take, so it is harder to test and watch than a fixed-step workflow. The difference between the two is explained in [Anthropic's guide to agents](https://www.anthropic.com/engineering/building-effective-agents "follow"). For a first project, a workflow with one well-scoped AI step brings fewer surprises.
+
+### What do I do if the workflow stops working?
+
+Look at the tool's execution history first: it almost always says which step failed. The most common causes are an expired connection, a field that has been renamed or a plan that has run out of executions. If you cannot find it, switch it off before it keeps writing bad data.
+
+### Is it safe to connect the company email to a tool like this?
+
+It can be if you grant only the permissions needed, use business plans with clear data terms and know who has access to the tool's account. Also check the execution history, which keeps every message that passes through the workflow, and set how long it is kept.
