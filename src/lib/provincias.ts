@@ -8,7 +8,14 @@
 // No se nombran empresas de la provincia ni se inventan clientes allí: los
 // casos que se enlazan son los publicados en /casos-de-exito.
 
-export type EjemploProvincia = { titulo: string; texto: string; href: string; enlace: string };
+export type EjemploProvincia = {
+  titulo: string;
+  texto: string;
+  href: string;
+  enlace: string;
+  /** Servicio cuya pantalla se enseña cuando el enlace va a un sector. */
+  pantalla?: string;
+};
 
 export type Provincia = {
   slug: string;
@@ -143,6 +150,7 @@ export const PROVINCIAS: Provincia[] = [
         titulo: "Turismo y alojamientos: consultas y reservas",
         texto: "Disponibilidad, precios y preguntas de siempre se contestan solas en castellano o en inglés, y la reserva entra directamente en el sistema que ya usáis.",
         href: "/soluciones/negocios-con-cita",
+        pantalla: "agente-ia-whatsapp",
         enlace: "Automatización para negocios con cita",
       },
       {
@@ -184,6 +192,7 @@ export const PROVINCIAS: Provincia[] = [
         titulo: "Academias: matrículas y alumnos sin perseguirlos",
         texto: "El interesado pregunta, recibe la información del curso y reserva la prueba o la matrícula; los recordatorios de pago y de clase salen solos.",
         href: "/soluciones/academias",
+        pantalla: "agente-ia-whatsapp",
         enlace: "Automatización para academias",
       },
       {
@@ -237,6 +246,7 @@ export const PROVINCIAS: Provincia[] = [
         titulo: "Alojamientos rurales: consultas en cualquier idioma",
         texto: "Precios, disponibilidad, cómo llegar o si se admiten mascotas, contestado a cualquier hora y en el idioma del cliente, con la reserva entrando en vuestro sistema.",
         href: "/soluciones/negocios-con-cita",
+        pantalla: "agente-ia-whatsapp",
         enlace: "Automatización para negocios con cita",
       },
       {
@@ -415,3 +425,7 @@ export const NUEVE_PROVINCIAS: { nombre: string; href: string }[] = [
   { nombre: "Ávila", href: "/consultoria-ia-avila" },
   ...PROVINCIAS.map((p) => ({ nombre: p.nombre, href: PROVINCIA_PATH(p.slug) })),
 ].sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
+
+/** Servicios con pantalla de producto en el índice de Castilla y León y en
+ *  Ávila: WhatsApp y teléfono, papeleo, y seguimiento de quien pidió precio. */
+export const SERVICIOS_CYL = ["agente-ia-whatsapp", "automatizacion-procesos-ia", "generador-de-propuestas"];
