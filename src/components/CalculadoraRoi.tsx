@@ -76,7 +76,7 @@ const T = {
 // Ejemplo por defecto en verde ya el primer año, con valores prudentes y
 // creibles: un proceso que ocupa un dia a la semana por persona, la mitad
 // automatizable (la otra mitad sigue con revision humana) y las referencias de
-// precio publicadas. Da neto +3.600 € el primer ano, payback ~7 meses.
+// precio publicadas. Da neto +3.120 € el primer ano, payback ~8 meses.
 const DEFAULTS = {
   people: 2,
   hoursWeek: 8,
