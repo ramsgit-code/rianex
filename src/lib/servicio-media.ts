@@ -85,6 +85,13 @@ export const SERVICIO_VIDEO: Record<string, ServicioVideo> = {
       en: "Example monthly review with a fictional company and figures. Narrated in Spanish.",
     },
   },
+  "email-marketing": {
+    ...v("servicio-email-marketing", "PT1M8S", "2026-12-24T18:00:00+01:00"),
+    note: {
+      es: "Ejemplo de secuencia con una empresa, un contacto y unas cifras ficticios.",
+      en: "Example sequence with a fictional company, contact and figures. Narrated in Spanish.",
+    },
+  },
   "agente-ia-whatsapp": {
     ...v("agente-voz-whatsapp-cita", "PT1M25S", "2026-11-03T08:00:00+01:00"),
     demo: true,
