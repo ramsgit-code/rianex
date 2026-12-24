@@ -689,6 +689,8 @@ Por orden de impacto:
 
 ## Hecho
 
+- **Pantalla de producto en todas las páginas de provincia (24-dic, PR #239).** Los tres ejemplos que enlazan a un sector (León, Salamanca, Segovia) enseñan la pantalla del agente de WhatsApp (campo `pantalla` en `EjemploProvincia`); el índice de Castilla y León y Ávila llevan tres servicios con pantalla (`SERVICIOS_CYL`: agente, automatización de procesos, propuestas). Soria sigue con un ejemplo sin imagen: Kit IA no tiene vídeo. Barrido 0 de 232.
+
 - **IA vs RPA (23-dic, PR #238).** `/blog/ia-vs-rpa`, ES y EN, cluster `automatizacion-ia`, con portada. No había nada sobre RPA en la web. Brief contra la SERP del 23-dic (WebSearch, sin PAA ni AI Overview; la copan vendedores de RPA e IA) y QA independiente (78/100, cambios aplicados). Ángulo: la comparación es a tres (RPA, conexión por API, IA) y la regla para una pyme es mirar primero si sus programas tienen API; la RPA queda como plan B. Sin precios de licencias de RPA (sin fuente fiable); enlaza al artículo de precios. Caso EB: todo por API, el modelo decide en 2 de 8 pasos. Enlaces entrantes desde por dónde empezar (junto a su tabla clásica frente a IA) y herramientas de IA (familia de conectores), ES y EN, sin tocar su fecha. Falta medir en GSC hacia el 21-ene.
 
 - **Pantalla de producto en los casos (23-dic, PR #237).** «Servicios de este caso» enseña la pantalla del producto de cada servicio con vídeo en los 9 casos; los que no tienen vídeo (Outbound en LinkedIn, cold calling, email marketing, asesoramiento) siguen como fila. La lista sale de un componente compartido con los sectores, `src/components/ui/ServiciosPantalla.tsx`. Barrido 0 de 232.

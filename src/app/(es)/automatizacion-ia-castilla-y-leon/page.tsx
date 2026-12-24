@@ -5,7 +5,9 @@ import { JsonLd } from "@/components/JsonLd";
 import { Reveal } from "@/components/Reveal";
 import { Preguntas } from "@/components/ui/Preguntas";
 import { metadataLocal } from "@/components/provincias/ProvinciaView";
-import { CYL_PATH, NUEVE_PROVINCIAS } from "@/lib/provincias";
+import { CYL_PATH, NUEVE_PROVINCIAS, SERVICIOS_CYL } from "@/lib/provincias";
+import { content } from "@/lib/content";
+import { ServiciosPantalla } from "@/components/ui/ServiciosPantalla";
 import { ORGANIZATION_ID, SITE_URL } from "@/lib/seo";
 
 // Castilla y León: la página que reúne las nueve provincias (21-dic-2026).
@@ -34,6 +36,7 @@ const FAQ = [
 export const metadata = metadataLocal(CYL_PATH, TITULO, DESCRIPCION);
 
 export default function CastillaYLeonPage() {
+  const serviciosCyl = SERVICIOS_CYL.map((slug) => content.es.servicios.items.find((i) => i.slug === slug)).filter((s) => s !== undefined);
   const url = `${SITE_URL}${CYL_PATH}`;
   const jsonLd = [
     {
@@ -89,7 +92,7 @@ export default function CastillaYLeonPage() {
           </Reveal>
 
           <Reveal>
-            <section className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-12">
+            <section>
               <div>
                 <h2 className="h-section text-foreground">Lo que automatizamos</h2>
                 <p className="measure mt-4 text-lg leading-relaxed text-foreground-muted">
@@ -103,6 +106,12 @@ export default function CastillaYLeonPage() {
                   <ArrowRight size={15} aria-hidden />
                 </Link>
               </div>
+              <ServiciosPantalla servicios={serviciosCyl} lang="es" />
+            </section>
+          </Reveal>
+
+          <Reveal>
+            <section>
               <div>
                 <h2 className="h-section text-foreground">Preguntas</h2>
                 <div className="mt-6">

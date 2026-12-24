@@ -116,7 +116,7 @@ export function ProvinciaView({ p }: { p: Provincia }) {
               <h2 className="h-section text-foreground">{p.ejemplosTitulo}</h2>
               <ol className="mt-6 grid gap-y-2 sm:mt-8 sm:grid-cols-3 sm:gap-x-8">
                 {p.ejemplos.map((e, i) => {
-                  const video = SERVICIO_VIDEO[e.href.replace("/servicios/", "")];
+                  const video = SERVICIO_VIDEO[e.pantalla ?? e.href.replace("/servicios/", "")];
                   return (
                   <li key={e.titulo} className="flex flex-col border-t border-border py-5">
                     <span className="font-display text-[13px] font-bold tabular-nums tracking-[0.14em] text-accent-text">0{i + 1}</span>

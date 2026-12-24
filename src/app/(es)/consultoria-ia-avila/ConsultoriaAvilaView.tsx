@@ -3,7 +3,9 @@ import { ArrowRight, Plus } from "lucide-react";
 import { PageShell } from "@/components/layout/PageShell";
 import { JsonLd } from "@/components/JsonLd";
 import { home } from "@/lib/home";
-import { NUEVE_PROVINCIAS, CYL_PATH } from "@/lib/provincias";
+import { NUEVE_PROVINCIAS, CYL_PATH, SERVICIOS_CYL } from "@/lib/provincias";
+import { content } from "@/lib/content";
+import { ServiciosPantalla } from "@/components/ui/ServiciosPantalla";
 import { SITE_URL } from "@/lib/seo";
 
 // Consultoría de IA en Ávila: solo en español (keyword local, 13-dic-2026).
@@ -15,6 +17,7 @@ export const CONSULTORIA_AVILA_PATH = "/consultoria-ia-avila";
 
 export function ConsultoriaAvilaView() {
   const lc = home.es.localConsulting!;
+  const serviciosCyl = SERVICIOS_CYL.map((slug) => content.es.servicios.items.find((i) => i.slug === slug)).filter((s) => s !== undefined);
   const url = `${SITE_URL}${CONSULTORIA_AVILA_PATH}`;
   const faq = {
     "@context": "https://schema.org",
@@ -52,6 +55,8 @@ export function ConsultoriaAvilaView() {
                 </li>
               ))}
             </ul>
+            <h3 className="mt-10 h-item text-foreground sm:mt-12">Lo que solemos montar después</h3>
+            <ServiciosPantalla servicios={serviciosCyl} lang="es" />
             <div className="mt-10 grid grid-cols-1 gap-8 sm:mt-12 lg:grid-cols-2 lg:gap-10">
               <div>
                 <h3 className="h-item text-foreground">
