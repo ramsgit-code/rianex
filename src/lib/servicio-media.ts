@@ -64,6 +64,13 @@ export const SERVICIO_VIDEO: Record<string, ServicioVideo> = {
       en: "Simulation with a fictional restaurant and data: the terrace camera, the alert to the manager and the manager's dashboard. Narrated in Spanish.",
     },
   },
+  "kit-ia": {
+    ...v("servicio-kit-ia", "PT1M2S", "2026-12-24T14:00:00+01:00"),
+    note: {
+      es: "Ejemplo con una empresa, una persona y un documento ficticios.",
+      en: "Example with a fictional company, person and document. Narrated in Spanish.",
+    },
+  },
   "agente-ia-whatsapp": {
     ...v("agente-voz-whatsapp-cita", "PT1M25S", "2026-11-03T08:00:00+01:00"),
     demo: true,
