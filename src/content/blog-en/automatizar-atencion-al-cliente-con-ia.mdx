@@ -1,0 +1,146 @@
+---
+title: "Automating customer service with AI: what to hand over and what not"
+seoTitle: "Automating customer service with AI, and what the law says"
+description: "Automating customer service and support tickets with AI: what to delegate, what Spanish law requires, how to test it first and when it pays off."
+date: "2026-12-24"
+tags: ["customer service", "support", "tickets", "ai", "automation", "chatbot"]
+cluster: "automatizacion-ia"
+author: "Ramiro Pérez Rodero"
+linkPolicy: "follow"
+draft: false
+---
+
+Automating customer service with AI works well on the repetitive part of support: sorting what comes in, answering the usual questions with your real data and preparing drafts that a person reviews. Anything with consequences for the customer, such as a complaint, a return with conditions or a wrong charge, stays with someone on your team. And in Spain, if you sell to consumers, the law requires that the customer can reach a person, so the handoff is not optional.
+
+At Rianex we build and run these systems for small and mid-sized businesses. Here is what we have learned about what to delegate, how to test it and when it pays off.
+
+## Which part of support and tickets can be automated
+
+Almost all support work falls into four tasks, and AI performs differently in each.
+
+**Sorting what comes in, whether emails, messages or tickets.** Reading each enquiry, saying what it is about, which customer or order it refers to and whether it is urgent. This is what takes the most time and where AI is most accurate, because it only decides a label and a person still sees the message.
+
+**Answering the repetitive questions.** Opening hours, delivery times, how to request an invoice, where an order is. If the answer is in your documents or your system, AI gives it in seconds and at any hour. If it is not, it has to say it does not know and pass the enquiry to a person.
+
+**Preparing drafts.** For what cannot go out on its own, AI writes a reply with the customer's history and a person reviews it, corrects it if needed and sends it. It is the safest way to start.
+
+**Summarising and handing over.** When the enquiry goes to a person, it arrives with a summary, the order details and what has already been said, so the customer does not have to repeat everything.
+
+An example. A WhatsApp message comes in: "I've been waiting a week for order 5512". The system replies with the status and the tracking link only if the order exists and the phone number is the customer's; otherwise it passes it to a person with the summary ready. We explain how to build that further down, in the "where is my order" case.
+
+## What you should not leave to AI
+
+There are enquiries where a mistake costs more than a fast answer saves. These always go to a person, even if AI classifies them:
+
+- Complaints and serious grievances, and any customer who writes in angry.
+- Returns, cancellations or compensation that depend on conditions.
+- Duplicate charges, wrongly issued invoices and anything that touches money.
+- Sensitive personal data, such as health, or changes of account holder or bank account.
+- Incomplete or ambiguous enquiries, where you would have to guess.
+- Large customers or customers with a special contract.
+
+The rule we use is simple: if the AI is not sure, it passes the enquiry on. One handoff too many costs a person a few minutes. A wrong answer to an angry customer can cost you the customer.
+
+## What Spanish law says
+
+None of the guides we have read on this topic mention Spanish law. Two rules matter, and they do not apply to the same companies.
+
+**The customer service law.** This is [Ley 10/2025, of 26 December](https://www.boe.es/buscar/act.php?id=BOE-A-2025-26698). It applies to companies providing basic services (water, electricity, gas, passenger transport by air, rail, sea or coach, postal services, telecoms and financial services) whatever their size, although telecoms and financial services follow their own sector rules and this law acts as a supplement. It applies to everyone else only if they sell mainly to consumers and have at least 250 employees, more than €50 million in turnover or more than €43 million on the balance sheet. The thresholds are measured on the previous financial year, counting the group of companies. Companies have twelve months from its entry into force to adapt, until 28 December 2026.
+
+For those covered, Article 8 is the one that affects AI. It bans using automatic answering systems as the only means of service. If there is a bot, it has to offer the option of asking for a person at any point in the conversation, from the very start. And the company has to answer 95% of those requests for personal attention in under three minutes on average. Article 17 sets a maximum of 15 working days to resolve enquiries and complaints, and 5 days to answer those about billing or undue charges.
+
+**The consumer law, for everyone else.** [Article 21 of the General Law for the Defence of Consumers and Users](https://www.boe.es/buscar/act.php?id=BOE-A-2007-20555#a21), which Ley 10/2025 has redrafted, applies to any company that sells to consumers. It requires that, if service is by phone or electronic, there is "direct personal attention", with other technical means only as a complement. It requires giving a reference code and a written receipt for each complaint or claim, and sets a maximum of 15 days to answer it.
+
+In practice, for a small business selling to consumers: AI can answer, but the customer has to be able to reach a person, each complaint has to give the customer a reference code and a written receipt, and someone has to watch the deadlines. Besides WhatsApp or chat, you have to give a postal address, a phone number and an electronic channel for complaints. A good system helps with almost all of that.
+
+**Saying it is an AI.** Since August 2026, the AI Act requires that the customer knows they are talking to a machine. We cover it in [your chatbot has to say it is an AI](/en/blog/ai-act-chatbot-decir-que-es-ia).
+
+**If you sell to businesses.** The consumer law does not apply to business-to-business service, but the AI Act and data protection do. And letting a person step in is still what stops you losing customers.
+
+This is a summary to help you decide the design. If your company provides basic services or is above those thresholds, review your case with your adviser.
+
+## The helpdesk you already have, or a custom workflow?
+
+The first thing is not to build custom what a tool already solves.
+
+If you already use customer service software (a helpdesk) and almost all your support comes in through it, try its AI first. Classifying, suggesting replies and answering from a knowledge base is exactly what those tools do, and they do it where your team already works.
+
+A custom workflow pays off in three cases. When the answer needs data that lives elsewhere, such as the ERP, the online shop or the CRM. When enquiries come in spread across WhatsApp, email and forms, and you want one place with common rules. And when the enquiry triggers work in several systems, such as an incident that opens a task for logistics and alerts the sales rep. If your case is more operational email than support, we cover it in [classifying your company's email with AI](/en/blog/clasificar-correo-con-ia).
+
+## The "where is my order" case: connecting AI to your data
+
+It is the most repeated enquiry in any company that ships things, and the one that best shows what matters when you connect AI to your systems.
+
+**Look the data up, do not make it up.** The model does not know where an order is. The workflow takes the number from the enquiry, looks it up in your system and passes only the result to the model, so it can write the reply. If the system returns nothing, the model does not write the answer: it goes to a person.
+
+**Check who is asking.** Before giving the status of an order or an address, the workflow checks that the email or phone number of the person writing belongs to the customer on that order. If it does not match, it gives no data and passes the enquiry to a person.
+
+**Give only what is needed.** The AI receives the status, the date and the tracking link, not the customer's whole record. Less data inside the model means less risk and less cost. What to check about the provider and the contract is in [GDPR and automation with AI](/en/blog/rgpd-y-automatizacion-con-ia).
+
+**Plan for failure.** If the order system does not respond, the customer gets a "we're looking into it" and the enquiry goes to a person with an alert. What cannot happen is the customer being left without an answer.
+
+## How to test it before it talks to customers
+
+You do not switch on an AI support system and watch what happens. You test it first, with real enquiries.
+
+**Gather 50 to 100 enquiries you have already resolved,** of the types you want to automate, with the correct answer noted. Include the hard ones: the angry customer, the enquiry with no order number, the one that mixes two topics.
+
+**Run them through the system and compare.** For each one, check three things: whether it classified it correctly, whether the answer was right and whether it passed it to a person when it should have. The third matters most. A system that answers 90% correctly and lets nobody through for the rest is worse than one that answers 60% and hands over everything else properly.
+
+**Simulate types of customer.** At [Hospital Capilar](/en/casos-de-exito/hospital-capilar), a project we did with Growth4U, the WhatsApp bot that answers 24 hours a day was reviewed with simulated conversations from six different kinds of patient before it went live. At [Eventos Barcelona](/en/casos-de-exito/eventos-barcelona), the email classifier has 211 test cases that are rerun every time something changes.
+
+**Start in draft mode.** For the first few weeks, AI prepares the reply and a person sends it. Count how many go out unchanged, how many are corrected and how many are rewritten. When a type of enquiry almost always goes out unchanged, that type can move to being answered on its own. While a person is the one who reviews and sends, the AI Act notice is not needed. We explain letting AI prepare and a person approve in [AI agents with human approval](/en/blog/agentes-de-ia-con-aprobacion-humana).
+
+## What to measure once it is running
+
+The metrics that really tell you whether it works are few:
+
+- **Time to first response,** by day and by night.
+- **Enquiries resolved without a person** and, of those, **how many come back** in the following days about the same issue. An enquiry that comes back was not resolved.
+- **Handoffs to a person** and how long it takes someone to pick them up.
+- **Complaint deadlines** met, if you sell to consumers.
+- **A weekly sample read by hand,** which is where the mistakes the metrics miss show up.
+
+Prices, deadlines and products change, and AI answers with what you gave it. That is why the system needs someone to review it every month and update what it knows.
+
+## What it costs and when it pays off
+
+It depends on volume, and it is worth doing the sums before building anything. An example with assumptions, using the same method as the [ROI article](/en/blog/roi-automatizacion-procesos-ia):
+
+We take as a reference our WhatsApp offer for clinics: from €2,500 for setup and €390 a month, excluding VAT, plus about €30 a month for messages and model usage. That is €420 a month. We value an hour at €25, slightly below the €26.42 average labour cost per hour actually worked that Spain's INE gives for the third quarter of 2026, because this is administrative work.
+
+**With 600 enquiries a month.** If 40% are repetitive (240), AI resolves 70% of those on its own (168) and each one took someone 4 minutes, the saving is 11.2 hours a month, about €280. It does not cover the €420 fee. At this volume it only pays off if answering at night and at weekends brings you sales or stops you losing customers, and that has to be measured separately.
+
+**With 1,500 enquiries a month.** With the same percentages, that is 420 enquiries resolved on their own and 28 hours a month, about €700. After the fee, about €280 a month is left, and the setup pays back in just under 9 months. If the hour of the person answering is worth €20, payback stretches to about 18 months.
+
+The percentage that moves the numbers most is the share of enquiries AI resolves on its own, and that is not assumed: it comes from testing with your real enquiries. To work out your current hours, see [how to measure a process before automating it](/en/blog/medir-un-proceso-antes-de-automatizarlo).
+
+## Where Rianex comes in
+
+We build the system on what you already use: your helpdesk if you have one, your WhatsApp, your email and your order or customer data. We test it with your real enquiries before it talks to anyone, start in draft mode and maintain it every month. We do it with [AI agents for WhatsApp](/en/servicios/agente-ia-whatsapp) and with [process automation with AI](/en/servicios/automatizacion-procesos-ia) when support touches several systems.
+
+## Frequently asked questions
+
+### Can AI answer customers on its own?
+
+Yes, for repetitive enquiries whose answer is in your documents or your system, such as delivery times, opening hours or the status of an order. Anything with consequences, such as complaints, returns with conditions or charges, should be seen by a person. The sensible approach is to start in draft mode and let it answer on its own only the types of enquiry that almost always come out right in testing.
+
+### Is it mandatory to let the customer talk to a person?
+
+If you sell to consumers, Article 21 of the consumer law requires direct personal attention when you serve customers by phone or electronic channels, and AI can only be a complement. If you provide basic services, or you sell mainly to consumers and in the previous financial year had, alone or with your group, at least 250 employees, more than €50 million in turnover or more than €43 million on the balance sheet, Ley 10/2025 adds that the bot must offer a person from the start and that 95% of those requests are answered in under three minutes on average.
+
+### Do I have to say it is an AI?
+
+Yes. If the AI answers on its own, since August 2026 the AI Act requires informing people that they are talking to a machine, unless it is obvious, which the European Commission does not accept for a customer service chatbot. If it only prepares drafts that a person sends, it is not needed. We cover it in detail in [your chatbot has to say it is an AI](/en/blog/ai-act-chatbot-decir-que-es-ia).
+
+### Do I need helpdesk software?
+
+Not necessarily. If you already have one and almost all support comes in through it, use its AI first. If enquiries reach you through WhatsApp, email and forms and the answers depend on your ERP or your online shop, a custom workflow that brings it all together may work better than adding another tool.
+
+### What happens to my customers' data?
+
+The processing has to comply with the GDPR like any other. In practice: the model provider must not train on your data, there must be a data processing agreement, the AI must receive only the data it needs and the system must check who is asking before giving information about an order. We explain it in [GDPR and automation with AI](/en/blog/rgpd-y-automatizacion-con-ia).
+
+### How long does it take to set up?
+
+A WhatsApp service system with answers and handoff to a person takes us about three weeks, and one that reads and routes email, three to four. Add a few weeks in draft mode before letting it answer on its own.
