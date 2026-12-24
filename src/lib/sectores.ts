@@ -397,6 +397,8 @@ export const SECTORES: Record<string, Sector> = {
       "automatizacion-para-clinicas-captacion-y-agenda",
       "como-cualificar-leads-automaticamente",
       "rgpd-y-automatizacion-con-ia",
+      "automatizar-atencion-al-cliente-con-ia",
+      "roi-automatizacion-procesos-ia",
     ],
     es: {
       seoTitle: "Automatización para clínicas: captación y agenda",
@@ -564,6 +566,7 @@ export const SECTORES: Record<string, Sector> = {
       "propuestas-comerciales-automaticas",
       "automatizar-procesos-con-ia-por-donde-empezar",
       "proyectos-de-ia-a-medida-ejemplos-plazos-precio",
+      "clasificar-correo-con-ia",
     ],
     es: {
       seoTitle: "Automatización para empresas de eventos",
@@ -672,6 +675,7 @@ export const SECTORES: Record<string, Sector> = {
       "como-cualificar-leads-automaticamente",
       "whatsapp-automatizacion-ventas",
       "agentes-de-ia-para-empresas-cuando-compensan",
+      "automatizar-atencion-al-cliente-con-ia",
     ],
     es: {
       seoTitle: "Automatización para academias y formación",
@@ -912,6 +916,7 @@ export const SECTORES: Record<string, Sector> = {
       "automatizar-recepcion-clinica",
       "whatsapp-automatizacion-ventas",
       "ai-act-chatbot-decir-que-es-ia",
+      "automatizar-atencion-al-cliente-con-ia",
     ],
     es: {
       seoTitle: "Agente de IA para negocios con cita previa",
@@ -1044,6 +1049,8 @@ export const SECTORES: Record<string, Sector> = {
       "propuestas-licitaciones-con-ia",
       "camaras-con-ia-para-controlar-tu-negocio",
       "agentes-de-ia-vps-propio-o-nube",
+      "automatizar-pedidos-y-albaranes-con-ia",
+      "automatizar-facturas-con-ia",
     ],
     es: {
       seoTitle: "ERP y software de operaciones a medida para industria",
