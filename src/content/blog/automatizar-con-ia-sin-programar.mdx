@@ -1,0 +1,127 @@
+---
+title: "Automatizar con IA sin programar: qué puedes montar tú y cuándo no"
+seoTitle: "Automatizar con IA sin programar: hasta dónde llegas solo"
+description: "Qué se puede automatizar con IA sin programar, un primer flujo paso a paso, cómo probarlo con casos reales y las señales de que ya necesitas a alguien."
+date: "2026-12-24"
+tags: ["automatización", "ia", "no-code", "sin programar", "n8n", "make", "zapier"]
+cluster: "automatizacion-ia"
+author: "Ramiro Pérez Rodero"
+linkPolicy: "follow"
+draft: false
+---
+
+Sí, se puede automatizar con IA sin programar, y para flujos cortos funciona bien. Con herramientas visuales como Zapier, Make o n8n, o con la automatización que ya trae tu CRM, puedes montar en una tarde un flujo que recoge algo, se lo pasa a un modelo de IA para que lo lea o lo clasifique y hace algo con el resultado. Construirlo es la parte fácil. Lo que cuesta es saber si acierta, darte cuenta cuando deja de funcionar y que alguien lo arregle.
+
+Lo escribimos desde el otro lado: en Rianex montamos y mantenemos estos flujos para empresas, así que sabemos en qué puntos suelen fallar.
+
+## Qué se puede montar sin programar
+
+Casi todos los flujos con IA que una persona sin conocimientos técnicos puede montar siguen el mismo patrón de tres piezas.
+
+**Un disparador.** Algo que pone el flujo en marcha: llega un correo a un buzón, alguien rellena un formulario, se añade una fila a una hoja de cálculo o entra un contacto en el CRM.
+
+**Un paso de IA.** El modelo lee lo que ha llegado y devuelve algo concreto: una categoría, un resumen, unos datos sacados de un PDF o un borrador de respuesta.
+
+**Una acción.** Con lo que devuelve el modelo, el flujo hace algo: pone una etiqueta, crea una ficha, añade una fila o avisa a alguien.
+
+Con ese patrón se pueden montar sin programar cosas como etiquetar los correos de un buzón compartido según de qué tratan, resumir cada formulario de contacto y crear la ficha en el CRM, sacar los datos de un PDF a una hoja de cálculo o preparar un borrador de respuesta que una persona revisa antes de enviarlo. Las herramientas para cada pieza las repasamos en [herramientas de IA para automatizar procesos](/blog/herramientas-ia-para-automatizar-procesos), y la elección del conector en [n8n vs Make vs Zapier](/blog/n8n-vs-make-vs-zapier).
+
+## Un primer flujo, paso a paso
+
+Un buen primer flujo es el formulario de contacto de la web. Llega a menudo, tiene poco riesgo y se nota enseguida si funciona. Los pasos son los mismos en cualquier herramienta.
+
+**1. El disparador.** Conecta el formulario. La mayoría de formularios y CRM tienen conector directo; si no, casi todos pueden enviar cada respuesta a una dirección web que te da la herramienta de automatización, lo que se llama un webhook. En Zapier, ese disparador solo está en los planes de pago.
+
+**2. Las instrucciones para el modelo.** Añade un paso de IA y escribe lo que quieres que haga, con las opciones cerradas. Por ejemplo: «Lee este mensaje. Responde solo con un tipo, a elegir entre presupuesto, soporte, proveedor u otro; una urgencia, alta o normal; y un resumen de una frase. Si no estás seguro del tipo, responde otro». Cuanto más cerradas sean las opciones, más fácil es que el paso siguiente sepa qué hacer. Pide además que la respuesta salga en campos separados, tipo, urgencia y resumen, porque los pasos siguientes dependen de ellos. La mayoría de las herramientas tienen una opción para eso; si la tuya no la tiene, usa un paso de IA para cada campo.
+
+**3. La acción.** Crea o actualiza la ficha en el CRM con el tipo y el resumen, y asígnala según el tipo: presupuestos a ventas, soporte a quien lo lleve.
+
+**4. El aviso.** Si la urgencia es alta, manda un mensaje al canal del equipo. Si el modelo ha respondido otro, también, para que lo mire una persona.
+
+**5. Nada sale hacia fuera solo.** En este primer flujo la IA etiqueta, resume y prepara, pero no contesta al cliente. Si quieres respuesta automática, que sea un borrador que alguien aprueba.
+
+## Cómo probarlo antes de encenderlo
+
+Lo que más se salta quien monta su primer flujo es la prueba. Se prueba con dos o tres mensajes inventados, sale bien y se enciende. Luego llega un mensaje real escrito de otra manera y el flujo hace algo raro sin que nadie se entere.
+
+**Junta casos reales.** Coge entre 30 y 50 mensajes del último mes, de los de verdad, incluidos los raros: el que viene sin asunto, el que mezcla dos peticiones, el que está en otro idioma.
+
+**Apunta la respuesta correcta de cada uno.** Antes de pasarlos por el flujo, decide tú qué tipo y qué urgencia tiene cada uno. Esa hoja es tu juego de prueba.
+
+**Pásalos y compara.** Mira los fallos uno a uno, no solo el porcentaje. Un fallo que manda un presupuesto a soporte importa más que uno que confunde proveedor con otro.
+
+**Repite cada vez que cambies algo.** Un cambio pequeño en las instrucciones puede arreglar un caso y estropear otros, y solo lo ves si vuelves a pasar el juego de prueba. El clasificador de correo de [Eventos Barcelona](/casos-de-exito/eventos-barcelona) tiene 211 casos de prueba sacados de correos reales. Cuando una revisión encontró clientes clasificados como proveedores, medimos el arreglo sobre 122 correos reales: cambió 19 decisiones, todas a mejor. En diciembre entró otra regla y se probó contra 51 correos reales sin romper ninguna decisión.
+
+## Qué lo rompe y cómo vigilarlo
+
+Estas son las cosas que rompen un flujo con más frecuencia una vez encendido.
+
+**Las credenciales caducan.** La conexión con el correo o con el CRM se desconecta cuando alguien cambia la contraseña, se va de la empresa o caduca un permiso. El flujo deja de recibir datos y a veces no avisa.
+
+**Los programas cambian.** Alguien renombra un campo del CRM o cambia el formulario, y el flujo escribe donde ya no toca.
+
+**El plan se queda corto.** Los planes en la nube cobran por tareas, créditos o ejecuciones. Si el volumen sube, el flujo se para a mitad de mes o la factura crece sin que nadie lo haya decidido.
+
+**El modelo se equivoca en silencio.** Cuando un modelo de IA se equivoca, la herramienta no marca ningún error: la respuesta mala sale con el mismo formato que una buena.
+
+Activa el aviso de errores de la herramienta y haz que llegue a una persona concreta. Zapier y Make avisan por correo; en n8n hay que configurar un flujo de errores. En el clasificador de Eventos Barcelona, cada fallo llega como aviso por Telegram. Revisa una muestra de lo que ha decidido el modelo cada semana al principio y cada mes después. Y deja escrito qué hace el flujo, con qué cuentas está conectado y quién lo vigila, porque el día que falle, quien lo montó puede estar de vacaciones.
+
+## Los datos de tus clientes
+
+Pasar un correo o un formulario por un modelo de IA casi siempre es tratar datos personales, y el RGPD se aplica igual que en cualquier otro tratamiento. Antes de conectar nada con datos de clientes, mira cuatro cosas. Usa el modelo con condiciones de empresa, sea un plan de empresa o su API, que excluyan el uso de tus datos para entrenar. Asegúrate de que hay un contrato de encargado del tratamiento y, si los datos se procesan fuera del Espacio Económico Europeo, de que esa transferencia está cubierta. Mira también la herramienta de automatización: los datos pasan por ella y se quedan en su historial de ejecuciones, así que comprueba dónde los guarda y cuánto tiempo. Y manda al modelo solo lo que necesita para la tarea. Lo explicamos con más detalle en [RGPD y automatización con IA](/blog/rgpd-y-automatizacion-con-ia).
+
+## Dónde se acaba el «sin programar»
+
+Estas son las señales de que un flujo ya no es para montarlo por tu cuenta.
+
+**Las excepciones se comen el flujo.** Si cada semana añades una rama nueva para un caso que no habías previsto y ya nadie sabe por qué está cada una, el proceso necesita un diseño antes que más ramas.
+
+**Un error cuesta dinero o un cliente.** Si el flujo paga, factura, contesta a clientes o decide algo que no se puede deshacer, necesita comprobaciones que van más allá de lo que se monta arrastrando cajas, y alguien que responda cuando falle.
+
+**El volumen ha crecido.** Con miles de ejecuciones al mes, cobrar por tarea sale caro y los fallos ya no se pueden revisar a mano.
+
+**Uno de los programas no tiene conector.** Si hay que entrar en un programa antiguo o en un portal que solo se maneja desde la pantalla, entras en el terreno de la RPA, que comparamos en [IA vs RPA](/blog/ia-vs-rpa).
+
+**Hay varios flujos encadenados y solo uno entiende cómo.** El día que esa persona se va, la empresa depende de algo que nadie sabe arreglar.
+
+Ninguna de estas señales quiere decir que haya que tirar lo que hay. Muchas veces el flujo que montó alguien del equipo es el mejor punto de partida, porque ya dice qué casos importan.
+
+## Lo que no conviene automatizar todavía
+
+Algunas tareas no conviene automatizarlas, con o sin código. Si el proceso ocurre pocas veces al mes, el tiempo que ahorras no compensa el de montarlo y vigilarlo. Si cada persona lo hace a su manera y nadie sabría explicar los pasos, primero hay que decidir cómo se hace. Y si vas a cambiar de programa en unos meses, espera. Los errores que más caros salen al empezar los contamos en [automatizar procesos con IA: por dónde empezar](/blog/automatizar-procesos-con-ia-por-donde-empezar). Para decidirlo con números, [mide el proceso](/blog/medir-un-proceso-antes-de-automatizarlo) una semana antes de tocar nada.
+
+## Montarlo tú, formar al equipo o encargarlo
+
+| | Cuándo encaja | Qué te llevas |
+|---|---|---|
+| Montarlo tú | El flujo es corto, se queda dentro de la empresa, no toca dinero ni datos de salud u otros datos sensibles, y hay alguien que lo va a vigilar | La mejor forma de aprender qué se puede automatizar |
+| Formar al equipo | Varias personas van a usar la IA en su trabajo y quieres que lo hagan con orden | Talleres con las tareas y los documentos de tu empresa, con un itinerario técnico para quien vaya a montar flujos |
+| Encargarlo | Aparece alguna de las señales de arriba | El proceso medido, montado, probado con casos reales y operado cada mes |
+
+Si la herramienta es n8n, en [qué es n8n y cuándo contratar a alguien](/blog/que-es-n8n-cuando-contratar) contamos lo que cuesta y lo que pide mantenerlo. La formación es nuestra [formación en IA para equipos](/servicios/formacion-ia-empresas), y el encargo, lo que hacemos en [automatización de procesos con IA](/servicios/automatizacion-procesos-ia).
+
+## Preguntas frecuentes
+
+### ¿Qué herramienta sin código conviene para empezar?
+
+La que ya tengas. Si tu CRM trae automatizaciones con pasos de IA, empieza ahí. Si necesitas conectar varias herramientas, Zapier es la más fácil de empezar, Make permite flujos más complejos y n8n se puede alojar en un servidor propio. Las comparamos en [n8n vs Make vs Zapier](/blog/n8n-vs-make-vs-zapier).
+
+### ¿Hace falta saber de IA para escribir las instrucciones?
+
+No. Hace falta saber explicar la tarea como se la explicarías a alguien nuevo: qué tiene que mirar, qué opciones hay y qué hacer cuando duda. Las instrucciones con opciones cerradas y un ejemplo de cada caso funcionan mejor que las largas.
+
+### ¿Cuánto cuesta automatizar con IA sin programar?
+
+La herramienta de automatización se paga por plan, según las ejecuciones o tareas al mes, y el modelo de IA se paga por uso, o en tareas o créditos de la herramienta si usas el paso de IA que trae incluido. Para un flujo pequeño, las dos cosas suelen quedarse en un gasto mensual bajo. Lo que más cuesta es el tiempo de montarlo, probarlo y vigilarlo, que también hay que contar.
+
+### ¿Puedo montar un agente de IA sin programar?
+
+Hay herramientas que lo permiten. Un agente decide él qué pasos dar, así que es más difícil de probar y de vigilar que un flujo de pasos fijos. La diferencia entre las dos cosas está explicada en la [guía de Anthropic sobre agentes](https://www.anthropic.com/engineering/building-effective-agents "follow"). Para un primer proyecto, un flujo con un paso de IA bien acotado da menos sorpresas.
+
+### ¿Qué hago si el flujo deja de funcionar?
+
+Mira primero el historial de ejecuciones de la herramienta: casi siempre dice en qué paso falló. Las causas más habituales son una conexión caducada, un campo que ha cambiado de nombre o un plan que se ha quedado sin ejecuciones. Si no lo encuentras, apágalo antes de que siga escribiendo datos mal.
+
+### ¿Es seguro conectar el correo de la empresa a una herramienta así?
+
+Puede serlo si das los permisos justos, usas planes de empresa con condiciones claras sobre los datos y sabes quién tiene acceso a la cuenta de la herramienta. Revisa también el historial de ejecuciones, que guarda cada mensaje que pasa por el flujo, y fija cuánto tiempo se conserva.
