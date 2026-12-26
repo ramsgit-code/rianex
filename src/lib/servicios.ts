@@ -112,7 +112,13 @@ export const SERVICIOS: Record<string, Servicio> = {
       "automatizar-procesos-con-ia-por-donde-empezar",
       "como-implementar-ia-en-tu-empresa",
       "ejemplos-automatizacion-procesos-con-ia",
+      "automatizar-facturas-con-ia",
+      "automatizar-pedidos-y-albaranes-con-ia",
+      "clasificar-correo-con-ia",
       "herramientas-ia-para-automatizar-procesos",
+      "roi-automatizacion-procesos-ia",
+      "ia-vs-rpa",
+      "automatizar-con-ia-sin-programar",
       "proyectos-de-ia-a-medida-ejemplos-plazos-precio",
       "rgpd-y-automatizacion-con-ia",
       "n8n-3-que-se-rompe-y-como-prepararte",
@@ -165,15 +171,35 @@ export const SERVICIOS: Record<string, Servicio> = {
         },
         {
           q: "¿Cómo sé si me compensa?",
-          a: "Multiplica cuántas veces ocurre a la semana, cuántos minutos lleva y el coste por hora de quien lo hace: es lo que cuesta seguir haciéndolo a mano. Luego suma lo que se pierde. En un proceso comercial, los contactos que se pierden sin respuesta suelen pesar más que las horas: cuenta cuántos fueron el último mes.",
+          a: "Multiplica cuántas veces ocurre a la semana, cuántos minutos lleva y el coste por hora de quien lo hace: es lo que cuesta seguir haciéndolo a mano. Luego suma lo que se pierde. En un proceso comercial, los contactos que se pierden sin respuesta suelen pesar más que las horas: cuenta cuántos fueron el último mes. La cuenta completa, con ejemplos, está en la guía del ROI, más abajo.",
         },
         {
           q: "¿Mis automatizaciones con Gmail, Drive o Calendar seguirán funcionando después del 1 de febrero de 2027?",
           a: "Las que no usan IA, sí, sin cambios. Desde esa fecha, Google obliga a los agentes de IA que entran en Gmail, Drive o Calendar a hacerlo por sus servidores MCP oficiales; si siguen usando la API de siempre, se quedan en la cuota básica. El nivel básico es gratuito, y el de uso a escala se paga desde el 1 de abril de 2027. Lo explicamos, con un checklist, en la guía sobre los agentes de IA en Gmail y Drive, más abajo.",
         },
         {
+          q: "¿Qué procesos se pueden automatizar con IA?",
+          a: "Los que empiezan con un texto que alguien tiene que leer: pedidos y albaranes que llegan por correo, facturas de proveedor, correos que hay que clasificar y repartir, o consultas de clientes. La IA saca los datos y decide de qué se trata. Lo demás, crear el registro, asignarlo y avisar, son reglas. Lo que ya llega ordenado, como un formulario, se automatiza sin IA.",
+        },
+        {
+          q: "¿Qué tareas no conviene automatizar?",
+          a: "Las que pasan pocas veces al mes, porque montarlas y mantenerlas cuesta más de lo que ahorran, y las que cada persona hace a su manera, que primero hay que definir. Con IA, tampoco conviene dejar sola una decisión que no se puede deshacer, como pagar una factura o rechazar a un cliente: ahí la IA lo prepara y una persona lo confirma.",
+        },
+        {
+          q: "¿Automatización con IA o RPA?",
+          a: "Hacen cosas distintas. La RPA es un robot que repite en la pantalla los clics de una persona: sirve para programas sin API, pero puede romperse cuando cambia la pantalla y no sabe leer un texto libre. La IA lee e interpreta. En una pyme lo habitual es conectar los programas por API, con reglas, y usar IA solo donde hay que leer. Lo comparamos en la guía de IA vs RPA, más abajo.",
+        },
+        {
+          q: "¿Se puede automatizar con IA sin programar?",
+          a: "Sí, para flujos sencillos: Zapier, Make o n8n se montan con bloques y traen pasos de IA. Lo difícil no es montarlo, sino probarlo con casos reales antes de encenderlo y vigilarlo después. Si el flujo mueve dinero o datos de clientes, o decide algo que no se puede deshacer, conviene que lo monte alguien que lo hace a diario. La guía para montar el primero está más abajo.",
+        },
+        {
           q: "¿El sistema es mío?",
           a: "Sí. Todo se monta en tus cuentas y con tus herramientas: tu CRM, tu correo y tu nube, a nombre de tu empresa. Si un día dejamos de trabajar juntos, las automatizaciones siguen funcionando y los datos siguen siendo tuyos; te dejamos documentado qué hace cada una para que lo lleve tu equipo u otro proveedor.",
+        },
+        {
+          q: "¿Cuánto se tarda en automatizar un proceso?",
+          a: "Entre 4 y 8 semanas, contando la fase de definición, que suele ser la más lenta. Un primer proceso bien acotado suele estar en marcha en la semana 4.",
         },
         { q: "¿Cuánto cuesta?", a: PRECIO_ES },
       ],
@@ -223,15 +249,35 @@ export const SERVICIOS: Record<string, Servicio> = {
         },
         {
           q: "How do I know if it pays off?",
-          a: "Multiply how often it happens per week, how many minutes it takes and the hourly cost of whoever does it: that is the cost of keeping it manual. Then add what is lost. In a sales process, the contacts lost without a reply usually outweigh the hours: count how many there were last month.",
+          a: "Multiply how often it happens per week, how many minutes it takes and the hourly cost of whoever does it: that is the cost of keeping it manual. Then add what is lost. In a sales process, the contacts lost without a reply usually outweigh the hours: count how many there were last month. The full calculation, with examples, is in the ROI guide below.",
         },
         {
           q: "Will my Gmail, Drive or Calendar automations keep working after 1 February 2027?",
           a: "The ones that do not use AI, yes, unchanged. From that date Google requires AI agents that access Gmail, Drive or Calendar to go through its official MCP servers; if they keep using the usual API, they stay on the basic quota. The basic tier is free, and the scaled usage tier is billed from 1 April 2027. We explain it, with a checklist, in the guide on AI agents in Gmail and Drive, below.",
         },
         {
+          q: "Which processes can be automated with AI?",
+          a: "The ones that start with a text someone has to read: orders and delivery notes arriving by email, supplier invoices, emails that need sorting and routing, or customer questions. AI pulls out the data and works out what it is about. The rest, creating the record, assigning it and notifying, is rules. Whatever already arrives structured, such as a form, is automated without AI.",
+        },
+        {
+          q: "Which tasks are not worth automating?",
+          a: "The ones that happen a few times a month, because building and maintaining them costs more than they save, and the ones each person does their own way, which need defining first. With AI, it is also unwise to leave alone a decision that cannot be undone, such as paying an invoice or turning a customer down: there AI prepares it and a person confirms it.",
+        },
+        {
+          q: "AI automation or RPA?",
+          a: "They do different things. RPA is a robot that repeats a person's clicks on the screen: it works for software without an API, but it can break when the screen changes and it cannot read free text. AI reads and interprets. In a small business the usual route is connecting the software through APIs, with rules, and using AI only where something has to be read. We compare them in the AI vs RPA guide below.",
+        },
+        {
+          q: "Can you automate with AI without coding?",
+          a: "Yes, for simple workflows: Zapier, Make or n8n are built with blocks and come with AI steps. The hard part is not building it, but testing it with real cases before switching it on and watching it afterwards. If the workflow moves money or customer data, or decides something that cannot be undone, it is better built by someone who does it every day. The guide to building your first one is below.",
+        },
+        {
           q: "Is the system mine?",
           a: "Yes. Everything is built in your own accounts and tools: your CRM, your email and your cloud, in your company's name. If we stop working together one day, the automations keep running and the data stays yours; we leave documentation of what each one does so your team or another provider can take it on.",
+        },
+        {
+          q: "How long does it take to automate a process?",
+          a: "Between 4 and 8 weeks, including the definition phase, which is usually the slowest. A well-scoped first process is usually live by week 4.",
         },
         { q: "How much does it cost?", a: PRECIO_EN },
       ],
