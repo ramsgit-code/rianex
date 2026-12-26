@@ -92,6 +92,13 @@ export const SERVICIO_VIDEO: Record<string, ServicioVideo> = {
       en: "Example sequence with a fictional company, contact and figures. Narrated in Spanish.",
     },
   },
+  "outbound-linkedin": {
+    ...v("servicio-outbound-linkedin", "PT1M5S", "2026-12-26T13:00:00+01:00"),
+    note: {
+      es: "Ejemplo de campaña con una persona, una empresa y unas cifras ficticias.",
+      en: "Example campaign with a fictional person, company and figures. Narrated in Spanish.",
+    },
+  },
   "agente-ia-whatsapp": {
     ...v("agente-voz-whatsapp-cita", "PT1M25S", "2026-11-03T08:00:00+01:00"),
     demo: true,
