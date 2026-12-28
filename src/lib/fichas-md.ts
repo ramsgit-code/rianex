@@ -224,7 +224,7 @@ function servicioMd(slug: string, lang: Lang): string | null {
     .join("\n\n");
 
   const partes = [
-    cabecera(base.title, d.metaDescription, fichaUrl("servicios", slug, lang), LASTMOD.servicios, lang),
+    cabecera(d.h1 ?? base.title, d.metaDescription, fichaUrl("servicios", slug, lang), LASTMOD.servicios, lang),
     seccion(t.answer, d.answer),
     seccion(t.outcomes, lista(d.outcomes)),
     seccion(t.flow, d.flow.map((f, i) => `${i + 1}. ${f.label}: ${f.text}`).join("\n")),

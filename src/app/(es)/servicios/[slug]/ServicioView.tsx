@@ -275,7 +275,7 @@ export function ServicioView({ slug, lang }: { slug: string; lang: Lang }) {
       {jsonLd.map((data, i) => (
         <JsonLd key={i} data={data} />
       ))}
-      <PageShell tag={c.servicios.tag} title={base.title} description={base.tagline}
+      <PageShell tag={c.servicios.tag} title={d.h1 ?? base.title} description={base.tagline}
         // Qué es esta página, antes del titular: un servicio (y de qué trabajo).
         kicker={
           <p className="eyebrow flex flex-wrap items-center gap-x-3 gap-y-1">
