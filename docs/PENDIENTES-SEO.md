@@ -2238,6 +2238,11 @@ Por orden de impacto:
   eventos reutilizan el texto de /soluciones y llevan canonical a esa página.
   Piezas comunes en `src/components/landing/Partes.tsx`.
 
+- 2026-12-28 · Landings de los cinco servicios que faltaban: `/l/outbound-linkedin`,
+  `/l/email-marketing`, `/l/creacion-de-webs`, `/l/desarrollo-software-a-medida`
+  y `/l/cold-calling`. Ya hay una por servicio (18), con el mismo formulario,
+  la etiqueta `landing-<servicio>` en GoHighLevel y `noindex`.
+
 - 2026-11-09 · Landings de conversión por servicio en `/l/<servicio>` (11,
   solo en castellano), para campañas: sin menú ni chat, titular de resultado,
   vídeo o ejemplo paso a paso, prueba, "es para ti si", qué incluye, cómo
