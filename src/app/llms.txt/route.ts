@@ -1,3 +1,4 @@
+import { PAGINAS_CLAVE } from "@/lib/paginas-clave";
 import { content } from "@/lib/content";
 import { CLUSTERS, type Cluster } from "@/lib/blog-schema";
 import { getAllPosts } from "@/lib/blog";
@@ -180,6 +181,7 @@ export async function GET() {
 - [Soluciones por sector](${BASE_URL}/soluciones): agencias de marketing, eventos, clínicas, academias, inmobiliarias, negocios con cita previa e industria y logística
 - [Agentes de IA por producto](${BASE_URL}/agentes-ia): Rianex Growth, Ops, Care, Industry, Resto y Legal (en inglés: ${BASE_URL}/en/agentes-ia)
 - [Automatización con IA en Castilla y León](${BASE_URL}/automatizacion-ia-castilla-y-leon): páginas por provincia, desde Ávila. Provincias: [Burgos](${BASE_URL}/automatizacion-ia-burgos), [Valladolid](${BASE_URL}/automatizacion-ia-valladolid), [León](${BASE_URL}/automatizacion-ia-leon), [Salamanca](${BASE_URL}/automatizacion-ia-salamanca), [Segovia](${BASE_URL}/automatizacion-ia-segovia), [Palencia](${BASE_URL}/automatizacion-ia-palencia), [Zamora](${BASE_URL}/automatizacion-ia-zamora) y [Soria](${BASE_URL}/automatizacion-ia-soria)
+${PAGINAS_CLAVE.map((p) => `- [${p.nombre}](${BASE_URL}/${p.slug}): ${p.metaDescription}`).join("\n")}
 - [Consultoría de IA en Ávila](${BASE_URL}/consultoria-ia-avila): la página local de Ávila, donde está Rianex
 - [Casos de éxito](${BASE_URL}/casos-de-exito): implantaciones reales con su resultado
 - [Testimonios](${BASE_URL}/testimonios): las reseñas de clientes publicadas en Sortlist (Tribeca Media, Growth4U y Eventos Barcelona), 5 de 5

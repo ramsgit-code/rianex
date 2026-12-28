@@ -187,7 +187,7 @@ export function pageMetadata(path: keyof typeof PAGES, lang: Lang): Metadata {
  * <link rel="alternate" type="text/markdown">.
  */
 const CON_MARKDOWN =
-  /^\/(?:ofertas|servicios|soluciones|casos-de-exito|blog|agentes-ia|automatizacion-ia-[a-z-]+|consultoria-ia-avila|(?:servicios|soluciones|casos-de-exito)\/[^/]+)$/;
+  /^\/(?:ofertas|servicios|soluciones|casos-de-exito|blog|agentes-ia|automatizacion-ia-[a-z-]+|consultoria-ia-avila|chatbot-para-empresas|agencia-de-ia|consultoria-inteligencia-artificial|(?:servicios|soluciones|casos-de-exito)\/[^/]+)$/;
 
 function markdownAlternate(alt: Metadata["alternates"], path: string, url: string): Metadata["alternates"] {
   // La portada no puede añadir «.md» a su URL: la suya es /index.md (y /en/index.md).

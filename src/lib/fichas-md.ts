@@ -1,3 +1,4 @@
+import { PAGINAS_CLAVE, getPaginaClave } from "@/lib/paginas-clave";
 import { content } from "@/lib/content";
 import { localizePath, type Lang } from "@/lib/i18n";
 import { SERVICIO_SLUGS, getServicio } from "@/lib/servicios";
@@ -34,7 +35,8 @@ export type Seccion =
   | "portada"
   | "blog"
   | "agentes-ia"
-  | "provincias";
+  | "provincias"
+  | "paginas";
 
 /** Las ofertas y la portada son una sola pagina: su "slug" en la ruta interna es este. */
 export const OFERTAS_SLUG = "index";
@@ -58,6 +60,8 @@ export function markdownParams(): { lang: Lang; seccion: Seccion; slug: string }
   for (const slug of ["castilla-y-leon", "avila", ...PROVINCIA_SLUGS]) {
     params.push({ lang: "es", seccion: "provincias", slug });
   }
+  // Chatbot, agencia de IA y consultoría: también solo en castellano.
+  for (const { slug } of PAGINAS_CLAVE) params.push({ lang: "es", seccion: "paginas", slug });
   return params;
 }
 
@@ -65,6 +69,7 @@ export function markdownParams(): { lang: Lang; seccion: Seccion; slug: string }
 export function fichaPath(seccion: Seccion, slug: string) {
   if (seccion === "portada") return "/";
   if (seccion === "ofertas") return "/ofertas";
+  if (seccion === "paginas") return `/${slug}`;
   if (seccion === "provincias") {
     if (slug === "castilla-y-leon") return CYL_PATH;
     if (slug === "avila") return "/consultoria-ia-avila";
@@ -563,6 +568,27 @@ function agentesMd(lang: Lang): string {
   ].join("\n\n");
 }
 
+function paginaClaveMd(slug: string): string | null {
+  const lang: Lang = "es";
+  const p = getPaginaClave(slug);
+  if (!p) return null;
+  const detalle = (items: { title: string; desc: string }[]) => lista(items.map((x) => `**${x.title}.** ${x.desc}`));
+  const fila = (c: string[]) => `| ${c.join(" | ")} |`;
+  const tabla = [fila(p.tabla.cabecera), fila(p.tabla.cabecera.map(() => "---")), ...p.tabla.filas.map(fila)].join("\n");
+  return [
+    cabecera(p.h1, p.metaDescription, fichaUrl("paginas", slug, lang), LASTMOD.paginasClave, lang),
+    p.lead.join("\n\n"),
+    seccion(p.trabajos.title, detalle(p.trabajos.items)),
+    seccion(p.tabla.title, [p.tabla.intro, tabla, p.tabla.nota].filter(Boolean).join("\n\n")),
+    seccion("Lo que ya funciona", lista(p.pruebas.map((x) => `${x.cifra}: ${x.texto} ([${x.cliente}](${enlace(x.href, lang)}))`))),
+    seccion(p.criterio.title, detalle(p.criterio.items)),
+    seccion(p.precio.title, p.precio.texto),
+    seccion(L.es.faq, faqs(p.faq)),
+    seccion("Relacionado", lista(p.enlaces.map((e) => `[${e.label}](${enlace(e.href, lang)})`))),
+    pie(lang),
+  ].join("\n\n");
+}
+
 function provinciaMd(slug: string): string | null {
   const lang: Lang = "es";
   if (slug === "castilla-y-leon") {
@@ -632,6 +658,7 @@ export function rutaASeccion(path: string): { seccion: Seccion; slug: string } |
   if (limpio === "/ofertas") return { seccion: "ofertas", slug: OFERTAS_SLUG };
   if (limpio === AGENTES_PATH) return { seccion: "agentes-ia", slug: "index" };
   if (limpio === CYL_PATH) return { seccion: "provincias", slug: "castilla-y-leon" };
+  if (getPaginaClave(limpio.slice(1))) return { seccion: "paginas", slug: limpio.slice(1) };
   if (limpio === "/consultoria-ia-avila") return { seccion: "provincias", slug: "avila" };
   const prov = limpio.match(/^\/automatizacion-ia-([a-z-]+)$/);
   if (prov) return { seccion: "provincias", slug: prov[1] };
@@ -649,6 +676,10 @@ export function fichaMarkdown(lang: Lang, sec: string, slug: string): string | n
       ? lang === "es"
         ? provinciaMd(slug)
         : null
+      : sec === "paginas"
+        ? lang === "es"
+          ? paginaClaveMd(slug)
+          : null
       : sec === "agentes-ia" && slug === "index"
         ? agentesMd(lang)
         : sec === "blog" && slug === "index"
