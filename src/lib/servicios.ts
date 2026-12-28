@@ -776,6 +776,145 @@ export const SERVICIOS: Record<string, Servicio> = {
     },
   },
 
+  // GEO (28-dic-2026): servicio nuevo pedido por Ramiro. Sin caso publicado ni
+  // precio de referencia: precio "quote" y nada de resultados prometidos.
+  "agencia-geo": {
+    price: "quote",
+    posts: [
+      "preparar-web-para-agentes-de-ia",
+      "crear-pagina-web-con-ia",
+      "captacion-de-clientes",
+      "que-es-mcp",
+    ],
+    es: {
+      seoTitle: "Agencia GEO: aparece en ChatGPT y en la IA de Google",
+      h1: "Agencia GEO para aparecer en las respuestas de la IA",
+      metaDescription:
+        "Agencia GEO: medimos si ChatGPT, Gemini, Claude y Perplexity nombran a tu empresa, preparamos tu web y trabajamos las fuentes que citan. Precio cerrado.",
+      answer:
+        "Rianex es una agencia GEO: ayudamos a que los asistentes de IA, como ChatGPT, Gemini, Claude o Perplexity, encuentren a tu empresa y la citen cuando alguien pregunta por lo que vendes. Medimos qué responden hoy a las preguntas de tus clientes, preparamos tu web para que puedan leerla, escribimos el contenido que falta y trabajamos las páginas de terceros que usan como fuente. Cada mes repetimos la medición con las mismas preguntas.",
+      outcomes: [
+        "Sabes en qué preguntas sales, en cuáles no y a quién nombran en tu lugar",
+        "Tu web da a cada pregunta una respuesta que un asistente puede leer y citar",
+        "Ves mes a mes si cambia, con las mismas preguntas y las respuestas guardadas",
+      ],
+      flow: [
+        { label: "Preguntas", text: "Elegimos contigo las que haría un cliente antes de contratar." },
+        { label: "Medición", text: "Se las hacemos a varios asistentes y apuntamos a quién nombran y qué webs citan." },
+        { label: "Trabajo", text: "Corregimos la web, publicamos lo que falta y proponemos tu empresa en las fuentes que ellos citan." },
+        { label: "Repetición", text: "Al mes siguiente, las mismas preguntas, y comparamos." },
+      ],
+      fit: [
+        "Tus clientes comparan proveedores en internet antes de llamar.",
+        "Ya tienes una web que funciona y quieres que también la lean los asistentes de IA.",
+        "Tu sector se busca con preguntas: qué empresa, cuánto cuesta, cuál es mejor para mi caso.",
+      ],
+      notFit: [
+        "Necesitas contactos este mes: el GEO tarda, y para eso funcionan antes los anuncios o la prospección.",
+        "Buscas una garantía de salir en ChatGPT. Nadie puede darla, porque la respuesta la decide el asistente.",
+      ],
+      steps: [
+        { title: "Medición de partida", desc: "Una lista de preguntas de tus clientes, hecha a varios asistentes. Queda por escrito quién sale, qué fuentes citan y dónde estás tú." },
+        { title: "Web legible", desc: "Texto en el HTML, una respuesta directa al principio de cada página, datos estructurados, llms.txt y rastreadores de IA permitidos." },
+        { title: "Contenido", desc: "Páginas y artículos para las preguntas en las que no sales, con datos propios que un asistente tenga motivos para citar." },
+        { title: "Fuentes de terceros", desc: "Directorios, comparativas y medios que los asistentes ya citan en tu sector. Es la parte más lenta y muchas veces la que más pesa." },
+      ],
+      timeline:
+        "La medición de partida es lo primero que recibes. Los cambios en la web se notan antes que los de las fuentes externas, que dependen de terceros. Te damos el calendario por escrito en la consultoría gratuita.",
+      priceNote:
+        "Precio cerrado según el número de preguntas, las páginas que haya que escribir y el estado de la web, que te damos en la consultoría gratuita. Es un servicio nuevo en Rianex y todavía no tenemos un caso publicado, así que no damos cifras de resultados.",
+      faqs: [
+        {
+          q: "¿Qué es el GEO?",
+          a: "Son las siglas de generative engine optimization: el trabajo de conseguir que los asistentes de IA encuentren tu información, la entiendan y la citen en sus respuestas. También lo verás como AEO, por answer engine optimization. En la práctica cubren lo mismo.",
+        },
+        {
+          q: "¿En qué se diferencia del SEO?",
+          a: "El SEO busca que tu página salga alta en una lista de resultados. El GEO busca que tu empresa aparezca dentro de la respuesta. Comparten la base, porque muchos asistentes buscan en la web antes de contestar y una página que no se puede rastrear no sirve para ninguno de los dos. Lo que cambia es el peso de las fuentes de terceros y la forma de medirlo.",
+        },
+        {
+          q: "¿Podéis garantizar que salga en ChatGPT?",
+          a: "No, y desconfía de quien lo haga. Las respuestas cambian de un día a otro y de un usuario a otro. Lo que sí podemos comprometer es el trabajo hecho y una medición mensual con las mismas preguntas, para que veas la tendencia.",
+        },
+        {
+          q: "¿Cómo se mide?",
+          a: "Con una lista fija de preguntas que hacemos a cada asistente con búsqueda web. Apuntamos si nombra a tu empresa, si cita tu web y qué otros dominios usa. Una pasada suelta dice poco; lo que cuenta es la evolución entre meses.",
+        },
+        {
+          q: "¿Hace falta rehacer la web?",
+          a: "Casi nunca. Lo habitual es corregir la que tienes: que el texto esté en el HTML, que cada página responda pronto a una pregunta y que los datos estructurados sean correctos. Si la web carga todo el contenido con JavaScript o nadie puede editarla, entonces sí hablamos de rehacerla.",
+        },
+        {
+          q: "¿Sirve de algo el llms.txt?",
+          a: "Es barato y no hace daño, pero por sí solo no te va a poner en ninguna respuesta. Google ha dicho que no lo necesita para sus resúmenes con IA. Lo incluimos porque ayuda a los asistentes que sí lo leen, después de lo importante.",
+        },
+      ],
+    },
+    en: {
+      seoTitle: "GEO agency: show up in ChatGPT and Google's AI",
+      h1: "GEO agency to show up in AI answers",
+      metaDescription:
+        "GEO agency: we measure whether ChatGPT, Gemini, Claude and Perplexity name your company, prepare your website and work on the sources they cite.",
+      answer:
+        "Rianex is a GEO agency: we help AI assistants such as ChatGPT, Gemini, Claude or Perplexity find your company and cite it when someone asks about what you sell. We measure what they answer today to your customers' questions, prepare your website so they can read it, write the content that is missing and work on the third-party pages they use as sources. Every month we repeat the measurement with the same questions.",
+      outcomes: [
+        "You know which questions you show up in, which you don't and who gets named instead",
+        "Your website gives each question an answer an assistant can read and cite",
+        "You see month by month whether it changes, with the same questions and saved answers",
+      ],
+      flow: [
+        { label: "Questions", text: "We choose with you the ones a customer would ask before hiring." },
+        { label: "Measurement", text: "We put them to several assistants and note who they name and which sites they cite." },
+        { label: "Work", text: "We fix the website, publish what is missing and put your company forward to the sources they cite." },
+        { label: "Repeat", text: "The following month, the same questions, and we compare." },
+      ],
+      fit: [
+        "Your customers compare providers online before they call.",
+        "You already have a working website and want AI assistants to read it too.",
+        "People search your industry with questions: which company, how much, which is best for my case.",
+      ],
+      notFit: [
+        "You need leads this month: GEO takes time, and ads or prospecting work sooner.",
+        "You want a guarantee of appearing in ChatGPT. Nobody can give it, because the assistant decides the answer.",
+      ],
+      steps: [
+        { title: "Baseline measurement", desc: "A list of your customers' questions put to several assistants. You get in writing who shows up, which sources they cite and where you stand." },
+        { title: "Readable website", desc: "Text in the HTML, a direct answer at the top of each page, structured data, llms.txt and AI crawlers allowed." },
+        { title: "Content", desc: "Pages and articles for the questions where you are missing, with first-hand data an assistant has reason to cite." },
+        { title: "Third-party sources", desc: "Directories, comparisons and media that assistants already cite in your industry. It is the slowest part and often the one that weighs most." },
+      ],
+      timeline:
+        "The baseline measurement is the first thing you receive. Changes to the website show sooner than those in external sources, which depend on third parties. We give you the calendar in writing in the free consultation.",
+      priceNote:
+        "A fixed price based on the number of questions, the pages to be written and the state of the website, which we give you in the free consultation. This is a new service at Rianex and we have no published case yet, so we give no result figures.",
+      faqs: [
+        {
+          q: "What is GEO?",
+          a: "It stands for generative engine optimization: the work of getting AI assistants to find your information, understand it and cite it in their answers. You will also see it as AEO, answer engine optimization. In practice they cover the same ground.",
+        },
+        {
+          q: "How is it different from SEO?",
+          a: "SEO aims for your page to rank high in a list of results. GEO aims for your company to appear inside the answer. They share the same base, because many assistants search the web before answering and a page that cannot be crawled is no use to either. What changes is the weight of third-party sources and how it is measured.",
+        },
+        {
+          q: "Can you guarantee I will appear in ChatGPT?",
+          a: "No, and be wary of anyone who does. Answers change from one day to the next and from one user to another. What we can commit to is the work done and a monthly measurement with the same questions, so you can see the trend.",
+        },
+        {
+          q: "How is it measured?",
+          a: "With a fixed list of questions we put to each assistant with web search. We note whether it names your company, whether it cites your website and which other domains it uses. A single run says little; what counts is the change between months.",
+        },
+        {
+          q: "Do I need a new website?",
+          a: "Almost never. The usual job is to fix the one you have: text in the HTML, each page answering a question early on and correct structured data. If the site loads all its content with JavaScript or nobody can edit it, then we do talk about rebuilding it.",
+        },
+        {
+          q: "Is llms.txt any use?",
+          a: "It is cheap and does no harm, but on its own it won't put you in any answer. Google has said it does not need it for its AI summaries. We include it because it helps the assistants that do read it, after the things that matter.",
+        },
+      ],
+    },
+  },
   "email-marketing": {
     price: "quote",
     posts: [

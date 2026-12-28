@@ -428,7 +428,7 @@ function portadaMd(lang: Lang): string {
     ),
     seccion(
       p.jobs,
-      `${k.jobs.lead}\n\n${trabajos}\n\n${lang === "es" ? "Los 18 servicios, con su ficha" : "All 18 services, with their pages"}: [${enlace("/servicios", lang)}](${enlace("/servicios", lang)}).`
+      `${k.jobs.lead}\n\n${trabajos}\n\n${lang === "es" ? "Los 19 servicios, con su ficha" : "All 19 services, with their pages"}: [${enlace("/servicios", lang)}](${enlace("/servicios", lang)}).`
     ),
     seccion(
       k.steps.title,

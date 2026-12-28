@@ -75,6 +75,7 @@ export const INTERES: Record<string, string> = {
   "formacion-ia-empresas": "equipo",
   "asesoramiento-ia": "equipo",
   "creacion-de-webs": "web",
+  "agencia-geo": "web",
   "control-con-camaras-ia": "camaras",
   "camaras-ia-restaurantes": "camaras",
   "camaras-ia-parkings": "camaras",

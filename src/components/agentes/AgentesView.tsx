@@ -45,7 +45,7 @@ export const AGENTES_COPY = {
     cierre: {
       antes: "Los agentes son una de nuestras dos líneas: la otra es la automatización de procesos, que conecta lo que ya usas sin poner una IA donde no hace falta. En la consultoría gratuita te decimos cuál de las dos te toca primero. Todos los precios están en",
       ofertas: "ofertas",
-      medio: "y los 18 servicios, en",
+      medio: "y los 19 servicios, en",
       servicios: "servicios",
     },
   },
@@ -66,7 +66,7 @@ export const AGENTES_COPY = {
     cierre: {
       antes: "Agents are one of our two lines: the other is process automation, which connects what you already use without putting AI where it is not needed. In the free consultation we tell you which of the two comes first for you. All prices are in",
       ofertas: "offers",
-      medio: "and the 18 services, in",
+      medio: "and the 19 services, in",
       servicios: "services",
     },
   },

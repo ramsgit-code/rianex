@@ -81,7 +81,7 @@ The home page (${BASE}/index.md), the section indexes (/servicios, /soluciones, 
 Full Spanish content in one file: ${ROOT}/llms-full.txt. Spanish index: ${ROOT}/llms.txt.
 MCP server at ${ROOT}/mcp (Streamable HTTP, no auth; description at ${ROOT}/.well-known/mcp.json). Tools: consultar_servicios, ver_huecos_consultoria, pedir_consultoria, listar_casos, listar_agentes_ia, listar_provincias, leer_pagina. They all answer in English with \`idioma: "en"\`. ARD catalog at ${ROOT}/.well-known/ai-catalog.json.
 
-Industry pages (clinics, agencies, industry and more): ${BASE}/soluciones — Markdown at ${BASE}/soluciones.md. All 18 services: ${BASE}/servicios.md. Free tools (ROI calculator and more): ${BASE}/herramientas. The Castilla y León province pages (${ROOT}/automatizacion-ia-castilla-y-leon and the free consultation in Ávila, ${ROOT}/consultoria-ia-avila) exist in Spanish only.`);
+Industry pages (clinics, agencies, industry and more): ${BASE}/soluciones — Markdown at ${BASE}/soluciones.md. All 19 services: ${BASE}/servicios.md. Free tools (ROI calculator and more): ${BASE}/herramientas. The Castilla y León province pages (${ROOT}/automatizacion-ia-castilla-y-leon and the free consultation in Ávila, ${ROOT}/consultoria-ia-avila) exist in Spanish only.`);
 
   secciones.push(`## Contact
 - [Free 30-minute consultation](${BASE}/diagnostico)
