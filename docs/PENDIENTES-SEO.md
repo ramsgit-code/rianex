@@ -568,6 +568,13 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
 
 ## Código
 
+- [ ] **Medir hacia el 21-ene las tres páginas de compra del 28-dic**:
+      `/chatbot-para-empresas`, `/agencia-de-ia` y
+      `/consultoria-inteligencia-artificial`. Partida (DataForSEO, 28-dic):
+      rianex.es no salía en el top 10 de ninguna. Mirar también que
+      `/agencia-de-ia` no le quite a la portada «agencia de automatización
+      con ia», ni la de consultoría a `/consultoria-ia-avila`.
+
 - [ ] **Medir hacia el 21-ene las dos acciones del 21-dic**: posición y
       clics de «agencia de email marketing» (partida 21,9) en
       `/servicios/email-marketing`, y si `/blog/que-es-n8n-cuando-contratar`
@@ -688,6 +695,8 @@ Por orden de impacto:
 - [ ] **Textos legales con `noindex`** (prioridad baja).
 
 ## Hecho
+
+- **Chatbot para empresas, agencia de IA y consultoría de inteligencia artificial (28-dic).** Tres páginas solo en castellano, `/chatbot-para-empresas`, `/agencia-de-ia` y `/consultoria-inteligencia-artificial`, con textos en `src/lib/paginas-clave.ts` y una vista común (`PaginaClaveView`). Volumen al mes en España (DataForSEO, 28-dic): «agencia ia» 880, «agencia de ia» 720, «consultoría ia» 320, «consultoría inteligencia artificial» 90, «chatbot para empresas» 90 con CPC de 23,7. Reparto de búsquedas para no canibalizar, en la cabecera del fichero de datos. Service, FAQPage y BreadcrumbList, versión Markdown, sitemap, llms.txt, pie y enlaces desde seis artículos y la portada. Sin cifras ni precios nuevos.
 
 - **Artículo «ChatGPT, Claude o Copilot para empresas» (28-dic, PR #254).** Prioridad 1 del informe de keywords del 28-dic. `/blog/chatgpt-claude-copilot-para-empresas`, ES y EN: precios de ChatGPT Business, Claude Team, Copilot y Gemini comprobados en las páginas oficiales el 28-dic, qué hace cada uno con los datos, cuál elegir según la suite, coste para diez personas y prueba antes del pago anual; enlaza al Kit IA y a formación. Enlaces de entrada desde herramientas, dots y cómo implementar IA (ES y EN). **Revisar el 1-ene-2027**: acaba la promoción de Copilot (15,60 €) y no se sabe si los paquetes 20,36/17,58 € la llevan; revisar precios cada trimestre. Medir en GSC hacia el 21-ene.
 

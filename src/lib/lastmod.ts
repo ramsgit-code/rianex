@@ -26,6 +26,7 @@ export const LASTMOD = {
   calculadora: "2026-12-13",
   clasificador: "2026-12-21",
   legal: "2026-12-18",
+  paginasClave: "2026-12-28",
 } as const;
 
 /** «25 de noviembre de 2026» / «25 November 2026». */

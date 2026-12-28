@@ -258,6 +258,7 @@ const es: HomeCopy = {
     ],
     cta: { button: "Pide la consultoría gratuita", note: "30 minutos · Presencial en Ávila o por videollamada · Sin compromiso" },
     links: [
+      { href: "/consultoria-inteligencia-artificial", label: "Consultoría de IA para empresas de toda España" },
       { href: "/ofertas", label: "Ofertas cerradas con precio publicado" },
       { href: "/servicios/kit-ia", label: "Kit IA para tu equipo" },
       { href: "/servicios/formacion-ia-empresas", label: "Formación en IA para empresas" },
