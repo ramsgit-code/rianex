@@ -31,7 +31,7 @@ export const formContent = {
       email: "Email no válido",
       telefono: "Teléfono obligatorio",
       consent: "Debes aceptar la política de privacidad",
-      sendFail: "No se pudo enviar. Inténtalo de nuevo.",
+      sendFail: "No se pudo enviar. Inténtalo de nuevo o escríbenos a hola@rianex.es.",
       connFail: "Error de conexión. Comprueba tu red e inténtalo de nuevo.",
     },
     labels: {
@@ -187,7 +187,7 @@ export const formContent = {
       email: "Invalid email",
       telefono: "Phone is required",
       consent: "You must accept the privacy policy",
-      sendFail: "Couldn't send. Please try again.",
+      sendFail: "Couldn't send. Please try again or email us at hola@rianex.es.",
       connFail: "Connection error. Check your network and try again.",
     },
     labels: {

@@ -154,6 +154,39 @@ export async function addContactNote(contactId: string, body: string) {
   });
 }
 
+// Deja una única nota por conversación, reconocible por `marca`: la crea la
+// primera vez y la reescribe después. Si ya lleva `cierre`, no la toca.
+export async function guardarNotaUnica(contactId: string, marca: string, body: string, cierre: string) {
+  const json = await ghlFetch(`/contacts/${contactId}/notes`, { method: "GET" });
+  const notas: { id: string; body?: string }[] = Array.isArray(json?.notes) ? json.notes : [];
+  const previa = notas.find((n) => n.body?.includes(marca));
+  if (!previa) return addContactNote(contactId, body);
+  if (previa.body?.includes(cierre)) return null;
+  return ghlFetch(`/contacts/${contactId}/notes/${previa.id}`, {
+    method: "PUT",
+    body: JSON.stringify({ body }),
+  });
+}
+
+// ¿Ha entrado una solicitud con este correo desde `desde`? Mira las
+// oportunidades del contacto en el pipeline de la web. Si GHL falla, lanza.
+export async function solicitudReciente(email: string, desde: Date): Promise<boolean> {
+  const dup = await ghlFetch(
+    `/contacts/search/duplicate?${new URLSearchParams({ locationId: GHL_LOCATION_ID, email })}`,
+    { method: "GET" }
+  );
+  const contactId: string | undefined = dup?.contact?.id;
+  if (!contactId) return false;
+  const json = await ghlFetch(
+    `/opportunities/search?${new URLSearchParams({ location_id: GHL_LOCATION_ID, contact_id: contactId, limit: "100" })}`,
+    { method: "GET" }
+  );
+  const ops: { pipelineId?: string; createdAt?: string }[] = json?.opportunities ?? [];
+  return ops.some(
+    (o) => o.pipelineId === process.env.GHL_PIPELINE_ID && Date.parse(o.createdAt ?? "") >= desde.getTime()
+  );
+}
+
 // Contact: creates or returns existing if email already in GHL
 export async function createOrUpdateContact(payload: GHLContactPayload) {
   if (!GHL_API_KEY || !GHL_LOCATION_ID) {

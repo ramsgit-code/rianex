@@ -1,20 +1,21 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse, after } from "next/server";
 import Anthropic from "@anthropic-ai/sdk";
-import { prisma } from "@/lib/prisma";
 import { rateLimit } from "@/lib/rate-limit";
 import { verifyChatToken } from "@/lib/chat-token";
-import { addContactNote, addContactTags } from "@/lib/ghl";
-import { chatGreeting, chatSystemPrompt, chatSummaryPrompt, firstName, leadContext } from "@/lib/chat-prompt";
+import { addContactTags, guardarNotaUnica } from "@/lib/ghl";
+import { chatSystemPrompt, chatSummaryPrompt } from "@/lib/chat-prompt";
 
 // Chat de precualificación de la pantalla de gracias de /diagnostico.
 // El lead acaba de enviar el formulario; un agente de IA le hace unas pocas
-// preguntas para preparar la consultoría. Cada turno se guarda en la
-// solicitud y, al terminar, el resumen va como nota a su contacto de GHL.
+// preguntas para preparar la consultoría. La conversación se guarda en
+// una nota de su contacto de GHL, que se reescribe en cada turno y, al
+// terminar, lleva delante el resumen.
 
 const MODEL = "claude-opus-5-5";
 const MAX_USER_TURNS = 8;
 const MAX_CHARS = 1200;
 const END_MARK = "[FIN]";
+const CERRADO = "chat terminado";
 
 // El SDK instalado (0.30) no tipa output_config ni fallbacks: se envían tal
 // cual en el cuerpo. Esfuerzo bajo: es conversación, no razonamiento largo.
@@ -66,19 +67,13 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: false, error: "Invalid JSON" }, { status: 400 });
   }
 
-  const sid = verifyChatToken(body.token);
-  if (!sid) return NextResponse.json({ ok: false, error: "Token no válido" }, { status: 401 });
+  const sesion = verifyChatToken(body.token);
+  if (!sesion) return NextResponse.json({ ok: false, error: "Token no válido" }, { status: 401 });
 
   const lang = body.lang === "en" ? "en" : "es";
   const turns = cleanTurns(body.messages, body.end === true);
   if (!turns) return NextResponse.json({ ok: false, error: "Conversación no válida" }, { status: 400 });
 
-  const submission = await prisma.leadSubmission
-    .findUnique({ where: { id: sid } })
-    .catch(() => null);
-  if (!submission) return NextResponse.json({ ok: false, error: "Solicitud no encontrada" }, { status: 404 });
-
-  const payload = (submission.payload ?? {}) as Record<string, unknown>;
   const userTurns = turns.filter((t) => t.role === "user").length;
   const client = new Anthropic();
 
@@ -91,7 +86,7 @@ export async function POST(req: NextRequest) {
         {
           model: MODEL,
           max_tokens: 2000,
-          system: chatSystemPrompt(lang, leadContext(payload), userTurns >= MAX_USER_TURNS),
+          system: chatSystemPrompt(lang, sesion.contexto, userTurns >= MAX_USER_TURNS),
           messages: turns,
           ...EXTRA,
         } as Anthropic.MessageCreateParamsNonStreaming,
@@ -117,21 +112,21 @@ export async function POST(req: NextRequest) {
 
   const transcript = reply ? [...turns, { role: "assistant" as const, content: reply }] : turns;
 
-  // Guardar la conversación en la solicitud en cada turno: si el visitante
-  // cierra la pestaña, el equipo la tiene igual en el panel.
-  await prisma.leadSubmission
-    .update({
-      where: { id: sid },
-      data: {
-        payload: {
-          ...payload,
-          chat: { greeting: chatGreeting(lang, firstName(payload)), turns: transcript, updatedAt: new Date().toISOString(), done },
-        },
-      },
-    })
-    .catch((err) => console.error("[chat API] DB save failed", err));
+  const conversacion = transcript.map((t) => `${t.role === "user" ? "Lead" : "Agente"}: ${t.content}`).join("\n");
+  const marca = `Ref. chat ${sesion.ref}`;
+  const nota = (cabecera: string, estado: string) =>
+    `Chat de precualificación (IA, web)\n\n${cabecera}\n\n— Conversación —\n${conversacion}\n\n${marca} · ${estado}`;
 
-  if (done && submission.ghlContactId && !payload.chatNoteSent) {
+  if (!done) {
+    // En cada turno, por si el visitante cierra la pestaña sin terminar. Tras
+    // responder, para que no espere al CRM.
+    after(() =>
+      guardarNotaUnica(sesion.contactId, marca, nota("(conversación sin terminar)", "en curso"), CERRADO).catch((err) =>
+        console.error("[chat API] GHL note failed", err)
+      )
+    );
+  } else {
+    let summary = "";
     try {
       const summaryMsg = await client.messages.create(
         {
@@ -141,24 +136,21 @@ export async function POST(req: NextRequest) {
           messages: [
             {
               role: "user",
-              content: `<datos_formulario>\n${leadContext(payload)}\n</datos_formulario>\n\n<conversacion>\n${transcript
-                .map((t) => `${t.role === "user" ? "Lead" : "Agente"}: ${t.content}`)
-                .join("\n")}\n</conversacion>`,
+              content: `<datos_formulario>\n${sesion.contexto}\n</datos_formulario>\n\n<conversacion>\n${conversacion}\n</conversacion>`,
             },
           ],
           ...EXTRA,
         } as Anthropic.MessageCreateParamsNonStreaming,
         { headers: EXTRA_HEADERS }
       );
-      const summary = (summaryMsg.stop_reason as string) === "refusal" ? "" : textOf(summaryMsg);
-      const note = `Chat de precualificación (IA, web)\n\n${summary || "(sin resumen)"}\n\n— Conversación —\n${transcript
-        .map((t) => `${t.role === "user" ? "Lead" : "Agente"}: ${t.content}`)
-        .join("\n")}`;
-      await addContactNote(submission.ghlContactId, note);
-      await addContactTags(submission.ghlContactId, ["chat-ia"]).catch(() => {});
-      await prisma.leadSubmission
-        .update({ where: { id: sid }, data: { payload: { ...payload, chatNoteSent: true, chat: { greeting: chatGreeting(lang, firstName(payload)), turns: transcript, updatedAt: new Date().toISOString(), done } } } })
-        .catch(() => {});
+      summary = (summaryMsg.stop_reason as string) === "refusal" ? "" : textOf(summaryMsg);
+    } catch (err) {
+      // Sin resumen, la conversación se guarda igual.
+      console.error("[chat API] summary failed", err);
+    }
+    try {
+      await guardarNotaUnica(sesion.contactId, marca, nota(summary || "(sin resumen)", CERRADO), CERRADO);
+      await addContactTags(sesion.contactId, ["chat-ia"]).catch(() => {});
     } catch (err) {
       console.error("[chat API] GHL note failed", err);
     }

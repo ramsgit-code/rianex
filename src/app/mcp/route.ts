@@ -9,10 +9,10 @@ import { portada } from "@/lib/portada";
 import { LINEAS, OFERTAS, precioTexto } from "@/lib/ofertas";
 import { localizePath, type Lang } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/seo";
-import { prisma } from "@/lib/prisma";
 import { rateLimit } from "@/lib/rate-limit";
 import { PRIVACY_POLICY_VERSION } from "@/lib/legal";
-import { buildOpportunityFields, createOpportunity, freeSlots, removeContactTags, upsertContact } from "@/lib/ghl";
+import { buildOpportunityFields, freeSlots, solicitudReciente } from "@/lib/ghl";
+import { registrarSolicitud } from "@/lib/solicitud-crm";
 
 // ──────────────────────────────────────────────────────────────────────────
 // Servidor MCP de rianex.es (18-dic-2026).
@@ -24,8 +24,8 @@ import { buildOpportunityFields, createOpportunity, freeSlots, removeContactTags
 // SSE. GET devuelve 405, que es lo que la especificación prevé cuando el
 // servidor no abre un canal de eventos.
 //
-// La solicitud entra por el mismo camino que el formulario (base de datos,
-// contacto con «lead-completo» y oportunidad en el pipeline), así que dispara
+// La solicitud entra por el mismo camino que el formulario (contacto
+// con «lead-completo» y oportunidad en el pipeline), así que dispara
 // la automatización «New lead» del CRM: aviso a Ramiro y correo de
 // bienvenida a la persona. Para que nadie lo use para mandar correos a
 // terceros: límite por IP y una sola solicitud por correo cada 24 horas.
@@ -278,11 +278,7 @@ async function pedirConsultoria(args: unknown, req: NextRequest): Promise<Result
   // haga llegar el correo de bienvenida una y otra vez a un tercero.
   const desde = new Date(Date.now() - 24 * 60 * 60 * 1000);
   try {
-    const previa = await prisma.leadSubmission.findFirst({
-      where: { createdAt: { gte: desde }, payload: { path: ["email"], equals: d.email } },
-      select: { id: true },
-    });
-    if (previa) {
+    if (await solicitudReciente(d.email, desde)) {
       return ok({
         recibida: true,
         nueva: false,
@@ -311,20 +307,10 @@ async function pedirConsultoria(args: unknown, req: NextRequest): Promise<Result
     consent_version: PRIVACY_POLICY_VERSION,
   };
 
-  let id: string;
-  try {
-    id = (await prisma.leadSubmission.create({ data: { payload, score: 0, tier: "sin-puntuar", ghlSynced: false } })).id;
-  } catch (err) {
-    console.error("[mcp] guardar solicitud", err);
-    return fallo("Ahora mismo no se puede registrar la solicitud. Prueba en unos minutos o escribe a hola@rianex.es.");
-  }
-
-  let ghlSynced = false;
-  let ghlContactId: string | null = null;
   try {
     const [firstName, ...rest] = d.nombre.split(/\s+/);
-    const contacto = await upsertContact(
-      {
+    await registrarSolicitud({
+      contacto: {
         firstName,
         lastName: rest.join(" "),
         email: d.email,
@@ -334,34 +320,20 @@ async function pedirConsultoria(args: unknown, req: NextRequest): Promise<Result
         source: ORIGEN,
         tags: ["lead-completo", "origen-agente-ia"],
       },
-      ["lead-incompleto"]
-    );
-    const contactId: string | undefined = contacto?.contact?.id;
-    if (contactId) {
-      ghlContactId = contactId;
-      await removeContactTags(contactId, ["lead-incompleto"]).catch(() => {});
-      await createOpportunity({
-        name: `${d.nombre} — ${d.empresa}`,
-        pipelineId: process.env.GHL_PIPELINE_ID!,
-        pipelineStageId: process.env.GHL_STAGE_NUEVO_LEAD!,
-        contactId,
-        status: "open",
-        customFields: buildOpportunityFields(
-          {
-            ...payload,
-            notas: "Pedida desde un asistente de IA por el servidor MCP de la web. Sin el cuestionario del formulario: no hay puntuación.",
-          },
-          null,
-          ""
-        ),
-      });
-      ghlSynced = true;
-    }
+      datos: payload,
+      camposOportunidad: buildOpportunityFields(
+        {
+          ...payload,
+          notas: "Pedida desde un asistente de IA por el servidor MCP de la web. Sin el cuestionario del formulario: no hay puntuación.",
+        },
+        null,
+        ""
+      ),
+    });
   } catch (err) {
     console.error("[mcp] CRM", err);
+    return fallo("Ahora mismo no se puede registrar la solicitud. Prueba en unos minutos o escribe a hola@rianex.es.");
   }
-
-  await prisma.leadSubmission.update({ where: { id }, data: { ghlSynced, ghlContactId } }).catch(() => {});
 
   return ok({
     recibida: true,

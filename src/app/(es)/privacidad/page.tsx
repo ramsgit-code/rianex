@@ -82,7 +82,7 @@ export default function PrivacidadPage() {
         <P>
           Para prestar el servicio utilizamos proveedores tecnológicos que actúan como
           encargados del tratamiento: GoHighLevel (CRM), Vercel (alojamiento
-          web), Supabase (base de datos), Google (Analytics, medición de anuncios de Google Ads, traducción
+          web), Google (Analytics, medición de anuncios de Google Ads, traducción
           automática de contenidos y verificación del sitio en Search Console) y Anthropic (el
           asistente de IA que, después del formulario, te hace unas preguntas para
           preparar la consultoría: recibe tus respuestas y los datos del formulario
