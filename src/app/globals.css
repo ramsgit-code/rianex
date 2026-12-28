@@ -252,6 +252,14 @@ a {
   padding-bottom: 14rem;
 }
 
+/* Chat (ChatWeb): comparte esquina con el aviso de cookies, asi que espera a
+   que el visitante elija. En el formulario tampoco se ve el widget de GHL si
+   ya estaba cargado. */
+:root[data-cookie-banner] .chat-web,
+:root[data-sin-chat] chat-widget {
+  display: none !important;
+}
+
 @media (min-width: 640px) {
   :root[data-cookie-banner] body {
     padding-bottom: 12.5rem;

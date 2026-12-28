@@ -94,8 +94,10 @@ const nextConfig = {
     // una CSP real frenaría, sin romper nada. Con esos informes se afina y luego
     // se pasa a cabecera real (Content-Security-Policy).
     //
-    // Único recurso externo que carga la web: Google Tag Manager / GA4. Todo lo
-    // demás es propio. 'unsafe-inline' en scripts es el objetivo pragmático al
+    // Recursos externos: Google Tag Manager / GA4 y, solo si el visitante abre
+    // el chat (ChatWeb), el widget de GoHighLevel con sus fuentes y su
+    // verificación de Cloudflare. Todo lo demás es propio.
+    // 'unsafe-inline' en scripts es el objetivo pragmático al
     // activarla: Next inyecta scripts de hidratación en línea, GA arranca en
     // línea y hay JSON-LD, y no hay infraestructura de nonces.
     //
@@ -108,13 +110,13 @@ const nextConfig = {
       "object-src 'none'",
       "frame-ancestors 'self'",
       "form-action 'self'",
-      "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com",
-      "style-src 'self' 'unsafe-inline'",
-      "img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com",
-      "font-src 'self'",
-      "connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com",
+      "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.leadconnectorhq.com https://challenges.cloudflare.com",
+      "style-src 'self' 'unsafe-inline' https://fonts.bunny.net",
+      "img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://*.leadconnectorhq.com",
+      "font-src 'self' https://fonts.bunny.net",
+      "connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.leadconnectorhq.com wss://*.leadconnectorhq.com https://services.msgsndr.com",
       "media-src 'self'",
-      "frame-src 'self'",
+      "frame-src 'self' https://challenges.cloudflare.com",
       "worker-src 'self' blob:",
       "manifest-src 'self'",
       "report-uri /api/csp-report",

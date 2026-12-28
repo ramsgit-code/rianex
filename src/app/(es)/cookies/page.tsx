@@ -70,6 +70,16 @@ export default function CookiesPage() {
           visita. La web funciona igual con las cookies técnicas.
         </P>
 
+        <P>
+          <strong className="text-foreground">Chat con el asistente de IA.</strong> Solo si
+          pulsas «Abrir el chat» se carga el chat de GoHighLevel (HighLevel Inc.). Guarda
+          en el almacenamiento local de tu navegador un identificador para que puedas
+          seguir la conversación, la página desde la que lo abres y cómo llegaste a la web
+          (por ejemplo, desde un buscador), y usa la cookie de seguridad __cf_bm. Te lo
+          avisamos antes de abrirlo, y al pulsar el botón lo aceptas. Si no lo abres, no
+          se carga ni se guarda nada del chat.
+        </P>
+
         <H>3. Cómo gestionar las cookies</H>
         <P>
           Desde el aviso que aparece al entrar en el sitio puedes aceptar las cookies

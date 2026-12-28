@@ -7,6 +7,7 @@ import { AnalyticsTracker } from "@/components/AnalyticsTracker";
 import { AuroraBackground } from "@/components/AuroraBackground";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { CookieConsent } from "@/components/CookieConsent";
+import { ChatWeb } from "@/components/ChatWeb";
 import { LanguageProvider } from "@/components/LanguageProvider";
 
 export function PublicLayout({ children }: { children: React.ReactNode }) {
@@ -48,6 +49,7 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
         {children}
       </main>
       <Footer />
+      <ChatWeb />
       <CookieConsent />
     </LanguageProvider>
   );
