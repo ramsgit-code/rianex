@@ -7,32 +7,23 @@
 > `Testimonial` y `PageView` se borraron el 19-dic-2026. El chat firma sus
 > tokens con `CHAT_TOKEN_SECRET`.
 
-## 1. Supabase (PostgreSQL)
+## 1. Datos
 
-Hacen falta **dos** cadenas de conexion, no una:
+La web no tiene base de datos propia desde el 28-dic-2026: Supabase y Prisma se
+quitaron. Todo queda en Go High Level (`src/lib/solicitud-crm.ts`):
 
-1. Crea un proyecto en [supabase.com](https://supabase.com).
-2. Ve a **Project Settings → Database**.
-3. `DATABASE_URL` — **Connection pooler**, modo Transaction, puerto **6543**.
-   Anade `?pgbouncer=true` si no viene. Es la que usa la web: aguanta las
-   conexiones cortas de las funciones serverless de Vercel.
-4. `DIRECT_URL` — conexion **directa**, puerto **5432**. Solo la usa Prisma CLI
-   para migrar.
+- **Solicitudes** (formulario y MCP): contacto, oportunidad en el pipeline y una
+  nota con las respuestas, la fecha y la version del consentimiento.
+- **Chat de precualificacion**: una nota por conversacion en el contacto.
+- **Una solicitud por correo cada 24 h en el MCP**: se mira en las oportunidades
+  del contacto.
 
-> Por que dos: PgBouncer en modo transaction no soporta los advisory locks que
-> usa `prisma migrate deploy`. Contra el pooler las migraciones fallan. Con
-> `directUrl` en el schema, Prisma usa la directa para migrar y la del pooler
-> en tiempo de ejecucion.
+Si GHL no responde, el formulario da error (502) y no confirma la solicitud.
 
-## 2. Migraciones
+## 2. Variables locales
 
 ```bash
 cp .env.example .env.local
-# Rellena DATABASE_URL y DIRECT_URL
-
-npx prisma migrate deploy
-# o en desarrollo:
-npx prisma db push
 ```
 
 ## 3. Limite de peticiones
@@ -92,18 +83,12 @@ versiones de idioma.
 
 Variables obligatorias:
 
-- `DATABASE_URL`
-- `DIRECT_URL`
+- Las cuatro `GHL_*`: sin ellas no entra ninguna solicitud.
 
-Recomendadas: `UPSTASH_REDIS_REST_*` y las `GHL_*` para sincronizar con Go High
-Level.
+Recomendadas: `UPSTASH_REDIS_REST_*`, y `ANTHROPIC_API_KEY` con
+`CHAT_TOKEN_SECRET` para el chat.
 
-El **Build Command** se deja en el de por defecto (`npm run build`, que ya hace
-`prisma generate && next build`).
-
-> No metas `prisma migrate deploy` en el Build Command: migraria la base de
-> produccion en cada build, incluidos los de preview de cada rama. Las
-> migraciones se lanzan a mano o desde un paso aparte del despliegue.
+El **Build Command** se deja en el de por defecto (`npm run build`).
 
 ## 6. Idiomas
 

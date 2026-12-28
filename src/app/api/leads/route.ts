@@ -1,11 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { calculateScore, getTier } from "@/lib/lead-scoring";
-import { upsertContact, removeContactTags, createOpportunity, buildCustomFields } from "@/lib/ghl";
+import { buildCustomFields } from "@/lib/ghl";
+import { registrarSolicitud } from "@/lib/solicitud-crm";
 import { leadFormSchema, HONEYPOT_FIELD } from "@/lib/lead-schema";
 import { origenTags } from "@/lib/origen";
-import { prisma } from "@/lib/prisma";
 import { rateLimit } from "@/lib/rate-limit";
 import { chatEnabled, createChatToken } from "@/lib/chat-token";
+import { leadContext } from "@/lib/chat-prompt";
 import { PRIVACY_POLICY_VERSION } from "@/lib/legal";
 
 export async function POST(req: NextRequest) {
@@ -60,91 +61,36 @@ export async function POST(req: NextRequest) {
     consent_version: PRIVACY_POLICY_VERSION,
   };
 
-  let submissionId: string | null = null;
-
-  try {
-    const submission = await prisma.leadSubmission.create({
-      data: {
-        payload: enriched,
-        score,
-        tier,
-        ghlSynced: false,
-      },
-    });
-    submissionId = submission.id;
-  } catch (err) {
-    console.error("[leads API] DB save failed", err);
-    return NextResponse.json(
-      { ok: false, error: "Database unavailable" },
-      { status: 503 }
-    );
-  }
-
-  let ghlSynced = false;
-  let ghlContactId: string | null = null;
-
+  let contactId: string;
   try {
     const [firstName, ...rest] = data.nombre.split(" ");
-    const lastName = rest.join(" ");
-
-    // Upsert: actualiza el MISMO contacto creado en la captura parcial
-    // (match por email/teléfono), sin crear duplicados, y fija "lead-completo"
-    // conservando las etiquetas que el contacto ya tuviera.
-    // La empresa va también al contacto: antes solo quedaba en el nombre de la
-    // oportunidad y la ficha del contacto salía sin ella.
-    const contact = await upsertContact(
-      {
+    contactId = await registrarSolicitud({
+      contacto: {
         firstName,
-        lastName,
+        lastName: rest.join(" "),
         email: data.email,
         phone: data.telefono,
+        // La empresa va también al contacto: antes solo quedaba en el nombre de
+        // la oportunidad y la ficha del contacto salía sin ella.
         companyName: data.empresa,
         website: data.web,
         source: data.como_conociste,
         tags: ["lead-completo", ...origenTags(data.origen)],
       },
-      ["lead-incompleto"]
-    );
-
-    if (contact?.contact?.id) {
-      const contactId: string = contact.contact.id;
-      ghlContactId = contactId;
-
-      // Quitamos el tag "lead-incompleto" ahora que el formulario está completo.
-      await removeContactTags(contactId, ["lead-incompleto"]).catch(() => {});
-
-      await createOpportunity({
-        name: `${data.nombre} — ${data.empresa}`,
-        pipelineId: process.env.GHL_PIPELINE_ID!,
-        pipelineStageId: process.env.GHL_STAGE_NUEVO_LEAD!,
-        contactId,
-        status: "open",
-        customFields: buildCustomFields(enriched),
-      });
-      ghlSynced = true;
-    }
+      datos: enriched,
+      camposOportunidad: buildCustomFields(enriched),
+    });
   } catch (err) {
-    console.error("[leads API] GHL sync failed", err);
-  }
-
-  if (submissionId) {
-    try {
-      await prisma.leadSubmission.update({
-        where: { id: submissionId },
-        data: { ghlSynced, ghlContactId },
-      });
-    } catch {
-      // non-blocking
-    }
+    // El CRM es el único registro: si no ha entrado, no se confirma.
+    console.error("[leads API] GHL failed", err);
+    return NextResponse.json({ ok: false, error: "CRM unavailable" }, { status: 502 });
   }
 
   return NextResponse.json({
     ok: true,
-    id: submissionId,
     score,
     tier,
-    ghlSynced,
     // Chat de precualificación en la pantalla de gracias (solo si está activo).
-    chatToken: submissionId && chatEnabled() ? createChatToken(submissionId) : null,
+    chatToken: chatEnabled() ? createChatToken(contactId, leadContext(enriched)) : null,
   });
 }

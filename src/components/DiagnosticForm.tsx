@@ -201,7 +201,7 @@ export function DiagnosticForm({ landing }: { landing?: string } = {}) {
         body: JSON.stringify({ ...data, origen: leerOrigen(landing) }),
       });
       if (!res.ok) {
-        // El servidor responde en inglés y para nosotros ("Database
+        // El servidor responde en inglés y para nosotros ("CRM
         // unavailable"); al visitante se le enseña siempre el texto del idioma.
         setSubmitError(f.errors.sendFail);
         return;

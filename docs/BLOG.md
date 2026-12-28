@@ -18,9 +18,8 @@ nada: es preferible quedarse sin publicar a publicar media tanda.
 Antes el blog público se leía de la base de datos y cada ruta se tragaba el
 error de la consulta por su cuenta. Eso acabó con un listado que enlazaba a
 artículos en 404, un sitemap mandando a Google a esos 404 y un `llms.txt` que
-decía que el blog estaba vacío. La tabla `BlogPost` y el editor del panel
-siguen existiendo, pero **ya no alimentan la web pública**; `npm run
-blog:import` solo sincroniza la tabla.
+decía que el blog estaba vacío. La tabla y el editor
+del panel ya no existen; `npm run blog:check` valida los artículos.
 
 La versión inglesa de cada artículo vive en `src/content/blog-en` (ver
 «Traducción al inglés» más abajo). Los slugs de la versión anterior

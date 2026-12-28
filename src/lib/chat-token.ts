@@ -1,11 +1,22 @@
-import { createHmac, timingSafeEqual } from "crypto";
+import { createHmac, randomUUID, timingSafeEqual } from "crypto";
 
-// Token del chat de precualificación. Lo emite /api/leads al guardar una
+// Token del chat de precualificación. Lo emite /api/leads al registrar una
 // solicitud y lo exige /api/chat: sin una solicitud enviada no hay chat, así
 // que el endpoint no sirve de ChatGPT gratis ni para crear notas en contactos
-// ajenos. Lleva solo el id de la solicitud y la caducidad.
+// ajenos. Va firmado, no cifrado, y lleva lo que el chat necesita (no hay base
+// de datos donde buscarlo): el contacto de GHL y las respuestas que la propia
+// persona acaba de escribir, sin email ni teléfono.
 
 const TTL_MS = 2 * 60 * 60 * 1000; // 2 horas
+
+export type ChatSesion = {
+  /** Id del contacto en GHL. */
+  contactId: string;
+  /** Respuestas del formulario, ya en texto (leadContext). */
+  contexto: string;
+  /** Identifica esta conversación en las notas del contacto. */
+  ref: string;
+};
 
 function secret(): string | null {
   return process.env.CHAT_TOKEN_SECRET || null;
@@ -20,15 +31,17 @@ function sign(data: string, key: string): string {
   return createHmac("sha256", key).update(data).digest("base64url");
 }
 
-export function createChatToken(submissionId: string): string | null {
+export function createChatToken(contactId: string, contexto: string): string | null {
   const key = secret();
   if (!key) return null;
-  const data = Buffer.from(JSON.stringify({ sid: submissionId, exp: Date.now() + TTL_MS })).toString("base64url");
+  const data = Buffer.from(
+    JSON.stringify({ contactId, contexto, ref: randomUUID(), exp: Date.now() + TTL_MS })
+  ).toString("base64url");
   return `${data}.${sign(data, key)}`;
 }
 
-/** Devuelve el id de la solicitud si el token es válido y no ha caducado. */
-export function verifyChatToken(token: unknown): string | null {
+/** Devuelve la sesión si el token es válido y no ha caducado. */
+export function verifyChatToken(token: unknown): ChatSesion | null {
   const key = secret();
   if (!key || typeof token !== "string") return null;
   const [data, sig] = token.split(".");
@@ -37,9 +50,10 @@ export function verifyChatToken(token: unknown): string | null {
   const given = Buffer.from(sig);
   if (expected.length !== given.length || !timingSafeEqual(expected, given)) return null;
   try {
-    const { sid, exp } = JSON.parse(Buffer.from(data, "base64url").toString());
-    if (typeof sid !== "string" || typeof exp !== "number" || exp < Date.now()) return null;
-    return sid;
+    const { contactId, contexto, ref, exp } = JSON.parse(Buffer.from(data, "base64url").toString());
+    if (typeof exp !== "number" || exp < Date.now()) return null;
+    if (typeof contactId !== "string" || typeof contexto !== "string" || typeof ref !== "string") return null;
+    return { contactId, contexto, ref };
   } catch {
     return null;
   }
