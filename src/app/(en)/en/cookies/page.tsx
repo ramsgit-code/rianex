@@ -77,6 +77,16 @@ export default function CookiePolicyPage() {
           the technical cookies.
         </P>
 
+        <P>
+          <strong className="text-foreground">Chat with the AI assistant.</strong> The
+          GoHighLevel chat (HighLevel Inc.) loads only if you press “Open the chat”. It
+          stores in your browser&apos;s local storage an identifier so you can continue the
+          conversation, the page you opened it from and how you reached the site (for
+          example, from a search engine), and it uses the __cf_bm security cookie. We tell
+          you before it opens, and pressing the button means you accept it. If you do not
+          open it, nothing from the chat is loaded or stored.
+        </P>
+
         <H>3. How to manage cookies</H>
         <P>
           From the notice shown when you enter the site you can accept non-essential cookies,
