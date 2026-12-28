@@ -93,6 +93,35 @@ export const LANDINGS: Record<string, Landing> = {
     h1: "Un responsable de IA a tiempo parcial, sin contratarlo.",
     lead: "Hoja de ruta de qué automatizar y en qué orden, elección de herramientas y proveedores, seguimiento mensual con dirección y, cuando toca, montamos y operamos nosotros lo que se decide.",
   },
+  "outbound-linkedin": {
+    title: "Outbound en LinkedIn para empresas B2B",
+    h1: "Conversaciones en LinkedIn con quien decide, cada semana.",
+    lead: "Preparamos tu perfil, buscamos a los cargos que encajan en Sales Navigator y montamos las invitaciones y los mensajes, que apruebas antes de que salgan. Cada respuesta entra en tu CRM.",
+  },
+  "email-marketing": {
+    title: "Email marketing automatizado",
+    h1: "Que los contactos que ya tienes vuelvan a comprarte.",
+    lead: "Segmentamos tu base y montamos en tu CRM los correos de bienvenida, seguimiento, reactivación y postventa. Salen solos según lo que hace cada contacto, y tú apruebas los textos.",
+    proofLine:
+      "Antes de enviar nada revisamos de dónde viene cada contacto, si puede recibir correos comerciales y si tu dominio está autenticado.",
+  },
+  "creacion-de-webs": {
+    title: "Creación de páginas web para empresas",
+    h1: "Una web que te trae contactos y los deja en tu CRM.",
+    lead: "Diseñamos y programamos una web rápida, preparada para Google y para los asistentes de IA. Cada formulario crea el contacto en GoHighLevel o HubSpot con su origen y avisa a tu equipo.",
+    proofLine:
+      "La web en la que estás la hemos hecho nosotros igual: el formulario de más abajo crea tu ficha en nuestro CRM y nos avisa al momento.",
+  },
+  "desarrollo-software-a-medida": {
+    title: "Desarrollo de software a medida con IA",
+    h1: "Esa hoja de cálculo crítica, convertida en una aplicación.",
+    lead: "Aplicaciones internas, portales para clientes y agentes de IA conectados a tu ERP o tu CRM. Una aplicación que sustituye una hoja de cálculo está en 2 a 4 semanas, desde 6.000 € más IVA, con el código a tu nombre.",
+  },
+  "cold-calling": {
+    title: "Cold calling B2B con CRM",
+    h1: "Llamadas en frío con lista, guion y seguimiento.",
+    lead: "Preparamos la lista de empresas con teléfono verificado, el guion de cada segmento y el marcador dentro de tu CRM. Al colgar, el resultado queda registrado y el siguiente paso, programado.",
+  },
 };
 
 export const LANDING_SLUGS = Object.keys(LANDINGS);

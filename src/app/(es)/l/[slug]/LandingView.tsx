@@ -27,7 +27,7 @@ import {
 // casos → formulario → preguntas → cierre amarillo.
 
 // Servicios que se entregan y no se operan despues: sin paso de operacion.
-const SIN_OPERACION = new Set(["kit-ia", "formacion-ia-empresas"]);
+const SIN_OPERACION = new Set(["kit-ia", "formacion-ia-empresas", "creacion-de-webs"]);
 
 export function LandingView({ slug }: { slug: string }) {
   const l = LANDINGS[slug];
