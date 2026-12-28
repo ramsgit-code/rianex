@@ -2370,6 +2370,7 @@ export const SERVICIOS: Record<string, Servicio> = {
   "formacion-ia-empresas": {
     price: "quote",
     posts: [
+      "formacion-ia-obligatoria-empresas",
       "como-implementar-ia-en-tu-empresa",
       "ejemplos-automatizacion-procesos-con-ia",
       "herramientas-ia-para-automatizar-procesos",

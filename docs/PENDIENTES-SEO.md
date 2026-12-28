@@ -689,6 +689,8 @@ Por orden de impacto:
 
 ## Hecho
 
+- **Artículo «Formación en IA obligatoria» (28-dic, PR #NUM).** Prioridad 2 del informe de keywords del 28-dic. `/blog/formacion-ia-obligatoria-empresas`, ES y EN: artículo 4 del Reglamento de IA antes y después del Ómnibus (texto literal del BOE), qué no exige, sanciones, plan para pyme y FUNDAE. Enlaces de entrada desde ChatGPT/Claude/Copilot, chatbot y AI Act, y la página de formación. **Revisar** si se vuelve a presentar la ley española de IA (el proyecto caducó con la disolución de las Cortes). Medir en GSC hacia el 21-ene.
+
 - **Artículo «ChatGPT, Claude o Copilot para empresas» (28-dic, PR #254).** Prioridad 1 del informe de keywords del 28-dic. `/blog/chatgpt-claude-copilot-para-empresas`, ES y EN: precios de ChatGPT Business, Claude Team, Copilot y Gemini comprobados en las páginas oficiales el 28-dic, qué hace cada uno con los datos, cuál elegir según la suite, coste para diez personas y prueba antes del pago anual; enlaza al Kit IA y a formación. Enlaces de entrada desde herramientas, dots y cómo implementar IA (ES y EN). **Revisar el 1-ene-2027**: acaba la promoción de Copilot (15,60 €) y no se sabe si los paquetes 20,36/17,58 € la llevan; revisar precios cada trimestre. Medir en GSC hacia el 21-ene.
 
 - **Vídeo de outbound en LinkedIn (26-dic, PR #249).** Vídeo de servicio de 1:05: búsqueda guardada, la secuencia con una persona ficticia que pide reunión, envíos del día aprobados y respuestas clasificadas en el CRM. Sale en /servicios con su pantalla, en la ficha con el botón de reproducir y en los seis casos que usan el servicio.
