@@ -464,7 +464,7 @@ export const content = {
           title: "Atender y agendar",
           desc: "Que nadie se quede sin respuesta. Un agente contesta en WhatsApp, en la web o por teléfono, resuelve lo habitual, cualifica a quien escribe y le da cita en tu calendario. Lo que no sabe resolver pasa a una persona de tu equipo con la conversación delante. Es el trabajo por el que pagarías a una recepcionista unos 1.500 € al mes, y el agente no libra ni duerme.",
           outcome: "Cada mes te informamos del tiempo de respuesta, las citas agendadas y las conversaciones que han pasado a una persona.",
-          slugs: ["agente-ia-whatsapp", "embudo-de-captacion", "creacion-de-webs"] as readonly string[],
+          slugs: ["agente-ia-whatsapp", "embudo-de-captacion", "creacion-de-webs", "agencia-geo"] as readonly string[],
         },
         {
           id: "seguimiento",
@@ -712,6 +712,21 @@ export const content = {
             "Formularios y cuestionarios que cualifican y crean el contacto en tu CRM",
             "SEO técnico y GEO de base: velocidad, indexación, datos estructurados y llms.txt",
             "Google Analytics 4 y Search Console configurados, y aviso al equipo con cada contacto",
+          ],
+        },
+        {
+          slug: "agencia-geo",
+          area: "GEO",
+          title: "GEO: aparecer en ChatGPT y en la IA de Google",
+          tagline: "Medimos si los asistentes de IA te nombran y trabajamos para que lo hagan.",
+          problem:
+            "Tus clientes preguntan a ChatGPT o a Gemini qué empresa contratar, y la respuesta nombra a tu competencia. Tú no sabes si sales, ni por qué.",
+          forWho: "Empresas que ya captan clientes por internet y quieren estar en las respuestas de los asistentes de IA, además de en Google.",
+          deliverables: [
+            "Medición de partida: las preguntas de tus clientes, hechas a los asistentes, con quién sale y qué fuentes citan",
+            "Web legible para los asistentes: texto en el HTML, respuesta directa en cada página, datos estructurados y llms.txt",
+            "Contenido que responde a las preguntas en las que no sales",
+            "Trabajo para entrar en las fuentes que los asistentes citan en tu sector, y nueva medición cada mes",
           ],
         },
         {
@@ -1552,7 +1567,7 @@ export const content = {
           title: "Answering and booking",
           desc: "Nobody is left without a reply. An agent answers on WhatsApp, on the website or by phone, handles the usual questions, qualifies whoever writes and books them into your calendar. Whatever it cannot solve goes to someone on your team with the conversation in front of them. It is the work you would pay a receptionist about €1,500 a month for, and the agent never clocks off.",
           outcome: "Every month we report response time, appointments booked and conversations handed to a person.",
-          slugs: ["agente-ia-whatsapp", "embudo-de-captacion", "creacion-de-webs"] as readonly string[],
+          slugs: ["agente-ia-whatsapp", "embudo-de-captacion", "creacion-de-webs", "agencia-geo"] as readonly string[],
         },
         {
           id: "seguimiento",
@@ -1800,6 +1815,21 @@ export const content = {
             "Forms and quizzes that qualify and create the contact in your CRM",
             "Technical SEO and GEO basics: speed, indexing, structured data and llms.txt",
             "Google Analytics 4 and Search Console set up, and a team alert for every contact",
+          ],
+        },
+        {
+          slug: "agencia-geo",
+          area: "GEO",
+          title: "GEO: showing up in ChatGPT and Google's AI",
+          tagline: "We measure whether AI assistants name you and work to make it happen.",
+          problem:
+            "Your customers ask ChatGPT or Gemini which company to hire, and the answer names your competitors. You don't know whether you show up, or why.",
+          forWho: "Companies that already win customers online and want to be in the answers AI assistants give, as well as on Google.",
+          deliverables: [
+            "Baseline measurement: your customers' questions put to the assistants, with who shows up and which sources they cite",
+            "A website assistants can read: text in the HTML, a direct answer on each page, structured data and llms.txt",
+            "Content that answers the questions where you are missing",
+            "Work to get you into the sources assistants cite in your industry, and a new measurement every month",
           ],
         },
         {

@@ -1,0 +1,89 @@
+---
+title: "Cómo crear un agente de IA paso a paso, sin humo"
+description: "Cómo crear un agente de IA para tu empresa: elegir la tarea, escribir las instrucciones, darle herramientas, probarlo con casos reales y ponerlo en marcha."
+date: "2026-12-28"
+tags: ["agentes de ia", "n8n", "claude", "tutorial", "automatización"]
+cluster: "agentes-ia"
+author: "Ramiro Pérez Rodero"
+linkPolicy: "follow"
+draft: false
+---
+
+Para crear un agente de IA hacen falta cinco cosas: una tarea concreta, unas instrucciones por escrito, acceso a las herramientas que va a usar, una lista de casos para probarlo y unos límites. Montar la primera versión en una herramienta visual como n8n puede llevar una tarde. Que funcione solo, con clientes de verdad, lleva semanas, y casi todo ese tiempo se va en probar y corregir.
+
+## 1. Elige una tarea, no un cargo
+
+«Un agente comercial» es demasiado. «Contestar a quien pide presupuesto por el formulario y proponerle una cita» se puede construir. Una buena primera tarea ocurre muchas veces por semana, tiene reglas que sabes explicar y no hace un destrozo si sale mal una vez.
+
+Escribe cómo la hace hoy una persona, paso a paso, con las excepciones. Si no puedes escribirlo, el agente tampoco podrá hacerlo.
+
+## 2. Decide si de verdad hace falta un agente
+
+Si los pasos son siempre los mismos, monta una automatización y mete IA solo donde haya que leer o redactar. Es más barata, falla menos y se arregla mejor. El agente, que elige sus propios pasos, se justifica cuando cada caso es distinto. Las diferencias están en [qué es un agente de IA](/blog/que-es-un-agente-de-ia).
+
+## 3. Escoge dónde construirlo
+
+| Opción | Para quién | Lo bueno | Lo malo |
+|---|---|---|---|
+| Dentro de ChatGPT o Claude | Uso propio o de un equipo pequeño | Se configura con texto, en una hora | Poco control y poca conexión con tus programas |
+| Herramienta visual (n8n, Make) | Quien se defiende con la tecnología | Ves cada paso y conecta con casi todo | Hay que aprenderla y mantenerla |
+| CRM con agentes incluidos | Quien ya trabaja en ese CRM | Los datos ya están ahí | Haces lo que el CRM permita |
+| Código | Equipos técnicos | Control total | Más tiempo y alguien que lo cuide |
+
+Si no sabes por cuál empezar, n8n es buena escuela porque enseña qué ocurre en cada paso. Aquí contamos [qué es y cuándo compensa](/blog/que-es-n8n-cuando-contratar) y [cuánto cuesta](/blog/precio-n8n).
+
+## 4. Escribe las instrucciones
+
+Trátalo como a alguien que empieza el lunes. Un esquema que funciona:
+
+- **Quién eres y para quién trabajas.** Dos frases.
+- **Qué tienes que conseguir.** El resultado, con un ejemplo.
+- **Qué información puedes usar.** Y qué hacer si no está: decirlo y avisar.
+- **Qué no puedes hacer nunca.** Dar descuentos, prometer plazos, opinar de salud.
+- **Cuándo paras.** En qué casos pasa la conversación a una persona.
+
+Los ejemplos ayudan más que los adjetivos. En lugar de pedir un tono cercano, pega tres respuestas buenas de tu equipo.
+
+## 5. Dale herramientas con permisos mínimos
+
+Cada herramienta es algo que podrá hacer cuando se equivoque. Empieza con las de lectura: ver la agenda, consultar un pedido. Después añade las que escriben, una a una. Un agente que solo puede crear citas no puede borrar la agenda.
+
+Si la herramienta que quieres conectar ofrece un servidor MCP, la conexión será más sencilla. Lo explicamos en [qué es MCP](/blog/que-es-mcp).
+
+## 6. Pruébalo con casos reales
+
+Junta treinta mensajes de los que ya has recibido, con la respuesta que habría sido correcta. Incluye los difíciles: el que pregunta tres cosas a la vez, el que está enfadado, el que pide algo que no hacéis, el que intenta que se salte las normas. Pásalos todos cada vez que cambies las instrucciones. Sin esa lista irás arreglando una cosa y rompiendo otra sin enterarte.
+
+## 7. Ponlo en marcha por fases
+
+1. **Borrador.** El agente propone y una persona envía.
+2. **Lo fácil, solo.** Contesta por su cuenta los tipos de caso en los que ya no le corriges nada.
+3. **Autonomía con registro.** Actúa solo, y cada semana alguien lee una muestra.
+
+Guarda siempre qué recibió, qué decidió y qué hizo. Si contesta a clientes, tiene que [avisar de que es una IA](/blog/ai-act-chatbot-decir-que-es-ia).
+
+## Lo que cuesta mantenerlo
+
+Los precios y los horarios cambian, los modelos se actualizan y las herramientas modifican su API. Un agente sin dueño envejece en pocos meses. Pon nombre a quién lo revisa, cuánto puede gastar al mes y qué pasa si se cae. Hay más detalle en [el coste de un agente de IA en producción](/blog/coste-agente-de-ia-en-produccion).
+
+## Preguntas frecuentes
+
+### ¿Puedo crear un agente de IA sin saber programar?
+
+Una primera versión, sí, con una herramienta visual. Para que atienda a clientes o toque dinero conviene que lo revise alguien con experiencia.
+
+### ¿Se puede crear uno gratis?
+
+Para probar, sí. n8n se puede instalar gratis en un servidor propio, y muchas plataformas dan saldo de prueba. El modelo se paga por uso.
+
+### ¿Cuánto se tarda?
+
+Una demostración, un día. Uno que trabaje solo con clientes, unas semanas. En nuestros proyectos el primer sistema suele estar activo hacia la cuarta semana.
+
+### ¿Qué modelo elijo?
+
+Empieza con uno bueno para comprobar que la tarea se puede hacer. Después prueba uno más pequeño con la misma lista de casos y quédate con el más barato que los pase.
+
+### ¿Podéis enseñar a mi equipo?
+
+Sí, en la [formación en IA para empresas](/servicios/formacion-ia-empresas) se trabaja con vuestras tareas. Y si preferís que lo montemos y lo operemos nosotros, se ve en la [consultoría gratuita](/diagnostico).

@@ -1,0 +1,79 @@
+---
+title: "Qué es MCP y para qué le sirve a tu empresa"
+description: "MCP es el estándar que conecta asistentes como Claude o ChatGPT con tus programas. Qué es un servidor MCP, ejemplos, riesgos y cuándo merece la pena."
+date: "2026-12-28"
+tags: ["mcp", "model context protocol", "agentes de ia", "claude", "integraciones"]
+cluster: "agentes-ia"
+author: "Ramiro Pérez Rodero"
+linkPolicy: "follow"
+draft: false
+---
+
+MCP son las siglas de *Model Context Protocol*, un estándar abierto para conectar aplicaciones de IA, como Claude o ChatGPT, con otros programas y con tus datos. Su [documentación oficial](https://modelcontextprotocol.io/introduction) lo compara con un puerto USB-C: antes, cada asistente necesitaba un cable distinto para cada programa, y con MCP basta uno. Para una empresa significa que su asistente puede consultar el calendario, el CRM o los documentos sin que alguien programe cada conexión desde cero.
+
+Lo presentó Anthropic en noviembre de 2024 y hoy lo usan también otros fabricantes.
+
+## Cómo funciona, sin tecnicismos
+
+Hay dos lados:
+
+- **El cliente** es la aplicación de IA que usas.
+- **El servidor MCP** es la pieza que ofrece un programa para que el cliente pueda hablar con él. Le dice qué sabe hacer: «puedo buscar un contacto», «puedo crear una cita».
+
+Cuando le pides algo al asistente, mira qué ofrecen los servidores que tiene conectados, elige una acción y la usa. Un servidor puede estar en tu ordenador o en internet, y dar tres tipos de cosas: acciones, datos para leer e instrucciones ya preparadas.
+
+## Ejemplos en una empresa
+
+- Pedir a Claude que prepare la reunión de mañana y que lea el calendario, la ficha del cliente y los últimos correos.
+- Preguntar cuántas facturas vencidas hay y que consulte el programa de facturación.
+- Pedir que cree una tarea en el gestor de proyectos con el resumen de una llamada.
+
+Nosotros tenemos uno propio. Está en `https://www.rianex.es/mcp`, es público, y permite a un asistente leer nuestros servicios y pedir una consultoría. Contamos cómo lo hicimos en [preparar la web para agentes de IA](/blog/preparar-web-para-agentes-de-ia).
+
+## MCP, API y n8n: quién hace qué
+
+| | Para qué sirve | Quién decide lo que se ejecuta |
+|---|---|---|
+| API | Que un programa hable con otro | El código que alguien escribió |
+| n8n o Make | Encadenar pasos entre programas | El flujo que has dibujado |
+| MCP | Que un asistente de IA use un programa | El modelo, según lo que le pides |
+
+No se excluyen. Un servidor MCP suele llamar por dentro a la API de siempre, y n8n puede usar servidores MCP y publicar los suyos. Para un proceso que se repite igual cada día, un flujo es más barato y más predecible. MCP brilla cuando la petición cambia cada vez.
+
+## Los riesgos que hay que mirar
+
+**Los permisos.** Si conectas el correo con permiso para enviar, el asistente puede enviar. Da solo lectura mientras no haga falta más, y pide confirmación en lo que no se pueda deshacer.
+
+**Quién ha hecho el servidor.** Un servidor MCP es código de un tercero con acceso a tus datos. Usa los oficiales de cada programa y desconfía de los que aparecen en un listado sin autor conocido.
+
+**Las instrucciones escondidas.** Un correo o un documento puede llevar un texto pensado para que el asistente haga algo que no le has pedido. Se llama inyección de instrucciones, y es otro motivo para limitar permisos.
+
+**Los datos personales.** Lo que el asistente lee pasa por su proveedor. Usa cuentas de empresa con contrato de tratamiento. Hay más en [RGPD y automatización con IA](/blog/rgpd-y-automatizacion-con-ia).
+
+## Cuándo merece la pena
+
+Si tu equipo ya usa Claude o ChatGPT con cuentas de empresa, conectar el calendario, los documentos y el CRM es probablemente lo que más se nota, y muchas conexiones vienen hechas. Encargar un servidor propio tiene sentido si trabajas con un programa a medida, o si vendes software y tus clientes te lo van a pedir.
+
+Si nadie en la empresa usa un asistente a diario, empieza por ahí. En el [Kit IA](/servicios/kit-ia) dejamos las cuentas, las conexiones y las normas de uso preparadas.
+
+## Preguntas frecuentes
+
+### ¿Qué es un servidor MCP?
+
+El programa que ofrece acciones o datos a una aplicación de IA siguiendo este estándar. Puede ser de un fabricante, como el de un gestor de tareas, o hecho por ti.
+
+### ¿MCP es de Anthropic?
+
+Lo creó Anthropic, la empresa de Claude, y es de código abierto. En diciembre de 2025 lo cedió a la Agentic AI Foundation, de la Linux Foundation, así que ya no depende de una sola empresa. Lo usan aplicaciones de otros fabricantes, entre ellas ChatGPT.
+
+### ¿Hay que saber programar?
+
+Para usar una conexión que ya existe, no. Se activa desde los ajustes del asistente. Para crear un servidor propio, sí.
+
+### ¿Es gratis?
+
+El estándar sí. Pagas el asistente que uses y, si es el caso, el programa conectado o el servidor donde funcione.
+
+### ¿Sustituye a n8n o a Zapier?
+
+No. Los procesos fijos siguen mejor en un flujo. Lo comparamos en [n8n, Make o Zapier](/blog/n8n-vs-make-vs-zapier).

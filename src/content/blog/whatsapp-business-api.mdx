@@ -1,0 +1,86 @@
+---
+title: "WhatsApp Business API: precio en España, requisitos y alta"
+description: "Qué es la API de WhatsApp Business, en qué se diferencia de la app, cuánto cuesta cada mensaje en España desde octubre de 2026 y cómo darse de alta."
+date: "2026-12-28"
+tags: ["whatsapp", "whatsapp business api", "meta", "atención al cliente", "precio"]
+cluster: "agentes-ia"
+author: "Ramiro Pérez Rodero"
+linkPolicy: "follow"
+draft: false
+---
+
+La API de WhatsApp Business es la versión de WhatsApp pensada para conectarla a otros programas: un CRM, una centralita de mensajes o un agente de IA. No tiene pantalla propia y el acceso no se paga; se paga por mensaje entregado. En España, los de marketing cuestan 0,0585 € y los de utilidad, autenticación y servicio 0,0166 €, según el tarifario de Meta vigente desde el 1 de octubre de 2026 que recoge [Ona](https://ona.chat/blog/nuevos-precios-whatsapp-business-2026). Meta revisa las tarifas a menudo, así que confírmalas en su [página de precios](https://business.whatsapp.com/products/platform-pricing) antes de hacer cuentas.
+
+## App o API: cuál necesitas
+
+| | App WhatsApp Business | API de WhatsApp Business |
+|---|---|---|
+| Quién la usa | Una o pocas personas desde el móvil | Un equipo entero, desde otro programa |
+| Automatización | Bienvenida, ausencia y respuestas rápidas | Lo que programes: agenda, CRM, agente de IA |
+| Coste | Gratis | Por mensaje, más el programa que uses |
+| Envíos masivos | Listas de difusión limitadas | Plantillas aprobadas por Meta, a quien ha dado permiso |
+
+Si te escriben diez personas al día y contesta siempre la misma, quédate con la app. La API compensa cuando varias personas comparten el número, cuando quieres que la conversación quede en el CRM o cuando un sistema tiene que contestar solo.
+
+## Qué se paga
+
+Meta cobra al entregar el mensaje, según el país de quien lo recibe y la categoría:
+
+| Categoría | Para qué | España, por mensaje |
+|---|---|---|
+| Marketing | Ofertas, novedades y reactivación | 0,0585 € |
+| Utilidad | Confirmación de cita, estado de un pedido | 0,0166 € |
+| Autenticación | Códigos de verificación | 0,0166 € |
+| Servicio | Contestar a quien te ha escrito, dentro de las 24 horas | 0,0166 €, con 1.000 gratis al mes por número |
+
+La última fila es la novedad. Hasta septiembre de 2026, contestar dentro de las 24 horas era gratis. Desde el 1 de octubre se cobra a partir del mensaje 1.001 de cada mes. Las conversaciones que empiezan en un anuncio de clic a WhatsApp mantienen 72 horas sin coste, según la misma fuente. A 28 de diciembre, la página pública de Meta en español todavía decía que los mensajes de servicio no se cobran, así que mira la factura de tu cuenta, que es la que manda.
+
+Un ejemplo con esas tarifas: una clínica que manda 800 recordatorios y 1.800 respuestas al mes pagaría 13,28 € por los recordatorios y 13,28 € por las 800 respuestas que pasan de las mil gratuitas. En total, 26,56 € más IVA.
+
+A eso se suma el programa con el que la uses y, si contesta un agente de IA, el consumo del modelo.
+
+## Qué hace falta para darse de alta
+
+1. **Una cuenta de empresa en Meta** con los datos fiscales, y un método de pago.
+2. **Un número de teléfono** que pueda recibir un SMS o una llamada. Lo más limpio es uno nuevo. Si quieres usar el que ya tienes en la app, pregunta antes a tu proveedor qué pasa con el historial.
+3. **Un nombre visible** que se corresponda con tu empresa. Meta lo revisa.
+4. **La verificación de la empresa**, que se pide para subir los límites de envío.
+5. **Un programa que la maneje**: tu CRM, un proveedor de mensajería o un desarrollo propio.
+
+Pon la cuenta a nombre de tu empresa, aunque la configure otro. Si la abre tu proveedor con la suya, el día que os separéis te quedas sin número.
+
+## Las reglas que más problemas dan
+
+**La ventana de 24 horas.** Cuando un cliente te escribe tienes 24 horas para contestar con texto libre. Pasado ese tiempo solo puedes enviar plantillas aprobadas.
+
+**El permiso.** Para mandar mensajes comerciales necesitas el consentimiento de quien los recibe y una forma fácil de dejar de recibirlos. Además de la ley, lo exige Meta, que baja la calidad del número si la gente lo bloquea.
+
+**Decir que es una IA.** Si contesta un agente, tiene que avisar en el primer mensaje. Es obligatorio en la UE desde agosto de 2026 y lo explicamos en [¿tu chatbot tiene que decir que es una IA?](/blog/ai-act-chatbot-decir-que-es-ia).
+
+## Cómo pagar menos
+
+- Reserva la categoría de marketing para lo que lo es. Un recordatorio bien redactado es utilidad y cuesta menos de la tercera parte.
+- Contesta en un mensaje completo en lugar de cuatro trozos.
+- Que el agente mire los datos en el CRM antes de preguntar lo que ya sabéis.
+
+## Preguntas frecuentes
+
+### ¿La API de WhatsApp Business es gratis?
+
+El acceso sí. Los mensajes se pagan por unidad, con 1.000 mensajes de servicio gratuitos al mes por número según el tarifario de octubre de 2026.
+
+### ¿Puedo usar mi número actual?
+
+Suele poderse, con condiciones que dependen del proveedor. Pregunta antes de hacerlo qué ocurre con las conversaciones guardadas y si podrás seguir usando la app en el móvil.
+
+### ¿Puedo conectar un chatbot o un agente de IA?
+
+Sí, para eso existe. Contamos cómo se construye en [automatizar WhatsApp con n8n](/blog/automatizar-whatsapp-con-n8n), y qué puede hacer en tu caso en [chatbot para empresas](/chatbot-para-empresas).
+
+### ¿Y las herramientas que funcionan leyendo un código QR?
+
+Las que imitan WhatsApp Web sin ser oficiales incumplen las condiciones de WhatsApp y pueden acabar con el número bloqueado. Para un negocio no compensa el riesgo.
+
+### ¿Lo montáis vosotros?
+
+Sí. En el servicio de [agentes de IA para WhatsApp](/servicios/agente-ia-whatsapp) nos ocupamos del alta, las plantillas y la conexión con tu agenda y tu CRM. Para clínicas e inmobiliarias hay [ofertas con precio publicado](/ofertas), desde 2.500 € + IVA y 390 € al mes.

@@ -200,8 +200,8 @@ function consultarServicios(args: unknown): Resultado {
     iva: lang === "es" ? "Precios sin IVA." : "Prices exclude VAT.",
     todos_los_servicios:
       lang === "es"
-        ? `Las piezas de arriba son las destacadas; los 18 servicios están en ${url("/servicios", lang)}.md`
-        : `The pieces above are the highlights; all 18 services are at ${url("/servicios", lang)}.md`,
+        ? `Las piezas de arriba son las destacadas; los 19 servicios están en ${url("/servicios", lang)}.md`
+        : `The pieces above are the highlights; all 19 services are at ${url("/servicios", lang)}.md`,
     consultoria: {
       descripcion: k.close.lead,
       duracion_minutos: 30,

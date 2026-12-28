@@ -568,6 +568,17 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
 
 ## Código
 
+- [ ] **Medir hacia el 21-ene el servicio GEO y los 15 artículos del 28-dic**
+      (lista en «Hecho»): impresiones y posición de cada uno en Search
+      Console. Mirar que `/blog/que-es-un-agente-de-ia` no compita con
+      `/blog/agentes-de-ia-para-empresas-cuando-compensan`.
+
+- [ ] **Datos con caducidad en esos artículos**: tarifas de WhatsApp
+      (`whatsapp-business-api`) y planes de n8n (`precio-n8n`), cada
+      trimestre; `kit-digital-2027`, después del 1-feb-2027 (fin de la
+      consulta de Red.es) y cuando salga la convocatoria; fechas de
+      Verifactu y factura electrónica (`erp-para-pymes`) si vuelven a moverse.
+
 - [ ] **Medir hacia el 21-ene las tres páginas de compra del 28-dic**:
       `/chatbot-para-empresas`, `/agencia-de-ia` y
       `/consultoria-inteligencia-artificial`. Partida (DataForSEO, 28-dic):
@@ -695,6 +706,8 @@ Por orden de impacto:
 - [ ] **Textos legales con `noindex`** (prioridad baja).
 
 ## Hecho
+
+- **Servicio GEO y 15 artículos de keywords sin publicar (28-dic).** `/servicios/agencia-geo` (ES y EN), sin caso publicado ni garantía de resultado y con precio a medida. Artículos solo en castellano, porque el volumen medido es de España: gestion-documental-con-ia, crm-para-pymes, erp-para-pymes, whatsapp-business-api, captacion-de-clientes, ia-para-abogados, que-es-un-agente-de-ia, como-crear-un-agente-de-ia, cuadro-de-mando, embudo-de-ventas, que-es-mcp, precio-n8n, kit-digital-2027, crear-pagina-web-con-ia y vision-artificial-empresas. Enlaces de entrada desde artículos ya publicados, sin tocar sus fechas. Rianex no puede anunciarse como agente digitalizador hasta que Red.es resuelva la adhesión: no decirlo en la web.
 
 - **Artículo «Formación en IA obligatoria» (28-dic, PR #256).** Prioridad 2 del informe de keywords del 28-dic. `/blog/formacion-ia-obligatoria-empresas`, ES y EN: artículo 4 del Reglamento de IA antes y después del Ómnibus (texto literal del BOE), qué no exige, sanciones, plan para pyme y FUNDAE. Enlaces de entrada desde ChatGPT/Claude/Copilot, chatbot y AI Act, y la página de formación. **Revisar** si se vuelve a presentar la ley española de IA (el proyecto caducó con la disolución de las Cortes). Medir en GSC hacia el 21-ene.
 
