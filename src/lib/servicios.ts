@@ -51,6 +51,8 @@ type FlowStep = { label: string; text: string };
 export type ServicioDetalle = {
   /** Title para la SERP, sin la marca (la añade pageMetadata). */
   seoTitle: string;
+  /** H1 de la ficha si no es el nombre del servicio, que sale en menús y enlaces. */
+  h1?: string;
   metaDescription: string;
   /** Respuesta directa de 40-70 palabras: que es y como lo hacemos. */
   answer: string;
@@ -784,6 +786,7 @@ export const SERVICIOS: Record<string, Servicio> = {
     ],
     es: {
       seoTitle: "Agencia de email marketing automatizado",
+      h1: "Agencia de email marketing automatizado",
       metaDescription:
         "Agencia de email marketing que lo monta en tu CRM: newsletters, nurturing y reactivación para tus contactos, con el dominio autenticado y precio cerrado.",
       answer:
@@ -847,6 +850,7 @@ export const SERVICIOS: Record<string, Servicio> = {
     },
     en: {
       seoTitle: "Automated email marketing agency",
+      h1: "Automated email marketing agency",
       metaDescription:
         "An email marketing agency that builds it in your CRM: newsletters, nurturing and reactivation sequences for your own contacts, at a fixed price.",
       answer:
@@ -2261,7 +2265,7 @@ export const SERVICIOS: Record<string, Servicio> = {
       metaDescription:
         "Configuramos Claude o ChatGPT para tu empresa, un asistente con vuestros documentos, plantillas por puesto y una guía de uso, y formamos al equipo.",
       answer:
-        "El Kit IA es un paquete cerrado para que tu equipo use la IA en su trabajo diario con orden. Configuramos Claude o ChatGPT con cuentas de empresa, montamos un asistente que responde con vuestros documentos, dejamos plantillas por puesto y una guía de qué datos se pueden usar, y formamos al equipo. Es el primer paso antes de automatizar procesos.",
+        "El Kit IA es un paquete cerrado para que tu equipo use la IA en su trabajo diario: Claude o ChatGPT con cuentas de empresa, un asistente que responde con vuestros documentos, plantillas por puesto y formación. También dejamos por escrito qué datos se pueden usar y cuáles no. Es el primer paso antes de automatizar procesos.",
       outcomes: [
         "Todo el equipo usando IA con cuentas de empresa, no personales",
         "Respuestas al momento sobre vuestros propios documentos",
@@ -2316,7 +2320,7 @@ export const SERVICIOS: Record<string, Servicio> = {
       metaDescription:
         "We set up Claude or ChatGPT for your company, an assistant that answers from your documents, templates for each role and usage rules, and train the team.",
       answer:
-        "The AI Kit is a fixed-scope package so your team uses AI in their daily work, properly. We set up Claude or ChatGPT with company accounts, build an assistant that answers from your documents, leave templates for each role and a guide on which data can be used, and train the team. It is the first step before automating processes.",
+        "The AI Kit is a fixed-scope package so your team uses AI in their daily work: Claude or ChatGPT on company accounts, an assistant that answers from your documents, templates for each role and training. We also put in writing which data can and cannot be used. It is the first step before automating processes.",
       outcomes: [
         "The whole team using AI on company accounts, not personal ones",
         "Instant answers from your own documents",

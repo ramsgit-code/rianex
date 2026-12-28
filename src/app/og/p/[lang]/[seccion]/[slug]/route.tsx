@@ -35,7 +35,7 @@ export async function GET(
   const s = SECCIONES[seccion as Seccion];
   const l = (lang === "en" ? "en" : "es") as Lang;
   const d = s?.get(slug, l);
-  // Los servicios no tienen h1 propio: su titular es el seoTitle.
-  const titulo = d ? ("h1" in d ? d.h1 : d.seoTitle) : "Rianex";
+  // Casi ningún servicio tiene h1 propio: su titular es el seoTitle.
+  const titulo = d ? (("h1" in d && d.h1) || d.seoTitle) : "Rianex";
   return tarjetaSocial(titulo, s ? s.etiqueta[l] : "Rianex");
 }
