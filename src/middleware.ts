@@ -26,6 +26,9 @@ function rutaMarkdown(pathname: string): string | null {
   if (!en && path === "/consultoria-ia-avila") return `/md/es/fichas/provincias/avila`;
   const prov = !en && path.match(/^\/automatizacion-ia-([a-z-]+)$/);
   if (prov) return `/md/es/fichas/provincias/${prov[1] === "castilla-y-leon" ? "castilla-y-leon" : prov[1]}`;
+  // Chatbot, agencia de IA y consultoría: solo en castellano.
+  const clave = !en && path.match(/^\/(chatbot-para-empresas|agencia-de-ia|consultoria-inteligencia-artificial)$/);
+  if (clave) return `/md/es/fichas/paginas/${clave[1]}`;
   const blog = path.match(/^\/blog\/([a-z0-9-]+)$/);
   if (blog) return `/md/${lang}/${blog[1]}`;
   const ficha = path.match(/^\/(servicios|soluciones|casos-de-exito)\/([a-z0-9-]+)$/);
@@ -81,6 +84,9 @@ export const config = {
     "/en/agentes-ia",
     "/automatizacion-ia-:resto",
     "/consultoria-ia-avila",
+    "/chatbot-para-empresas",
+    "/agencia-de-ia",
+    "/consultoria-inteligencia-artificial",
     "/blog/:slug",
     "/en/blog/:slug",
     "/servicios/:slug",

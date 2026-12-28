@@ -7,6 +7,7 @@ import { LEGAL_ROUTES } from "@/lib/i18n";
 import { LASTMOD } from "@/lib/lastmod";
 import { PROVINCIA_PATH, PROVINCIA_SLUGS, CYL_PATH } from "@/lib/provincias";
 import { AGENTES_PATH } from "@/lib/agentes";
+import { PAGINA_CLAVE_PATHS } from "@/lib/paginas-clave";
 
 const BASE_URL = "https://www.rianex.es";
 
@@ -116,6 +117,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     },
     ...bilingual(AGENTES_PATH, day("2026-12-21"), 0.8),
+    // Chatbot, agencia de IA y consultoría (28-dic-2026), solo en castellano.
+    ...PAGINA_CLAVE_PATHS.map((path) => ({
+      url: `${BASE_URL}${path}`,
+      lastModified: day(LASTMOD.paginasClave),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
     // Páginas locales de Castilla y León (21-dic-2026), solo en castellano.
     ...[CYL_PATH, ...PROVINCIA_SLUGS.map(PROVINCIA_PATH)].map((path) => ({
       url: `${BASE_URL}${path}`,
