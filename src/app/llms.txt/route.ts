@@ -48,7 +48,8 @@ Actualizado: __FECHA__.
 Pymes y empresas medianas B2B que quieren automatizar con IA procesos que hoy
 se hacen a mano y captar clientes de forma sistemática. Sectores con página
 propia: agencias de marketing, empresas de eventos, clínicas, academias,
-inmobiliarias, negocios con cita previa, e industria y logística.
+inmobiliarias, negocios con cita previa, industria y logística, y gestorías y
+asesorías.
 
 ## Qué hacemos
 Servicios por resultados: cuatro trabajos que hacemos y operamos por el cliente. Las fichas de cada uno
@@ -178,7 +179,7 @@ export async function GET() {
 - [Inicio](${BASE_URL}/): qué automatizamos y cómo
 - [Servicios](${BASE_URL}/servicios): todos los servicios en detalle
 - [Ofertas cerradas](${BASE_URL}/ofertas): diez trabajos con alcance, plazo y precio publicados
-- [Soluciones por sector](${BASE_URL}/soluciones): agencias de marketing, eventos, clínicas, academias, inmobiliarias, negocios con cita previa e industria y logística
+- [Soluciones por sector](${BASE_URL}/soluciones): agencias de marketing, eventos, clínicas, academias, inmobiliarias, negocios con cita previa, industria y logística, y gestorías y asesorías
 - [Agentes de IA por producto](${BASE_URL}/agentes-ia): Rianex Growth, Ops, Care, Industry, Resto y Legal (en inglés: ${BASE_URL}/en/agentes-ia)
 - [Automatización con IA en Castilla y León](${BASE_URL}/automatizacion-ia-castilla-y-leon): páginas por provincia, desde Ávila. Provincias: [Burgos](${BASE_URL}/automatizacion-ia-burgos), [Valladolid](${BASE_URL}/automatizacion-ia-valladolid), [León](${BASE_URL}/automatizacion-ia-leon), [Salamanca](${BASE_URL}/automatizacion-ia-salamanca), [Segovia](${BASE_URL}/automatizacion-ia-segovia), [Palencia](${BASE_URL}/automatizacion-ia-palencia), [Zamora](${BASE_URL}/automatizacion-ia-zamora) y [Soria](${BASE_URL}/automatizacion-ia-soria)
 ${PAGINAS_CLAVE.map((p) => `- [${p.nombre}](${BASE_URL}/${p.slug}): ${p.metaDescription}`).join("\n")}

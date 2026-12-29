@@ -1241,6 +1241,198 @@ export const SECTORES: Record<string, Sector> = {
       ],
     },
   },
+  // Gestorías (29-dic-2026, radar del 28-dic): sin caso de cliente del sector, y
+  // asi se dice. La prueba es el clasificador de Eventos Barcelona. El precio de
+  // adaptarlo a clientes y trimestres no esta validado: se da el de la oferta y
+  // el de un proyecto a medida, nunca uno propio. /blog/ia-para-gestorias-y-
+  // asesorias explica; esta pagina vende.
+  "asesorias-gestorias": {
+    index: 7,
+    services: ["automatizacion-procesos-ia", "implementacion-crm-gohighlevel", "kit-ia", "formacion-ia-empresas"],
+    posts: [
+      "ia-para-gestorias-y-asesorias",
+      "clasificar-correo-con-ia",
+      "automatizar-facturas-con-ia",
+      "extraer-datos-pdf-con-ia",
+      "rgpd-y-automatizacion-con-ia",
+    ],
+    es: {
+      seoTitle: "Automatización con IA para gestorías y asesorías",
+      metaDescription:
+        "Reclamamos los documentos que faltan, leemos lo que llega al buzón y lo dejamos en la carpeta de cada cliente y trimestre, sin cambiar tu programa.",
+      h1: "Automatización con IA para gestorías y asesorías",
+      answer:
+        "Montamos para tu gestoría el sistema que reclama a cada cliente los documentos que le faltan y archiva los que llegan. Lee el buzón, reconoce de qué cliente y de qué trimestre es cada documento, lo deja en su carpeta y avisa de lo que sigue pendiente antes de cada plazo. Los asientos, las nóminas y los modelos se quedan en el programa que ya usas, y el criterio y la presentación son de una persona. Después lo operamos nosotros y cada mes ves cuántos documentos entraron solos y cuántos hubo que revisar.",
+      example: {
+        title: "Así se ve el trimestre a diez días del plazo",
+        label: "Panel de documentación · datos de ejemplo",
+        head: ["Cliente", "Ha llegado", "Falta", "Avisos"],
+        rows: [
+          ["Cliente A", "Emitidas, recibidas, banco", "Nada", "0"],
+          ["Cliente B", "Emitidas, recibidas", "Extracto de diciembre", "2"],
+          ["Cliente C", "Emitidas", "Recibidas y extractos", "3"],
+        ],
+        outcome: {
+          label: "Lo que recibe el equipo",
+          text: "«El cliente C lleva tres avisos sin contestar: toca llamarle. En el correo de ayer del cliente B hay un PDF que no se lee bien; está apartado para que alguien lo mire.»",
+        },
+        note: "Datos de ejemplo, no de un cliente.",
+      },
+      painsTitle: "Dónde se va el trimestre",
+      pains: [
+        { title: "Pedir lo mismo tres veces", desc: "Facturas, extractos y contratos se reclaman uno a uno, por correo y por teléfono, y nadie tiene a la vista qué cliente va tarde." },
+        { title: "Adjuntos sin nombre", desc: "Llega un correo con siete PDF desde una dirección personal y alguien tiene que averiguar de quién son, de qué trimestre y dónde van." },
+        { title: "El buzón común", desc: "Fiscal, laboral, contable y avisos de la Administración entran por el mismo sitio, y una persona dedica parte de la mañana a repartirlos." },
+        { title: "Todo cae en las mismas semanas", desc: "Los cierres de enero, abril, julio y octubre juntan a todos los clientes a la vez, y lo que llega el último día se contabiliza con prisa." },
+      ],
+      automationsTitle: "Qué automatizamos",
+      automations: [
+        { title: "Reclamar la documentación que falta", desc: "Cada cliente tiene su lista. El sistema sabe qué ha llegado, pide solo lo que falta, lo repite antes de cada plazo y avisa cuando toca llamar. Son reglas y avisos; casi no lleva IA." },
+        { title: "Leer y archivar lo que llega", desc: "La IA reconoce qué es cada documento, de qué cliente y de qué trimestre, y lo deja en su carpeta con un nombre que se entiende. Lo ilegible o dudoso se aparta para una persona." },
+        { title: "Repartir el correo", desc: "Cada mensaje, etiquetado por cliente y por tema (fiscal, laboral o contable), con su tarea abierta a quien lo lleva." },
+        { title: "Respuestas en borrador", desc: "«¿Qué te tengo que mandar?», «¿me ha salido a pagar?». La IA prepara la respuesta con los datos del expediente y una persona la revisa y la envía." },
+        { title: "Aviso de notificaciones y plazos", desc: "Aviso cuando hay una notificación electrónica nueva, con cliente, organismo y fecha límite. El sistema no la abre: abrirla la da por notificada, y eso lo decide una persona." },
+        { title: "Alta de un cliente nuevo", desc: "Un formulario recoge los datos, crea la ficha y la carpeta, y prepara el encargo y la lista de documentos que hay que pedir." },
+      ],
+      background: {
+        title: "De dónde sale el método",
+        items: [
+          { title: "Un buzón leído con IA", desc: "En Eventos Barcelona, la IA que lee su correo creó 17 de las 50 oportunidades nuevas en 7 semanas." },
+          { title: "Probado con correos reales", desc: "Ese flujo tiene 211 casos de prueba, que se pasan antes de cada cambio." },
+          { title: "En servidor propio", desc: "El modelo que lee el correo está en un servidor propio, así que los mensajes no salen a un proveedor de IA externo." },
+        ],
+        note: "Eventos Barcelona es una empresa de eventos. Todavía no tenemos publicado un caso de una gestoría: el mecanismo es el mismo y cambian las etiquetas, las carpetas y los plazos.",
+      },
+      care: {
+        title: "Lo que hay que tocar con cuidado",
+        items: [
+          "Los datos son de tus clientes y tú los tratas por encargo suyo. Antes de empezar, su autorización tiene que cubrirnos como subencargados, y a cualquier otro proveedor que vaya a ver sus datos.",
+          "El sistema no abre notificaciones electrónicas ni presenta modelos: lo hace una persona.",
+          "Ninguna nómina ni documento sale hacia un cliente sin que alguien confirme el destinatario.",
+          "Las consultas fiscales no se contestan de memoria: o el borrador enlaza la norma, o lo escribe una persona.",
+        ],
+      },
+      metricsTitle: "Qué medimos",
+      metrics: [
+        "Cuántas veces hay que pedir cada documento, y a qué clientes.",
+        "Con cuántos días de margen llega la documentación antes de cada plazo.",
+        "Qué parte de los documentos se archiva sola y qué parte necesita a una persona.",
+        "Horas al mes que se van en reclamar papeles y repartir correo, antes y después.",
+      ],
+      timeline:
+        "Entre 4 y 8 semanas para un proyecto a medida, y 3-4 semanas para el clasificador de correo. No conviene estrenar nada en pleno cierre: enero sirve para medir, y si se monta en febrero y marzo puede estar en marcha antes del plazo del 20 de abril.",
+      faqs: [
+        {
+          q: "¿Tenemos que cambiar de programa de contabilidad?",
+          a: "No. Trabajamos alrededor del que ya usas. Lo que se puede conectar depende de si tiene API o importa ficheros, y eso se mira antes de dar un precio. Si tu programa ya lee facturas y propone asientos, te diremos que uses eso y no lo montaremos otra vez.",
+        },
+        {
+          q: "¿Los documentos de nuestros clientes pasan por ChatGPT?",
+          a: "Con el clasificador de correo en servidor propio, no: el modelo de IA lee los mensajes en ese servidor y no salen a un proveedor de IA externo. Si alguna tarea necesita otro modelo, te decimos cuál es, dónde guarda los datos y qué contrato hay que firmar antes de usarlo.",
+        },
+        {
+          q: "¿Necesitamos permiso de nuestros clientes?",
+          a: "Sí, si alguien más va a tratar sus datos por cuenta vuestra, y eso nos incluye a nosotros. El artículo 28 del RGPD pide autorización previa y por escrito, que puede ser específica o general. Mira qué dice tu contrato de encargo y confírmalo con tu delegado de protección de datos.",
+        },
+        {
+          q: "¿A partir de qué tamaño compensa?",
+          a: "Depende de cuántos correos y documentos entren, más que del número de personas. Con unos 60 correos al día en el buzón común, las horas de repartirlos no pagan la cuota del clasificador, así que ahí se empieza por reclamar la documentación. En la consultoría hacemos la cuenta con tus números, y si no sale te lo decimos.",
+        },
+        {
+          q: "¿Cuánto cuesta?",
+          a: "El clasificador de correo con IA en servidor propio cuesta desde 4.500 € + IVA de implantación y 450 € al mes + IVA de operación. Esa oferta clasifica el correo y lo lleva al CRM; archivar por cliente y trimestre y reclamar lo que falta es una adaptación que se presupuesta aparte. Un proyecto a medida va de 5.000 € a 25.000 €. El precio exacto se confirma por escrito tras la consultoría gratuita.",
+        },
+      ],
+    },
+    en: {
+      seoTitle: "AI automation for accounting firms in Spain",
+      metaDescription:
+        "We chase missing documents, read what reaches the inbox and file it by client and quarter, without changing the accounting software your firm already uses.",
+      h1: "AI automation for accounting and advisory firms",
+      answer:
+        "We build your firm the system that asks each client for the documents they are missing and files the ones that arrive. It reads the inbox, works out which client and which quarter each document belongs to, puts it in the right folder and flags what is still pending before each deadline. Entries, payroll and tax forms stay in the software you already use, and judgement and filing stay with a person. Then we run it, and every month you see how many documents were filed on their own and how many needed a review.",
+      example: {
+        title: "What the quarter looks like ten days before the deadline",
+        label: "Document panel · sample data",
+        head: ["Client", "Received", "Missing", "Reminders"],
+        rows: [
+          ["Client A", "Sales, purchases, bank", "Nothing", "0"],
+          ["Client B", "Sales, purchases", "December statement", "2"],
+          ["Client C", "Sales", "Purchases and statements", "3"],
+        ],
+        outcome: {
+          label: "What the team receives",
+          text: "“Client C has had three reminders without replying: time to call. Yesterday's email from client B has a PDF that cannot be read properly; it has been set aside for someone to check.”",
+        },
+        note: "Sample data, not from a client.",
+      },
+      painsTitle: "Where the quarter goes",
+      pains: [
+        { title: "Asking for the same thing three times", desc: "Invoices, statements and contracts are chased one by one, by email and by phone, and nobody can see at a glance which client is running late." },
+        { title: "Attachments with no name", desc: "An email with seven PDFs arrives from a personal address, and someone has to work out whose they are, which quarter they belong to and where they go." },
+        { title: "The shared inbox", desc: "Tax, payroll, bookkeeping and official notices all come in through the same place, and someone spends part of the morning handing them out." },
+        { title: "Everything lands in the same weeks", desc: "The January, April, July and October closings bring every client in at once, and whatever arrives on the last day gets booked in a hurry." },
+      ],
+      automationsTitle: "What we automate",
+      automations: [
+        { title: "Chasing missing documents", desc: "Each client has a list. The system knows what has arrived, asks only for what is missing, repeats it before each deadline and tells you when it is time to call. It is rules and reminders, with hardly any AI." },
+        { title: "Reading and filing what arrives", desc: "AI works out what each document is, which client and which quarter it belongs to, and files it under a name that makes sense. Anything illegible or doubtful is set aside for a person." },
+        { title: "Handing out the email", desc: "Every message tagged by client and by topic (tax, payroll or bookkeeping), with a task opened for whoever handles it." },
+        { title: "Draft replies", desc: "“What do I have to send you?”, “do I have to pay this quarter?”. AI prepares the reply from the client's file and a person reviews and sends it." },
+        { title: "Alerts for notices and deadlines", desc: "An alert when there is a new electronic notice, with client, authority and deadline. The system does not open it: opening it counts as being served, and that is a person's decision." },
+        { title: "Onboarding a new client", desc: "A form collects the details, creates the record and the folder, and prepares the engagement letter and the list of documents to request." },
+      ],
+      background: {
+        title: "Where the method comes from",
+        items: [
+          { title: "An inbox read by AI", desc: "At Eventos Barcelona, the AI that reads its email created 17 of the 50 new opportunities in 7 weeks." },
+          { title: "Tested on real emails", desc: "That flow has 211 test cases, which run before every change." },
+          { title: "On its own server", desc: "The model that reads the email runs on its own server, so messages never go to an outside AI provider." },
+        ],
+        note: "Eventos Barcelona is an events company. We have not published a case from an accounting firm yet: the mechanism is the same, and the labels, folders and deadlines change.",
+      },
+      care: {
+        title: "What needs careful handling",
+        items: [
+          "The data belongs to your clients and you process it on their behalf. Before we start, their authorisation has to cover us as sub-processors, and any other provider that will see their data.",
+          "The system does not open electronic notices or file tax forms: a person does.",
+          "No payslip or document goes out to a client until someone confirms the recipient.",
+          "Tax questions are not answered from memory: either the draft links to the rule, or a person writes it.",
+        ],
+      },
+      metricsTitle: "What we measure",
+      metrics: [
+        "How many times each document has to be requested, and from which clients.",
+        "How many days before each deadline the documents arrive.",
+        "What share of documents is filed automatically and what share needs a person.",
+        "Hours a month spent chasing paperwork and handing out email, before and after.",
+      ],
+      timeline:
+        "Between 4 and 8 weeks for a custom project, and 3-4 weeks for the email classifier. It is best not to launch anything in the middle of a closing: January is for measuring, and if it is built in February and March it can be running before the 20 April deadline.",
+      faqs: [
+        {
+          q: "Do we have to change our accounting software?",
+          a: "No. We work around the one you already use. What can be connected depends on whether it has an API or imports files, and we check that before giving a price. If your software already reads invoices and proposes entries, we will tell you to use that rather than build it again.",
+        },
+        {
+          q: "Do our clients' documents go through ChatGPT?",
+          a: "Not with the email classifier on your own server: the AI model reads the messages on that server and they never go to an outside AI provider. If a task needs another model, we tell you which one, where it stores the data and what contract has to be signed before using it.",
+        },
+        {
+          q: "Do we need our clients' permission?",
+          a: "Yes, if someone else is going to process their data on your behalf, and that includes us. Article 28 of the GDPR requires prior written authorisation, which can be specific or general. Check what your data processing agreement says and confirm it with your data protection officer.",
+        },
+        {
+          q: "What size does it start to pay off at?",
+          a: "It depends on how many emails and documents come in, more than on headcount. With around 60 emails a day in the shared inbox, the hours spent handing them out do not cover the classifier's monthly fee, so there we start with chasing documents. In the consultation we do the sums with your numbers, and if they do not add up we say so.",
+        },
+        {
+          q: "How much does it cost?",
+          a: "The AI email classifier on your own server costs from €4,500 + VAT to implement and €450 a month + VAT to run. That offer classifies email and takes it to the CRM; filing by client and quarter and chasing what is missing is an adaptation quoted separately. A custom project runs from €5,000 to €25,000. The exact price is confirmed in writing after the free consultation.",
+        },
+      ],
+    },
+  },
 };
 
 export const SECTOR_SLUGS = Object.keys(SECTORES);
