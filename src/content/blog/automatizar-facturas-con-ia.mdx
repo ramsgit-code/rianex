@@ -2,6 +2,7 @@
 title: "Automatizar facturas con IA: el flujo, no otro programa"
 description: "Automatizar facturas con IA no es cambiar de programa: es montar el flujo que lee, comprueba y registra cada factura de proveedor en lo que ya usas."
 date: "2026-12-23"
+updated: "2026-12-29"
 tags: ["automatización", "ia", "facturas", "contabilidad", "verifactu", "factura electrónica"]
 cluster: "automatizacion-ia"
 author: "Ramiro Pérez Rodero"
@@ -34,6 +35,14 @@ Un flujo de procesamiento de facturas tiene cinco tramos. No hace falta entender
 **Registro.** Lo aprobado entra en el programa de contabilidad o el ERP: Holded, Sage, A3, Odoo, el que uses, por su API o por el método de importación que ofrezca. Queda el asiento, el archivo y el rastro de quién aprobó qué y cuándo.
 
 El resultado no es que desaparezca la persona. Es que deja de teclear y pasa a revisar excepciones. De abrir cien PDF al mes a mirar los diez que el sistema marca.
+
+## OCR de facturas: qué hace y dónde se queda corto
+
+El OCR convierte la imagen de una factura en texto. Es el primer paso de la lectura cuando la factura llega escaneada o en foto. Por sí solo devuelve letras y números, sin saber cuál es el total y cuál el teléfono del proveedor.
+
+Los programas de OCR de facturas añaden plantillas: a cada proveedor se le marca dónde está el importe, la fecha y el NIF. Funciona bien con pocos proveedores que no cambian el diseño. Un modelo de IA busca el dato por lo que significa, así que aguanta mejor los formatos nuevos. A cambio puede leer mal con total seguridad, y por eso va siempre seguido de la comprobación.
+
+Si el PDF ya lleva el texto dentro, el OCR no hace falta. Y cuando la factura llegue en formato electrónico, los datos vendrán en sus campos.
 
 ## ¿Comprar un programa con IA o montar un flujo a medida?
 
@@ -80,6 +89,10 @@ El mecanismo de leer un correo y convertirlo en un dato limpio dentro de tu sist
 Si recibes muchas facturas de proveedores y quieres ver qué parte se puede automatizar en tu caso, el primer paso es una consultoría gratuita de 30 minutos. Dibujamos tu proceso, te decimos qué automatizar primero y cuánto costaría, y el mapa te lo quedas aunque no trabajemos juntos. Puedes verlo también en nuestro servicio de [automatización de procesos con IA](/servicios/automatizacion-procesos-ia), y cuando la herramienta que hace falta no existe, la [desarrollamos a medida](/servicios/desarrollo-software-a-medida). Estamos en Ávila y trabajamos con empresas de toda España; lo que hacemos en cada provincia de la comunidad está en [automatización con IA en Castilla y León](/automatizacion-ia-castilla-y-leon).
 
 ## Preguntas frecuentes
+
+### ¿Qué es el OCR de facturas?
+
+La tecnología que pasa a texto una factura escaneada o fotografiada. Los programas que se venden con ese nombre suelen incluir también la extracción de los campos: proveedor, fecha, base, IVA y total.
 
 ### ¿Qué facturas se pueden automatizar, las que emito o las que recibo?
 

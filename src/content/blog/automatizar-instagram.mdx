@@ -1,0 +1,89 @@
+---
+title: "Automatizar Instagram: qué permite Meta y qué evitar"
+description: "Cómo automatizar los mensajes y comentarios de Instagram con la API oficial: la ventana de 24 horas, la respuesta privada, qué evitar y cómo conectarlo al CRM."
+date: "2026-12-29"
+tags: ["automatizar instagram", "instagram", "mensajes", "crm", "captacion"]
+cluster: "captacion"
+author: "Ramiro Pérez Rodero"
+linkPolicy: "follow"
+draft: false
+---
+
+Se puede automatizar Instagram sin arriesgar la cuenta si usas la API oficial de Meta. Permite contestar mensajes directos, enviar un mensaje privado a quien comenta una publicación y programar contenido. Seguir cuentas en masa, repartir «me gusta» o escribir a gente que no te ha hablado queda fuera, y las herramientas que lo ofrecen suelen pedirte la contraseña.
+
+Las reglas de este artículo salen de la [documentación de mensajería de Instagram](https://developers.facebook.com/documentation/business-messaging/instagram-messaging/overview) y de la [política de Meta](https://developers.facebook.com/documentation/business-messaging/messenger-platform/policy), consultadas el 29 de diciembre de 2026.
+
+## Qué se puede automatizar
+
+| Acción | ¿Se puede? | Condición |
+|---|---|---|
+| Contestar un mensaje directo | Sí | Dentro del plazo para responder, que suele ser de 24 horas |
+| Escribir en privado a quien comenta | Sí | Un solo mensaje, en los 7 días siguientes al comentario |
+| Seguir la conversación tras ese mensaje | Sí | Solo si la persona contesta |
+| Programar publicaciones | Sí | Con Meta Business Suite o un programa conectado a la API |
+| Escribir en frío a desconocidos | No | La persona tiene que haber iniciado el contacto |
+
+Hace falta una cuenta profesional, de empresa o de creador, conectada a una página de Facebook en la modalidad que describe esa documentación.
+
+## La ventana de 24 horas
+
+Cuando alguien te escribe, se abre un plazo para contestarle. Lo normal son 24 horas desde su mensaje. Si llegó pulsando un anuncio que abre el chat, puede durar hasta 7 días. Dentro del plazo puedes incluir una oferta. Fuera, un sistema automático no puede escribirle.
+
+Hay una excepción para personas: con la etiqueta de agente humano, alguien del equipo puede contestar a mano durante 7 días. No sirve para que lo haga el bot.
+
+La consecuencia práctica es sencilla. Si el contacto interesa, pídele pronto otro canal, como el teléfono o el correo, y explícale para qué lo usarás.
+
+## El comentario que abre una conversación
+
+Es la automatización más útil para captar. Publicas un vídeo y dices «comenta GUÍA y te la envío». Quien comenta recibe un mensaje privado con el enlace.
+
+Tres detalles que se pasan por alto:
+
+- El mensaje solo se puede enviar **una vez** por comentario. Si no contesta, ahí acaba.
+- Si la persona no te sigue, llega a la carpeta de **solicitudes**. Contesta también en público para que lo busque.
+- En un directo, la respuesta privada solo se puede mandar **mientras dura la emisión**.
+
+## Un flujo sencillo para una pyme
+
+1. Alguien comenta o escribe.
+2. Recibe una respuesta corta con lo que pidió y una pregunta: qué necesita.
+3. Si contesta, se crea su ficha en el [CRM](/blog/que-es-un-crm), con la publicación de la que viene.
+4. Las dudas frecuentes se responden solas. Lo demás avisa a una persona.
+5. Quien pide presupuesto pasa a una fase de venta, con tarea y fecha.
+
+El paso tres marca la diferencia entre contestar rápido y vender. Sin ficha, la conversación se pierde en la bandeja. Con ella puedes seguir el resto del [embudo de ventas](/blog/embudo-de-ventas).
+
+## Reglas para no molestar
+
+- **Di que es automático.** Meta exige avisar cuando lo pide la ley y lo recomienda siempre. En Europa, si contesta una IA, el aviso es obligatorio: lo contamos en [tu chatbot tiene que decir que es una IA](/blog/ai-act-chatbot-decir-que-es-ia).
+- **Ofrece hablar con una persona** desde el primer mensaje.
+- **Una pregunta cada vez.** Un formulario de seis campos en un chat no lo termina nadie.
+- **Para cuando te lo pidan**, sin mandar un último intento.
+
+## Lo que no conviene hacer
+
+No des tu contraseña a una herramienta que promete seguidores. Trabaja imitando tus clics, incumple las normas de la plataforma y te puede costar la cuenta. Una conexión legítima te manda a una pantalla de Meta donde autorizas permisos concretos, y los puedes retirar cuando quieras.
+
+Tampoco compres listas de perfiles ni extraigas datos de seguidores ajenos. Además de las normas de Instagram, entra en juego el RGPD.
+
+## Preguntas frecuentes
+
+### ¿Puedo automatizar los mensajes de Instagram gratis?
+
+En parte. Meta Business Suite incluye respuestas automáticas básicas. Para conectarlas con un CRM o usar IA hace falta un programa de pago o un desarrollo.
+
+### ¿Instagram me puede bloquear por automatizar?
+
+Con la API oficial y dentro de sus reglas, el riesgo es bajo. Con programas que entran con tu contraseña y simulan clics, es alto.
+
+### ¿Puede contestar una IA?
+
+Sí. Conviene darle la información escrita de tu negocio, decirle qué no puede prometer y dejar que pase la conversación a una persona.
+
+### ¿Instagram o WhatsApp?
+
+Instagram sirve para que te descubran y WhatsApp para cerrar. Muchos negocios contestan en el primero y piden continuar en el segundo. Si es tu caso, mira [cómo automatizar WhatsApp con n8n](/blog/automatizar-whatsapp-con-n8n).
+
+### ¿Se puede conectar con GoHighLevel?
+
+Sí. Los mensajes de Instagram entran en su bandeja junto con los demás canales, y se pueden crear automatizaciones a partir de ellos. Lo configuramos en la [implantación de CRM](/servicios/implementacion-crm-gohighlevel).

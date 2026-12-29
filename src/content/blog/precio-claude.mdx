@@ -1,0 +1,85 @@
+---
+title: "Precio de Claude: qué cuesta cada plan y cuál te conviene"
+description: "Cuánto cuesta Claude en diciembre de 2026: planes Free, Pro, Max, Ultra, Team y Enterprise, qué incluye cada uno, precio de la API y cuál elegir."
+date: "2026-12-29"
+tags: ["claude", "precio claude", "anthropic", "planes", "ia"]
+cluster: "automatizacion-ia"
+author: "Ramiro Pérez Rodero"
+linkPolicy: "follow"
+draft: false
+---
+
+Claude tiene un plan gratuito y varios de pago. **Pro cuesta 20 $ al mes**, o 200 $ si pagas el año entero, que salen a unos 17 $ al mes. Max cuesta 100 $ al mes y Ultra, 200 $. Para equipos, Team empieza en 20 $ por persona y mes con pago anual. Los precios están en dólares y sin impuestos, también en la versión española de la web.
+
+Son los importes de la [página de precios de Claude](https://claude.com/es/pricing) a 29 de diciembre de 2026. Cambian con frecuencia, así que confírmalos antes de pagar.
+
+## Planes para una persona
+
+| Plan | Precio al mes | Uso | Para quién |
+|---|---|---|---|
+| Free | 0 $ | Limitado, cada 5 horas y cada semana | Probar y consultas sueltas |
+| Pro | 20 $, o 200 $ al año | Más que Free | Uso diario en el trabajo |
+| Max | 100 $ | 5 veces el de Pro | Quien trabaja con Claude toda la jornada |
+| Ultra | 200 $ | 10 veces el de Pro por semana, sin límite de 5 horas en cuentas verificadas | Tareas muy largas |
+
+El plan gratuito ya permite buscar en la web, crear archivos y conectar aplicaciones. Con Pro se añaden, entre otras cosas, Claude Code para programar, la extensión de Chrome, el uso dentro de Microsoft 365, las tareas programadas y el modelo Opus. Fable, el modelo más caro, va aparte en Pro, con créditos de uso, y entra en Max y en Ultra hasta la mitad del límite semanal.
+
+## Planes para empresas
+
+| Plan | Precio por persona y mes | Personas | Qué añade |
+|---|---|---|---|
+| Team, puesto estándar | 20 $ anual o 25 $ mensual | De 2 a 150 | Facturación central, inicio de sesión único y búsqueda en los documentos de la empresa |
+| Team, puesto prémium | 100 $ anual o 125 $ mensual | De 2 a 150 | 5 veces más uso que el estándar |
+| Enterprise | 20 $ anual, más el uso a precio de API | Desde 20 | Registros de auditoría, permisos por función y control de cuánto se guardan los datos |
+
+En Team se pueden mezclar puestos de los dos tipos, así que nadie obliga a pagar el prémium para todos.
+
+La diferencia que más importa a una empresa está en los datos. En los planes individuales puedes desactivar que tus conversaciones se usen para entrenar los modelos. En Team y Enterprise ese uso viene desactivado de entrada.
+
+## La API, si lo usas dentro de una automatización
+
+La API es otra cosa: no se paga por persona, se paga por texto procesado. Se mide en tokens, que son trozos de palabra. Precio por millón de tokens:
+
+| Modelo | Lo que envías | Lo que responde |
+|---|---|---|
+| Haiku 5.5, hasta 100.000 tokens por petición | 0,10 $ | 0,50 $ |
+| Sonnet 5.6 | 2 $ | 10 $ |
+| Opus 5.6 | 4 $ | 20 $ |
+| Fable 5.2 | 8 $ | 40 $ |
+
+Un ejemplo: clasificar 1.000 correos, con 1.500 tokens de entrada y 300 de respuesta cada uno. Con Haiku son 0,30 $ en total. Con Sonnet, 6 $. Por eso conviene probar primero el modelo pequeño y subir solo si falla. Lo explicamos en [reducir el gasto en tokens](/blog/reducir-gasto-tokens-ia-selectiva).
+
+La suscripción y la API se pagan por separado. Max y Ultra incluyen créditos mensuales de API, 100 $ y 200 $.
+
+## Cuál elegir
+
+- **Lo quieres probar:** Free durante un par de semanas, con tareas reales.
+- **Trabajas solo y lo usas a diario:** Pro. Pasa a Max si te quedas sin uso a menudo.
+- **Sois dos o más en la empresa:** Team estándar, que con pago anual cuesta 20 $ por persona. Las cuentas son de la empresa y puedes dar de baja a quien se va.
+- **Quieres que lea correos o facturas sin que nadie abra un chat:** API, dentro de un flujo.
+
+Si todavía dudas entre varias marcas, mira la comparación de [ChatGPT, Claude o Copilot para empresas](/blog/chatgpt-claude-copilot-para-empresas).
+
+En Rianex usamos Claude a diario, así que no somos neutrales. Por eso los precios llevan su fuente.
+
+## Preguntas frecuentes
+
+### ¿Claude es gratis?
+
+Tiene un plan gratuito con uso limitado. Sirve para probarlo y para consultas sueltas. Con uso diario te quedarás sin margen pronto.
+
+### ¿Cuánto cuesta Claude Pro en euros?
+
+Anthropic publica 20 $ al mes, sin impuestos. El importe final en euros depende del cambio, del IVA y de lo que cobre tu banco por la divisa.
+
+### ¿Claude Code se paga aparte?
+
+No, va incluido desde el plan Pro y comparte el límite de uso con el chat. También se puede usar pagando por la API.
+
+### ¿Qué pasa cuando llego al límite?
+
+Tienes que esperar a que se renueve o, en los planes de pago, usar créditos de uso, que se pagan aparte.
+
+### ¿Hay descuento por pagar el año?
+
+En Pro sí: 200 $ al año frente a 240 $ mes a mes. Team también baja. Max y Ultra solo se pagan por meses.
