@@ -25,7 +25,7 @@ An invoice processing workflow has five stages. You do not need to understand th
 
 **Intake.** Invoices arrive at an agreed place: a mailbox such as invoices@yourcompany, a Drive or SharePoint folder, or an inbox inside the CRM. The workflow watches that place and picks up each new document.
 
-**Reading.** This is where AI comes in. A model reads the document, whether it is a PDF, an image or a structured file, and extracts the fields: supplier, tax ID (NIF), invoice number, date, taxable base, VAT, total and, if you need them, the line items. This is what traditional document readers used to do, but a current model copes better with odd formats and with descriptions written in plain language.
+**Reading.** This is where AI comes in. A model reads the document, whether it is a PDF, an image or a structured file, and extracts the fields: supplier, tax ID (NIF), invoice number, date, taxable base, VAT, total and, if you need them, the line items. This is what traditional document readers used to do, but a current model copes better with odd formats and with descriptions written in plain language. We tested how well it reads clean PDFs and poor scans in [extracting data from PDFs with AI](/en/blog/extraer-datos-pdf-con-ia).
 
 **Checking.** The workflow applies your rules before accepting anything. That the total matches the base plus VAT. That the tax ID exists and belongs to a registered supplier. That the invoice has not already been recorded, so it is not duplicated. That the amount is within what is expected for that supplier. What passes the rules moves on; what does not is set aside.
 

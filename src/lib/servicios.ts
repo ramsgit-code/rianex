@@ -116,6 +116,7 @@ export const SERVICIOS: Record<string, Servicio> = {
       "ejemplos-automatizacion-procesos-con-ia",
       "automatizar-facturas-con-ia",
       "automatizar-pedidos-y-albaranes-con-ia",
+      "extraer-datos-pdf-con-ia",
       "clasificar-correo-con-ia",
       "herramientas-ia-para-automatizar-procesos",
       "roi-automatizacion-procesos-ia",
