@@ -1,0 +1,164 @@
+---
+title: "Automatizar Excel con IA: qué pedirle y qué no dejar en sus manos"
+seoTitle: "Automatizar Excel con IA: guía con prueba real"
+description: "Cómo automatizar Excel con IA: qué herramienta usar, cómo pedir fórmulas, por qué limpiar antes los datos y cuándo dejar la hoja. Con prueba propia."
+date: "2026-12-29"
+tags: ["excel", "automatizar excel", "ia", "copilot", "fórmulas", "hojas de cálculo"]
+cluster: "automatizacion-ia"
+author: "Ramiro Pérez Rodero"
+linkPolicy: "follow"
+draft: false
+---
+
+Automatizar Excel con IA puede ser dos cosas distintas. La primera es tener ayuda dentro de la hoja: le pides a Copilot, ChatGPT o Claude una fórmula, una limpieza o un resumen, y tú sigues delante. La segunda es que el Excel se rellene solo con lo que llega por correo o sale de otro programa. La primera la puedes usar hoy mismo. La segunda es un pequeño proyecto.
+
+En las dos, el riesgo está en los datos. Probamos ocho fórmulas escritas por IA sobre una tabla limpia y acertaron las ocho. Con doce celdas mal escritas en esa misma tabla, fallaron cinco, y ninguna dio un mensaje de error.
+
+## Qué usar según lo que quieras quitarte de encima
+
+| Lo que haces hoy | Qué usar |
+|---|---|
+| Buscar en internet cómo se escribe una fórmula | Un asistente de IA |
+| Pegar cada semana la misma exportación y arreglarla igual | Power Query, sin IA |
+| Repetir los mismos clics en la misma hoja | Una macro o un script de Office |
+| Copiar a la hoja datos de correos o PDF, cada uno con su formato | Un flujo automático con IA |
+| Compartir una hoja entre varios y arreglar lo que otro rompe | Un programa, no más Excel |
+
+La segunda y la tercera opción se pasan por alto y no necesitan IA. [Power Query](https://support.microsoft.com/es-es/office/acerca-de-power-query-en-excel-7104fbee-9e62-4cb9-a02e-5bfb1a6c536a) viene con Excel: le enseñas una vez a quitar columnas, cambiar formatos y juntar tablas, y la próxima vez pulsas Actualizar. Los [scripts de Office](https://learn.microsoft.com/es-es/office/dev/scripts/overview/excel) graban lo que haces y lo repiten, si tu licencia de Microsoft 365 los incluye. Si la tarea es siempre igual, esto es más barato y más fiable que un modelo de lenguaje. La IA te sirve ahí para escribir el script.
+
+## Qué IA funciona hoy dentro de Excel
+
+- **Copilot en Excel.** Puede editar el libro, proponer un plan antes de tocarlo o solo contestar. En el modo de edición [los cambios se aplican directamente](https://support.microsoft.com/es-es/Excel/copilot/frequently-asked-questions-about-copilot-in-excel), sin pedirte permiso en cada uno, aunque puedes deshacerlos. Lo que tengas disponible depende de tu licencia y de lo que haya activado quien administra tu cuenta.
+- **ChatGPT para Excel.** Es un complemento para [Excel y Google Sheets](https://help.openai.com/en/articles/20001063-chatgpt-for-excel-and-google-sheets), también con el plan gratuito. OpenAI recomienda duplicar el archivo antes de empezar y avisa de que las macros pueden no funcionar del todo.
+- **Claude para Excel.** Va con [los planes de pago](https://claude.com/docs/office-agents/excel). No trabaja con macros ni con Excel 2016 o 2019 de compra única.
+
+Si ves un tutorial que usa la función `=COPILOT()`, ya no vale. Solo llegó a estar en pruebas y Microsoft [la retiró el 14 de septiembre de 2026](https://support.microsoft.com/en-us/office/copilot-function-5849821b-755d-4030-a38b-9e20be0cbf62). Los valores que ya había en la hoja se quedan, pero al recalcular aparece `#NAME?`, que en un Excel en español verás como `#¿NOMBRE?`.
+
+No hay una mejor para todos. Si ya pagas una, empieza por esa. En [ChatGPT, Claude o Copilot para empresas](/blog/chatgpt-claude-copilot-para-empresas) comparamos precios y condiciones.
+
+## Pide la fórmula, no el resultado
+
+Puedes pegar la tabla y preguntar cuánto te deben. Te dará un número, y puede que sea el bueno. Pero mañana entrará otro pedido y ese número seguirá siendo el de ayer.
+
+Una fórmula se recalcula, la puede revisar cualquiera y no obliga a enseñar los datos. Para escribirla basta con los nombres de las columnas:
+
+> Tengo una hoja de Excel en español con estas columnas: A Fecha, B Cliente, C Provincia, D Unidades, E Precio, F Importe, G Estado. Los datos van de la fila 2 a la 151.
+>
+> Quiero el importe total de los pedidos de noviembre de 2026.
+>
+> Dame la fórmula con los nombres de función en español y punto y coma como separador. Explícame en una frase qué hace.
+>
+> Dime qué tendría que estar mal en los datos para que diera un resultado falso sin mostrar error.
+
+A una petición como esta, los dos modelos que probamos contestaron lo mismo:
+
+`=SUMAR.SI.CONJUNTO(F2:F151;A2:A151;">="&FECHA(2026;11;1);A2:A151;"<"&FECHA(2026;12;1))`
+
+La última pregunta del recuadro la hemos añadido después de la prueba. Ahora verás por qué.
+
+## La prueba: la misma tabla, limpia y sucia
+
+Inventamos una lista de 150 pedidos con cliente, provincia, unidades, precio, importe y estado, y preparamos ocho preguntas de las que se hacen en una oficina: total, pendiente de cobro, total de un cliente, pedidos de noviembre. Usamos dos modelos de Anthropic, Claude Haiku 5.5 y Claude Sonnet 5.6, con la orden de no ejecutar código. Los resultados los comprobó un script.
+
+| Qué les pedimos | Haiku | Sonnet |
+|---|---|---|
+| Contestar leyendo la tabla de 150 filas | 8 de 8 | 8 de 8 |
+| Contestar leyendo una tabla de 600 filas | 5 de 8 | 8 de 8 |
+| Escribir las ocho fórmulas sin ver los datos | 8 de 8 | 8 de 8 |
+| Esas mismas fórmulas con 12 celdas estropeadas | 3 de 8 | 3 de 8 |
+
+Con 150 filas esperábamos fallos al sumar de cabeza, y no hubo ninguno. Con 600, Sonnet clavó los ocho resultados y Haiku falló tres: el pendiente de cobro, por 200 €, y dos recuentos. Contó 313 pedidos de más de 1.000 € y eran 330.
+
+Al terminar les pedimos que dijeran qué respuestas no veían seguras. Haiku señaló cuatro como las más fiables, entre ellas los dos recuentos, y los dos estaban mal. Sonnet lo tenía todo bien y solo se fiaba de una. Desde fuera no puedes distinguir un caso del otro sin rehacer la cuenta, y esa es otra razón para pedir la fórmula.
+
+Las fórmulas tampoco se salvan si la tabla está sucia. Cambiamos doce celdas de 1.050: siete importes guardados como texto con el símbolo del euro, tres clientes con un espacio al final, una «Avila» sin tilde y un «pendiente de cobro» donde los demás ponían «Pendiente». Las fórmulas eran correctas y salió esto:
+
+| Pregunta | Correcto | Con la tabla sucia |
+|---|---|---|
+| Importe total | 226.198,03 € | 217.283,60 € |
+| Pendiente de cobro | 65.419,64 € | 62.312,76 € |
+| Total de noviembre | 82.206,28 € | 80.491,15 € |
+| Total de un cliente | 19.694,55 € | 17.466,95 € |
+| Pedidos de más de 1.000 € | 79 | 75 |
+
+Faltan casi 9.000 € en el total y no hay ningún aviso. Casi todo viene de los siete importes con el símbolo del euro: la fórmula suma los números y se salta los textos, que es lo que tiene que hacer. El «pendiente de cobro» dejó fuera otros 566 € en la segunda pregunta. Los espacios no se notaron porque estaban en clientes por los que no preguntamos.
+
+Después les dimos la tabla sucia y les pedimos que buscaran esos cuatro tipos de problema. Los dos encontraron las doce celdas, sin señalar ninguna de más. Les dijimos qué buscar, así que haz tú lo mismo.
+
+Es una prueba pequeña, de una pasada y con datos nuestros. Las fórmulas las calculamos con un motor compatible con Excel, HyperFormula, y no con Excel. Ese motor da por iguales «Avila» y «Ávila». Si tu Excel las distingue, fallaría también el recuento de Ávila y serían seis errores en vez de cinco. Tampoco probamos Copilot, ChatGPT ni los complementos que trabajan dentro de la hoja.
+
+## Limpia antes de calcular
+
+El orden que sacamos de ahí es sencillo:
+
+1. **Haz una copia** del archivo y trabaja en ella.
+2. **Pide una lista de celdas raras**, sin que corrija nada. Tienes el texto aquí debajo.
+3. **Decide tú cada caso.** «Talleres Bernal» y «Talleres Bernal SL» pueden ser el mismo cliente o dos.
+4. **Pide las fórmulas** y ponlas en la hoja.
+5. **Cruza el total** con otro sitio: el programa de facturación, el banco o el mes anterior.
+
+Para el segundo paso, esto es casi lo mismo que usamos en la prueba:
+
+> Busca en esta tabla las celdas que podrían hacer que una suma o un recuento por cliente, provincia o estado salga mal: espacios sobrantes, el mismo nombre escrito de dos formas, números o fechas guardados como texto, o estados distintos para lo mismo.
+>
+> No corrijas nada. Dame una lista con el número de fila, la columna y el problema.
+
+Para que no vuelva a pasar, pon una lista desplegable en las columnas de estado, cliente y provincia. Está en Datos, Validación de datos. Quien rellene la hoja elige en vez de escribir, y de paso no necesitas IA para arreglarlo cada mes.
+
+Una comprobación rápida para los importes: `=CONTARA(F2:F151)-CONTAR(F2:F151)`. La primera cuenta las celdas con algo dentro y la segunda solo las que tienen un número. Si no da cero, hay texto donde debería haber cifras. Haz lo mismo con la columna de fechas, porque una fecha guardada como texto tampoco entra en el total de noviembre.
+
+## Cuando el Excel tiene que rellenarse solo
+
+Si alguien dedica un rato cada día a pasar a la hoja lo que llega por correo, un asistente dentro de Excel le ayuda poco. Hace falta algo que funcione sin nadie delante.
+
+El flujo lee el correo o el PDF, saca los datos, comprueba que cuadran y añade la fila. Lo dudoso se aparta para que lo mire una persona. Se puede montar con Power Automate o con [n8n, que tiene conexión con Excel](https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.microsoftexcel/). Si te animas a hacerlo tú, empieza por la guía para [automatizar con IA sin programar](/blog/automatizar-con-ia-sin-programar). La parte de leer documentos la contamos en [extraer datos de PDF con IA](/blog/extraer-datos-pdf-con-ia), y los casos que hay que cruzar con algo, en [facturas](/blog/automatizar-facturas-con-ia) y en [pedidos y albaranes](/blog/automatizar-pedidos-y-albaranes-con-ia).
+
+Antes de encargarlo, haz la cuenta. Aquí suponemos 21 días de trabajo al mes, 25 € la hora y que el flujo quita la mitad del tiempo:
+
+| Tiempo copiando datos | Valor de lo que te ahorras | Recuperas un proyecto de 5.000 € en |
+|---|---|---|
+| 1 hora al día | 263 € al mes | 19 meses |
+| 3 horas al día, entre todos | 788 € al mes | entre 6 y 7 meses |
+
+[Nuestros proyectos a medida empiezan en 5.000 € más IVA](/blog/cuanto-cuesta-automatizar-procesos-ia-pyme). La tabla supone que el flujo lo vigila tu equipo y no incluye licencias ni consumo de IA. Si lo operamos nosotros, son desde 1.000 € al mes más IVA, y con estas horas no saldría a cuenta. Con una hora al día, yo probaría antes Power Query y una exportación desde tu programa. Puedes meter tus números en la guía de [ROI de automatizar procesos](/blog/roi-automatizacion-procesos-ia).
+
+## Cuándo dejar Excel
+
+Hay hojas que no conviene automatizar, porque ya están haciendo de programa. Se nota en esto:
+
+- Varias personas la editan y nadie sabe quién cambió un dato.
+- Hay cosas que no todos deberían ver, como márgenes o comisiones.
+- Existe un «pedidos_FINAL_v3_bueno.xlsx».
+- Si falta la persona que la hizo, nadie se atreve a tocarla.
+
+Añadir IA a una hoja así no arregla nada de eso. Si lo que llevas es almacén y pedidos, mira primero un [programa de gestión de pedidos](/blog/software-gestion-pedidos-y-almacen) o un [ERP para pymes](/blog/erp-para-pymes), que ya están hechos. Si tus reglas son muy tuyas, se puede convertir la hoja en una aplicación con usuarios, permisos e historial de cambios. Nosotros [lo hacemos desde 6.000 € y 200 € al mes](/ofertas#app-interna-hoja-de-calculo), más IVA, y puedes seguir exportando a Excel. Por horas solo se justifica si son muchas: con el ahorro de tres horas al día del ejemplo tardarías unos diez meses en recuperarlo, y con el de una hora, ocho años.
+
+Y si solo quieres ver cómo va el negocio, basta con un [cuadro de mando](/blog/cuadro-de-mando) de una página.
+
+## Qué datos hay en esa hoja
+
+Una lista de clientes con teléfono o una hoja de nóminas lleva datos personales. No la subas a una cuenta gratuita. Hace falta una cuenta de empresa, con contrato de encargado del tratamiento y sin entrenamiento con tus datos.
+
+Casi siempre puedes evitar el problema. Para una fórmula manda solo los nombres de las columnas. Para una limpieza, copia solo la columna que quieras revisar. Si son nombres de personas, hazlo en la cuenta de empresa. Lo demás está en [RGPD y automatización con IA](/blog/rgpd-y-automatizacion-con-ia).
+
+## Preguntas frecuentes
+
+### ¿Cuál es la mejor IA para automatizar Excel?
+
+Para fórmulas sueltas, la que ya tengas. Si toda la empresa usa Microsoft 365, Copilot es lo más cómodo porque está dentro. Para que la hoja se rellene sola no sirve ninguna por separado: necesitas un flujo con n8n o Power Automate que use la IA en un paso.
+
+### ¿La IA puede hacer macros?
+
+Puede escribirte el código, y tú lo pegas y lo pruebas en una copia del archivo. Los complementos de ChatGPT y Claude no son buenos para ejecutarlas: OpenAI avisa de que pueden no funcionar del todo y Claude no las admite.
+
+### ¿Se puede automatizar Excel gratis?
+
+En parte. Power Query y la validación de datos ya vienen con Excel, y un asistente gratuito te escribe fórmulas si solo le das los nombres de las columnas. Un flujo que trabaje solo suele llevar licencias y alguien que lo mantenga.
+
+### ¿Puedo llevar el inventario en Excel con IA?
+
+Con un almacén pequeño y una persona que apunta, sí. La IA te ayuda con las fórmulas de stock mínimo y a encontrar referencias duplicadas. Cuando varias personas mueven género a la vez, la hoja deja de coincidir con la estantería y toca pasar a un programa.
+
+### ¿Qué hoja automatizo primero?
+
+La que más horas se lleva copiando de otro sitio. Apunta cuánto tiempo es durante dos semanas. Si el número te sorprende, trae la hoja, con los datos personales tapados, a la [consultoría gratuita](/diagnostico) y te diremos si compensa o si te basta con Power Query.

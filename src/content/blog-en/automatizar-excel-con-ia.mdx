@@ -1,0 +1,162 @@
+---
+title: "Automate Excel with AI: what to ask for and what to keep"
+seoTitle: "Automate Excel with AI: a guide with a real test"
+description: "How to automate Excel with AI: which tool to use, how to ask for formulas, why to clean the data first and when to leave the sheet. With our own test."
+date: "2026-12-29"
+tags: ["excel", "automate excel", "ai", "copilot", "formulas", "spreadsheets"]
+cluster: "automatizacion-ia"
+author: "Ramiro Pérez Rodero"
+linkPolicy: "follow"
+draft: false
+---
+
+Automating Excel with AI can mean two different things. The first is getting help inside the sheet: you ask Copilot, ChatGPT or Claude for a formula, a clean-up or a summary, and you stay in front of it. The second is having the spreadsheet fill itself in with whatever arrives by email or comes out of another program. You can use the first one today. The second is a small project.
+
+In both, the risk is in the data. We tested eight formulas written by AI on a clean table and all eight were right. With twelve badly typed cells in that same table, five went wrong, and none of them showed an error message.
+
+## What to use for the job you want to get rid of
+
+| What you do today | What to use |
+|---|---|
+| Search online for how to write a formula | An AI assistant |
+| Paste the same export every week and fix it the same way | Power Query, no AI |
+| Repeat the same clicks on the same sheet | A macro or an Office Script |
+| Copy data into the sheet from emails or PDFs, each in its own format | An automated workflow with AI |
+| Share a sheet between several people and fix what someone else breaks | A program, not more Excel |
+
+The second and third options get overlooked and need no AI. [Power Query](https://support.microsoft.com/en-us/excel/about-power-query-in-excel) comes with Excel: you show it once how to remove columns, change formats and join tables, and next time you press Refresh. [Office Scripts](https://learn.microsoft.com/en-us/office/dev/scripts/overview/excel) record what you do and repeat it, if your Microsoft 365 licence includes them. When the task is always the same, this is cheaper and more reliable than a language model. AI is useful there to write the script.
+
+## Which AI works inside Excel today
+
+- **Copilot in Excel.** It can edit the workbook, propose a plan before touching it, or just answer. In edit mode [changes are applied directly](https://support.microsoft.com/en-us/excel/copilot/frequently-asked-questions-about-copilot-in-excel), without asking you to approve each one, although you can undo them. What you have available depends on your licence and on what your account administrator has switched on.
+- **ChatGPT for Excel.** It is an add-in for [Excel and Google Sheets](https://help.openai.com/en/articles/20001063-chatgpt-for-excel-and-google-sheets), also on the free plan. OpenAI recommends duplicating the file before you start and warns that macros may not be fully supported.
+- **Claude for Excel.** It comes with [the paid plans](https://claude.com/docs/office-agents/excel). It does not work with macros or with one-off purchases of Excel 2016 or 2019.
+
+If you find a tutorial that uses the `=COPILOT()` function, it no longer applies. It only ever reached the preview stage and Microsoft [withdrew it on 14 September 2026](https://support.microsoft.com/en-us/office/copilot-function-5849821b-755d-4030-a38b-9e20be0cbf62). Values already in the sheet stay, but recalculating returns `#NAME?`.
+
+No single one is best for everybody. If you already pay for one, start there. We compare prices and conditions in [ChatGPT, Claude or Copilot for business](/en/blog/chatgpt-claude-copilot-para-empresas).
+
+## Ask for the formula, not the result
+
+You can paste the table and ask how much you are owed. You will get a number, and it may well be the right one. But tomorrow another order will come in and that number will still be yesterday's.
+
+A formula recalculates, anyone can review it and you do not have to show your data. Column names are enough to write it:
+
+> I have an Excel sheet with these columns: A Date, B Customer, C Province, D Units, E Price, F Amount, G Status. The data runs from row 2 to row 151.
+>
+> I want the total amount of the orders from November 2026.
+>
+> Give me the formula and explain in one sentence what it does.
+>
+> Tell me what would have to be wrong in the data for it to give a false result without showing an error.
+
+We asked in Spanish, and both models gave the same formula. This is its equivalent in an English version of Excel:
+
+`=SUMIFS(F2:F151,A2:A151,">="&DATE(2026,11,1),A2:A151,"<"&DATE(2026,12,1))`
+
+We added the last request in the box after the test. You are about to see why.
+
+## The test: the same table, clean and dirty
+
+We made up a list of 150 orders with customer, province, units, price, amount and status, and prepared eight questions of the kind people ask in an office: total, amount pending, total for one customer, November orders. We used two Anthropic models, Claude Haiku 5.5 and Claude Sonnet 5.6, with instructions not to run code. A script checked the results.
+
+| What we asked them | Haiku | Sonnet |
+|---|---|---|
+| Answer by reading the 150-row table | 8 of 8 | 8 of 8 |
+| Answer by reading a 600-row table | 5 of 8 | 8 of 8 |
+| Write the eight formulas without seeing the data | 8 of 8 | 8 of 8 |
+| Those same formulas with 12 damaged cells | 3 of 8 | 3 of 8 |
+
+With 150 rows we expected mistakes in the mental arithmetic, and there were none. With 600, Sonnet got all eight results exactly right and Haiku missed three: the amount pending, by €200, and two counts. It counted 313 orders above €1,000 and there were 330.
+
+When they finished we asked them to say which answers they were not sure about. Haiku named four as the most reliable, including both counts, and both were wrong. Sonnet had everything right and only trusted one. From the outside you cannot tell one case from the other without redoing the sums, and that is another reason to ask for the formula.
+
+Formulas are not safe either if the table is dirty. We changed twelve cells out of 1,050: seven amounts stored as text with the euro sign, three customers with a trailing space, one "Avila" without its accent and one "pendiente de cobro" (awaiting payment) where the others said "Pendiente" (pending). The formulas were correct and this came out:
+
+| Question | Correct | With the dirty table |
+|---|---|---|
+| Total amount | €226,198.03 | €217,283.60 |
+| Amount pending | €65,419.64 | €62,312.76 |
+| November total | €82,206.28 | €80,491.15 |
+| Total for one customer | €19,694.55 | €17,466.95 |
+| Orders above €1,000 | 79 | 75 |
+
+Almost €9,000 is missing from the total and there is no warning. Nearly all of it comes from the seven amounts with the euro sign: the formula adds up the numbers and skips the text, which is what it should do. The odd status left out another €566 in the second question. The trailing spaces went unnoticed because they were in customers we did not ask about.
+
+Then we gave them the dirty table and asked them to look for those four kinds of problem. Both found all twelve cells and flagged nothing extra. We told them what to look for, so do the same.
+
+It is a small test, run once and with our own data. We calculated the formulas with HyperFormula, an engine compatible with Excel, and not with Excel itself. That engine treats "Avila" and "Ávila" as equal. If your Excel tells them apart, the count for Ávila would fail too and there would be six errors instead of five. We did not test Copilot, ChatGPT or the add-ins that work inside the sheet either.
+
+## Clean before you calculate
+
+The order we take from this is simple:
+
+1. **Make a copy** of the file and work on it.
+2. **Ask for a list of odd cells**, without correcting anything. The text is just below.
+3. **Decide each case yourself.** "Talleres Bernal" and "Talleres Bernal SL" may be the same customer or two.
+4. **Ask for the formulas** and put them in the sheet.
+5. **Check the total** against somewhere else: your invoicing software, the bank or last month.
+
+For the second step, this is almost the same text we used in the test:
+
+> Look in this table for cells that could make a sum or a count by customer, province or status come out wrong: extra spaces, the same name written two ways, numbers or dates stored as text, or different statuses for the same thing.
+>
+> Do not correct anything. Give me a list with the row number, the column and the problem.
+
+To stop it happening again, put a drop-down list in the status, customer and province columns. It is under Data, Data Validation. Whoever fills in the sheet chooses instead of typing, and you no longer need AI to fix it every month.
+
+A quick check for the amounts: `=COUNTA(F2:F151)-COUNT(F2:F151)`. The first counts the cells with something in them and the second only those with a number. If the result is not zero, there is text where there should be figures. Do the same with the date column, because a date stored as text does not make it into the November total either.
+
+## When the spreadsheet has to fill itself in
+
+If someone spends time every day copying into the sheet what arrives by email, an assistant inside Excel is little help. You need something that works with nobody in front of it.
+
+The workflow reads the email or the PDF, extracts the data, checks that it adds up and adds the row. Anything doubtful is set aside for a person to look at. You can build it with Power Automate or with [n8n, which connects to Excel](https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.microsoftexcel/). If you want to do it yourself, start with the guide to [automating with AI without coding](/en/blog/automatizar-con-ia-sin-programar). We cover reading documents in [extracting data from PDFs with AI](/en/blog/extraer-datos-pdf-con-ia), and the cases that have to be matched against something in [invoices](/en/blog/automatizar-facturas-con-ia) and [orders and delivery notes](/en/blog/automatizar-pedidos-y-albaranes-con-ia).
+
+Do the sums before you commission it. Here we assume 21 working days a month, €25 an hour and a workflow that removes half the time:
+
+| Time spent copying data | Value of what you save | You recover a €5,000 project in |
+|---|---|---|
+| 1 hour a day | €263 a month | 19 months |
+| 3 hours a day, across the team | €788 a month | between 6 and 7 months |
+
+[Our custom projects start at €5,000 plus VAT](/en/blog/cuanto-cuesta-automatizar-procesos-ia-pyme). The table assumes your team looks after the workflow and does not include licences or AI usage. If we run it for you, it starts at €1,000 a month plus VAT, and with these hours it would not pay off. At one hour a day, I would try Power Query and an export from your software first. You can put in your own numbers with the guide to the [ROI of automating processes](/en/blog/roi-automatizacion-procesos-ia).
+
+## When to leave Excel
+
+Some sheets are not worth automating, because they are already doing the job of a program. These are the signs:
+
+- Several people edit it and nobody knows who changed a figure.
+- It holds things not everyone should see, such as margins or commissions.
+- There is an "orders_FINAL_v3_good.xlsx".
+- If the person who built it is away, nobody dares touch it.
+
+Adding AI to a sheet like that fixes none of this. If you use it for stock and orders, look first at order management software or an ERP, which already exist. If your rules are very much your own, the sheet can become an application with users, permissions and a change history. We [do it from €6,000 and €200 a month](/en/ofertas#app-interna-hoja-de-calculo), plus VAT, and you can still export to Excel. On hours alone it is only justified if there are many: with the saving from three hours a day in the example you would take about ten months to recover it, and with one hour, eight years.
+
+## What data is in that sheet
+
+A customer list with phone numbers or a payroll sheet contains personal data. Do not upload it to a free account. You need a business account, with a data processing agreement and no training on your data.
+
+You can almost always avoid the problem. For a formula, send only the column names. For a clean-up, copy only the column you want to check. If it holds people's names, do it in the business account. The rest is in [GDPR and AI automation](/en/blog/rgpd-y-automatizacion-con-ia).
+
+## Frequently asked questions
+
+### What is the best AI for automating Excel?
+
+For one-off formulas, the one you already have. If the whole company uses Microsoft 365, Copilot is the most convenient because it is built in. For a sheet that fills itself in, none of them is enough alone: you need a workflow with n8n or Power Automate that uses AI in one step.
+
+### Can AI write macros?
+
+It can write the code, and you paste it and test it on a copy of the file. The ChatGPT and Claude add-ins are not a good way to run them: OpenAI warns that they may not be fully supported and Claude does not support them.
+
+### Can you automate Excel for free?
+
+Partly. Power Query and data validation already come with Excel, and a free assistant will write formulas if you only give it the column names. A workflow that runs by itself usually involves licences and someone to maintain it.
+
+### Can I keep stock in Excel with AI?
+
+With a small warehouse and one person recording it, yes. AI helps with minimum stock formulas and with finding duplicate references. When several people move goods at once, the sheet stops matching the shelf and it is time for a program.
+
+### Which sheet should I automate first?
+
+The one that takes the most hours of copying from somewhere else. Write down how much time it is for two weeks. If the number surprises you, bring the sheet, with personal data covered up, to the [free consultation](/en/diagnostico) and we will tell you whether it pays off or Power Query is enough.
