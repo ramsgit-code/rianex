@@ -714,6 +714,12 @@ Por orden de impacto:
 
 ## Hecho
 
+- 2026-12-29 · PR #NNN · Artículo «Automatizar Excel con IA» (ES y EN),
+  `/blog/automatizar-excel-con-ia`, con prueba propia (lectura de 150 y 600 filas,
+  fórmulas y tabla sucia). Enlaces desde extraer PDF, sin programar y
+  ChatGPT/Claude/Copilot (ES y EN), y desde cuadro de mando y ERP (solo ES).
+  Sin comprobar en Excel real si `CONTAR.SI` distingue «Avila» de «Ávila»; el
+  texto lo dice. Medir en GSC hacia el 21-ene.
 - 2026-12-29 · Página de sector `/soluciones/asesorias-gestorias` (ES y EN) y
   pregunta «¿Por qué hay quien monta una automatización desde 399 €?» en
   `/servicios/automatizacion-procesos-ia` (radar del 28-dic). Desde ahora es la
