@@ -568,6 +568,13 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
 
 ## Código
 
+- [ ] **Medir hacia el 21-ene los 10 artículos y los tres refuerzos del 29-dic**
+      (lista en «Hecho»). Mirar posibles solapes: `/blog/que-es-un-crm` con
+      `/blog/crm-para-pymes`, e `/blog/ia-para-empresas` con
+      `/blog/como-implementar-ia-en-tu-empresa` y la portada.
+      Revisar cada mes los importes de `/blog/precio-claude`, y
+      `/blog/reglamento-ia-pymes` si se aprueba la ley española.
+
 - [ ] **Medir hacia el 21-ene el servicio GEO y los 15 artículos del 28-dic**
       (lista en «Hecho»): impresiones y posición de cada uno en Search
       Console. Mirar que `/blog/que-es-un-agente-de-ia` no compita con
@@ -706,6 +713,8 @@ Por orden de impacto:
 - [ ] **Textos legales con `noindex`** (prioridad baja).
 
 ## Hecho
+
+- **Resto de la lista de keywords sin publicar (29-dic).** Diez artículos en castellano: ia-para-empresas, que-es-un-crm, reglamento-ia-pymes, precio-claude, digitalizacion-de-empresas, recordatorio-de-citas, voicebot, automatizar-instagram, software-gestion-pedidos-y-almacen y calcular-plazos-procesales. Tres refuerzos: «qué es RPA» en `/blog/ia-vs-rpa`, «OCR de facturas» en `/blog/automatizar-facturas-con-ia` y «qué es la automatización de procesos» en la ficha del servicio (ES y EN). La búsqueda «calculadora plazos procesales» se ataca con una guía: la web no tiene calculadora, porque obligaría a mantener los festivos de cada municipio.
 
 - **Servicio GEO y 15 artículos de keywords sin publicar (28-dic).** `/servicios/agencia-geo` (ES y EN), sin caso publicado ni garantía de resultado y con precio a medida. Artículos solo en castellano, porque el volumen medido es de España: gestion-documental-con-ia, crm-para-pymes, erp-para-pymes, whatsapp-business-api, captacion-de-clientes, ia-para-abogados, que-es-un-agente-de-ia, como-crear-un-agente-de-ia, cuadro-de-mando, embudo-de-ventas, que-es-mcp, precio-n8n, kit-digital-2027, crear-pagina-web-con-ia y vision-artificial-empresas. Enlaces de entrada desde artículos ya publicados, sin tocar sus fechas. Rianex no puede anunciarse como agente digitalizador hasta que Red.es resuelva la adhesión: no decirlo en la web.
 

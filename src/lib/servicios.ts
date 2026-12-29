@@ -164,6 +164,10 @@ export const SERVICIOS: Record<string, Servicio> = {
       ],
       faqs: [
         {
+          q: "¿Qué es la automatización de procesos en una empresa?",
+          a: "Hacer que una secuencia de tareas de oficina ocurra sola cuando pasa algo: llega un correo, se firma un presupuesto o vence una fecha. Los programas se pasan los datos entre sí y avisan a una persona cuando hay que decidir. Aquí hablamos de procesos administrativos y comerciales, no de automatizar maquinaria industrial.",
+        },
+        {
           q: "¿Qué proceso conviene automatizar primero?",
           a: "El que cumple cuatro condiciones a la vez: ocurre muchas veces, sigue reglas estables, cuesta tiempo medible y su fallo tiene consecuencias. En la mayoría de pymes es el tramo que va desde que llega un contacto hasta que alguien hace algo con él.",
         },
@@ -241,6 +245,10 @@ export const SERVICIOS: Record<string, Servicio> = {
         { label: "Done", text: "Whoever needs to act gets the task, with a due date and a reminder." },
       ],
       faqs: [
+        {
+          q: "What is business process automation?",
+          a: "Making a sequence of office tasks run by itself when something happens: an email arrives, a quote is signed or a date falls due. Your programs pass the data to each other and alert a person when there is a decision to make. This covers administrative and sales processes, not industrial machinery.",
+        },
         {
           q: "Which process should I automate first?",
           a: "The one that meets four conditions at once: it happens often, follows stable rules, takes measurable time and its failure has consequences. For most small and mid-sized businesses it is the stretch between a contact arriving and someone acting on it.",
