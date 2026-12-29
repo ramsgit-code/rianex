@@ -14,6 +14,7 @@ export const OFERTAS_POR_SECTOR: Record<string, string[]> = {
   "agencias-de-marketing": ["auditoria-agentes-ia", "auditoria-gasto-ia", "revision-independiente-ia", "outbound-linkedin-listas"],
   clinicas: ["recepcion-whatsapp-clinicas"],
   inmobiliarias: ["leads-portales-inmobiliarias"],
+  "asesorias-gestorias": ["clasificador-correo-ia"],
   "industria-logistica": ["app-interna-hoja-de-calculo", "clasificador-correo-ia"],
 };
 

@@ -205,6 +205,10 @@ export const SERVICIOS: Record<string, Servicio> = {
           a: "Sí. Todo se monta en tus cuentas y con tus herramientas: tu CRM, tu correo y tu nube, a nombre de tu empresa. Si un día dejamos de trabajar juntos, las automatizaciones siguen funcionando y los datos siguen siendo tuyos; te dejamos documentado qué hace cada una para que lo lleve tu equipo u otro proveedor.",
         },
         {
+          q: "¿Por qué hay quien monta una automatización desde 399 €?",
+          a: "Porque un flujo que mueve datos de un sitio a otro se monta en pocos días, y si es lo único que necesitas, puede bastarte. Lo que cuesta es que acierte con tus casos raros y siga acertando. Antes de cada cambio pasamos una batería de pruebas con casos reales de tu negocio, te avisamos de los errores y de lo que la IA no sabe resolver, y con la operación mensual te contamos qué ha hecho. Al comparar presupuestos, pregunta qué pasa cuando falla y quién se entera.",
+        },
+        {
           q: "¿Cuánto se tarda en automatizar un proceso?",
           a: "Entre 4 y 8 semanas, contando la fase de definición, que suele ser la más lenta. Un primer proceso bien acotado suele estar en marcha en la semana 4.",
         },
@@ -285,6 +289,10 @@ export const SERVICIOS: Record<string, Servicio> = {
         {
           q: "Is the system mine?",
           a: "Yes. Everything is built in your own accounts and tools: your CRM, your email and your cloud, in your company's name. If we stop working together one day, the automations keep running and the data stays yours; we leave documentation of what each one does so your team or another provider can take it on.",
+        },
+        {
+          q: "Why do some providers build an automation from €399?",
+          a: "Because a workflow that moves data from one place to another takes a few days to build, and if that is all you need, it may be enough. The expensive part is getting your odd cases right and keeping them right. Before every change we run a set of tests with real cases from your business, we alert you to errors and to whatever the AI cannot resolve, and with monthly operation we report what it has done. When comparing quotes, ask what happens when it fails and who finds out.",
         },
         {
           q: "How long does it take to automate a process?",

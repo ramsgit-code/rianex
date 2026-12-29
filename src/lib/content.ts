@@ -935,6 +935,13 @@ export const content = {
           pain: "Producción y pedidos en hojas de cálculo, un ERP que no llega a planta y pedidos que se teclean a mano.",
           solution: "La aplicación que sustituye a la hoja, conectada a tu ERP, pedidos leídos con IA y cuadros de mando que se actualizan solos.",
         },
+        {
+          sector: "Asesorías",
+          slug: "asesorias-gestorias",
+          title: "Gestorías y Asesorías",
+          pain: "El trimestre se va en buscar documentos: pedirlos tres veces, averiguar de quién es cada PDF y repartir el buzón común.",
+          solution: "Reclamamos lo que falta, leemos lo que llega y lo dejamos en la carpeta de cada cliente y trimestre, sin cambiar de programa.",
+        },
       ],
     },
 
@@ -2037,6 +2044,13 @@ export const content = {
           title: "Manufacturing & Logistics",
           pain: "Production and orders in spreadsheets, an ERP that does not reach the plant and orders typed in by hand.",
           solution: "The app that replaces the sheet, connected to your ERP, orders read with AI and dashboards that update themselves.",
+        },
+        {
+          sector: "Accounting",
+          slug: "asesorias-gestorias",
+          title: "Accounting & Advisory Firms",
+          pain: "The quarter goes on hunting for documents: asking three times, working out whose PDF it is and handing out the shared inbox.",
+          solution: "We chase what is missing, read what arrives and file it by client and quarter, without changing your software.",
         },
       ],
     },

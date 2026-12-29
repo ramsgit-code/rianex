@@ -714,6 +714,13 @@ Por orden de impacto:
 
 ## Hecho
 
+- 2026-12-29 · Página de sector `/soluciones/asesorias-gestorias` (ES y EN) y
+  pregunta «¿Por qué hay quien monta una automatización desde 399 €?» en
+  `/servicios/automatizacion-procesos-ia` (radar del 28-dic). Desde ahora es la
+  página comercial de gestorías; el artículo `/blog/ia-para-gestorias-y-asesorias`
+  informa y enlaza a ella, y `/agentes-ia#legal` también. Sin caso del sector, y
+  se dice. El precio de adaptar el clasificador a clientes y trimestres sigue sin
+  validar: la página da el de la oferta. Medir el 21-ene.
 - 2026-12-29 · «Cross-selling por WhatsApp» (ES y EN) con ejemplos de clínica,
   taller y academia: disparador, plantilla y cuándo no se envía (brief del
   radar del 28-dic). Título y descripción nuevos. Antes, «cross selling

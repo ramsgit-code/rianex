@@ -59,6 +59,17 @@ const F = {
     en: "Spain's Organic Law 3/2018 (LOPDGDD), article 89: video surveillance at work",
     url: `${BOE}BOE-A-2018-16673#a8-11`,
   },
+  // Anclas comprobadas el 29-dic-2026.
+  ley39art43: {
+    es: "Ley 39/2015, artículo 43: notificaciones por medios electrónicos",
+    en: "Spain's Law 39/2015, article 43: electronic notices",
+    url: `${BOE}BOE-A-2015-10565#a43`,
+  },
+  rgpd28: {
+    es: "Reglamento (UE) 2016/679 (RGPD), artículo 28: encargado del tratamiento",
+    en: "Regulation (EU) 2016/679 (GDPR), article 28: processor",
+    url: (l: Lang) => EURLEX("32016R0679", l),
+  },
   aepdVideo: {
     es: "AEPD: guía sobre el uso de videocámaras",
     en: "AEPD: guide on the use of video cameras (in Spanish)",
@@ -108,6 +119,7 @@ const SERVICIOS: Record<string, FuenteDef[]> = {
 
 const SECTORES: Record<string, FuenteDef[]> = {
   clinicas: [F.rgpd9],
+  "asesorias-gestorias": [F.rgpd28, F.ley39art43],
   "negocios-con-cita": [F.aiAct50, F.waMigrar],
 };
 
