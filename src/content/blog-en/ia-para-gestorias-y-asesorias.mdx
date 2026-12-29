@@ -1,0 +1,128 @@
+---
+title: "AI for accounting firms in Spain: what to automate and what not"
+seoTitle: "AI for accounting firms in Spain: what to automate"
+description: "Which tasks in a Spanish gestoría or accounting firm can be automated with AI, which cannot, what your clients must authorise and when it pays off."
+date: "2026-12-29"
+tags: ["accounting firms", "gestoría", "ai", "automation", "accounting", "data protection"]
+cluster: "automatizacion-ia"
+author: "Ramiro Pérez Rodero"
+linkPolicy: "follow"
+draft: false
+---
+
+In a Spanish accounting firm or gestoría (the office that handles tax, payroll and paperwork for small businesses), AI is mainly useful for what happens before the bookkeeping: chasing missing papers, sorting what clients send, sharing out the email and preparing drafts. The entry, the payslip and the tax form stay in your usual software. Tax judgement and the signature still belong to a person. And before you put client data through an AI tool you need your clients to have authorised it, something none of the five guides we read to prepare this one mentioned.
+
+We write from the technical side, because we build automations. For the legal part we link the source, and the last word belongs to your data protection officer or your lawyer.
+
+## First look at what your software already does
+
+Practice management programs have been adding invoice reading, suggested entries and bank reconciliation for years. If yours has it, switch it on and try it for a month before buying anything else. You may already be paying for it.
+
+What usually stays outside is what happens between the client and that program. A photo arrives on WhatsApp, an email with seven unnamed attachments, a question you already answered last quarter. That gap is the one worth automating.
+
+| Task | Where it is solved |
+|---|---|
+| Posting entries, calculating payroll, producing tax forms | In your software |
+| Reading invoices and suggesting the entry | In your software, if it does it; if not, with a separate workflow |
+| Chasing documents and knowing who is missing | Automation, with almost no AI |
+| Sorting what arrives and sharing out the email | Automation with AI |
+| Watching notifications and deadlines | Rules and alerts, with a person at the end |
+| Deciding a tax or employment position | A person |
+
+## Five tasks to start with
+
+**1. Chasing missing documents.** Each client has a list: invoices issued, invoices received, bank statements. The system knows what has arrived, asks only for what is missing and repeats it until it comes in or until it is time to call. A panel shows you who is running late. These are rules and alerts. AI only comes in to recognise that "here's the March stuff" contains three invoices and a statement.
+
+**2. Reading and filing what they send.** The model identifies what each document is, which client it belongs to and which period, and files it under its name. It flags the illegible ones and those from another quarter. Anything that involves reading amounts needs checks, because with poor scans it gets things wrong and sometimes does not say so: we measured it in [extracting data from PDFs with AI](/en/blog/extraer-datos-pdf-con-ia). The full invoice process is in [automating invoices with AI](/en/blog/automatizar-facturas-con-ia).
+
+**3. Sharing out the email.** Each message is tagged by client and topic (tax, payroll, accounting) and reaches whoever handles it. At [Eventos Barcelona](/en/casos-de-exito/eventos-barcelona), which is not an accounting firm, we built something similar: AI reads an inbox where everything lands, separates clients, artists and suppliers and opens the opportunity in the CRM. In a firm like yours the labels change. We explain the setup in [classifying email with AI](/en/blog/clasificar-correo-con-ia).
+
+**4. Answering the questions that repeat.** "What do I have to send you?", "do I have to pay this time?", "can you send me the last payslip?". AI prepares the draft with the data on file and a person reviews it and sends it. A payslip never goes out without first confirming who is asking.
+
+**5. Preparing a new client's sign-up.** A form collects the details, creates the record and the folder, prepares the engagement letter and the list of documents and requests the powers of attorney. There is hardly any AI here and you notice it from day one.
+
+## Electronic notifications: do not let the robot open them
+
+A badly planned automation does real damage here.
+
+In Spain, an electronic notification counts as served when the client or their representative accesses the content, and deadlines in days run from the following day. If it is mandatory and nobody goes in, it is treated as rejected [ten calendar days after being made available](https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565#a43), and the procedure carries on without you. The Spanish tax agency [explains it the same way](https://sede.agenciatributaria.gob.es/Sede/otros-servicios/notificaciones/notificaciones/preguntas-frecuentes.html).
+
+A robot that opens each notification to read and summarise it is accepting service. If nobody looks at that summary until Monday, the clock is already running. That is why the careful setup is this:
+
+1. An alert when there is a new notification, with the client, the body and the date the ten days run out.
+2. A named person who decides which day to open it within those ten, and another who gets the alert if the first does not.
+3. Once the document is open, AI can summarise it and suggest the task.
+4. The deadline is calculated or confirmed by a person.
+
+To open tax agency notifications on a client's behalf you need their power of attorney, [normally for the GENERALNOT procedure](https://sede.agenciatributaria.gob.es/Sede/ayuda/consultas-informaticas/notificaciones-electronicas-ayuda-tecnica/acceso-dehu-mediante-apoderamiento.html), and you have to confirm it yourself for it to be valid. Other bodies have their own rules.
+
+Note the tax agency's courtesy days too: [up to 30 a year per client, requested at least seven days ahead](https://sede.agenciatributaria.gob.es/Sede/ayuda/consultas-informaticas/notificaciones-electronicas-ayuda-tecnica/dias-cortesia-notificaciones.html). They do not stop what was already available or what other bodies send, such as social security or a town council. A reminder in June to request the August ones needs no AI at all.
+
+## Your clients' authorisation
+
+When you run a company's payroll, the data belongs to that company and you process it on its behalf. The Spanish data protection authority says so in its [guide to employment relations](https://www.aepd.es/guias/la-proteccion-de-datos-en-las-relaciones-laborales.pdf): the firm acts as a data processor.
+
+If you now put those payslips through an AI provider that processes them for you, you are bringing in another processor. [Article 28 of the GDPR](https://www.boe.es/buscar/doc.php?id=DOUE-L-2016-80807) requires the client's prior written authorisation for that. It can be specific, for that provider, or general, and then you have to tell them about each change so they can object. If that provider breaches its data protection obligations, you are the one who answers to your client.
+
+Spanish law treats subcontracting without that authorisation as a [serious infringement](https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673#a7-5). In practice it takes four steps:
+
+1. Check what your data processing agreement says about subcontracting. If it includes a general authorisation, tell your clients before bringing in the provider and give them time to object. If it says nothing or only authorises specific providers, ask for written authorisation before you start.
+2. Add to your list of sub-processors the AI provider, the automation tool and whoever builds it for you, if they are going to see the data. That includes us.
+3. Sign a data processing agreement with each provider and check that it does not train on your data and where it stores it. What to look at is in [GDPR and AI automation](/en/blog/rgpd-y-automatizacion-con-ia).
+4. Ban personal accounts. A payslip pasted into a free ChatGPT skips the three previous steps.
+
+We compare what each business plan offers in [ChatGPT, Claude or Copilot for business](/en/blog/chatgpt-claude-copilot-para-empresas).
+
+## What not to leave in the hands of AI
+
+- **Tax questions answered from memory.** A general assistant can give you the wrong rate, deadline or article with complete confidence. The dates for Verifactu, Spain's invoicing software rules, [have moved several times](/en/blog/automatizar-facturas-con-ia) and many websites still repeat the old ones; so will a model that learned from them. Give it the text from the official gazette or the tax agency, or use a professional database that links its source.
+- **Filing tax forms without review.** Having it prepare them and compare with the previous quarter is fine. The file button belongs to a person.
+- **Sending data to a client without checking who it is.** Sending a payslip to the wrong recipient is a data breach.
+- **Dismissals, inspections and appeals.** They depend on that client's facts and papers, and you need to know what to ask.
+
+## Do the numbers work?
+
+This is an example with our own assumptions, so you can put in your figures. A firm with 120 clients spends 15 minutes a month per client asking for papers. The shared inbox gets 60 emails every working day, 21 a month, and sharing out each one takes a minute and a half. We value the hour at €25 and assume half the time goes away.
+
+| Task | Hours a month | Hours saved | Value per month |
+|---|---|---|---|
+| Chasing documents | 30 | 15 | €375 |
+| Sharing out the email | 31.5 | 15.75 | €394 |
+
+A custom project starts at [€5,000 plus VAT](/en/blog/cuanto-cuesta-automatizar-procesos-ia-pyme). With document chasing alone it would take you just over 13 months to recover it, if you maintain it yourselves and not counting licences. If 30% of the time goes away instead of half, it is 22 months. And if you want us to run it, from €1,000 a month, these hours do not pay for it: it would also have to take other tasks off you, or the bottleneck every quarter.
+
+Email comes out worse. Our classifier on your own server costs [from €4,500 and €450 a month](/en/ofertas#clasificador-correo-ia), so with 60 emails a day the hours do not even cover the monthly fee. You would need about 70 just to match it. At that volume, start with rules in your email program and with document chasing, and look at the classifier again when the inbox grows.
+
+For a more detailed calculation you have the guide to [the ROI of automating processes](/en/blog/roi-automatizacion-procesos-ia).
+
+## How to start without stopping the firm
+
+1. **Choose one task and five clients.** Preferably the ones who always send everything late.
+2. **Measure for two weeks first.** How many "you still owe us this" messages you send and how long it takes.
+3. **Avoid closing time.** Do not launch anything in January, during the April, July and October closings or in the middle of the income tax season.
+4. **Leave AI in draft mode.** It suggests and a person accepts, until you see how often it is right.
+5. **Compare with what you measured** and decide whether to extend it to all your clients.
+
+Mandatory e-invoicing between companies in Spain will also change what you receive. According to the [tax agency's calendar](https://sede.agenciatributaria.gob.es/Sede/iva/factura-electronica/calendario-implantacion.html), it arrives on 6 October 2027 for companies with a turnover above €8 million and a year later for the rest. Once the data arrives already structured there should be less PDF reading to do, although receipts and invoices from outside Spain will keep coming. That is why it is best not to sign a contract of several years now for an invoice reader.
+
+## Frequently asked questions
+
+### Will AI replace accounting firms?
+
+It can take away a good part of the typing and paper chasing. Interpreting a rule, answering an inspection and telling a client what they do not want to hear still need someone who takes responsibility for it.
+
+### Can I use ChatGPT in my firm?
+
+Yes, with a business account, with the provider authorised by your clients if you are going to enter their data, and without trusting what it says from memory about regulations. To draft a circular with no personal data you do not need that authorisation.
+
+### Do I have to change my accounting software?
+
+No. The usual approach is to work around the one you have. Ask your supplier whether it has an API or imports files, because that decides how much can be connected.
+
+### What should I automate first?
+
+Document chasing. It repeats every month and needs almost no AI. The failure to watch for is marking something as received when it is missing, so check the panel before closing the quarter.
+
+### Do you have something ready for firms like mine?
+
+Yes, [Rianex Legal](/en/agentes-ia#legal) covers email, deadlines and standard documents for law and accounting firms. If you want to know whether your case is worth it, we look at it in a [free consultation](/en/diagnostico).

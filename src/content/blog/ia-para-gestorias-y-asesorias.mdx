@@ -1,0 +1,128 @@
+---
+title: "IA para gestorías y asesorías: qué automatizar y qué no"
+seoTitle: "IA para gestorías y asesorías: qué automatizar y qué no"
+description: "Qué tareas de una gestoría se pueden automatizar con IA, cuáles no, qué autorización necesitas de tus clientes y cuándo salen las cuentas."
+date: "2026-12-29"
+tags: ["gestorías", "asesorías", "ia", "automatización", "contabilidad", "protección de datos"]
+cluster: "automatizacion-ia"
+author: "Ramiro Pérez Rodero"
+linkPolicy: "follow"
+draft: false
+---
+
+En una gestoría, la IA sirve sobre todo para lo que pasa antes de contabilizar: reclamar los papeles que faltan, clasificar lo que mandan los clientes, repartir el correo y preparar borradores. El asiento, la nómina y el modelo se quedan en tu programa de siempre. El criterio fiscal y la firma siguen siendo de una persona. Y antes de pasar datos de clientes por una herramienta de IA necesitas que ellos te lo hayan autorizado, algo que no contaba ninguna de las cinco guías que leímos para preparar esta.
+
+Escribimos desde el lado técnico, porque montamos automatizaciones. Para la parte legal enlazamos la fuente, y la última palabra la tiene tu delegado de protección de datos o tu abogado.
+
+## Mira primero qué hace ya tu programa
+
+Los programas de gestión para despachos llevan años añadiendo lectura de facturas, propuesta de asientos y conciliación bancaria. Si el tuyo lo trae, actívalo y pruébalo un mes antes de comprar otra cosa. Puede que ya lo estés pagando.
+
+Lo que suele quedar fuera es lo que ocurre entre el cliente y ese programa. Llega una foto por WhatsApp, un correo con siete adjuntos sin nombre, una pregunta que ya contestaste el trimestre pasado. Ese hueco es el que tiene sentido automatizar.
+
+| Tarea | Dónde se resuelve |
+|---|---|
+| Contabilizar, calcular nóminas, generar modelos | En tu programa |
+| Leer facturas y proponer el asiento | En tu programa, si lo trae; si no, con un flujo aparte |
+| Reclamar documentación y saber quién falta | Automatización, casi sin IA |
+| Clasificar lo que llega y repartir el correo | Automatización con IA |
+| Vigilar notificaciones y plazos | Reglas y avisos, con una persona al final |
+| Decidir un criterio fiscal o laboral | Una persona |
+
+## Cinco tareas por las que empezar
+
+**1. Reclamar la documentación que falta.** Cada cliente tiene su lista: facturas emitidas, recibidas, extractos. El sistema sabe qué ha llegado, pide solo lo que falta y lo repite hasta que llega o hasta que toca llamar. En un panel ves quién va tarde. Esto son reglas y avisos. La IA solo entra para reconocer que «te paso lo de marzo» trae tres facturas y un extracto.
+
+**2. Leer y ordenar lo que mandan.** El modelo identifica qué es cada documento, de qué cliente y de qué periodo, y lo archiva con su nombre. Marca los ilegibles y los de otro trimestre. Lo que implica leer importes necesita comprobaciones, porque en escaneos malos se equivoca y a veces no avisa: lo medimos en [extraer datos de PDF con IA](/blog/extraer-datos-pdf-con-ia). El circuito completo de las facturas está en [automatizar facturas con IA](/blog/automatizar-facturas-con-ia).
+
+**3. Repartir el correo.** Cada mensaje se etiqueta por cliente y por tema (fiscal, laboral, contable) y llega a quien lo lleva. En [Eventos Barcelona](/casos-de-exito/eventos-barcelona), que no es una gestoría, montamos algo parecido: la IA lee un buzón donde entra de todo, separa clientes, artistas y proveedores y abre la oportunidad en el CRM. En un despacho cambian las etiquetas. Explicamos el montaje en [clasificar el correo con IA](/blog/clasificar-correo-con-ia).
+
+**4. Contestar las preguntas que se repiten.** «¿Qué te tengo que mandar?», «¿me ha salido a pagar?», «¿me pasas la última nómina?». La IA prepara el borrador con los datos del expediente y una persona lo revisa y lo envía. Una nómina no sale nunca sin confirmar antes quién la pide.
+
+**5. Preparar el alta de un cliente nuevo.** Un formulario recoge los datos, crea la ficha y la carpeta, prepara el encargo y la lista de documentos y pide los apoderamientos. Aquí apenas hay IA y se nota desde el primer día.
+
+## Notificaciones electrónicas: que el robot no las abra
+
+Aquí una automatización mal pensada hace daño de verdad.
+
+Una notificación electrónica se da por hecha cuando el cliente o su representante accede al contenido, y los plazos en días cuentan desde el día siguiente. Si es obligatoria y nadie entra, se entiende rechazada [a los diez días naturales de estar disponible](https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565#a43), y el procedimiento sigue sin ti. La Agencia Tributaria [lo explica igual](https://sede.agenciatributaria.gob.es/Sede/otros-servicios/notificaciones/notificaciones/preguntas-frecuentes.html).
+
+Un robot que abre cada notificación para leerla y resumirla la está dando por recibida. Si nadie mira ese resumen hasta el lunes, el plazo ya corre. Por eso el montaje prudente es este:
+
+1. Un aviso cuando hay una notificación nueva, con cliente, organismo y fecha en que vencen los diez días.
+2. Una persona concreta que decide qué día la abre dentro de esos diez, y otra que recibe el aviso si la primera no lo hace.
+3. Con el documento ya abierto, la IA puede resumirlo y proponer la tarea.
+4. La fecha límite la calcula o la confirma una persona.
+
+Para abrir las de la Agencia Tributaria en nombre de un cliente necesitas su apoderamiento, [normalmente en el trámite GENERALNOT](https://sede.agenciatributaria.gob.es/Sede/ayuda/consultas-informaticas/notificaciones-electronicas-ayuda-tecnica/acceso-dehu-mediante-apoderamiento.html), y tienes que confirmarlo tú para que valga. Otros organismos tienen sus propias reglas.
+
+Apunta también los días de cortesía de la Agencia Tributaria: [hasta 30 al año por cliente, pedidos con al menos siete de antelación](https://sede.agenciatributaria.gob.es/Sede/ayuda/consultas-informaticas/notificaciones-electronicas-ayuda-tecnica/dias-cortesia-notificaciones.html). No paran lo que ya estaba disponible ni lo que mandan otros organismos, como la Seguridad Social o un ayuntamiento. Un recordatorio en junio para pedir los de agosto no necesita ninguna IA.
+
+## La autorización de tus clientes
+
+Cuando llevas las nóminas de una empresa, los datos son de esa empresa y tú los tratas por encargo suyo. La Agencia Española de Protección de Datos lo dice así en su [guía de relaciones laborales](https://www.aepd.es/guias/la-proteccion-de-datos-en-las-relaciones-laborales.pdf): la asesoría o gestoría actúa como encargada del tratamiento.
+
+Si ahora pasas esas nóminas por un proveedor de IA que las trata por tu cuenta, estás metiendo a otro encargado. El [artículo 28 del RGPD](https://www.boe.es/buscar/doc.php?id=DOUE-L-2016-80807) exige para eso autorización previa y por escrito del cliente. Puede ser específica, para ese proveedor, o general, y entonces tienes que informarle de cada cambio para que pueda oponerse. Si ese proveedor incumple sus obligaciones de protección de datos, ante tu cliente respondes tú.
+
+La ley española considera [infracción grave](https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673#a7-5) subcontratar sin esa autorización. En la práctica son cuatro pasos:
+
+1. Mira qué dice tu contrato de encargo sobre subcontratar. Si trae una autorización general, avisa a tus clientes antes de incorporar al proveedor y dales margen para oponerse. Si no dice nada o solo autoriza a proveedores concretos, pide la autorización por escrito antes de empezar.
+2. Apunta en tu lista de subencargados al proveedor de IA, a la herramienta de automatización y a quien te lo monte, si va a ver los datos. Nosotros también contamos.
+3. Firma con cada proveedor su contrato de encargo y comprueba que no entrena con tus datos y dónde los guarda. Lo que hay que mirar está en [RGPD y automatización con IA](/blog/rgpd-y-automatizacion-con-ia).
+4. Prohíbe las cuentas personales. Una nómina pegada en un ChatGPT gratuito se salta los tres pasos anteriores.
+
+Qué ofrece cada plan de empresa lo comparamos en [ChatGPT, Claude o Copilot para empresas](/blog/chatgpt-claude-copilot-para-empresas).
+
+## Lo que no conviene dejar en manos de la IA
+
+- **Las consultas fiscales de memoria.** Un asistente general puede darte un tipo, un plazo o un artículo equivocados con total seguridad. Las fechas de Verifactu [se han movido varias veces](/blog/automatizar-facturas-con-ia) y muchas webs siguen repitiendo las viejas; un modelo que aprendió de ellas también. Dale el texto del BOE o de la AEAT, o usa una base de datos profesional que enlace la fuente.
+- **Presentar modelos sin revisión.** Que prepare y compare con el trimestre anterior, bien. El botón de presentar es de una persona.
+- **Mandar datos a un cliente sin comprobar a quién.** Equivocarse de destinatario con una nómina es una brecha de datos.
+- **Despidos, inspecciones y recursos.** Dependen de los hechos y de los papeles de ese cliente, y hay que saber qué preguntar.
+
+## ¿Salen las cuentas?
+
+Este es un ejemplo con supuestos nuestros, para que pongas tus números. Una gestoría con 120 clientes dedica 15 minutos al mes por cliente a pedir papeles. Al buzón común entran 60 correos cada día laborable, con 21 al mes, y repartir cada uno lleva minuto y medio. Valoramos la hora a 25 € y suponemos que se quita la mitad del tiempo.
+
+| Tarea | Horas al mes | Horas que te quitas | Valor al mes |
+|---|---|---|---|
+| Reclamar documentación | 30 | 15 | 375 € |
+| Repartir el correo | 31,5 | 15,75 | 394 € |
+
+Un proyecto a medida empieza en [5.000 € más IVA](/blog/cuanto-cuesta-automatizar-procesos-ia-pyme). Solo con las reclamaciones tardarías algo más de 13 meses en recuperarlo, si lo mantenéis vosotros y sin contar licencias. Si en vez de la mitad del tiempo se quita el 30 %, son 22 meses. Y si quieres que lo operemos nosotros, desde 1.000 € al mes, estas horas no lo pagan: tendría que quitarte también otras tareas o el atasco de cada trimestre.
+
+El correo sale peor. Nuestro clasificador en servidor propio cuesta [desde 4.500 € y 450 € al mes](/ofertas#clasificador-correo-ia), así que con 60 correos al día las horas no pagan ni la cuota. Harían falta unos 70 solo para cubrirla. Con ese volumen empieza por reglas en tu correo y por las reclamaciones, y vuelve a mirar el clasificador cuando el buzón crezca.
+
+Para hacer la cuenta con más detalle tienes la guía de [ROI de automatizar procesos](/blog/roi-automatizacion-procesos-ia).
+
+## Cómo empezar sin parar el despacho
+
+1. **Elige una tarea y cinco clientes.** Mejor los que siempre mandan todo tarde.
+2. **Mide dos semanas antes.** Cuántos mensajes de «te falta esto» mandáis y cuánto tiempo se va.
+3. **Evita el cierre.** No estrenes nada en enero, en los cierres de abril, julio y octubre ni en plena campaña de renta.
+4. **Deja la IA en modo borrador.** Propone y una persona acepta, hasta que veas cuánto acierta.
+5. **Compara con lo que mediste** y decide si lo amplías a toda la cartera.
+
+La factura electrónica obligatoria entre empresas también cambiará lo que recibes. Según el [calendario de la AEAT](https://sede.agenciatributaria.gob.es/Sede/iva/factura-electronica/calendario-implantacion.html), llega el 6 de octubre de 2027 a las empresas que facturan más de 8 millones y un año después al resto. Cuando los datos lleguen ya ordenados debería hacer falta menos lectura de PDF, aunque seguirán llegando tiques y facturas de fuera de España. Por eso conviene no firmar ahora un contrato de varios años por un lector de facturas.
+
+## Preguntas frecuentes
+
+### ¿La IA va a sustituir a las gestorías?
+
+Puede quitar buena parte del trabajo de teclear y perseguir papeles. Interpretar una norma, responder ante una inspección y decirle a un cliente lo que no quiere oír sigue necesitando a alguien que responda por ello.
+
+### ¿Puedo usar ChatGPT en mi asesoría?
+
+Sí, con una cuenta de empresa, con el proveedor autorizado por tus clientes si vas a meter datos suyos, y sin fiarte de lo que diga de memoria sobre normativa. Para redactar una circular sin datos personales no necesitas esa autorización.
+
+### ¿Tengo que cambiar de programa de contabilidad?
+
+No. Lo normal es trabajar alrededor del que ya tienes. Pregunta a tu proveedor si tiene API o si importa ficheros, porque de eso depende cuánto se puede conectar.
+
+### ¿Qué automatizo primero?
+
+La reclamación de documentación. Se repite todos los meses y casi no necesita IA. El fallo que hay que vigilar es que dé por recibido algo que falta, así que revisa el panel antes de cerrar el trimestre.
+
+### ¿Tenéis algo preparado para despachos?
+
+Sí, [Rianex Legal](/agentes-ia#legal) reúne el correo, los plazos y los escritos de base para despachos, asesorías y gestorías. Si quieres saber si tu caso compensa, lo vemos en una [consultoría gratuita](/diagnostico).
