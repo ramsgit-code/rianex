@@ -714,6 +714,10 @@ Por orden de impacto:
 
 ## Hecho
 
+- 2026-12-29 · «Cross-selling por WhatsApp» (ES y EN) con ejemplos de clínica,
+  taller y academia: disparador, plantilla y cuándo no se envía (brief del
+  radar del 28-dic). Título y descripción nuevos. Antes, «cross selling
+  whatsapp» tenía 37 impresiones en 28 días y posición 14,7: medir el 21-ene.
 - **Resto de la lista de keywords sin publicar (29-dic).** Diez artículos en castellano: ia-para-empresas, que-es-un-crm, reglamento-ia-pymes, precio-claude, digitalizacion-de-empresas, recordatorio-de-citas, voicebot, automatizar-instagram, software-gestion-pedidos-y-almacen y calcular-plazos-procesales. Tres refuerzos: «qué es RPA» en `/blog/ia-vs-rpa`, «OCR de facturas» en `/blog/automatizar-facturas-con-ia` y «qué es la automatización de procesos» en la ficha del servicio (ES y EN). La búsqueda «calculadora plazos procesales» se ataca con una guía: la web no tiene calculadora, porque obligaría a mantener los festivos de cada municipio.
 
 - **Servicio GEO y 15 artículos de keywords sin publicar (28-dic).** `/servicios/agencia-geo` (ES y EN), sin caso publicado ni garantía de resultado y con precio a medida. Artículos solo en castellano, porque el volumen medido es de España: gestion-documental-con-ia, crm-para-pymes, erp-para-pymes, whatsapp-business-api, captacion-de-clientes, ia-para-abogados, que-es-un-agente-de-ia, como-crear-un-agente-de-ia, cuadro-de-mando, embudo-de-ventas, que-es-mcp, precio-n8n, kit-digital-2027, crear-pagina-web-con-ia y vision-artificial-empresas. Enlaces de entrada desde artículos ya publicados, sin tocar sus fechas. Rianex no puede anunciarse como agente digitalizador hasta que Red.es resuelva la adhesión: no decirlo en la web.
