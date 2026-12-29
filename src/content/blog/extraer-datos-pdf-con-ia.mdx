@@ -1,0 +1,139 @@
+---
+title: "Extraer datos de PDF con IA a Excel: cómo hacerlo y comprobarlo"
+seoTitle: "Extraer datos de PDF con IA y pasarlos a Excel"
+description: "Cómo sacar los datos de un PDF a Excel con IA: qué pedirle, cómo comprobarlos y cuándo automatizarlo. Con una prueba nuestra sobre 12 documentos."
+date: "2026-12-29"
+tags: ["extraer datos", "pdf", "excel", "ocr", "ia", "documentos"]
+cluster: "automatizacion-ia"
+author: "Ramiro Pérez Rodero"
+linkPolicy: "follow"
+draft: false
+---
+
+Para extraer datos de un PDF con IA, sube el archivo a un asistente como ChatGPT, Claude o Copilot, dile qué columnas quieres y pídele la tabla para Excel. Con un PDF que lleva texto dentro funciona muy bien. Con un escaneo malo se equivoca en alguna cifra, y a veces no avisa. Por eso hay que comprobar el resultado antes de usarlo.
+
+En nuestra prueba con 12 documentos, la IA acertó los 163 datos de los PDF con texto y 159 de los 163 de los escaneos. Uno de los cuatro fallos era la renta de un contrato, y la dio por buena.
+
+## Primero, mira si tu PDF tiene texto o es una foto
+
+Abre el PDF e intenta seleccionar una palabra con el ratón. Si puedes copiarla y pegarla, el archivo lleva el texto dentro. Si se selecciona la página entera o no pasa nada, es una imagen: un escaneo o una foto guardada como PDF.
+
+Con texto dentro, los caracteres ya están en el archivo y solo hay que ordenarlos. Con una imagen, algo tiene que reconocer cada letra y cada número. Eso es el OCR, el reconocimiento de caracteres de toda la vida. Los modelos de IA actuales también lo hacen, y además entienden que «Vto.» es un vencimiento o que la segunda columna son cantidades.
+
+## Qué método usar según lo que tengas
+
+| Lo que tienes | Qué usar |
+|---|---|
+| Un PDF con texto y una tabla limpia | Excel, sin IA |
+| Unos pocos PDF distintos entre sí, o escaneados | Un asistente de IA con cuenta de empresa |
+| El mismo tipo de documento cada semana, con formatos distintos | Un flujo automático con comprobaciones |
+| Un documento que genera tu propio programa | Pide la exportación a Excel o CSV y olvida el PDF |
+
+La primera opción se pasa mucho por alto. En Excel para Windows, ve a Datos, Obtener datos, De un archivo, De PDF. Eliges la tabla y la cargas, y [Microsoft lo explica paso a paso](https://support.microsoft.com/es-es/excel/import-data-from-data-sources-power-query). Está pensado para tablas, así que con un contrato o un escaneo no cuentes con él.
+
+La última también merece una llamada. Antes de leer el extracto del banco con IA, mira si el banco te deja descargarlo en Excel. Un dato exportado no hay que interpretarlo.
+
+## Qué pedirle a la IA para que no se invente datos
+
+«Pásame esto a Excel» deja demasiado a su criterio. Estas instrucciones salen de las que usamos en la prueba. Las hemos adaptado para un chat y hemos añadido la última, la de contar filas. Cambia las columnas por las tuyas:
+
+> Saca los datos de este PDF en una tabla con estas columnas: referencia, cantidad, precio unitario.
+>
+> Copia lo que pone el documento. No calcules, no completes y no corrijas nada.
+>
+> Si un dato no aparece, deja la celda vacía. No lo deduzcas.
+>
+> Si algo se lee mal, pon tu mejor lectura y añade una columna «Dudas» que diga qué es y por qué.
+>
+> Escribe los números sin separador de miles y las fechas como AAAA-MM-DD.
+>
+> Al final, dime cuántas filas tiene el documento y cuántas has sacado.
+
+La tercera instrucción es la que más conviene no olvidar. En la prueba había cuatro huecos a propósito, como un albarán con el número de pedido en blanco, y los dejó vacíos los cuatro. Cuentan como aciertos en la tabla de más abajo.
+
+La de las fechas y los números evita un lío clásico: 03/04/2026 es abril en España y marzo en Estados Unidos, y 1.500 puede ser mil quinientos o uno y medio.
+
+Si el archivo es largo, pártelo. Claude, por ejemplo, [solo mira las imágenes de un PDF hasta las 100 páginas](https://support.claude.com/en/articles/8241126-upload-files-to-claude); a partir de ahí lee únicamente el texto, y de un escaneo no hay texto que leer.
+
+## La prueba: 12 documentos y 326 datos
+
+Inventamos seis tipos de documento: una tarifa de proveedor, un parte de trabajo, un contrato de alquiler, un extracto bancario, una compra en dólares y un albarán. De cada uno hicimos dos versiones con datos distintos. Una era un PDF normal. La otra la estropeamos a propósito: baja resolución, girada, borrosa y con motas. El parte y el albarán llevaban cifras con una tipografía que imita la letra a mano.
+
+Se los dimos a Claude Haiku 5.5, el modelo más barato de Anthropic, dentro de Claude Code, con esas mismas reglas y la lista de campos de cada documento. Después comparamos el resultado con los datos originales mediante un script. Dejamos fuera del recuento la fianza del contrato, porque le pedimos que la calculara a partir de la renta. En el escaneo también salió mal, por arrastrar ese error.
+
+| Tipo de PDF | Datos correctos | Fallos |
+|---|---|---|
+| Con texto | 163 de 163 | Ninguno |
+| Escaneo malo | 159 de 163 | 4 |
+
+Estos fueron los cuatro fallos:
+
+- **La renta del contrato.** Leyó 1.582,50 € donde ponía 1.502,50 €. El número estaba muy borroso y a una persona también le habría costado. Lo grave es que, en vez de avisar, la confirmó: dijo que coincidía con la renta del contrato anterior, que también sale en el texto. Era falso, porque esa era de 1.382,50 €.
+- **El saldo inicial del extracto.** Leyó 15.330,92 en lugar de 15.333,92. Aquí sí avisó, porque el primer movimiento no cuadraba con ese saldo.
+- **Una cantidad del albarán.** Leyó 484 unidades enviadas donde ponía 464. Avisó de la cifra de al lado, que había leído bien, y no de esta.
+- **Una tilde.** Escribió Lucia en vez de Lucía. Parece poca cosa hasta que cruzas esa lista con otra y no encuentra a la persona.
+
+También marcó como dudosos bastantes datos que estaban bien. Su aviso sirve para saber dónde mirar, pero no puede ser el único control.
+
+Es una prueba pequeña, de una pasada y con documentos hechos por nosotros. No te dice qué porcentaje tendrás con los tuyos. Para saberlo, coge 20 documentos reales, incluidos los peores, y compara a mano.
+
+## Cómo comprobar los datos sin repasarlos todos
+
+Si tienes que revisar cada celda, no has ganado nada. Funciona mejor buscar cuentas que tengan que salir:
+
+- **Sumas.** Las líneas tienen que dar el total que pone el documento.
+- **Saldos.** El saldo anterior más el movimiento da el siguiente. Esta comprobación cazó el error del extracto.
+- **Recuento.** Tantas filas en el PDF, tantas en Excel. En tablas largas es fácil perder alguna, y la IA también puede contar mal, así que mira el número en el PDF.
+- **Listas que ya tienes.** La referencia existe en tu catálogo y el NIF está en tu fichero de proveedores.
+- **Rangos.** Un precio diez veces mayor que el del mes pasado se mira antes de cargarlo.
+
+Lo que no se puede cruzar con nada lo lee una persona. Es lo que pasa con la renta del contrato: aparece una vez, no suma con nada y se paga durante años.
+
+Un aviso técnico si alguien te lo monta. A los modelos se les puede [fijar qué campos devuelven y en qué formato](https://platform.claude.com/docs/en/build-with-claude/structured-outputs), y lo cumplen casi siempre. Eso ayuda mucho a cargar los datos, pero solo afecta a la forma: un importe con formato perfecto puede estar mal leído.
+
+## Cuándo dejar de hacerlo a mano
+
+Si son diez documentos al mes, sigue con el asistente. Automatizar tiene sentido cuando el mismo tipo de documento llega todas las semanas y alguien acaba tecleándolo en otro programa.
+
+El flujo coge el PDF del correo o de una carpeta, saca los datos, pasa las comprobaciones y los carga en tu Excel, tu CRM o tu ERP. Lo que no cuadra se queda en una lista para que alguien lo mire con el documento al lado.
+
+La lectura en sí cuesta muy poco. Con [los precios de Anthropic](https://platform.claude.com/docs/en/about-claude/pricing) y [lo que ocupa cada página](https://platform.claude.com/docs/en/build-with-claude/pdf-support), calculamos alrededor de un dólar por cada mil páginas con Haiku y unos dieciocho con Sonnet, un modelo superior, si cada respuesta ronda las 500 palabras. Lo que se paga es montar las comprobaciones, conectar los programas y mantenerlo.
+
+Haz la cuenta con tus números. Aquí suponemos cuatro minutos por documento, 25 € la hora y que la automatización quita la mitad de ese tiempo:
+
+| Documentos al mes | Horas a mano | Horas que te quitas | Valor al mes |
+|---|---|---|---|
+| 200 | 13 | 7 | 167 € |
+| 800 | 53 | 27 | 667 € |
+
+Nuestros proyectos a medida empiezan en [5.000 € más IVA](/blog/cuanto-cuesta-automatizar-procesos-ia-pyme). Con 200 documentos tardarías dos años y medio en recuperarlo, y no te lo recomendaría solo por las horas. Con 800 son entre siete y ocho meses, si lo mantenéis vosotros y sin contar licencias ni consumo. Si además quieres que lo operemos cada mes, desde 1.000 €, las horas de este ejemplo no lo pagan: tendría que evitar errores caros o abarcar más tareas. Puedes repetir el cálculo con la guía de [ROI de automatizar procesos](/blog/roi-automatizacion-procesos-ia).
+
+Hay documentos con su propio circuito, porque después de leerlos hay que cruzarlos con algo. Para esos tienes las guías de [facturas](/blog/automatizar-facturas-con-ia), [pedidos y albaranes](/blog/automatizar-pedidos-y-albaranes-con-ia) y [currículums](/blog/cribar-curriculums-con-ia). Si lo que buscas es archivar y encontrar documentos, eso es [gestión documental](/blog/gestion-documental-con-ia).
+
+## Antes de subir un documento, mira qué datos lleva
+
+Un contrato, una nómina o un parte tienen datos personales. No los subas a una cuenta gratuita ni a un conversor web cualquiera. Usa una cuenta de empresa, con contrato de encargado del tratamiento y sin que el proveedor entrene con tus datos. En [ChatGPT, Claude o Copilot para empresas](/blog/chatgpt-claude-copilot-para-empresas) comparamos qué ofrece cada una.
+
+Quita también lo que no haga falta. Si solo necesitas la tabla de la página 3, sube la página 3. Y si es un flujo automático, decide cuánto tiempo guarda cada herramienta una copia del documento. Cada una es además un encargado del tratamiento que tienes que declarar, como contamos en [RGPD y automatización con IA](/blog/rgpd-y-automatizacion-con-ia).
+
+## Preguntas frecuentes
+
+### ¿ChatGPT puede pasar un PDF a Excel?
+
+Sí. Sube el PDF, di qué columnas quieres y pide la tabla en un archivo de Excel. [Según OpenAI](https://help.openai.com/en/articles/8555545-uploading-files-audio-and-videos-to-chatgpt), puede analizar tanto el texto como las imágenes de un PDF. Comprueba el número de filas y los totales antes de usarlo.
+
+### ¿Qué diferencia hay entre OCR e IA?
+
+El OCR convierte la imagen en texto. La IA entiende además qué es cada cosa, y por eso puede sacar «fecha de vencimiento» de documentos con diseños distintos sin una plantilla para cada uno.
+
+### ¿La IA puede leer un PDF escaneado o escrito a mano?
+
+Sí, con más errores. En nuestra prueba leyó bien las cifras que imitaban letra manuscrita, pero era una tipografía. La letra real de un parte de obra es bastante más difícil, así que pruébala con los tuyos.
+
+### ¿Se puede hacer gratis?
+
+Para una tabla con texto, Excel lo hace si ya lo tienes. Los asistentes también tienen versiones gratuitas con límites, válidas para documentos sin datos personales ni información de la empresa.
+
+### ¿Puedo procesar muchos PDF a la vez?
+
+En un chat, por tandas pequeñas y comprobando cada una. Con cientos de documentos al mes conviene un flujo que los lea de uno en uno y separe los dudosos. Si quieres saber si el tuyo compensa, trae un par de documentos de ejemplo, con los datos personales tapados, a la [consultoría gratuita](/diagnostico).

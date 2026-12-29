@@ -1,0 +1,139 @@
+---
+title: "Extract data from PDFs to Excel with AI, and check it is right"
+seoTitle: "How to extract data from a PDF to Excel with AI"
+description: "How to get data out of a PDF into Excel with AI: what to ask for, how to check it and when to automate it. With our own test on 12 documents."
+date: "2026-12-29"
+tags: ["data extraction", "pdf", "excel", "ocr", "ai", "documents"]
+cluster: "automatizacion-ia"
+author: "Ramiro Pérez Rodero"
+linkPolicy: "follow"
+draft: false
+---
+
+To extract data from a PDF with AI, upload the file to an assistant such as ChatGPT, Claude or Copilot, tell it which columns you want and ask for the table for Excel. It works very well when the PDF has text inside. With a poor scan it gets some figures wrong, and sometimes it does not tell you. That is why you have to check the result before using it.
+
+In our test with 12 documents, the AI got all 163 data points right in the PDFs with text and 159 out of 163 in the scans. One of the four mistakes was the rent in a lease, and it presented it as correct.
+
+## First, check whether your PDF has text or is a picture
+
+Open the PDF and try to select a word with the mouse. If you can copy and paste it, the file has the text inside. If the whole page gets selected or nothing happens, it is an image: a scan or a photo saved as a PDF.
+
+With text inside, the characters are already in the file and only need putting in order. With an image, something has to recognise every letter and every number. That is OCR, the character recognition that has been around for decades. Current AI models do it too, and they also understand that "Due" is a payment date or that the second column holds quantities.
+
+## Which method to use, depending on what you have
+
+| What you have | What to use |
+|---|---|
+| A PDF with text and a clean table | Excel, no AI |
+| A few PDFs that differ from each other, or scans | An AI assistant on a business account |
+| The same kind of document every week, in different layouts | An automated workflow with checks |
+| A document your own software generates | Ask for the Excel or CSV export and forget the PDF |
+
+The first option is often overlooked. In Excel for Windows, go to Data, Get Data, From File, From PDF. You choose the table and load it, and [Microsoft explains it step by step](https://support.microsoft.com/en-us/excel/import-data-from-data-sources-power-query). It is designed for tables, so do not count on it for a contract or a scan.
+
+The last one is worth a phone call too. Before reading your bank statement with AI, see whether the bank lets you download it in Excel. Exported data does not need interpreting.
+
+## What to ask the AI so it does not make data up
+
+"Put this in Excel" leaves too much to its judgement. These instructions come from the ones we used in the test. We have adapted them for a chat and added the last one, about counting rows. Swap the columns for yours:
+
+> Extract the data from this PDF into a table with these columns: reference, quantity, unit price.
+>
+> Copy what the document says. Do not calculate, complete or correct anything.
+>
+> If a value does not appear, leave the cell empty. Do not infer it.
+>
+> If something is hard to read, give your best reading and add a "Doubts" column saying what it is and why.
+>
+> Write numbers without thousands separators and dates as YYYY-MM-DD.
+>
+> At the end, tell me how many rows the document has and how many you extracted.
+
+The third instruction is the one you least want to forget. The test had four deliberate gaps, such as a delivery note with a blank order number, and it left all four empty. They count as correct in the table below.
+
+The one about dates and numbers avoids a classic mix-up: 03/04/2026 is April in Spain and March in the United States, and 1.500 can be one thousand five hundred or one and a half.
+
+If the file is long, split it. Claude, for example, [only looks at the images in a PDF of up to 100 pages](https://support.claude.com/en/articles/8241126-upload-files-to-claude). Beyond that it reads the text only, and a scan has no text to read.
+
+## The test: 12 documents and 326 data points
+
+We made up six kinds of document: a supplier price list, a work report, a lease, a bank statement, a purchase in dollars and a delivery note. We made two versions of each, with different data. One was a normal PDF. We spoiled the other on purpose: low resolution, tilted, blurred and speckled. The work report and the delivery note had figures in a typeface that imitates handwriting. All of them were in Spanish except the purchase.
+
+We gave them to Claude Haiku 5.5, Anthropic's cheapest model, inside Claude Code, with those same rules and the list of fields for each document. Then we compared the result with the original data using a script. We left the lease deposit out of the count, because we had asked the model to calculate it from the rent. In the scan it was wrong too, because it carried that error over.
+
+| Type of PDF | Correct data | Mistakes |
+|---|---|---|
+| With text | 163 of 163 | None |
+| Poor scan | 159 of 163 | 4 |
+
+These were the four mistakes:
+
+- **The rent in the lease.** It read €1,582.50 where it said €1,502.50. The number was very blurred and a person would have struggled too. The serious part is that, instead of warning us, it confirmed the figure: it said it matched the rent in the previous lease, which the text also mentions. That was false, because that one was €1,382.50.
+- **The opening balance on the statement.** It read 15,330.92 instead of 15,333.92. Here it did warn us, because the first transaction did not add up with that balance.
+- **A quantity on the delivery note.** It read 484 units shipped where it said 464. It flagged the figure next to it, which it had read correctly, and not this one.
+- **An accent.** It wrote Lucia instead of Lucía. That seems minor until you match that list against another one and the person is not found.
+
+It also flagged quite a few values that were right. Its warnings tell you where to look, but they cannot be the only control.
+
+It is a small test, a single run, with documents we made ourselves. It does not tell you what percentage you will get with yours. To find out, take 20 real documents, including the worst ones, and compare by hand.
+
+## How to check the data without going through all of it
+
+If you have to review every cell, you have gained nothing. It works better to look for sums that have to come out:
+
+- **Totals.** The lines have to add up to the total on the document.
+- **Balances.** The previous balance plus the transaction gives the next one. This check caught the error on the statement.
+- **Row count.** As many rows in the PDF as in Excel. It is easy to lose one in long tables, and the AI can miscount too, so look at the number in the PDF.
+- **Lists you already have.** The reference exists in your catalogue and the tax ID is in your supplier file.
+- **Ranges.** A price ten times higher than last month's gets looked at before it is loaded.
+
+Anything you cannot check against something else, a person reads. That is the case with the rent in the lease: it appears once, adds up with nothing and is paid for years.
+
+A technical note if someone is building this for you. You can [set which fields the model returns and in what format](https://platform.claude.com/docs/en/build-with-claude/structured-outputs), and it almost always complies. That helps a lot when loading the data, but it only covers the form: an amount in perfect format can still have been misread.
+
+## When to stop doing it by hand
+
+If it is ten documents a month, stay with the assistant. Automating makes sense when the same kind of document arrives every week and someone ends up typing it into another program.
+
+The workflow takes the PDF from the email or a folder, extracts the data, runs the checks and loads it into your Excel, CRM or ERP. Whatever does not add up stays in a list for someone to look at with the document beside it.
+
+The reading itself costs very little. With [Anthropic's prices](https://platform.claude.com/docs/en/about-claude/pricing) and [the size of each page](https://platform.claude.com/docs/en/build-with-claude/pdf-support), we work it out at around one dollar per thousand pages with Haiku and about eighteen with Sonnet, a more capable model, if each answer runs to about 500 words. What you pay for is building the checks, connecting the programs and maintaining it.
+
+Do the sum with your own numbers. Here we assume four minutes per document, €25 an hour and that automation removes half of that time:
+
+| Documents a month | Hours by hand | Hours saved | Value per month |
+|---|---|---|---|
+| 200 | 13 | 7 | €167 |
+| 800 | 53 | 27 | €667 |
+
+Our custom projects start at [€5,000 plus VAT](/en/blog/cuanto-cuesta-automatizar-procesos-ia-pyme). With 200 documents it would take you two and a half years to recover it, and I would not recommend it for the hours alone. With 800 it is between seven and eight months, if you maintain it yourselves and not counting licences or usage. If you also want us to run it every month, from €1,000, the hours in this example do not pay for it: it would have to prevent expensive mistakes or cover more tasks. You can repeat the calculation with the guide to [the ROI of automating processes](/en/blog/roi-automatizacion-procesos-ia).
+
+Some documents have their own process, because once read they have to be matched against something. For those you have the guides to [invoices](/en/blog/automatizar-facturas-con-ia), [orders and delivery notes](/en/blog/automatizar-pedidos-y-albaranes-con-ia) and [CVs](/en/blog/cribar-curriculums-con-ia).
+
+## Before uploading a document, look at what data it holds
+
+A contract, a payslip or a work report contains personal data. Do not upload them to a free account or to any random web converter. Use a business account, with a data processing agreement and a provider that does not train on your data. In [ChatGPT, Claude or Copilot for business](/en/blog/chatgpt-claude-copilot-para-empresas) we compare what each one offers.
+
+Remove what is not needed as well. If you only want the table on page 3, upload page 3. And if it is an automated workflow, decide how long each tool keeps a copy of the document. Each one is also a data processor you have to declare, as we explain in [GDPR and AI automation](/en/blog/rgpd-y-automatizacion-con-ia).
+
+## Frequently asked questions
+
+### Can ChatGPT turn a PDF into Excel?
+
+Yes. Upload the PDF, say which columns you want and ask for the table in an Excel file. [According to OpenAI](https://help.openai.com/en/articles/8555545-uploading-files-audio-and-videos-to-chatgpt), it can analyse both the text and the images in a PDF. Check the number of rows and the totals before using it.
+
+### What is the difference between OCR and AI?
+
+OCR turns the image into text. AI also understands what each thing is, which is why it can pull out a "due date" from documents with different layouts without a template for each one.
+
+### Can AI read a scanned or handwritten PDF?
+
+Yes, with more mistakes. In our test it read the figures imitating handwriting correctly, but that was a typeface. The real handwriting on a site report is quite a bit harder, so try it with yours.
+
+### Can it be done for free?
+
+For a table with text, Excel does it if you already have it. The assistants also have free versions with limits, fine for documents with no personal data or company information.
+
+### Can I process many PDFs at once?
+
+In a chat, in small batches and checking each one. With hundreds of documents a month you are better off with a workflow that reads them one by one and sets aside the doubtful ones. If you want to know whether yours is worth it, bring a couple of sample documents, with the personal data covered, to the [free consultation](/en/diagnostico).
