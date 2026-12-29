@@ -714,7 +714,7 @@ Por orden de impacto:
 
 ## Hecho
 
-- 2026-12-29 · PR #NNN · Artículo «Automatizar Excel con IA» (ES y EN),
+- 2026-12-29 · PR #264 · Artículo «Automatizar Excel con IA» (ES y EN),
   `/blog/automatizar-excel-con-ia`, con prueba propia (lectura de 150 y 600 filas,
   fórmulas y tabla sucia). Enlaces desde extraer PDF, sin programar y
   ChatGPT/Claude/Copilot (ES y EN), y desde cuadro de mando y ERP (solo ES).
