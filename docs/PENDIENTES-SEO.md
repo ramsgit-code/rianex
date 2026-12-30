@@ -722,7 +722,7 @@ Por orden de impacto:
 
 ## Hecho
 
-- 2026-12-30 · PR #NNN · Artículo «Factura electrónica obligatoria» (ES y EN),
+- 2026-12-30 · PR #270 · Artículo «Factura electrónica obligatoria» (ES y EN),
   `/blog/factura-electronica-obligatoria`, con prueba propia (20 facturas
   estructuradas, programa con y sin tabla de equivalencias frente a dos modelos)
   y la norma comprobada en BOE y AEAT. Enlaces desde facturas, pedidos y
