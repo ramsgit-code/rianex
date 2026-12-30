@@ -361,10 +361,12 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
         los artículos de invitados. DesignRush los vende (columnas de
         colaborador y patrocinios desde 2.000 $/mes). Europages y F6S no
         tienen artículos. Nada de esto se hace sin decisión de Ramiro.
-      - **AI Superior** (1-dic) ofrece mencionar a Rianex en 2.º puesto de
-        su lista de agencias de IA en España, sin enlace, a cambio de un
-        enlace dofollow a aisuperior.com desde rianex.es. Decidir si se
-        acepta y contestar.
+      - **AI Superior**: aceptado el 30-dic el 3.er puesto de su lista de
+        agencias de IA en España, mención sin enlace, a cambio de un enlace
+        dofollow a aisuperior.com. Puesto (solo en la versión en español) en
+        `/blog/agencia-automatizacion-vs-freelance-vs-equipo-interno`, en
+        dofollow por decisión de Ramiro aunque sea un intercambio. Comprobar
+        hacia el 13-ene que han publicado la mención.
       - **Cadena de Suministro**: tribuna entregada el 27-nov, sin publicar
         todavía. Si no sale, preguntar a Ricardo Ochoa hacia el 10-dic.
       - **El Referente**: artículo en estudio; ficha de Scoutyn enviada. Ha
