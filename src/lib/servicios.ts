@@ -1340,6 +1340,7 @@ export const SERVICIOS: Record<string, Servicio> = {
       "cobrar-la-ia-por-resultado",
       "ai-act-chatbot-decir-que-es-ia",
       "agente-de-voz-whatsapp-agenda-citas",
+      "voicebot",
       "vapi-vs-retell",
       "cross-selling-por-whatsapp",
     ],

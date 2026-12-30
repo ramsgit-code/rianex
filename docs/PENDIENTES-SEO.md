@@ -716,6 +716,14 @@ Por orden de impacto:
 
 ## Hecho
 
+- 2026-12-30 · PR #267 · `/blog/voicebot` ampliado en su misma URL para cubrir
+  «agente de IA para llamadas» y «automatizar llamadas» (precio, amortización,
+  llamadas salientes, prefijo 400), con versión en inglés nueva. Enlaces desde
+  Vapi vs Retell, agente de voz en WhatsApp, cobros, recepción de clínica y la
+  ficha del servicio de WhatsApp. En Vapi vs Retell, aclarado que los 82-129 $
+  no incluyen el operador. Precios de terceros leídos el 30-dic: revisarlos
+  cada trimestre. Medir en GSC hacia el 21-ene.
+
 - 2026-12-30 · PR #266 · Artículo «Automatizar cobros con IA» (ES y EN),
   `/blog/automatizar-cobros-con-ia`, con prueba propia (40 respuestas clasificadas
   y 8 contestaciones redactadas) y la ley comprobada en el BOE. Enlaces desde
