@@ -573,8 +573,8 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
 - [ ] **Medir las páginas de cámaras con IA (hacia el 21-ene-2027).** Las tres
       nuevas y el artículo del 30-dic (ver «Hecho»): impresiones y consultas en
       Search Console, y solicitudes con origen «cámaras». Si una entra en el
-      top 30, ampliar esa; las siguientes candidatas son parkings, almacenes y
-      gimnasios, que siguen solo en `/l/` con noindex.
+      top 30, ampliar esa. El mismo día se añadieron parkings, almacenes y
+      gimnasios; medirlas a la vez.
 
 - [ ] **Medir hacia el 21-ene los 10 artículos y los tres refuerzos del 29-dic**
       (lista en «Hecho»). Mirar posibles solapes: `/blog/que-es-un-crm` con
@@ -728,6 +728,13 @@ Por orden de impacto:
   y la norma comprobada en BOE y AEAT. Enlaces desde facturas, pedidos y
   albaranes y gestorías (ES y EN), y ERP y digitalización (solo ES). **Revisar
   el calendario de la AEAT cada trimestre.** Medir en GSC hacia el 21-ene.
+- **Cámaras con IA: parkings, almacenes y gimnasios (30-dic-2026)**.
+  `/camaras-con-ia-para-parkings`, `/camaras-con-ia-para-almacenes` y
+  `/camaras-con-ia-para-gimnasios`, solo en castellano. En el autocompletado
+  casi no hay búsquedas con «IA» en estos tres: apuntan también a «cámaras
+  para parking», «cámaras para almacenes» y «aforo gimnasio». Siguen en `/l/`
+  con noindex supermercados, talleres y limpieza.
+
 - 2026-12-30 · PR #268 · Artículo «Presupuestos con IA» (ES y EN),
   `/blog/presupuestos-con-ia`, con prueba propia (20 correos con tarifa limpia y
   12 con seis errores en la tarifa) y el Código Civil comprobado en el BOE.
