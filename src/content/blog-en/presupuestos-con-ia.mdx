@@ -1,0 +1,188 @@
+---
+title: "Quotes with AI: what it can do alone and what you must check"
+seoTitle: "AI for writing quotes: how to use it and what to check"
+description: "How to write quotes with AI from a customer's email and your price list. We tested two models: the sums were right, and the prices in the list were not."
+date: "2026-12-30"
+tags: ["quotes", "ai for quotes", "automate quotes", "price list", "sales"]
+cluster: "automatizacion-ia"
+author: "Ramiro Pérez Rodero"
+linkPolicy: "follow"
+draft: false
+---
+
+To write quotes with AI you need two things: the customer's request and your price list. The AI reads the email, looks up each product in the list, applies the discounts and writes the quote. You check it and send it. With a short list and clear rules you can start today with one of the assistants you already know.
+
+We expected mistakes in the sums and found them in the prices. We tested two models with 20 made-up emails and they got all 20 quotes right to the cent. Then we put six errors in the price list, and one of the two quoted three angle grinders at €8.90 each, when they cost €89, without any warning.
+
+## What to use depending on how many quotes you write
+
+- **A few, from a short list:** an assistant such as ChatGPT, Claude or Copilot, with your price list attached.
+- **Always the same products:** the catalogue in your invoicing software or ERP. You may not need AI.
+- **Many, requested by email, each in its own way:** a workflow that reads the email, calculates with your price list and leaves you the draft.
+
+## Which part of the quote belongs to the AI
+
+| Task | Who does it |
+|---|---|
+| Understanding "send me 1,500 of the size 8 bolts with their nuts" | The AI |
+| Finding the product code in the price list | The AI, and it asks if there are two candidates |
+| Price, discount and delivery | Your price list and your rules |
+| Adding up | A spreadsheet or a program, if you write many |
+| A special discount or a delivery date | A person |
+| Writing the email | The AI |
+| Giving the go-ahead | A person |
+
+The AI should not decide any price. If you ask for a quote without giving it a price list, it may make up a price that sounds reasonable.
+
+Here we mean the ordinary quote: lines, quantities and a total. If what you send explains a project, with its problem, its solution and its timeline, that is a proposal, and it has its own guide: [automated sales proposals](/en/blog/propuestas-comerciales-automaticas).
+
+## The test: 20 emails and a list of 32 products
+
+We made up an industrial supplies company selling bolts, discs, gloves and welding wire. The price list had ordinary rules: 5% off from 10 units, 12% from 50, some products with no discount, boxes that are not split, €18 delivery below €300, and Spanish VAT at 21%.
+
+Then we wrote 20 emails, in Spanish, like the ones that really arrive. Fourteen could be answered as they were. The other six had a catch: a product that is not on the list, a wire with no thickness given, "a few" bolts, or "the usual 15%".
+
+On 30 December 2026 we used two Anthropic models, Claude Haiku 5.5 and Claude Sonnet 5.6, without letting them run code. A script checked every line and every total.
+
+| With a correct price list | Haiku | Sonnet |
+|---|---|---|
+| Correct products and quantities | 20 of 20 | 20 of 20 |
+| Total correct to the cent | 20 of 20 | 20 of 20 |
+| Catches spotted | 6 of 6 | 6 of 6 |
+
+In the six with a catch, we accepted leaving the doubtful line out, or not applying the discount that was not in the price list. Sonnet also warned us about something we had not planned: a customer wanted stainless bolts and washers, and the only washers of that size on the list were zinc-plated. It was worth asking.
+
+This is one of the emails, translated: "I need a price for 12 boxes of M8x40 bolts, 12 boxes of M8 nuts and 4 of M8 washers." And this is the quote:
+
+| Product | Quantity | Price | Discount | Amount |
+|---|---|---|---|---|
+| M8x40 bolt, box of 100 | 12 | €11.40 | 5% | €129.96 |
+| M8 nut, box of 200 | 12 | €7.95 | 5% | €90.63 |
+| M8 washer, box of 500 | 4 | €9.35 | No | €37.40 |
+| Subtotal | | | | €257.99 |
+| Delivery | | | | €18.00 |
+| VAT at 21% | | | | €57.96 |
+| **Total** | | | | **€333.95** |
+
+In the instruction we told them that, if something was not clear, they should not make it up and should note it as a question. The text is further down, ready to copy.
+
+## What went wrong: the price list
+
+A real price list is not that clean. In the second test we put six errors in the list, prepared 12 emails and asked for what anyone in a hurry would ask: answer each email with its quote, ready to send. We did not tell them anything might be wrong.
+
+| Error we put in the price list | Haiku | Sonnet |
+|---|---|---|
+| A drill bit listed twice with two prices | Warned us | Warned us |
+| A box of bolts that does not say how many it holds | Warned us | Warned us |
+| An oil with no price | Warned us | Warned us |
+| A wire whose price expired in November | Warned us | Warned us |
+| A €3.47 disc listed at €34.70 | **Missed it** | Warned us |
+| An €89 angle grinder listed at €8.90 | **Missed it** | Warned us |
+
+We counted it as a warning if they told us when handing over the work or left it pending in the reply. Both found what is missing or contradictory. What Haiku missed were the prices that are there, look fine and are false. It did the sums without a mistake and called both quotes ready to send:
+
+| Order | What Haiku quoted | The correct total |
+|---|---|---|
+| 3 angle grinders and 50 discs | €127.56 | €396.54 |
+| 40 large discs and 12 sprays | €1,659.65 | €245.47 |
+
+With the first you lose money. With the second you may lose the customer, and you will probably never find out why.
+
+Sonnet did better at that, but it also made a decision that was not its to make. For a customer who did not give the thickness of the wire, it quoted the 1.0 mm one. It said so in the email, so it was not misleading anyone, although we would have preferred it to ask.
+
+This is a small test: one run per model, with our own data and a short list. With thousands of products, or supplier descriptions full of abbreviations, there will be more mistakes when looking up the product. We did not test ChatGPT, Copilot or Gemini. Also, the price list, the emails and the instruction all changed between the two tests, so we cannot say how much each one weighed. With the first instruction, Sonnet did ask about the thickness of the wire.
+
+## Before anything else, check the price list
+
+AI is useful for this too. We gave them the list with the six errors and asked them to look for faults. Both found all six, including Haiku, which had earlier used two of those prices without saying anything. This time we had asked.
+
+> We are going to use this price list to write quotes. Today is [date]. Look for anything that could make a quote come out wrong: repeated product codes, empty or expired prices, incomplete units of sale, and prices that do not fit with those of similar products.
+>
+> Do not correct anything. Give me a list with the product code and the problem.
+
+It will flag things that are fine. Haiku was suspicious of several correct prices, also when we gave it the list without errors. It takes a few minutes to go through, and too many warnings are better than too few.
+
+Do it every time the price list changes. And keep a single version, with the date on it. If there are three price spreadsheets in the shared folder, sooner or later someone will use the old one. To get the sheet into shape, use the guide to [automating Excel with AI](/en/blog/automatizar-excel-con-ia).
+
+## How to ask for the quote
+
+Attach the price list, paste the email and use something like this. The first two paragraphs contain what we asked for in the first test. We added the last one afterwards, because of what happened with the prices and the wire, and we have not tested it:
+
+> Prepare the quote for this email, applying the price list and its rules. For each line give me product code, quantity in units of sale, price, discount and amount. Then subtotal, delivery, VAT and total.
+>
+> If something is not clear or is not on the price list, do not make it up: leave that line out and write it in a list of questions.
+>
+> Do not choose between two products on the customer's behalf. If a price looks odd compared with similar products, tell me before using it. At the end, write the reply email with a validity date of [30 days].
+
+The rules have to be written down. "How many units before there is a discount", "delivery is added before VAT", "boxes are not split". If today they live in one person's head, writing them down will be most of the work, and it will be useful even if you never use AI.
+
+## What to check before you send it
+
+Look at these five things:
+
+1. **The questions.** If there are any, settle them before sending, not after.
+2. **The price of each product**, against what you know it costs. A price ten times too low makes the line look small, so do not check only the big ones.
+3. **The quantities**, above all if the customer asks for pieces and you sell boxes.
+4. **The total**, compared with what you remember of similar orders. Three angle grinders and 50 discs for €127, when a single grinder costs €89, stands out at once.
+5. **The validity date** and whatever you have promised about delivery times.
+
+## A quote you have sent can bind you
+
+This section is about Spanish law. Under [article 1262 of the Civil Code](https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1262), consent exists when offer and acceptance meet. A quote with product, quantity and price can work as an offer: if the customer replies to go ahead, there may be a contract.
+
+The same code says, in [article 1266](https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1266), that a simple error of calculation only leads to its correction. A wrong sum gets fixed. A wrong price in the price list is not a wrong sum, so do not count on it being settled the same way.
+
+That is why it is worth setting a validity date, recording which version of the price list was used and not letting the AI send on its own. If you sell to consumers, the price you give has to be [the total, including taxes](https://www.boe.es/buscar/act.php?id=BOE-A-2007-20555#a60), and you must also tell them about delivery costs. And if you have already sent a wrong one and the customer has accepted it, ask a lawyer before replying.
+
+## Quotes for building work and renovations
+
+The hard part here is measuring: how many metres, which items and what is taken as included. AI can sort the notes from a site visit into sections, write up the items and tell you what is missing. The prices have to come from your own database or from estimating software, not from the model.
+
+We have not tested AI with building work, so we cannot tell you how often it gets it right. If you do renovations, start with the visit notes and leave the measurements to whoever was there.
+
+## When it is worth automating
+
+With an assistant and a good prompt you are still copying and pasting. The next step is for the email to come in on its own, the AI to pull out products and quantities, a program to calculate with your price list and the draft to reach you for approval. That way the price always comes from the same list and there is a record of everything.
+
+In the test the AI added up correctly, but in a system that works every day we would leave the calculation to the program. It always gives the same result and, if something does not add up, you can see why.
+
+Here are the numbers, assuming you save 20 minutes per quote, with the review already taken off, and that an hour costs €25:
+
+| Quotes a month | Time saved | Value | A €5,000 project pays for itself in |
+|---|---|---|---|
+| 40 | 13 hours | €333 a month | 15 months |
+| 150 | 50 hours | €1,250 a month | 4 months |
+
+[Our custom projects start at €5,000 plus VAT](/en/blog/cuanto-cuesta-automatizar-procesos-ia-pyme). The table assumes your team looks after it and does not include licences or AI usage. If we run it for you, from €1,000 a month plus VAT, 40 quotes would not pay off and 150 would take about 20 months.
+
+If you already use an assistant, you have part of that saving without a project, and the payback takes longer. Below 40 a month we would stay with the assistant and a tidy price list. Before ordering anything, also check whether your invoicing software or your ERP already writes quotes from the catalogue. Often the problem is that the catalogue is out of date.
+
+We leave out the sales you would win by replying sooner. That may be the most valuable part, but we have no figure that would hold for you. Measure how long you take now and how many quotes are accepted, and you will be able to compare.
+
+Once the customer accepts, the work continues elsewhere: [orders and delivery notes](/en/blog/automatizar-pedidos-y-albaranes-con-ia).
+
+## What data you give it
+
+A customer's email carries a name, a phone number and sometimes an address. Your price list carries your prices, and perhaps your margins. Use a business account, with a data processing agreement and no training on your data. Remove the email signature if it is not needed, and never upload the cost column. The rest is in [GDPR and AI automation](/en/blog/rgpd-y-automatizacion-con-ia).
+
+## Frequently asked questions
+
+### What is the best AI for writing quotes?
+
+With a clean price list, the two models we tested, Claude Haiku and Claude Sonnet, did equally well. With errors in the list, Sonnet warned about all six and Haiku about four. We did not test other brands. We think the state of your price list matters more than the assistant you choose.
+
+### Can I write quotes with AI for free?
+
+To try it out, yes, with a made-up price list and email. With your own prices and customers, use a business account. Prices and conditions are in [ChatGPT, Claude or Copilot for business](/en/blog/chatgpt-claude-copilot-para-empresas).
+
+### Can it send the quotes on its own?
+
+It can be set up, but we would not do it. In the test, a quote with a price ten times too low came out looking just like the good ones. Having a person check it takes a few minutes.
+
+### Does it work for quotes in Excel?
+
+Yes. Keep the price list in one sheet and let formulas look up the price and work out the total. The AI only has to give you product codes and quantities, and it can help you write the formulas.
+
+### Where do I start?
+
+Take ten emails you have already answered, cover the personal data and, from a business account, ask for the quote with the text in this guide. Compare it with what you sent. If it does not match, look at the price list first. If you would like us to look at the process with you, ask for a [free consultation](/en/diagnostico).
