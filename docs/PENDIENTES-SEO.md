@@ -716,7 +716,7 @@ Por orden de impacto:
 
 ## Hecho
 
-- 2026-12-30 · PR #NNN · Artículo «Presupuestos con IA» (ES y EN),
+- 2026-12-30 · PR #268 · Artículo «Presupuestos con IA» (ES y EN),
   `/blog/presupuestos-con-ia`, con prueba propia (20 correos con tarifa limpia y
   12 con seis errores en la tarifa) y el Código Civil comprobado en el BOE.
   Enlaces desde propuestas comerciales, pedidos y albaranes y Excel (ES y EN) y
