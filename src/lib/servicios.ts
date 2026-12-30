@@ -2124,7 +2124,7 @@ export const SERVICIOS: Record<string, Servicio> = {
         {
           title: "Parkings",
           desc: "Plazas libres en tiempo real, vehículos que se pasan de tiempo, plazas reservadas mal usadas y colas en la barrera.",
-          href: "/l/camaras-ia-parkings",
+          href: "/camaras-con-ia-para-parkings",
         },
         {
           title: "Supermercados",
@@ -2139,7 +2139,7 @@ export const SERVICIOS: Record<string, Servicio> = {
         {
           title: "Almacenes y logística",
           desc: "Tiempo de cada camión en el muelle, pasillos y salidas de emergencia bloqueados y chaleco o casco donde son obligatorios.",
-          href: "/l/camaras-ia-almacenes",
+          href: "/camaras-con-ia-para-almacenes",
         },
         {
           title: "Talleres mecánicos",
@@ -2152,13 +2152,18 @@ export const SERVICIOS: Record<string, Servicio> = {
           href: "/l/camaras-ia-limpieza",
         },
         {
+          title: "Gimnasios",
+          desc: "Aforo por zona en tiempo real, uso de las máquinas y asistencia a clases, siempre fuera de vestuarios y aseos.",
+          href: "/camaras-con-ia-para-gimnasios",
+        },
+        {
           title: "Cadenas con varios locales",
           desc: "Las mismas medidas en todos los locales, en un solo panel, empezando por un piloto en uno.",
           href: "/videoanalitica-varios-locales",
         },
         {
           title: "Y también",
-          desc: "Gimnasios (aforo por sala), hoteles (recepción y bufé), gasolineras y túneles de lavado (colas) y centros comerciales (afluencia por zona).",
+          desc: "Hoteles (recepción y bufé), gasolineras y túneles de lavado (colas) y centros comerciales (afluencia por zona).",
         },
       ],
       faqs: [

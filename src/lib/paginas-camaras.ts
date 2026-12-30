@@ -10,6 +10,7 @@ import { SERVICIO_VIDEO } from "@/lib/servicio-media";
 //   «videoanalítica».
 // - /camaras-con-ia-para-restaurantes: hostelería.
 // - /camaras-con-ia-para-tiendas: comercio y «contador de personas para tienda».
+// - /camaras-con-ia-para-parkings, -almacenes y -gimnasios (este, «aforo gimnasio»).
 // - /videoanalitica-varios-locales: cadenas y franquicias.
 // - /blog/analitica-de-video-con-ia: qué es y cómo funciona (informativa).
 //
@@ -291,6 +292,239 @@ export const PAGINAS_CAMARAS: PaginaClave[] = [
       { href: "/camaras-con-ia-para-tiendas", label: "Cámaras con IA para tiendas" },
       { href: "/servicios/control-con-camaras-ia", label: "Control con cámaras e IA" },
       { href: "/blog/analitica-de-video-con-ia", label: "Cómo funciona la analítica de vídeo con IA" },
+    ],
+  },
+  {
+    slug: "camaras-con-ia-para-parkings",
+    nombre: "Cámaras con IA para parkings",
+    seoTitle: "Cámaras con IA para parking: plazas libres y estancias",
+    metaDescription:
+      "Las cámaras del parking cuentan plazas libres por zona, miden cuánto se queda cada coche y avisan de colas o plazas mal usadas. Sin un sensor en cada plaza.",
+    serviceType: "Videoanalítica con IA para aparcamientos",
+    cta: "Consulta si tus cámaras sirven",
+    h1: "Cámaras con IA para parkings: plazas libres sin un sensor en cada una",
+    lead: [
+      "Las cámaras que ya vigilan tu aparcamiento pueden decir cuántas plazas quedan libres en cada zona, cuánto lleva aparcado cada coche y cuándo se forma cola en la barrera. El vigilante recibe el aviso y tú ves la ocupación por horas en un panel.",
+      "Sirve para un parking público y también para el de un supermercado, un hotel, un hospital o una empresa, donde el problema suele ser quien deja el coche todo el día sin ser cliente.",
+    ],
+    media: {
+      video: {
+        src: "/videos/camaras-supermercado.mp4",
+        poster: "/videos/camaras-supermercado.jpg",
+        ui: "/videos/camaras-supermercado-ui.webp",
+        duration: "PT1M41S",
+        uploadDate: "2026-11-24T09:00:00+01:00",
+        nota: "Simulación con el aparcamiento de un supermercado y datos ficticios. Enseña también las cajas y la limpieza.",
+      },
+    },
+    trabajos: {
+      title: "Qué puedes medir en un parking",
+      items: [
+        { title: "Plazas libres por zona", desc: "Cuántas quedan en cada planta o sector ahora mismo, para mostrarlo en tu web o en un panel de la entrada que admita datos externos." },
+        { title: "Cuánto se queda cada coche", desc: "El tiempo en la plaza, con aviso cuando pasa del límite del parking de clientes o de la zona de carga." },
+        { title: "Plazas mal usadas", desc: "Un coche en zona de paso, una zona de carga ocupada media mañana o una plaza de recarga que lleva horas con el mismo vehículo." },
+        { title: "Colas en la barrera", desc: "Cuántos coches esperan para entrar o salir, con aviso antes de que la fila llegue a la calle." },
+        { title: "Ocupación por hora", desc: "Cuándo se llena, qué planta queda siempre medio vacía y cuánto dura una estancia normal." },
+        { title: "Matrículas, solo si hacen falta", desc: "Para cruzar entradas con tickets o abonados. Necesita una cámara bien colocada en el carril y tiene más obligaciones de protección de datos." },
+      ],
+    },
+    proceso: {
+      title: "Cómo se pone en marcha",
+      items: [
+        { title: "Miramos el plano y las cámaras", desc: "Con una captura de cada cámara se ve qué plazas quedan cubiertas y cuáles tapa una columna." },
+        { title: "Probamos con tus grabaciones", desc: "Un día con el parking lleno y otro tranquilo. Contamos a mano las plazas en varios momentos y lo comparamos con lo que dice la IA." },
+        { title: "Dibujamos plazas y zonas", desc: "Cada plaza se marca sobre la imagen. Las de carga, recarga o clientes llevan su propio límite de tiempo." },
+        { title: "Instalamos y conectamos", desc: "El ordenador se queda junto al grabador. Si tu barrera o tu control de accesos comparte datos, los cruzamos." },
+      ],
+    },
+    tabla: {
+      title: "Sensores, barrera o cámaras con IA",
+      intro: "Las tres cosas cuentan coches, pero no responden a lo mismo:",
+      cabecera: ["", "Sensor en cada plaza", "Contador en la barrera", "IA sobre tus cámaras"],
+      filas: [
+        ["Qué instala", "Un sensor por plaza y su red", "Lazos o fotocélulas en entrada y salida", "Un ordenador conectado al grabador"],
+        ["Qué sabe", "Si esa plaza está ocupada", "Cuántos coches hay dentro", "Qué plazas están ocupadas, cuánto tiempo y si hay cola"],
+        ["Dónde falla", "Coste y mantenimiento cuando hay muchas plazas", "No dice dónde está el hueco", "Columnas, coches altos que tapan y poca luz"],
+        ["Cuándo elegirlo", "Quieres una luz sobre cada plaza", "Te basta con «libre» o «completo»", "Ya tienes cámaras y te interesan también las estancias"],
+      ],
+      nota: "Si te basta con un cartel de «libre» o «completo», el contador de la barrera es lo más sencillo, y puede que ya lo tengas.",
+    },
+    servicios: { title: "Con qué se combina", slugs: ["control-con-camaras-ia", "automatizacion-procesos-ia", "desarrollo-software-a-medida"] },
+    pruebas: [],
+    criterio: {
+      title: "Lo que cuidamos en un aparcamiento",
+      items: [
+        { title: "Sin matrículas por defecto", desc: "Para contar plazas y medir estancias basta con seguir al coche mientras está en la plaza. La matrícula es un dato personal: si se lee, se guarda solo lo necesario y se informa." },
+        { title: "El aviso no es una multa", desc: "El sistema señala una plaza y una hora. Lo que se haga después lo decide una persona, que comprueba antes si hay un motivo." },
+        { title: "De noche también cuenta", desc: "Un parking al aire libre cambia mucho entre el mediodía y las once de la noche. La prueba incluye las dos." },
+        LEY,
+      ],
+    },
+    precio: { title: "Cuánto cuesta en un parking", texto: PRECIO },
+    faq: [
+      SIRVEN,
+      { q: "¿Cuántas plazas cubre una cámara?", a: "Depende de la altura, del ángulo y de las columnas. Al aire libre y desde un punto alto, una sola puede ver decenas de plazas; en una planta subterránea con techo bajo, bastantes menos. Con una captura de cada cámara te decimos cuántas cubre la tuya." },
+      { q: "¿Se conecta con la barrera o con el sistema de cobro?", a: "Si tu control de accesos tiene API o exporta los tickets, sí. Permite comparar la ocupación con lo cobrado y separar abonados de visitas. Si no comparte datos, las cámaras miden por su cuenta." },
+      { q: "¿Puede avisar de los coches que no son de clientes?", a: "Puede avisar de los que superan el tiempo que fijes. Saber si alguien ha comprado no se ve en la imagen: haría falta cruzarlo con un ticket o validar la estancia en caja." },
+      { q: "¿Funciona con lluvia o de noche?", a: "Con luz suficiente, sí. Los reflejos, los faros de frente y las zonas a oscuras son lo que más errores da. Por eso probamos con grabaciones de noche antes de instalar nada." },
+      VIDEO_FUERA,
+      PLAZO,
+    ],
+    enlaces: [
+      { href: "/blog/analitica-de-video-con-ia", label: "Cómo funciona la analítica de vídeo con IA" },
+      { href: "/blog/camaras-con-ia-en-supermercados", label: "El parking de un supermercado como contador de visitas" },
+      { href: "/servicios/control-con-camaras-ia", label: "Control con cámaras e IA" },
+      { href: "/camaras-con-ia-para-almacenes", label: "Cámaras con IA para almacenes" },
+      { href: "/camaras-con-ia-para-tiendas", label: "Cámaras con IA para tiendas" },
+    ],
+  },
+  {
+    slug: "camaras-con-ia-para-almacenes",
+    nombre: "Cámaras con IA para almacenes",
+    seoTitle: "Cámaras con IA para almacenes: muelles y seguridad",
+    metaDescription:
+      "Las cámaras de tu almacén miden cuánto tarda cada camión en el muelle y avisan de salidas bloqueadas o personas en zona de carretillas. Sin identificar a nadie.",
+    serviceType: "Videoanalítica con IA para almacenes y logística",
+    cta: "Consulta si tus cámaras sirven",
+    h1: "Cámaras con IA para almacenes: muelles, pasillos y zonas de carretillas",
+    lead: [
+      "Las cámaras de seguridad de un almacén ven pasar todo el día lo que nadie apunta: el camión que lleva una hora en el muelle, el palé que tapa una salida de emergencia o la persona que cruza por donde van las carretillas. La IA lo mide y avisa al jefe de turno.",
+      "El tiempo de muelle es por donde solemos recomendar empezar. Se ve bien desde una cámara, se entiende sin explicaciones y enseguida dice si el retraso está en la descarga o en la espera.",
+    ],
+    trabajos: {
+      title: "Qué puedes medir en un almacén",
+      items: [
+        { title: "Tiempo en cada muelle", desc: "Cuándo atraca un camión, cuánto tarda en empezar la descarga y cuándo se va. Por muelle y por franja." },
+        { title: "Camiones esperando", desc: "Cuántos hay en la entrada o en la campa y desde cuándo, con aviso si la espera se alarga." },
+        { title: "Salidas y pasillos despejados", desc: "Aviso si algo se queda parado delante de una salida de emergencia, de un extintor o en un pasillo marcado." },
+        { title: "Personas en zona de carretillas", desc: "Aviso cuando alguien entra a pie en una zona reservada para la circulación." },
+        { title: "Chaleco y casco", desc: "Si se llevan en las zonas donde son obligatorios, sin decir quién es la persona. Hay que probarlo con tus cámaras: de lejos, un casco ocupa muy pocos píxeles." },
+        { title: "Resumen del turno", desc: "Tiempos por muelle, esperas e incidencias, para la reunión de la mañana." },
+      ],
+    },
+    proceso: {
+      title: "Cómo se pone en marcha",
+      items: [
+        { title: "Elegimos un punto del almacén", desc: "Normalmente dos o tres muelles, o la salida que siempre acaba bloqueada." },
+        { title: "Probamos con tus grabaciones", desc: "Una jornada con movimiento. Apuntamos a mano las llegadas y salidas y las comparamos con las del sistema." },
+        { title: "Marcamos zonas y límites", desc: "Cada muelle, pasillo y salida sobre la imagen, con los minutos que hacen saltar el aviso y quién lo recibe." },
+        { title: "Instalamos y cruzamos datos", desc: "Si tu SGA o tu sistema de citas tiene API, unimos cada camión con su cita. Si no, los tiempos se miden igual." },
+      ],
+    },
+    tabla: {
+      title: "Qué se mide bien y qué hay que probar",
+      intro: "Un almacén tiene techos altos, estanterías que tapan y luz desigual. Esto es lo que cambia según el caso:",
+      cabecera: ["Lo que quieres saber", "Qué necesita la cámara", "Qué esperar"],
+      filas: [
+        ["Si hay un camión en el muelle y cuánto lleva", "Ver la boca del muelle o la campa", "Es de lo más sencillo de medir"],
+        ["Si una salida está bloqueada", "Verla entera, sin que la tape una estantería", "Se distingue lo que está de paso de lo que se queda por el tiempo que lleva"],
+        ["Si alguien entra a pie en zona de carretillas", "Ver el suelo de la zona", "Funciona como aviso, no como freno de emergencia"],
+        ["Chaleco o casco", "Personas cerca y con buena luz", "Depende mucho de la distancia; se decide en la prueba"],
+        ["Cuántas cajas lleva un palé", "Una cámara fija dedicada, con el palé siempre en el mismo sitio", "Es otro proyecto; las cámaras de seguridad no suelen valer"],
+      ],
+      nota: "No contamos inventario con las cámaras de seguridad. Para eso están el SGA, los lectores y, en algunos casos, un sistema de visión dedicado.",
+    },
+    servicios: { title: "Con qué se combina", slugs: ["control-con-camaras-ia", "automatizacion-procesos-ia", "desarrollo-software-a-medida"] },
+    pruebas: [],
+    criterio: {
+      title: "Lo que cuidamos en un almacén",
+      items: [
+        { title: "No sustituye a la prevención", desc: "Ni a la señalización, ni a los resguardos, ni a la evaluación de riesgos de tu servicio de prevención. Llega después y ayuda a ver lo que se escapa." },
+        { title: "Se corrige, no se sanciona", desc: "El aviso va al jefe de turno para arreglarlo en el momento. El sistema no sabe quién es cada persona ni lleva una cuenta por trabajador." },
+        LEY,
+        { title: "El comité, desde el principio", desc: "En un almacén la mayoría de las personas grabadas son de la plantilla. Explicar antes qué se mide y qué no evita que el proyecto nazca torcido." },
+      ],
+    },
+    precio: { title: "Cuánto cuesta en un almacén", texto: PRECIO },
+    faq: [
+      SIRVEN,
+      { q: "¿Se conecta con mi SGA o mi ERP?", a: "Si tiene API o exporta los datos, sí. Lo más útil es cruzar cada camión con su cita y su pedido, para saber si llegó tarde o si se le hizo esperar. Si no hay forma de conectarlo, los tiempos de muelle se miden sin él." },
+      { q: "¿Puede parar una carretilla si hay alguien delante?", a: "No. Envía un aviso, y un aviso llega tarde para evitar un golpe. Para eso hay sistemas de seguridad que van en la propia carretilla. Lo que sí te dice es en qué cruce y a qué horas se repite el riesgo." },
+      { q: "¿Sirve para reclamar esperas a los transportistas, o al revés?", a: "Te da la hora de llegada, de atraque y de salida, que es lo que suele faltar en esa conversación. El valor que tenga en una reclamación depende de tu contrato y de cómo se guarde el registro; consúltalo con tu asesor." },
+      { q: "¿Se puede medir el rendimiento de cada operario?", a: "No lo hacemos. Los datos van por muelle, zona y turno. Evaluar a trabajadores con IA entra en los usos de alto riesgo del Reglamento europeo, y para saber por qué se atasca un muelle no hace falta." },
+      VIDEO_FUERA,
+      PLAZO,
+    ],
+    enlaces: [
+      { href: "/blog/analitica-de-video-con-ia", label: "Cómo funciona la analítica de vídeo con IA" },
+      { href: "/blog/vision-artificial-empresas", label: "Visión artificial en empresas" },
+      { href: "/servicios/control-con-camaras-ia", label: "Control con cámaras e IA" },
+      { href: "/camaras-con-ia-para-parkings", label: "Cámaras con IA para parkings" },
+      { href: "/videoanalitica-varios-locales", label: "Para empresas con varios centros" },
+    ],
+  },
+  {
+    slug: "camaras-con-ia-para-gimnasios",
+    nombre: "Cámaras con IA para gimnasios",
+    seoTitle: "Cámaras con IA para gimnasios: aforo y uso por zona",
+    metaDescription:
+      "Aforo del gimnasio por zona y en tiempo real con cámaras e IA: qué salas se llenan, qué máquinas se usan y cuándo hay cola en recepción. Nunca en vestuarios.",
+    serviceType: "Videoanalítica con IA para gimnasios y centros deportivos",
+    cta: "Consulta si tus cámaras sirven",
+    h1: "Cámaras con IA para gimnasios: aforo por zona y uso de cada sala",
+    lead: [
+      "El torno te dice cuánta gente ha entrado. No te dice que la zona de peso libre está a reventar mientras la sala de al lado está vacía. Con las cámaras de las zonas comunes, la IA cuenta cuántas personas hay en cada una y cuánto se usan, sin saber quién es nadie.",
+      "Con ese dato puedes enseñar a tus socios cuándo venir, mover una clase de hora o decidir qué máquina comprar antes de gastarte el dinero.",
+    ],
+    trabajos: {
+      title: "Qué puedes medir en un gimnasio",
+      items: [
+        { title: "Aforo por zona", desc: "Personas en musculación, cardio o salas ahora mismo, con aviso al acercarse al máximo que fijes." },
+        { title: "Ocupación en tu web o tu app", desc: "«Ahora: tranquilo» o «Ahora: lleno», si tu web o tu app admite el dato. Quien puede elegir hora evita el pico." },
+        { title: "Uso de las máquinas", desc: "Cuántas horas al día está ocupada cada una. Una máquina con cola a diario y otra que no toca nadie son una decisión de compra." },
+        { title: "Asistencia a clases", desc: "Cuánta gente hay de verdad en la sala frente a las reservas. Las plazas reservadas que no se usan se ven enseguida." },
+        { title: "Recepción sin atender", desc: "Aviso cuando alguien lleva unos minutos en el mostrador y no hay nadie detrás." },
+        { title: "Horas punta reales", desc: "La curva de cada día de la semana, para ajustar turnos, limpieza y mantenimiento." },
+      ],
+    },
+    proceso: {
+      title: "Cómo se pone en marcha",
+      items: [
+        { title: "Vemos qué te da ya el torno", desc: "Si con las entradas y salidas te basta, no necesitas cámaras con IA y lo dejamos ahí." },
+        { title: "Probamos con tus grabaciones", desc: "Una tarde entre semana, en plena hora punta. Contamos a mano varios momentos y los comparamos con el sistema." },
+        { title: "Marcamos zonas y máquinas", desc: "Sobre la imagen de las cámaras de zonas comunes. Vestuarios, aseos y cabinas quedan fuera siempre." },
+        { title: "Instalamos y publicamos el dato", desc: "Panel para ti y, si quieres, el aforo en tu web o en una pantalla de la entrada." },
+      ],
+    },
+    tabla: {
+      title: "¿Torno, reservas o cámaras?",
+      intro: "Antes de poner IA conviene aprovechar lo que ya tienes:",
+      cabecera: ["Lo que quieres saber", "Con el torno", "Con la app de reservas", "Con cámaras e IA"],
+      filas: [
+        ["Cuánta gente hay dentro", "Sí, si también se ficha al salir", "No", "Sí"],
+        ["Cuánta gente hay en cada zona", "No", "Solo en clases", "Sí"],
+        ["Quién falta a una clase reservada", "No", "Solo si se pasa lista", "Cuántos faltan, no quiénes"],
+        ["Qué máquinas se usan", "No", "No", "Sí, si la cámara las ve sin que se tapen"],
+        ["Qué socio ha venido", "Sí", "Sí", "No, y no hace falta"],
+      ],
+    },
+    servicios: { title: "Con qué se combina", slugs: ["control-con-camaras-ia", "agente-ia-whatsapp", "automatizacion-procesos-ia"] },
+    pruebas: [],
+    criterio: {
+      title: "Lo que cuidamos en un gimnasio",
+      items: [
+        { title: "Nunca en vestuarios ni aseos", desc: "Ni dentro ni enfocando la puerta abierta. Si quieres limpiar según el uso, se cuenta a quien pasa por el pasillo." },
+        { title: "La sala de entrenamiento, con cuidado", desc: "Hay gente en ropa deportiva que no espera que la analicen. Hay que justificar por qué hace falta la cámara, informar bien a los socios y sacar solo números. Si el torno lo resuelve, mejor el torno." },
+        SIN_CARAS,
+        LEY,
+      ],
+    },
+    precio: { title: "Cuánto cuesta en un gimnasio", texto: PRECIO },
+    faq: [
+      { q: "¿Es legal tener cámaras en un gimnasio?", a: "En zonas comunes sí, con carteles, un motivo que lo justifique y las grabaciones de seguridad borradas en un mes como máximo. En vestuarios, aseos y duchas, nunca. Analizar además el aforo o el uso de las salas es otra finalidad: hay que justificarla y contarla a socios y plantilla. Que lo revise tu asesor de protección de datos." },
+      SIRVEN,
+      { q: "¿Se puede mostrar el aforo a los socios?", a: "Sí. El sistema da un número por zona y ese número se puede enseñar en tu web, en una pantalla o en tu app, si permite añadirlo. Suele funcionar mejor decir «tranquilo» o «lleno» que una cifra exacta." },
+      { q: "¿Corrige la técnica o cuenta repeticiones?", a: "No. Eso lo hacen aplicaciones que el socio usa con su móvil y porque quiere. Nosotros contamos personas y ocupación por zona, y no guardamos nada de cada una." },
+      { q: "¿Sirve para un gimnasio que abre sin personal?", a: "Ayuda con el aforo y avisa si queda alguien dentro a la hora de cerrar. No detecta de forma fiable un accidente ni sustituye al botón de emergencia o al servicio de vigilancia que tengas." },
+      VIDEO_FUERA,
+      PLAZO,
+    ],
+    enlaces: [
+      { href: "/blog/analitica-de-video-con-ia", label: "Cómo funciona la analítica de vídeo con IA" },
+      { href: "/servicios/control-con-camaras-ia", label: "Control con cámaras e IA" },
+      { href: "/videoanalitica-varios-locales", label: "Para cadenas con varios centros" },
+      { href: "/servicios/agente-ia-whatsapp", label: "Agente de IA para reservas y dudas por WhatsApp" },
+      { href: "/camaras-con-ia-para-tiendas", label: "Cámaras con IA para tiendas" },
     ],
   },
 ];
