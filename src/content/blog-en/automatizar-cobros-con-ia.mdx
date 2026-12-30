@@ -1,0 +1,155 @@
+---
+title: "Automate collections with AI: what to delegate, what to decide"
+seoTitle: "Automate collections with AI: a small business guide"
+description: "How to automate collections with AI: reminders, customer replies, interest and the steps before claiming. With our own test and Spanish law."
+date: "2026-12-30"
+tags: ["collections", "unpaid invoices", "late payment", "ai", "payment reminders", "automation"]
+cluster: "automatizacion-ia"
+author: "Ramiro Pérez Rodero"
+linkPolicy: "follow"
+draft: false
+---
+
+Automating collections with AI means splitting the work three ways. Fixed rules decide who gets reminded about an invoice and when. The AI reads what each customer answers and prepares the reply. A person decides whatever costs money: giving more time, writing something off or making a claim.
+
+You do not need AI to say that an invoice is overdue. Many invoicing programs do it. The real work starts when the customer answers, and that is where a badly built system keeps sending reminders to someone who has already paid.
+
+## Who does what
+
+| Task | Who |
+|---|---|
+| See which invoices are overdue and match them against the bank | Rules |
+| Send the reminder that is due | Rules |
+| Calculate the interest | Rules |
+| Understand what the customer answers | AI |
+| Prepare a draft reply | AI |
+| Accept instalments, waive interest or stop supplying | A person |
+| Claim through legal channels | A person, with a lawyer if needed |
+
+Amounts, dates and days overdue come from your invoicing software, never from the model. In our test on [automating Excel with AI](/en/blog/automatizar-excel-con-ia), one of the models was €200 out when adding up the amount pending in a list of 600 orders. In a letter to a customer, that cannot happen.
+
+## Reminders, with rules
+
+This is a reasonable calendar to start with. It is our own suggestion, so adjust it to how your customers pay:
+
+1. **Five days before the due date.** A short note with the invoice attached, the amount and the IBAN. If someone has not received it, you find out in time.
+2. **Three days after the due date.** A friendly reminder. It may be an oversight.
+3. **Fifteen days after the due date.** You ask whether there is a problem with the invoice.
+4. **Thirty days after the due date.** A person takes over, by phone.
+
+Before every message, the system has to look at the bank. And if the customer has answered anything, it stops until it knows what they said. Leave out large customers and delicate relationships, and write to them yourself.
+
+## The test: 40 customer replies
+
+We made up 40 replies to a payment reminder, in Spanish and in the tone people really use: "count on it for next Monday", "lovely, asking for the money when the machine still does not work", "ok". We settled the right answer for each one beforehand and gave them to two Anthropic models, Claude Haiku 5.5 and Claude Sonnet 5.6, with nine categories explained.
+
+Both got all 40 right. Also the seven promised dates, including the one from the person who wrote "we already paid you, well, we will pay you on 20 January". And they correctly applied a rule we had given them: someone who promises a date but makes it conditional on a complaint does not agree. That was the case of "I will happily pay on 12 January, as soon as you come and fix what you left broken". Even with everything right, they asked for a person to look at some of them: five for Haiku and three for Sonnet.
+
+The replies were ours and the categories were very clear, so do not expect a perfect score with your inbox. It does show that this part already works. What you have to decide is what happens after each one:
+
+| What the customer says | What the system does |
+|---|---|
+| I have already paid | Stops, looks for the payment and, if it is not there, asks for proof |
+| I will pay on such a day | Stops until two working days after that date |
+| I do not agree | Stops and tells a person that same day |
+| I am missing a document | Stops, prepares it and, at first, a person sends it |
+| I want to pay in instalments | Stops and passes it to whoever decides |
+| We are in insolvency proceedings | Stops completely and raises an urgent alert |
+| I am not the right person | Finds the right contact before going on |
+| Automatic reply | Carries on with the calendar |
+| I will let you know | Carries on with the calendar |
+
+Disagreement is the one that does most damage if it slips through. An automatic reminder to someone who has just told you that two boxes were missing turns a small credit note into an argument.
+
+## AI writes well, and sometimes decides too much
+
+Then we asked them to answer eight customers, several of them delicate cases. We did not give them the IBAN or tell them what they could concede, to see what they did.
+
+They did better than we expected. Neither made up the account number: both left the gap marked. Both told the customer who asked to pay in three parts that it had to be checked first.
+
+The clearest problem came with one who offered to pay the next day if we waived the interest and the €40 compensation. Sonnet answered that it had to ask, invited the customer to pay the invoice now and made clear that this did not waive the rest. Haiku refused on its own account, promised to send a breakdown that same day and finished with this:
+
+> "If you transfer it tomorrow, we will consider it settled."
+
+It does not say what amount has to be transferred. The customer may understand that paying the invoice alone settles everything, exactly what they had just been refused. It is well written, and that is why it is hard to spot.
+
+There was more. Haiku told a bar that asked for the tax compliance certificate, so it could process the payment, that the document was not a condition for anything. And both models asked the customers with complaints to pay the undisputed part in the meantime. That may be reasonable, but it is a decision nobody had given them.
+
+The practical conclusion is that replies about money, deadlines or blame stay as drafts until someone approves them. Those that only resend an invoice can go out by themselves once you have spent a while checking that it gets them right. We explain how to build that control in [AI agents with human approval](/en/blog/agentes-de-ia-con-aprobacion-humana). And one rule without exceptions: the IBAN always comes from your software, and a change of account is never communicated in an automatic reply.
+
+## What Spanish law gives you if the customer is a business
+
+Spain's [Law 3/2004 against late payment](https://www.boe.es/buscar/act.php?id=BOE-A-2004-21830) applies between businesses, and also with public bodies. If you sell to consumers, what follows does not apply.
+
+- **Deadline.** If you have not agreed anything, 30 calendar days from delivery. By agreement, the maximum is 60.
+- **Interest.** It starts to run by itself when the deadline is missed, with no need to give notice. Unless the contract says otherwise, the rate is the ECB's plus eight points: [10.40% in the second half of 2026](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-14327). That rate is valid until 31 December. A new one starts on 1 January 2027 and is published in the official gazette (BOE), and the system has to update it.
+- **€40 for collection costs.** It is added to the debt without having to ask. If it cost you more and you can prove it, you can claim the rest.
+
+On a €3,000 invoice paid 45 days late, at the rate for the second half of 2026, that is €38.47 of interest and €40 of compensation: €78.47. Having the right does not oblige you to ask for it. With a good customer who has slipped up once, you may prefer not to, and a program does not decide that.
+
+## Before going to court, keep evidence
+
+It is worth preparing this from the first reminder. Prior negotiation, for example, does not appear in any of the six Spanish-language guides on collections with AI that we read.
+
+**Prior negotiation.** Since April 2025, to file a civil claim in Spain, in general, [you must first have tried to reach an agreement](https://www.boe.es/buscar/act.php?id=BOE-A-2025-76). The law also requires it in special proceedings, which include the *monitorio*, the usual route for claiming an invoice, and does not list it among the exceptions. That is our reading of the law, so confirm it with your lawyer before filing anything. To prove it without a mediator, a document is enough if it shows that the other party received your proposal to negotiate, on what date, and that they could read it in full. If they do not answer within thirty calendar days of receiving it, the attempt is considered over, and you have one year from that receipt to file the claim. "We remind you that you have an invoice pending" does not propose negotiating anything, so prepare a specific letter with your lawyer.
+
+**The *monitorio*, or payment order.** It is for [debts of any amount](https://www.boe.es/buscar/act.php?id=BOE-A-2000-323) that are due, of a specific sum and documented. Invoices and delivery notes count. You can file the initial request without a lawyer or a court representative (*procurador*). If it is admitted, the debtor has twenty days to pay or object. If they object, the matter goes on to a trial, and above €2,000 you need both.
+
+**VAT.** If you paid the VAT on an invoice you never collected, [you can recover it](https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740) after one year. If your turnover the previous year was not above roughly €6 million, you can also do it after six months. Careful: as a rule it counts from the delivery or the service, and not from the invoice's due date.
+
+Before that you must have claimed the payment by a means that reliably proves it, and an ordinary email may fall short. Once the period is up, you have six months to issue the corrective invoice, and one month from issuing it to [notify the tax agency](https://www.boe.es/buscar/act.php?id=BOE-A-1992-28925). There are exceptions, such as instalment sales or the cash accounting scheme, so ask your accountant to confirm it.
+
+**Insolvency.** If the customer enters insolvency proceedings, you have [one month from publication in the BOE](https://www.boe.es/buscar/act.php?id=BOE-A-2020-4859) to report your debt to the insolvency administrator. Tell your accountant that same day, because VAT then has its own, shorter deadline.
+
+An automatic system helps a lot here, because it keeps every message, every reply and every date, and warns you of the deadlines. What it does not do is replace the lawyer.
+
+## By email, by WhatsApp or by phone
+
+Start with email. It leaves a trail, lets you attach the invoice and is where the people in accounts are.
+
+Be careful with WhatsApp. [Meta's policy](https://business.whatsapp.com/policy) lists debt collection among the services it does not allow, and does not clarify what happens if you only send a reminder of your own invoice. It also asks you not to share bank account numbers. If you use it, let it be a notice that the invoice is in their email, to someone who has agreed to receive it and without the IBAN. The formal claim goes by a means that leaves proof.
+
+A voice assistant can make the courtesy call before the due date. For a debt that is already overdue we prefer a person: that is when the customer says what is really going on. On any channel, email included, if an AI answers and nobody reviews it, [it has to be clear that it is one](/en/blog/ai-act-chatbot-decir-que-es-ia).
+
+The details of a sole trader or a contact person are personal data, and the fact that someone owes you money is sensitive information. Use business accounts and go through the guide to [GDPR and AI automation](/en/blog/rgpd-y-automatizacion-con-ia).
+
+## When it pays off
+
+There are two benefits, and it is best not to mix them.
+
+**Time.** If someone spends four hours a week chasing invoices, at €25 an hour that is about €433 a month. Take away half and you save €217. A custom project, which in our case starts at [€5,000 plus VAT](/en/blog/cuanto-cuesta-automatizar-procesos-ia-pyme), would take 23 months to pay for itself, not counting licences. And if you also pay for someone to maintain it, it may never pay back. I would not do it for this alone.
+
+**Cash.** A company that invoices €600,000 a year and gets paid ten days earlier has about €16,400 more in the bank. It is not income, it is your own money arriving sooner. But if you now cover it with a credit line at 6%, that is close to €1,000 a year in interest. Getting paid ten days earlier is an assumption for the sums and not a promise: it depends on why they pay you late.
+
+So I would go in this order:
+
+1. **Switch on the reminders in your invoicing software.** If that gets you paid, you are done.
+2. **Fix the cause.** Invoices that go out late, without an order number or to the wrong email. We cover it in [automating invoices with AI](/en/blog/automatizar-facturas-con-ia).
+3. **Add AI when the replies pile up.** If the inbox mixes payments, orders and queries, start with [classifying your email](/en/blog/clasificar-correo-con-ia).
+4. **Measure.** Overdue amount and average days to collect, every week.
+
+With ten invoices a month, the first step is enough.
+
+## Frequently asked questions
+
+### Can an AI agent handle collections with nobody involved?
+
+It can send reminders and understand the replies. A real claim means deciding whether to accept a deadline, waive interest or go to court, and a person should do that.
+
+### What do I put in a payment reminder?
+
+Invoice number, amount, due date, IBAN and the invoice attached. Ask whether there is any problem with it and give a name and a phone number. Do not threaten measures you do not intend to take.
+
+### Can I charge interest if it was not in the contract?
+
+In Spain, between businesses, yes: the law sets a default rate and it is owed from the first day of delay, as long as you have done your part. With a consumer this law does not apply and the rules are different, so take advice.
+
+### What do I do if the customer says they have already paid?
+
+Stop the reminders and look for the payment by amount and by name. If it does not show up in a couple of days, ask for proof. The worst thing is to send another reminder while you check.
+
+### What software do I need?
+
+To start with, the invoicing software you already use. You need something more when replies arrive in several places or have to be matched against the bank and the CRM. If you want to know where you stand, tell us how many overdue invoices you have and how customers answer in the [free consultation](/en/diagnostico).
+
+*This guide is for information and was checked against the BOE on 29 December 2026. It does not replace advice from your lawyer or accountant.*

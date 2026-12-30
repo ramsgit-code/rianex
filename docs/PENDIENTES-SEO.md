@@ -716,6 +716,12 @@ Por orden de impacto:
 
 ## Hecho
 
+- 2026-12-30 · PR #NNN · Artículo «Automatizar cobros con IA» (ES y EN),
+  `/blog/automatizar-cobros-con-ia`, con prueba propia (40 respuestas clasificadas
+  y 8 contestaciones redactadas) y la ley comprobada en el BOE. Enlaces desde
+  facturas, clasificar correo y aprobación humana (ES y EN) y cuadro de mando
+  (solo ES). **En enero, cambiar el tipo de demora (10,40 %) por el del primer
+  semestre de 2027** en los dos idiomas. Medir en GSC hacia el 21-ene.
 - 2026-12-29 · PR #264 · Artículo «Automatizar Excel con IA» (ES y EN),
   `/blog/automatizar-excel-con-ia`, con prueba propia (lectura de 150 y 600 filas,
   fórmulas y tabla sucia). Enlaces desde extraer PDF, sin programar y
