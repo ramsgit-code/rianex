@@ -722,6 +722,12 @@ Por orden de impacto:
 
 ## Hecho
 
+- 2026-12-30 · PR #270 · Artículo «Factura electrónica obligatoria» (ES y EN),
+  `/blog/factura-electronica-obligatoria`, con prueba propia (20 facturas
+  estructuradas, programa con y sin tabla de equivalencias frente a dos modelos)
+  y la norma comprobada en BOE y AEAT. Enlaces desde facturas, pedidos y
+  albaranes y gestorías (ES y EN), y ERP y digitalización (solo ES). **Revisar
+  el calendario de la AEAT cada trimestre.** Medir en GSC hacia el 21-ene.
 - 2026-12-30 · PR #268 · Artículo «Presupuestos con IA» (ES y EN),
   `/blog/presupuestos-con-ia`, con prueba propia (20 correos con tarifa limpia y
   12 con seis errores en la tarifa) y el Código Civil comprobado en el BOE.
