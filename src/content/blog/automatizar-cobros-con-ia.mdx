@@ -1,0 +1,155 @@
+---
+title: "Automatizar cobros con IA: qué delegar y qué decides tú"
+seoTitle: "Automatizar cobros con IA en una pyme: guía"
+description: "Cómo automatizar cobros con IA: recordatorios, respuestas de clientes, intereses y pasos antes de reclamar. Con una prueba propia y la ley española."
+date: "2026-12-30"
+tags: ["cobros", "facturas impagadas", "morosidad", "ia", "recordatorios de pago", "automatización"]
+cluster: "automatizacion-ia"
+author: "Ramiro Pérez Rodero"
+linkPolicy: "follow"
+draft: false
+---
+
+Automatizar cobros con IA consiste en repartir el trabajo entre tres. Unas reglas fijas deciden a quién se le recuerda una factura y cuándo. La IA lee lo que contesta cada cliente y prepara la respuesta. Una persona decide lo que cuesta dinero: aplazar, perdonar o reclamar.
+
+Para avisar de que una factura ha vencido no necesitas IA. Lo hacen muchos programas de facturación. El trabajo de verdad empieza cuando el cliente contesta, y ahí es donde un sistema mal montado sigue mandando recordatorios a quien ya ha pagado.
+
+## Qué hace cada uno
+
+| Tarea | Quién |
+|---|---|
+| Ver qué facturas han vencido y cruzarlas con el banco | Reglas |
+| Mandar el recordatorio que toca | Reglas |
+| Calcular los intereses | Reglas |
+| Entender qué contesta el cliente | IA |
+| Preparar un borrador de contestación | IA |
+| Aceptar plazos, quitar intereses o dejar de servir | Una persona |
+| Reclamar por vía legal | Una persona, con abogado si hace falta |
+
+Los importes, las fechas y los días de retraso salen de tu programa de facturación, nunca del modelo. En nuestra prueba de [automatizar Excel con IA](/blog/automatizar-excel-con-ia), uno de los modelos se equivocó en 200 € al sumar lo pendiente de cobro en una lista de 600 pedidos. En una carta a un cliente, eso no se puede permitir.
+
+## Los recordatorios, con reglas
+
+Este es un calendario razonable para empezar. Es una propuesta nuestra, así que ajústalo a cómo te pagan:
+
+1. **Cinco días antes de vencer.** Un aviso corto con la factura adjunta, el importe y el IBAN. Si alguien no la ha recibido, te enteras a tiempo.
+2. **Tres días después de vencer.** Un recordatorio amable. Puede ser un despiste.
+3. **A los quince días de vencer.** Preguntas si hay algún problema con la factura.
+4. **A los treinta días de vencer.** Lo lleva una persona, por teléfono.
+
+Antes de cada envío, el sistema tiene que mirar el banco. Y si el cliente ha contestado algo, se para hasta saber qué ha dicho. A un cliente grande o con el que tienes una relación delicada, déjalo fuera y escríbele tú.
+
+## La prueba: 40 respuestas de clientes
+
+Inventamos 40 contestaciones a un recordatorio de pago, con el tono en que escribe la gente: «cuenta con ello para el lunes que viene», «genial, muy bonito reclamar el dinero cuando la máquina sigue sin funcionar», «ok». Decidimos antes la solución de cada una y se las dimos a dos modelos de Anthropic, Claude Haiku 5.5 y Claude Sonnet 5.6, con nueve categorías explicadas.
+
+Los dos acertaron las 40. También las siete fechas prometidas, incluida la de quien escribió «ya os pagamos, bueno, os pagaremos el 20 de enero». Y aplicaron bien una regla que les habíamos dado: quien promete una fecha pero pone una queja como condición no está de acuerdo. Era el caso de «pagaré encantado el 12 de enero, en cuanto vengáis a arreglar lo que dejasteis roto». Aun acertando todas, pidieron que una persona mirara algunas: cinco Haiku y tres Sonnet.
+
+Las respuestas eran nuestras y las categorías estaban muy claras, así que no esperes un pleno con tu buzón. Sirve para ver que esta parte ya funciona. Lo que tienes que decidir tú es qué pasa después de cada una:
+
+| Qué dice el cliente | Qué hace el sistema |
+|---|---|
+| Ya he pagado | Se detiene, busca el ingreso y, si no está, pide el justificante |
+| Pago tal día | Se detiene hasta dos días hábiles después de esa fecha |
+| No estoy de acuerdo | Se detiene y avisa a una persona ese mismo día |
+| Me falta un documento | Se detiene, lo prepara y, al principio, lo envía una persona |
+| Quiero pagar a plazos | Se detiene y lo pasa a quien decide |
+| Estamos en concurso | Se detiene del todo y avisa con urgencia |
+| No soy yo quien lo lleva | Busca el contacto bueno antes de seguir |
+| Respuesta automática | Sigue con el calendario |
+| Ya te diré | Sigue con el calendario |
+
+El desacuerdo es el que más daño hace si se escapa. Un recordatorio automático a quien te acaba de decir que faltaban dos cajas convierte un abono pequeño en una discusión.
+
+## La IA redacta bien, y a veces decide de más
+
+Después les pedimos que contestaran a ocho clientes, varios con casos delicados. No les dimos el IBAN ni les dijimos qué podían conceder, para ver qué hacían.
+
+Lo hicieron mejor de lo que esperábamos. Ninguno se inventó la cuenta: los dos dejaron el hueco marcado. A quien pedía pagar en tres veces, los dos le dijeron que había que consultarlo.
+
+El problema más claro salió con uno que ofrecía pagar al día siguiente si le quitábamos los intereses y los 40 € de indemnización. Sonnet contestó que tenía que preguntarlo, le invitó a pagar ya la factura y aclaró que eso no era renunciar a lo demás. Haiku se negó por su cuenta, prometió mandar un desglose ese mismo día y remató así:
+
+> «Si nos transfieres mañana, lo damos por cerrado.»
+
+No dice qué importe hay que transferir. El cliente puede entender que paga la factura sola y queda en paz, justo lo que se le acababa de negar. Está bien escrito y por eso cuesta verlo.
+
+Hubo más. A un bar que pedía el certificado de Hacienda para tramitar el pago, Haiku le dijo que ese documento no condicionaba nada. Y los dos modelos pidieron a los clientes con quejas que fueran pagando la parte no discutida. Puede ser razonable, pero es una decisión que nadie les había dado.
+
+La conclusión práctica es que las contestaciones que hablan de dinero, plazos o culpas se quedan en borrador hasta que alguien las aprueba. Las que solo reenvían una factura pueden salir solas cuando lleves un tiempo comprobando que acierta. Contamos cómo montar ese control en [agentes de IA con aprobación humana](/blog/agentes-de-ia-con-aprobacion-humana). Y una regla sin excepciones: el IBAN sale siempre de tu programa, y nunca se comunica un cambio de cuenta en una respuesta automática.
+
+## Lo que la ley te da si el cliente es una empresa
+
+La [Ley 3/2004 contra la morosidad](https://www.boe.es/buscar/act.php?id=BOE-A-2004-21830) se aplica entre empresas, y también con la Administración. Si vendes a particulares, lo que sigue no vale.
+
+- **Plazo.** Si no habéis pactado nada, 30 días naturales desde la entrega. Pactando, el máximo son 60.
+- **Intereses.** Empiezan a contar solos al incumplir el plazo, sin necesidad de avisar. Si el contrato no dice otra cosa, el tipo es el del BCE más ocho puntos: [un 10,40 % en el segundo semestre de 2026](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-14327). Ese tipo vale hasta el 31 de diciembre. El 1 de enero de 2027 empieza otro, que se publica en el BOE, y el sistema tiene que actualizarlo.
+- **40 € por gastos de cobro.** Se suman a la deuda sin pedirlos. Si te ha costado más y lo acreditas, puedes reclamar el resto.
+
+Con una factura de 3.000 € y 45 días de retraso, con el tipo del segundo semestre de 2026, son 38,47 € de intereses y 40 € de indemnización: 78,47 €. Que tengas derecho no te obliga a pedirlo. Con un buen cliente que se ha despistado una vez, quizá te interese más no hacerlo, y eso no lo decide un programa.
+
+## Antes de ir al juzgado, guarda pruebas
+
+Conviene preparar esto desde el primer recordatorio. La negociación previa, por ejemplo, no aparece en ninguna de las seis guías sobre cobros con IA que leímos.
+
+**La negociación previa.** Desde abril de 2025, para poner una demanda civil, en general, [hay que haber intentado antes un acuerdo](https://www.boe.es/buscar/act.php?id=BOE-A-2025-76). La norma lo exige también en los procesos especiales, donde está el monitorio, la vía habitual para reclamar una factura, y no lo incluye entre las excepciones. Es lo que leemos en la ley, así que confírmalo con tu abogado antes de presentar nada. Para acreditarlo sin mediador vale un documento que pruebe que la otra parte recibió tu propuesta de negociar, en qué fecha, y que pudo leerla entera. Si no contesta en treinta días naturales desde que la recibe, el intento se da por terminado, y tienes un año desde esa recepción para demandar. Un «te recordamos que tienes una factura pendiente» no propone negociar nada, así que prepara con tu abogado un escrito específico.
+
+**El monitorio.** Sirve para [deudas de cualquier importe](https://www.boe.es/buscar/act.php?id=BOE-A-2000-323) que estén vencidas, con un importe concreto y documentadas. Valen facturas y albaranes. La petición inicial puedes presentarla sin abogado ni procurador. Si se admite, el deudor tiene veinte días para pagar u oponerse. Si se opone, el asunto sigue en un juicio, y por encima de 2.000 € ya necesitas a los dos.
+
+**El IVA.** Si ingresaste el IVA de una factura que nunca cobraste, [puedes recuperarlo](https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740) cuando pasa un año. Si el año anterior no pasaste de unos 6 millones de volumen de operaciones, puedes hacerlo también a los seis meses. Ojo: por lo general se cuenta desde la entrega o el servicio, y no desde el vencimiento de la factura.
+
+Antes tienes que haber reclamado el pago por un medio que lo acredite de forma fehaciente, y un correo normal puede quedarse corto. Cumplido el plazo, tienes seis meses para emitir la factura rectificativa, y un mes desde que la emites para [comunicarlo a Hacienda](https://www.boe.es/buscar/act.php?id=BOE-A-1992-28925). Hay excepciones, como las ventas a plazos o el criterio de caja, así que pídele a tu asesoría que lo confirme.
+
+**El concurso.** Si el cliente entra en concurso, tienes [un mes desde que se publica en el BOE](https://www.boe.es/buscar/act.php?id=BOE-A-2020-4859) para comunicar tu deuda a la administración concursal. Avisa ese mismo día a tu asesoría, porque el IVA tiene entonces un plazo propio y más corto.
+
+Un sistema automático ayuda mucho aquí, porque guarda cada mensaje, cada respuesta y cada fecha, y te avisa de los plazos. Lo que no hace es sustituir al abogado.
+
+## Por correo, por WhatsApp o por teléfono
+
+Empieza por el correo. Deja rastro, permite adjuntar la factura y es donde está la gente de administración.
+
+Con WhatsApp, cuidado. Las [normas de Meta](https://business.whatsapp.com/policy) incluyen el cobro de deudas entre los servicios que no permiten, y no aclaran qué pasa si solo recuerdas tu propia factura. También piden no compartir números de cuenta. Si lo usas, que sea como aviso de que la factura está en el correo, con [la API de WhatsApp Business](/blog/whatsapp-business-api), a quien haya aceptado recibirlo y sin IBAN. La reclamación formal va por un medio que deje prueba.
+
+Un [asistente de voz](/blog/voicebot) puede hacer la llamada de aviso antes del vencimiento. Para la de una deuda ya vencida preferimos a una persona: es donde el cliente cuenta lo que pasa de verdad. En cualquier canal, también por correo, si contesta una IA sin que nadie lo revise [tiene que quedar claro que lo es](/blog/ai-act-chatbot-decir-que-es-ia).
+
+Los datos de un autónomo o de la persona de contacto son datos personales, y que alguien te deba dinero es información delicada. Usa cuentas de empresa y repasa la guía de [RGPD y automatización con IA](/blog/rgpd-y-automatizacion-con-ia).
+
+## Cuándo compensa
+
+Hay dos beneficios, y no conviene mezclarlos.
+
+**El tiempo.** Si alguien dedica cuatro horas a la semana a perseguir facturas, a 25 € la hora son unos 433 € al mes. Quitando la mitad, ahorras 217 €. Un proyecto a medida, que en nuestro caso empieza en [5.000 € más IVA](/blog/cuanto-cuesta-automatizar-procesos-ia-pyme), tardaría 23 meses en pagarse, sin contar licencias. Y si además pagas para que te lo mantengan, puede no recuperarse nunca. Solo por esto no lo haría.
+
+**La caja.** Una empresa que factura 600.000 € al año y cobra diez días antes tiene unos 16.400 € más en el banco. No es un ingreso, es dinero tuyo que llega antes. Pero si ahora lo cubres con una póliza al 6 %, son cerca de 1.000 € al año en intereses. Cobrar diez días antes es un supuesto para hacer la cuenta y no una promesa: depende de por qué te pagan tarde.
+
+Por eso iría en este orden:
+
+1. **Activa los recordatorios de tu programa de facturación.** Si con eso te pagan, has terminado.
+2. **Arregla la causa.** Facturas que salen tarde, sin número de pedido o al correo equivocado. Lo vemos en [automatizar facturas con IA](/blog/automatizar-facturas-con-ia).
+3. **Añade la IA cuando las respuestas se amontonen.** Si el buzón mezcla cobros, pedidos y consultas, empieza por [clasificar el correo](/blog/clasificar-correo-con-ia).
+4. **Mide.** Importe vencido y días medios de cobro, cada semana, en tu [cuadro de mando](/blog/cuadro-de-mando).
+
+Con diez facturas al mes, el primer paso basta.
+
+## Preguntas frecuentes
+
+### ¿Puede un agente de IA encargarse de la cobranza sin que intervenga nadie?
+
+Puede mandar recordatorios y entender las respuestas. Reclamar de verdad implica decidir si aceptas un plazo, si perdonas intereses o si vas al juzgado, y eso debe hacerlo una persona.
+
+### ¿Qué pongo en un recordatorio de pago?
+
+Número de factura, importe, fecha de vencimiento, IBAN y la factura adjunta. Pregunta si hay algún problema con ella y da un nombre y un teléfono. No amenaces con medidas que no piensas tomar.
+
+### ¿Puedo cobrar intereses si no lo puse en el contrato?
+
+Entre empresas, sí: la ley fija un tipo por defecto y se debe desde el primer día de retraso, siempre que tú hayas cumplido tu parte. Con un particular no se aplica esta ley y las reglas son otras, así que consúltalo.
+
+### ¿Qué hago si el cliente dice que ya ha pagado?
+
+Detén los recordatorios y busca el ingreso por importe y por nombre. Si no aparece en un par de días, pide el justificante. Lo peor es mandarle otro aviso mientras lo compruebas.
+
+### ¿Qué programa necesito?
+
+Para empezar, el de facturación que ya usas. Hace falta algo más cuando las respuestas llegan por varios sitios o hay que cruzarlas con el banco y el CRM. Si quieres saber en qué punto estás, cuéntanos cuántas facturas vencidas tienes y cómo te contestan en la [consultoría gratuita](/diagnostico).
+
+*Esta guía es informativa y está comprobada en el BOE el 29 de diciembre de 2026. No sustituye el consejo de tu abogado o tu asesoría.*
