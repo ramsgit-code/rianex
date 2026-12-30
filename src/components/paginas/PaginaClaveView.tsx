@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { PageShell } from "@/components/layout/PageShell";
@@ -6,6 +7,7 @@ import { Reveal } from "@/components/Reveal";
 import { Preguntas } from "@/components/ui/Preguntas";
 import { ListaDetalle } from "@/components/ui/Plegado";
 import { ServiciosPantalla } from "@/components/ui/ServiciosPantalla";
+import { VideoProducto } from "@/components/ui/VideoProducto";
 import { content } from "@/lib/content";
 import { ORGANIZATION_ID, SITE_URL } from "@/lib/seo";
 import type { PaginaClave } from "@/lib/paginas-clave";
@@ -17,7 +19,7 @@ export function PaginaClaveView({ p }: { p: PaginaClave }) {
   const servicios = p.servicios.slugs
     .map((slug) => content.es.servicios.items.find((i) => i.slug === slug))
     .filter((s) => s !== undefined);
-  const jsonLd = [
+  const jsonLd: Record<string, unknown>[] = [
     {
       "@context": "https://schema.org",
       "@type": "Service",
@@ -45,13 +47,27 @@ export function PaginaClaveView({ p }: { p: PaginaClave }) {
       ],
     },
   ];
+  if (p.media) {
+    const v = p.media.video;
+    jsonLd.push({
+      "@context": "https://schema.org",
+      "@type": "VideoObject",
+      name: p.nombre,
+      description: v.nota,
+      thumbnailUrl: `${SITE_URL}${v.poster}`,
+      contentUrl: `${SITE_URL}${v.src}`,
+      uploadDate: v.uploadDate,
+      duration: v.duration,
+      inLanguage: "es-ES",
+    });
+  }
 
   return (
     <>
       {jsonLd.map((d, i) => (
         <JsonLd key={i} data={d} />
       ))}
-      <PageShell tag={p.nombre} title={p.h1} compact cta={{ href: "/diagnostico", label: "Pide el mapa de tu proceso" }}>
+      <PageShell tag={p.nombre} title={p.h1} compact cta={{ href: "/diagnostico", label: p.cta ?? "Pide el mapa de tu proceso" }}>
         <div className="flex flex-col gap-14 sm:gap-20">
           <Reveal priority>
             <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 lg:gap-10">
@@ -63,6 +79,40 @@ export function PaginaClaveView({ p }: { p: PaginaClave }) {
             </div>
           </Reveal>
 
+          {p.media && (
+            <Reveal>
+              <section className={p.media.panel ? "grid gap-10 lg:grid-cols-2 lg:items-start" : "max-w-3xl"}>
+                <div>
+                  <h2 className="h-sub text-foreground">Míralo en un minuto y medio</h2>
+                  <VideoProducto
+                    src={p.media.video.src}
+                    ui={p.media.video.ui}
+                    poster={p.media.video.poster}
+                    duration={p.media.video.duration}
+                    title={p.nombre}
+                    lang="es"
+                  />
+                  <p className="mt-2 text-xs text-muted">{p.media.video.nota}</p>
+                </div>
+                {p.media.panel && (
+                  <div>
+                    <h2 className="h-sub text-foreground">{p.media.panel.title}</h2>
+                    <Image
+                      src={p.media.panel.src}
+                      alt={p.media.panel.alt}
+                      width={1600}
+                      height={900}
+                      sizes="(min-width: 1024px) 560px, 100vw"
+                      className="mt-3 w-full rounded-lg"
+                    />
+                    <p className="mt-2 text-xs text-muted">{p.media.panel.nota}</p>
+                    <p className="measure mt-4 leading-relaxed text-foreground-muted">{p.media.panel.texto}</p>
+                  </div>
+                )}
+              </section>
+            </Reveal>
+          )}
+
           <Reveal>
             <section>
               <h2 className="h-section text-foreground">{p.trabajos.title}</h2>
@@ -71,6 +121,17 @@ export function PaginaClaveView({ p }: { p: PaginaClave }) {
               </div>
             </section>
           </Reveal>
+
+          {p.proceso && (
+            <Reveal>
+              <section>
+                <h2 className="h-section text-foreground">{p.proceso.title}</h2>
+                <div className="mt-6 sm:mt-8">
+                  <ListaDetalle items={p.proceso.items} />
+                </div>
+              </section>
+            </Reveal>
+          )}
 
           <Reveal>
             <section>
@@ -105,6 +166,7 @@ export function PaginaClaveView({ p }: { p: PaginaClave }) {
             </section>
           </Reveal>
 
+          {p.pruebas.length > 0 && (
           <Reveal>
             <section>
               <h2 className="h-section text-foreground">Lo que ya funciona</h2>
@@ -122,6 +184,7 @@ export function PaginaClaveView({ p }: { p: PaginaClave }) {
               </ul>
             </section>
           </Reveal>
+          )}
 
           <Reveal>
             <section>

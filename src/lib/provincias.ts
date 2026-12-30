@@ -204,7 +204,7 @@ export const PROVINCIAS: Provincia[] = [
       {
         titulo: "Hostelería: control de barra y caja con cámaras",
         texto: "Una cámara y un modelo de visión cuentan lo que se sirve y lo comparan con lo que pasa por el TPV, para ver dónde se escapa dinero sin revisar horas de vídeo.",
-        href: "/servicios/control-con-camaras-ia",
+        href: "/camaras-con-ia-para-restaurantes",
         enlace: "Control con cámaras e IA",
       },
     ],

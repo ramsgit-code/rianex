@@ -570,6 +570,12 @@ impresiones va a "por dónde empezar". GA4: 26 sesiones, ningún
 
 ## Código
 
+- [ ] **Medir las páginas de cámaras con IA (hacia el 21-ene-2027).** Las tres
+      nuevas y el artículo del 30-dic (ver «Hecho»): impresiones y consultas en
+      Search Console, y solicitudes con origen «cámaras». Si una entra en el
+      top 30, ampliar esa; las siguientes candidatas son parkings, almacenes y
+      gimnasios, que siguen solo en `/l/` con noindex.
+
 - [ ] **Medir hacia el 21-ene los 10 artículos y los tres refuerzos del 29-dic**
       (lista en «Hecho»). Mirar posibles solapes: `/blog/que-es-un-crm` con
       `/blog/crm-para-pymes`, e `/blog/ia-para-empresas` con
@@ -721,6 +727,19 @@ Por orden de impacto:
   12 con seis errores en la tarifa) y el Código Civil comprobado en el BOE.
   Enlaces desde propuestas comerciales, pedidos y albaranes y Excel (ES y EN) y
   ERP (solo ES). Keyword sin volumen medido. Medir en GSC hacia el 21-ene.
+- **Cámaras con IA: páginas que posicionan y artículo (30-dic-2026)**. Las
+  siete `/l/camaras-ia-*` llevan noindex, así que por sector no salía nada en
+  Google. Nuevas, solo en castellano (`src/lib/paginas-camaras.ts`):
+  `/camaras-con-ia-para-restaurantes`, `/camaras-con-ia-para-tiendas`
+  (también «contador de personas para tienda») y
+  `/videoanalitica-varios-locales`. Artículo
+  `/blog/analitica-de-video-con-ia` (proceso, 12 funciones y límites medidos
+  en el prototipo). La ficha pasa a «cámaras con IA para negocios:
+  videoanalítica», con tres preguntas nuevas. Consultas elegidas con el
+  autocompletado de Google, sin volumen medido (sin saldo en DataForSEO).
+  Regla: la vajilla sin recoger y lo servido en barra dependen de la prueba,
+  no se dan por hechos.
+
 - 2026-12-30 · PR #267 · `/blog/voicebot` ampliado en su misma URL para cubrir
   «agente de IA para llamadas» y «automatizar llamadas» (precio, amortización,
   llamadas salientes, prefijo 400), con versión en inglés nueva. Enlaces desde

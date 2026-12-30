@@ -93,7 +93,7 @@ export const PRODUCTOS_AGENTES: ProductoAgente[] = [
       "El agente de sala: coge las reservas por WhatsApp y teléfono, confirma, recuerda y gestiona los cambios sin interrumpir el servicio; y con las cámaras, compara lo que se sirve con lo que pasa por el TPV.",
     piezas: [
       { nombre: "Agentes de IA para WhatsApp", texto: "Mesa pedida, mesa confirmada, con recordatorio y lista de espera.", href: "/servicios/agente-ia-whatsapp" },
-      { nombre: "Control con cámaras e IA", texto: "Lo servido en barra frente a lo cobrado en el TPV, sin revisar horas de vídeo.", href: "/servicios/control-con-camaras-ia" },
+      { nombre: "Control con cámaras e IA", texto: "Lo servido en barra frente a lo cobrado en el TPV, sin revisar horas de vídeo.", href: "/camaras-con-ia-para-restaurantes" },
       { nombre: "Automatización para negocios con cita", texto: "El mismo sistema de citas y recordatorios, para cualquier negocio con agenda.", href: "/soluciones/negocios-con-cita" },
     ],
   },
