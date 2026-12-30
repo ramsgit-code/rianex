@@ -1,0 +1,149 @@
+---
+title: "Analítica de vídeo con IA: qué es, cómo funciona y qué permite"
+seoTitle: "Analítica de vídeo con IA: cómo funciona y qué permite"
+description: "Qué pasa desde que la cámara graba hasta que llega el aviso al móvil, 12 funciones para hostelería, tiendas y otros negocios, y qué no se puede medir bien."
+date: "2026-12-30"
+tags: ["analítica de vídeo", "videoanalítica", "cámaras con IA", "visión artificial", "hostelería", "comercio"]
+cluster: "automatizacion-ia"
+author: "Ramiro Pérez Rodero"
+linkPolicy: "follow"
+draft: false
+---
+
+La analítica de vídeo con IA, o videoanalítica, convierte lo que graba una cámara en datos: cuánta gente ha entrado, cuánto lleva esperando una mesa o si hay cola en la caja. Lo hace un programa que mira la imagen de forma continua y apunta lo que ocurre en las zonas que le has marcado. En muchos negocios funciona con las cámaras de seguridad que ya están puestas.
+
+Aquí explico el recorrido completo, desde la cámara hasta el aviso en el móvil, qué funciones tiene y dónde falla. Esto último lo sé porque hemos montado un prototipo y no todo salió a la primera.
+
+## Qué cambia respecto a una cámara normal
+
+Un sistema de seguridad graba y guarda. Si pasa algo, alguien busca el momento en la grabación. La detección de movimiento clásica avisa cuando cambia la imagen, y por eso salta con una sombra o con las luces de un coche.
+
+La IA distingue qué hay en la imagen. Sabe que eso es una persona y aquello una silla, y puede seguir a esa persona mientras está a la vista. Con esas dos capacidades, más un reloj, se construye casi todo lo que viene después.
+
+## Cómo funciona, paso a paso
+
+### 1. El programa lee la imagen de la cámara
+
+Las cámaras IP y la mayoría de grabadores ofrecen el vídeo a otros equipos de la misma red mediante RTSP u ONVIF, dos formas estándar de compartirlo. Un ordenador pequeño, conectado al mismo router que el grabador, lee esa señal. El grabador sigue grabando como siempre.
+
+Si tus cámaras son analógicas y van a un grabador híbrido con conexión a la red, lo normal es que la imagen se pueda leer desde el grabador.
+
+### 2. Un modelo detecta personas y objetos
+
+Cada imagen pasa por un modelo de visión, que devuelve recuadros: aquí hay una persona, aquí otra, aquí un coche. No analiza los 25 fotogramas de cada segundo. Para medir minutos de espera basta con una o dos imágenes por segundo.
+
+En nuestro prototipo, un modelo pequeño tarda 53 milésimas de segundo en analizar una imagen en un portátil Mac con chip M2. Un ordenador más barato irá más lento, y por eso el equipo se elige según cuántas cámaras haya que mirar.
+
+### 3. Sigue a cada uno mientras está en la imagen
+
+El programa da un número provisional a cada persona para saber que la del segundo 10 es la misma que la del segundo 11. Es un número, sin nombre ni cara. Cuando sale del plano, se pierde.
+
+### 4. Comprueba en qué zona está
+
+Al instalarlo, se dibujan las zonas sobre la imagen: la mesa 4, la cola de la caja, la línea de la puerta. El programa solo tiene que contestar a preguntas sencillas. ¿Hay alguien dentro de la zona? ¿Desde cuándo? ¿Ha cruzado la línea hacia dentro o hacia fuera?
+
+### 5. Aplica tus reglas
+
+Aquí se traduce la imagen a tu negocio. «Si la mesa 4 lleva cinco minutos ocupada y no se ha acercado nadie, avisa». «Si hay más de cuatro personas en la cola durante dos minutos, avisa». La IA detecta; el límite lo pones tú.
+
+### 6. Envía el aviso y guarda el dato
+
+El encargado recibe un mensaje por WhatsApp, por Telegram o en una pantalla. Y el dato se guarda en un panel, para ver después qué día y a qué hora se repite el problema.
+
+Si el análisis se hace en el local, por internet solo sale una frase como «Mesa 4, 6 minutos sin atender». El vídeo se queda donde estaba.
+
+## 12 funciones que puede tener
+
+| Función | Qué te dice | Dónde se usa |
+|---|---|---|
+| Contar personas | Entradas y salidas por hora | Tiendas, gimnasios, centros comerciales |
+| Aforo | Cuánta gente hay dentro ahora | Salas, gimnasios, bufés |
+| Medir colas | Personas esperando y cuánto tiempo | Cajas, mostradores, recepciones |
+| Mesas por atender | Minutos desde que se sientan | Restaurantes, cafeterías, terrazas |
+| Duración de la estancia | Cuánto se queda cada grupo | Restaurantes, salas de espera |
+| Mapa de calor | Por dónde pasan y dónde se paran | Tiendas, ferias |
+| Puesto vacío | Hay clientes y no hay nadie para atender | Barras, recepciones |
+| Plazas y vehículos | Huecos libres y tiempo de cada coche | Aparcamientos, talleres |
+| Ocupación de muelles | Cuánto tarda cada carga o descarga | Almacenes |
+| Zona bloqueada | Un palé tapa una salida de emergencia | Almacenes, trastiendas |
+| Presencia fuera de horario | Hay alguien con el local cerrado | Cualquier local |
+| Cruce con el TPV | Visitas frente a ventas, o el minuto de una anulación | Tiendas, hostelería |
+
+Ningún negocio necesita las doce. Suele bastar con una o dos, las que responden a algo que hoy te cuesta dinero.
+
+## Qué se consigue en cada tipo de negocio
+
+**En hostelería**, enterarte a tiempo. Una mesa olvidada en la terraza se arregla en el minuto seis; en el quince ya es una reseña. Después de unas semanas también sabes cuánto dura de verdad una cena y cuántos turnos caben. Lo detallamos en [cámaras con IA para restaurantes](/camaras-con-ia-para-restaurantes).
+
+**En una tienda**, separar dos problemas que en la caja parecen iguales: que entre poca gente o que entre y no compre. El primero se trabaja con el escaparate y la publicidad; el segundo, dentro. Está en [cámaras con IA para tiendas](/camaras-con-ia-para-tiendas).
+
+**En una cadena**, comparar locales con la misma medida, sin depender de lo que cuente cada encargado. Lo explicamos en [videoanalítica para varios locales](/videoanalitica-varios-locales).
+
+**En otros negocios** la lógica es la misma con otras zonas: elevadores en un taller, muelles en un almacén, la recepción de un hotel. Hay ejemplos en [qué miden las cámaras con IA en cada negocio](/blog/camaras-con-ia-para-controlar-tu-negocio).
+
+Lo que la cámara no hace es atender la mesa. Si el aviso llega a alguien que no puede dejar lo que está haciendo, tendrás el problema mejor medido y nada más.
+
+## Dónde falla
+
+- **Objetos pequeños vistos desde lejos.** En nuestras pruebas, con un plano alto a 720p, las personas se detectaban bien y los vasos y platos casi nunca. Saber si una mesa está ocupada es fácil; saber si quedan platos pide una cámara más cercana.
+- **Gente que se tapa.** Una cámara lateral en una puerta ancha pierde personas. Una alta que mira hacia abajo cuenta mejor.
+- **Contraluces y poca luz.** Un escaparate con sol de tarde detrás puede dejar una cámara inútil durante dos horas al día.
+- **Situaciones ambiguas.** ¿Quien se acerca a la mesa es un camarero o un amigo que llega tarde? Se deduce por si se queda o se va y por dónde viene, y hay que ajustarlo en cada local.
+
+Por eso desconfío de un porcentaje de acierto dado antes de ver tus cámaras. El que cuenta sale de comparar una muestra de tu propio vídeo, revisada a mano, con lo que dijo el sistema.
+
+## Analizar en la cámara, en el local o en la nube
+
+| | En la propia cámara | En un ordenador del local | En la nube |
+|---|---|---|---|
+| Qué hace falta | Cámaras que traigan la función | Un equipo pequeño junto al grabador | Buena conexión de subida |
+| Dónde está el vídeo | En el local | En el local | Sale a un proveedor |
+| Reglas a tu medida | Las que traiga el fabricante | Las que necesites | Las que permita el servicio |
+| Encaja si | Vas a comprar cámaras y te basta con contar | Ya tienes cámaras y quieres reglas propias | No quieres ningún equipo en el local |
+
+Antes de contratar nada, mira si tus cámaras ya traen contador de personas o cruce de línea. Muchos modelos recientes lo incluyen, y si te basta con eso no necesitas a nadie más.
+
+Nosotros solemos hacerlo en un ordenador del local. Sirve con cámaras de marcas distintas y evita sacar imágenes de personas fuera del negocio.
+
+## Qué dice la ley en España
+
+La imagen de una persona identificable es un dato personal, aunque el sistema solo cuente. Lo básico antes de empezar:
+
+- **Es una finalidad nueva.** Las cámaras de seguridad se instalaron para la seguridad. Medir colas o mesas es otro uso, y hay que justificarlo, documentarlo e informar de él.
+- **La plantilla tiene que saberlo antes** si el sistema sirve también para controlar el trabajo. Lo exige el [artículo 89 de la Ley Orgánica 3/2018](https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673#a8-11), que además prohíbe las cámaras en vestuarios, aseos y comedores.
+- **Que se pueda no significa que se deba.** En octubre de 2026, la AEPD [advirtió a dos ayuntamientos](https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/aepd-sennala-garantias-para-incorporar-ia-a-sistemas-videovigilancia) que querían añadir IA a sus cámaras: hay que analizar si cada función es necesaria y proporcionada, y hacer una evaluación de impacto antes de empezar cuando el riesgo es alto. Hablaba de administraciones, pero esos principios vienen del RGPD, que también se aplica a una empresa.
+- **Reconocer caras es otra historia.** Son datos biométricos, con un régimen mucho más estricto. Para medir una cola no hacen falta. Y deducir emociones en el trabajo está prohibido, salvo por motivos médicos o de seguridad, por el [Reglamento europeo de IA](https://eur-lex.europa.eu/eli/reg/2024/1689/oj).
+
+Esto es una orientación. La última palabra la tiene tu asesor de protección de datos.
+
+## Cómo empezar sin equivocarse
+
+1. **Escribe una pregunta.** «¿Cuánto espera una mesa de la terraza los viernes?» sirve. «Quiero controlar el local» no.
+2. **Mira tus cámaras.** Si tú no puedes contestar viendo la grabación, el programa tampoco.
+3. **Exporta unas horas de un día con movimiento** y cuenta a mano una parte.
+4. **Compara tu cuenta con la del sistema.** Decide si el error es aceptable para lo que quieres hacer.
+5. **Mide unas semanas antes de poner avisos.** Así sabrás de dónde partes y [si algo ha mejorado](/blog/medir-un-proceso-antes-de-automatizarlo).
+
+En Rianex el proyecto sigue ese orden: primero una prueba con tus grabaciones, a precio cerrado, y solo después la instalación. De la consultoría a tenerlo en marcha pasan entre 3 y 6 semanas. Es un servicio nuevo y todavía no hay un caso publicado, así que no encontrarás aquí promesas de cuánto vas a vender de más. Los detalles están en [control con cámaras e IA](/servicios/control-con-camaras-ia), y si quieres saber si tus cámaras sirven, lo vemos en la [consultoría gratuita](/diagnostico).
+
+## Preguntas frecuentes
+
+### ¿Qué es la videoanalítica?
+
+Es el análisis automático de vídeo para obtener datos o avisos: contar personas, medir esperas o detectar que una zona está ocupada. Analítica de vídeo, videoanálisis y videoanalítica se usan para lo mismo.
+
+### ¿Puedo poner IA a las cámaras que ya tengo?
+
+En muchos casos, sí. Hace falta que la cámara o el grabador den la imagen por RTSP u ONVIF y que se vea bien la zona que quieres medir. Un ordenador pequeño conectado a la misma red hace el análisis.
+
+### ¿Hace falta internet?
+
+Para analizar el vídeo en el local, no. Para que el aviso llegue al móvil y para ver el panel desde fuera, sí, y basta con una conexión normal porque viajan datos y no vídeo.
+
+### ¿Cuánto cuesta la analítica de vídeo con IA?
+
+Depende de cuántas cámaras se analicen, de cuántas zonas haya y de si se conecta con el TPV. Lo habitual es pagar una instalación y una cuota mensual. Nosotros cerramos el precio después de probar con tus grabaciones, porque antes no se sabe qué se puede medir.
+
+### ¿Sirve para evitar robos?
+
+Ayuda con cosas concretas, como avisar de que hay alguien con el local cerrado. Señalar sospechosos por su forma de moverse da muchos falsos avisos y plantea problemas legales serios. Nosotros no lo hacemos, y una alarma conectada a una central sigue siendo cosa de una empresa de seguridad.

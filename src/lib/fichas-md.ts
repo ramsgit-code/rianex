@@ -579,14 +579,15 @@ function paginaClaveMd(slug: string): string | null {
     cabecera(p.h1, p.metaDescription, fichaUrl("paginas", slug, lang), LASTMOD.paginasClave, lang),
     p.lead.join("\n\n"),
     seccion(p.trabajos.title, detalle(p.trabajos.items)),
+    p.proceso ? seccion(p.proceso.title, detalle(p.proceso.items)) : "",
     seccion(p.tabla.title, [p.tabla.intro, tabla, p.tabla.nota].filter(Boolean).join("\n\n")),
-    seccion("Lo que ya funciona", lista(p.pruebas.map((x) => `${x.cifra}: ${x.texto} ([${x.cliente}](${enlace(x.href, lang)}))`))),
+    p.pruebas.length === 0 ? "" : seccion("Lo que ya funciona", lista(p.pruebas.map((x) => `${x.cifra}: ${x.texto} ([${x.cliente}](${enlace(x.href, lang)}))`))),
     seccion(p.criterio.title, detalle(p.criterio.items)),
     seccion(p.precio.title, p.precio.texto),
     seccion(L.es.faq, faqs(p.faq)),
     seccion("Relacionado", lista(p.enlaces.map((e) => `[${e.label}](${enlace(e.href, lang)})`))),
     pie(lang),
-  ].join("\n\n");
+  ].filter(Boolean).join("\n\n");
 }
 
 function provinciaMd(slug: string): string | null {

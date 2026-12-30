@@ -2078,13 +2078,13 @@ export const SERVICIOS: Record<string, Servicio> = {
 
   "control-con-camaras-ia": {
     price: "quote",
-    posts: ["camaras-con-ia-para-controlar-tu-negocio", "camaras-con-ia-en-supermercados", "rgpd-y-automatizacion-con-ia", "medir-un-proceso-antes-de-automatizarlo"],
+    posts: ["analitica-de-video-con-ia", "camaras-con-ia-para-controlar-tu-negocio", "camaras-con-ia-en-supermercados", "rgpd-y-automatizacion-con-ia", "medir-un-proceso-antes-de-automatizarlo"],
     es: {
-      seoTitle: "Control con cámaras e IA: mesas, plazas y colas",
+      seoTitle: "Cámaras con IA para negocios: videoanalítica",
       metaDescription:
-        "Conectamos tus cámaras a una IA que mide mesas sin atender, plazas libres, colas y muelles ocupados, y avisa al encargado. Sin reconocimiento facial.",
+        "Videoanalítica con las cámaras que ya tienes: mide esperas, colas, visitas y ocupación en restaurantes, tiendas y otros negocios, y avisa. Sin caras.",
       answer:
-        "Controlar con cámaras e IA es usar las cámaras que ya tienes para medir lo que pasa en tu negocio sin que nadie lo apunte: cuánto espera una mesa a que la atiendan, cuánto tarda en recogerse, cuántas plazas quedan libres o cuánta gente hay en la cola. Un modelo de visión analiza el vídeo, guarda tiempos y recuentos por zona y avisa al encargado cuando algo se pasa del límite. No identifica a nadie.",
+        "Controlar con cámaras e IA, lo que también se llama videoanalítica o analítica de vídeo, es usar las cámaras que ya tienes para medir lo que pasa en tu negocio sin que nadie lo apunte: cuánto espera una mesa a que la atiendan, cuánto tarda en recogerse, cuántas plazas quedan libres o cuánta gente hay en la cola. Un modelo de visión analiza el vídeo, guarda tiempos y recuentos por zona y avisa al encargado cuando algo se pasa del límite. No identifica a nadie.",
       outcomes: [
         "Avisos al momento cuando algo se pasa de tiempo, no al revisar la grabación",
         "Esperas, colas y ocupación medidas cada día, por zona y por franja",
@@ -2117,9 +2117,9 @@ export const SERVICIOS: Record<string, Servicio> = {
         "Primero, la prueba con tus grabaciones: va aparte de la consultoría gratuita y tiene un precio cerrado, que te damos en ella. Después, la instalación y una cuota mensual por el análisis, los avisos y el mantenimiento, según cuántas cámaras y zonas se analicen; se cierran tras la prueba. Las cámaras son las tuyas, y el pequeño ordenador que analiza el vídeo en el local va incluido en la instalación.",
       uses: [
         {
-          title: "Restaurantes",
-          desc: "Cuánto espera cada mesa a que la atiendan, cuánto tarda en recogerse y cuánto dura cada comida, por mesa y por franja.",
-          href: "/l/camaras-ia-restaurantes",
+          title: "Restaurantes, bares y cafeterías",
+          desc: "Cuánto espera cada mesa a que la atiendan, cuánto dura cada comida, cuánto queda vacía y cuándo hay cola en la barra.",
+          href: "/camaras-con-ia-para-restaurantes",
         },
         {
           title: "Parkings",
@@ -2134,7 +2134,7 @@ export const SERVICIOS: Record<string, Servicio> = {
         {
           title: "Tiendas",
           desc: "Colas en caja y mostrador, visitantes por hora, aforo y cuántos de los que entran acaban comprando.",
-          href: "/l/camaras-ia-tiendas",
+          href: "/camaras-con-ia-para-tiendas",
         },
         {
           title: "Almacenes y logística",
@@ -2152,6 +2152,11 @@ export const SERVICIOS: Record<string, Servicio> = {
           href: "/l/camaras-ia-limpieza",
         },
         {
+          title: "Cadenas con varios locales",
+          desc: "Las mismas medidas en todos los locales, en un solo panel, empezando por un piloto en uno.",
+          href: "/videoanalitica-varios-locales",
+        },
+        {
           title: "Y también",
           desc: "Gimnasios (aforo por sala), hoteles (recepción y bufé), gasolineras y túneles de lavado (colas) y centros comerciales (afluencia por zona).",
         },
@@ -2160,6 +2165,18 @@ export const SERVICIOS: Record<string, Servicio> = {
         {
           q: "¿Sirven las cámaras que ya tengo?",
           a: "Casi siempre. Trabajamos con cámaras IP y grabadores que dan la imagen por RTSP u ONVIF, lo habitual en Hikvision, Dahua, Axis, Uniview y la mayoría de marcas. Lo que importa es el ángulo y la luz: en la prueba con tus grabaciones te decimos qué cámaras valen y dónde haría falta otra. El ordenador que analiza el vídeo en el local lo ponemos nosotros, incluido en la instalación.",
+        },
+        {
+          q: "¿Y si mis cámaras son analógicas?",
+          a: "Si van a un grabador híbrido conectado a la red, la imagen se suele poder leer desde el grabador, sin cambiar las cámaras. Mándanos la marca y el modelo y te lo confirmamos. La resolución sí cuenta: una cámara antigua puede servir para saber si hay alguien en una zona y quedarse corta para ver objetos pequeños.",
+        },
+        {
+          q: "¿Qué no se puede medir bien?",
+          a: "Lo que la cámara no ve claro: objetos pequeños desde el techo, como vasos o platos, zonas a contraluz y sitios donde la gente se tapa entre sí. Tampoco intenciones ni estados de ánimo. En la prueba comparamos lo que dice la IA con lo que se ve en tu vídeo, y lo que no sale fiable no se instala.",
+        },
+        {
+          q: "¿Se puede cruzar con el TPV?",
+          a: "Sí, si tu TPV tiene API o exporta los tickets con su hora. Sirve para saber cuántos de los que entran compran o para ir directamente al minuto de una anulación. Si se usa para controlar la caja, la plantilla tiene que estar informada antes.",
         },
         {
           q: "¿Reconoce caras o identifica a las personas?",
@@ -2229,6 +2246,14 @@ export const SERVICIOS: Record<string, Servicio> = {
         {
           q: "Do my existing cameras work?",
           a: "Almost always. We work with IP cameras and recorders that stream over RTSP or ONVIF, which is standard for Hikvision, Dahua, Axis, Uniview and most brands. What matters is the angle and the light: in the trial with your footage we tell you which cameras work and where another one would be needed. We provide the computer that analyses the video on site, included in the setup.",
+        },
+        {
+          q: "What if my cameras are analogue?",
+          a: "If they feed a hybrid recorder connected to the network, the video can usually be read from the recorder without replacing the cameras. Send us the brand and model and we will confirm. Resolution does matter: an old camera may be enough to tell whether someone is in an area and fall short for small objects.",
+        },
+        {
+          q: "What cannot be measured well?",
+          a: "Whatever the camera does not see clearly: small objects from the ceiling, such as glasses or plates, backlit areas and places where people block each other. Nor intentions or moods. In the trial we compare what the AI says with what your footage shows, and anything unreliable is not installed.",
         },
         {
           q: "Does it recognise faces or identify people?",

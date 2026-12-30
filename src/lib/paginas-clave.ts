@@ -16,6 +16,9 @@
 // Regla: ninguna cifra, precio ni cliente que no esté ya publicado en la web
 // (ofertas.ts, servicios.ts, casos.ts, faq de content.ts).
 
+import { PAGINAS_CAMARAS } from "@/lib/paginas-camaras";
+import type { ServicioVideo } from "@/lib/servicio-media";
+
 type Item = { title: string; desc: string };
 
 export type PaginaClave = {
@@ -25,11 +28,21 @@ export type PaginaClave = {
   seoTitle: string;
   metaDescription: string;
   serviceType: string;
+  /** Texto del botón de arriba; por defecto, «Pide el mapa de tu proceso». */
+  cta?: string;
   h1: string;
   lead: [string, string];
+  /** Vídeo (demo) y captura del panel, si los hay. */
+  media?: {
+    video: Omit<ServicioVideo, "demo" | "note"> & { nota: string };
+    panel?: { title: string; texto: string; src: string; alt: string; nota: string };
+  };
   trabajos: { title: string; items: Item[] };
+  /** Pasos de la puesta en marcha. */
+  proceso?: { title: string; items: Item[] };
   tabla: { title: string; intro: string; cabecera: string[]; filas: string[][]; nota?: string };
   servicios: { title: string; slugs: string[] };
+  /** Vacío si el servicio aún no tiene caso: la sección no sale. */
   pruebas: { cifra: string; texto: string; cliente: string; href: string }[];
   criterio: { title: string; items: Item[] };
   precio: { title: string; texto: string };
@@ -242,6 +255,7 @@ export const PAGINAS_CLAVE: PaginaClave[] = [
       { href: "/herramientas/calculadora-roi-automatizacion", label: "Calculadora de ROI" },
     ],
   },
+  ...PAGINAS_CAMARAS,
 ];
 
 export const PAGINA_CLAVE_PATHS = PAGINAS_CLAVE.map((p) => `/${p.slug}`);
