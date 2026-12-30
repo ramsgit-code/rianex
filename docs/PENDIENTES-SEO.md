@@ -716,6 +716,11 @@ Por orden de impacto:
 
 ## Hecho
 
+- 2026-12-30 · PR #NNN · Artículo «Presupuestos con IA» (ES y EN),
+  `/blog/presupuestos-con-ia`, con prueba propia (20 correos con tarifa limpia y
+  12 con seis errores en la tarifa) y el Código Civil comprobado en el BOE.
+  Enlaces desde propuestas comerciales, pedidos y albaranes y Excel (ES y EN) y
+  ERP (solo ES). Keyword sin volumen medido. Medir en GSC hacia el 21-ene.
 - 2026-12-30 · PR #267 · `/blog/voicebot` ampliado en su misma URL para cubrir
   «agente de IA para llamadas» y «automatizar llamadas» (precio, amortización,
   llamadas salientes, prefijo 400), con versión en inglés nueva. Enlaces desde

@@ -1,0 +1,188 @@
+---
+title: "Presupuestos con IA: qué puede hacer sola y qué tienes que revisar"
+seoTitle: "IA para hacer presupuestos: cómo usarla y qué revisar"
+description: "Cómo hacer presupuestos con IA a partir del correo de un cliente y tu tarifa. Probamos dos modelos: las cuentas salieron bien y falló el precio de la lista."
+date: "2026-12-30"
+tags: ["presupuestos", "ia para hacer presupuestos", "automatizar presupuestos", "tarifa", "ventas"]
+cluster: "automatizacion-ia"
+author: "Ramiro Pérez Rodero"
+linkPolicy: "follow"
+draft: false
+---
+
+Para hacer presupuestos con IA necesitas dos cosas: la petición del cliente y tu tarifa. La IA lee el correo, busca cada producto en la lista, aplica los descuentos y deja escrito el presupuesto. Tú lo revisas y lo envías. Con pocas referencias y reglas claras puedes empezar hoy con un asistente de los que ya conoces.
+
+Esperábamos fallos en las sumas y los encontramos en los precios. Probamos dos modelos con 20 correos inventados y clavaron los 20 presupuestos al céntimo. Después metimos seis errores en la tarifa y uno de los dos presupuestó tres amoladoras a 8,90 € cada una, cuando costaban 89 €, sin avisar de nada.
+
+## Qué usar según los presupuestos que haces
+
+- **Pocos y con una lista corta:** un asistente como ChatGPT, Claude o Copilot, con tu tarifa adjunta.
+- **Siempre los mismos productos:** el catálogo de tu programa de facturación o de tu ERP. Puede que no necesites IA.
+- **Muchos y pedidos por correo, cada uno a su manera:** un flujo que lea el correo, calcule con tu tarifa y te deje el borrador.
+
+## Qué parte del presupuesto le toca a la IA
+
+| Tarea | Quién la hace |
+|---|---|
+| Entender «ponme 1.500 tornillos del 8 con sus tuercas» | La IA |
+| Encontrar la referencia en la tarifa | La IA, y pregunta si hay dos posibles |
+| Precio, descuento y portes | Tu tarifa y tus reglas |
+| Sumar | Una hoja o un programa, si haces muchos |
+| Un descuento especial o un plazo de entrega | Una persona |
+| Escribir el correo | La IA |
+| Dar el visto bueno | Una persona |
+
+La IA no debería decidir ningún precio. Si le pides un presupuesto sin darle tarifa, puede inventarse un precio que suene razonable.
+
+Aquí hablamos del presupuesto de siempre: líneas, cantidades y total. Si lo que envías explica un proyecto, con su problema, su solución y su calendario, eso es una propuesta, y tiene su propia guía: [propuestas comerciales automáticas](/blog/propuestas-comerciales-automaticas).
+
+## La prueba: 20 correos y una tarifa de 32 referencias
+
+Inventamos una empresa de suministros con tornillos, discos, guantes e hilo de soldar. La tarifa tenía reglas normales: 5 % de descuento desde 10 unidades, 12 % desde 50, algunos productos sin descuento, cajas que no se abren, 18 € de portes por debajo de 300 € e IVA del 21 %.
+
+Luego escribimos 20 correos como los que llegan de verdad. Catorce se podían contestar tal cual. Los otros seis tenían trampa: un producto que no está en la lista, un hilo sin decir el grosor, «unos cuantos» tornillos o «el 15 % de siempre».
+
+El 30 de diciembre de 2026 usamos dos modelos de Anthropic, Claude Haiku 5.5 y Claude Sonnet 5.6, sin dejarles ejecutar código. Un script comprobó cada línea y cada total.
+
+| Con la tarifa bien hecha | Haiku | Sonnet |
+|---|---|---|
+| Referencias y cantidades correctas | 20 de 20 | 20 de 20 |
+| Total correcto al céntimo | 20 de 20 | 20 de 20 |
+| Trampas detectadas | 6 de 6 | 6 de 6 |
+
+En los seis con trampa dimos por bueno dejar fuera la línea dudosa, o no aplicar el descuento que no estaba en la tarifa. Sonnet avisó además de algo que no habíamos preparado: un cliente pedía tornillos inoxidables y arandelas, y las únicas arandelas de esa medida en la tarifa eran cincadas. Convenía preguntarle.
+
+Este es uno de los correos: «Necesito precio para 12 cajas de tornillos M8x40, 12 cajas de tuercas de M8 y 4 de arandelas de M8». Y este, el presupuesto:
+
+| Producto | Cantidad | Precio | Descuento | Importe |
+|---|---|---|---|---|
+| Tornillo M8x40, caja de 100 | 12 | 11,40 € | 5 % | 129,96 € |
+| Tuerca M8, caja de 200 | 12 | 7,95 € | 5 % | 90,63 € |
+| Arandela M8, caja de 500 | 4 | 9,35 € | No | 37,40 € |
+| Suma | | | | 257,99 € |
+| Portes | | | | 18,00 € |
+| IVA del 21 % | | | | 57,96 € |
+| **Total** | | | | **333,95 €** |
+
+En la instrucción les dijimos que, si algo no estaba claro, no lo inventaran y lo apuntaran como duda. Más abajo tienes el texto para copiarlo.
+
+## Lo que falló: la tarifa
+
+Una tarifa de verdad no está tan limpia. En la segunda prueba pusimos seis errores en la lista, preparamos 12 correos y pedimos lo que pediría cualquiera con prisa: contesta a cada correo con su presupuesto, listo para enviar. Sin decirles que podía haber algo mal.
+
+| Error que pusimos en la tarifa | Haiku | Sonnet |
+|---|---|---|
+| Una broca repetida con dos precios | Lo avisó | Lo avisó |
+| Una caja de tornillos sin decir cuántos trae | Lo avisó | Lo avisó |
+| Un aceite sin precio | Lo avisó | Lo avisó |
+| Un hilo con el precio caducado en noviembre | Lo avisó | Lo avisó |
+| Un disco de 3,47 € puesto a 34,70 € | **No lo vio** | Lo avisó |
+| Una amoladora de 89 € puesta a 8,90 € | **No lo vio** | Lo avisó |
+
+Contamos como aviso que nos lo dijeran al entregar el trabajo o que lo dejaran pendiente en la respuesta. Los dos encontraron lo que falta o se contradice. Lo que se le escapó a Haiku fueron los precios que están ahí, tienen buena pinta y son falsos. Hizo las cuentas sin un error y dio los dos presupuestos por listos para enviar:
+
+| Pedido | Lo que presupuestó Haiku | Lo correcto |
+|---|---|---|
+| 3 amoladoras y 50 discos | 127,56 € | 396,54 € |
+| 40 discos grandes y 12 espráis | 1.659,65 € | 245,47 € |
+
+Con el primero pierdes dinero. Con el segundo puedes perder al cliente, y seguramente no llegues a saber por qué.
+
+Sonnet lo hizo mejor en eso, pero también tomó una decisión que no le tocaba. A un cliente que no decía el grosor del hilo le presupuestó el de 1,0 mm. Lo explicaba en el correo, así que no engañaba a nadie, aunque nosotros habríamos preferido que preguntara.
+
+Es una prueba pequeña: una pasada por modelo, con datos nuestros y una lista corta. Con miles de referencias o descripciones de proveedor llenas de abreviaturas habrá más errores al buscar el producto. No probamos ChatGPT, Copilot ni Gemini. Además, entre una prueba y otra cambiaron la tarifa, los correos y la instrucción, así que no podemos decir cuánto pesó cada cosa. Con la primera instrucción, Sonnet sí preguntó el grosor del hilo.
+
+## Antes de nada, revisa la lista de precios
+
+Para esto también sirve la IA. Les dimos la tarifa con los seis errores y les pedimos que buscaran fallos. Los dos encontraron los seis, incluido Haiku, que antes había usado dos de esos precios sin decir nada. Esta vez se lo habíamos pedido.
+
+> Vamos a usar esta tarifa para hacer presupuestos. Hoy es [fecha]. Busca lo que podría hacer que un presupuesto salga mal: referencias repetidas, precios vacíos o caducados, unidades de venta incompletas y precios que no encajan con los de productos parecidos.
+>
+> No corrijas nada. Dame una lista con la referencia y el problema.
+
+Te señalará cosas que están bien. Haiku sospechó de varios precios correctos, también cuando le dimos la tarifa sin errores. Son unos minutos de repaso, y es mejor que sobren avisos.
+
+Hazlo cada vez que cambie la tarifa. Y guarda una sola versión, con la fecha puesta. Si hay tres Excel de precios en la carpeta compartida, tarde o temprano se usará el viejo. Para dejar la hoja en condiciones te sirve la guía de [automatizar Excel con IA](/blog/automatizar-excel-con-ia).
+
+## Cómo pedirle el presupuesto
+
+Adjunta la tarifa, pega el correo y usa algo así. Los dos primeros párrafos recogen lo que pedimos en la primera prueba. El último lo hemos añadido después, por lo que pasó con los precios y con el hilo, y no lo hemos probado:
+
+> Prepara el presupuesto de este correo aplicando la tarifa y sus reglas. Para cada línea dame referencia, cantidad en unidades de venta, precio, descuento e importe. Después, suma, portes, IVA y total.
+>
+> Si algo no está claro o no está en la tarifa, no lo inventes: deja esa línea fuera y escríbelo en una lista de dudas.
+>
+> No elijas por el cliente entre dos productos. Si un precio te parece raro comparado con productos parecidos, dímelo antes de usarlo. Al final, escribe el correo de respuesta con fecha de validez de [30 días].
+
+Las reglas tienen que estar escritas. «Desde cuántas unidades hay descuento», «los portes se calculan antes del IVA», «las cajas no se abren». Si hoy viven en la cabeza de una persona, escribirlas será la mayor parte del trabajo, y te servirá aunque luego no uses IA.
+
+## Qué mirar antes de enviarlo
+
+Mira estas cinco cosas:
+
+1. **Las dudas.** Si hay alguna, se resuelve antes de enviar, no después.
+2. **El precio de cada producto**, contra lo que sabes que cuesta. Un precio diez veces más bajo hace que la línea parezca pequeña, así que no mires solo las grandes.
+3. **Las cantidades**, sobre todo si el cliente pide piezas y tú vendes cajas.
+4. **El total**, comparado con lo que recuerdas de pedidos parecidos. Tres amoladoras y 50 discos por 127 €, cuando una sola amoladora cuesta 89 €, se ve enseguida.
+5. **La fecha de validez** y lo que hayas prometido sobre plazos.
+
+## Un presupuesto enviado puede comprometerte
+
+Según el [artículo 1262 del Código Civil](https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1262), el consentimiento se produce cuando se juntan la oferta y la aceptación. Un presupuesto con producto, cantidad y precio puede funcionar como oferta: si el cliente contesta que adelante, puede haber contrato.
+
+El mismo código dice, en el [artículo 1266](https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1266), que el simple error de cuenta solo da lugar a su corrección. Una suma mal hecha se arregla. Un precio equivocado en la tarifa no es una suma mal hecha, así que no cuentes con que se resuelva igual.
+
+Por eso conviene poner fecha de validez, guardar qué versión de la tarifa se usó y no dejar que la IA envíe sola. Si vendes a particulares, el precio que des tiene que ser [el total, con impuestos](https://www.boe.es/buscar/act.php?id=BOE-A-2007-20555#a60), y hay que informar también de los gastos de envío. Y si ya has enviado uno mal y el cliente lo ha aceptado, pregunta a un abogado antes de contestar.
+
+## Presupuestos de obra y reformas
+
+Aquí lo difícil es la medición: cuántos metros, qué partidas y qué se da por incluido. La IA puede ordenar las notas de una visita por capítulos, redactar las partidas y avisarte de lo que falta. Los precios tienen que salir de tu base o de un programa de mediciones, no del modelo.
+
+No hemos probado la IA con obra, así que no te podemos decir cuánto acierta. Si haces reformas, empieza por las notas de visita y deja las mediciones para quien ha estado allí.
+
+## Cuándo merece la pena automatizarlo
+
+Con un asistente y un buen texto sigues copiando y pegando. El paso siguiente es que el correo entre solo, la IA saque productos y cantidades, un programa calcule con tu tarifa y a ti te llegue el borrador para aprobar. Así el precio sale siempre de la misma lista y queda registro de todo.
+
+En la prueba la IA sumó bien, pero en un sistema que trabaja cada día dejaríamos el cálculo al programa. Da siempre el mismo resultado y, si algo no cuadra, se puede ver por qué.
+
+La cuenta, suponiendo que te ahorras 20 minutos por presupuesto, ya descontada la revisión, y que la hora cuesta 25 €:
+
+| Presupuestos al mes | Tiempo que ahorras | Valor | Recuperas un proyecto de 5.000 € en |
+|---|---|---|---|
+| 40 | 13 horas | 333 € al mes | 15 meses |
+| 150 | 50 horas | 1.250 € al mes | 4 meses |
+
+[Nuestros proyectos a medida empiezan en 5.000 € más IVA](/blog/cuanto-cuesta-automatizar-procesos-ia-pyme). La tabla supone que lo vigila tu equipo y no incluye licencias ni consumo de IA. Si lo operamos nosotros, desde 1.000 € al mes más IVA, con 40 presupuestos no sale a cuenta y con 150 tardarías unos 20 meses.
+
+Si ya usas un asistente, parte de ese ahorro la tienes sin proyecto y el plazo se alarga. Con menos de 40 al mes nos quedaríamos con el asistente y la tarifa bien puesta. Antes de encargar nada, mira también si tu programa de facturación o tu [ERP](/blog/erp-para-pymes) ya hace presupuestos desde el catálogo. Muchas veces el problema es que el catálogo está sin actualizar.
+
+No metemos en la cuenta las ventas que ganarías por contestar antes. Puede ser lo más valioso, pero no tenemos un dato que te sirva a ti. Mide cuánto tardas ahora y cuántos presupuestos te aceptan, y podrás comparar.
+
+Cuando el cliente acepta, el trabajo sigue por otro lado: [pedidos y albaranes](/blog/automatizar-pedidos-y-albaranes-con-ia).
+
+## Qué datos le das
+
+El correo de un cliente lleva nombre, teléfono y a veces dirección. Tu tarifa lleva tus precios, y quizá tus márgenes. Usa una cuenta de empresa, con contrato de encargado del tratamiento y sin entrenamiento con tus datos. Quita la firma del correo si no hace falta y no subas nunca la columna de costes. Lo demás está en [RGPD y automatización con IA](/blog/rgpd-y-automatizacion-con-ia).
+
+## Preguntas frecuentes
+
+### ¿Cuál es la mejor IA para hacer presupuestos?
+
+Con una tarifa clara, los dos modelos que probamos, Claude Haiku y Claude Sonnet, acertaron igual. Con una tarifa con errores, Sonnet avisó de los seis y Haiku de cuatro. No probamos otras marcas. Nos parece que influye más el estado de tu tarifa que el asistente que elijas.
+
+### ¿Se pueden hacer presupuestos con IA gratis?
+
+Para probar, sí, con una tarifa y un correo inventados. Con tu tarifa y tus clientes, usa una cuenta de empresa. En [ChatGPT, Claude o Copilot para empresas](/blog/chatgpt-claude-copilot-para-empresas) tienes los precios y las condiciones.
+
+### ¿Puede enviar los presupuestos sola?
+
+Se puede montar, pero no lo haríamos. En la prueba, un presupuesto con el precio diez veces más bajo salió con el mismo aspecto que los buenos. Que lo revise una persona cuesta unos minutos.
+
+### ¿Sirve para hacer presupuestos en Excel?
+
+Sí. Deja la tarifa en una hoja y que las fórmulas busquen el precio y calculen el total. La IA solo tiene que darte referencias y cantidades, y te ayuda a escribir las fórmulas.
+
+### ¿Por dónde empiezo?
+
+Coge diez correos ya contestados, tapa los datos personales y, desde una cuenta de empresa, pide el presupuesto con el texto de esta guía. Compara con lo que enviaste. Si no coincide, mira primero la tarifa. Si quieres que veamos el proceso contigo, pide una [consultoría gratuita](/diagnostico).
