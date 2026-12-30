@@ -11,6 +11,10 @@ import { SERVICIO_VIDEO } from "@/lib/servicio-media";
 // - /camaras-con-ia-para-restaurantes: hostelería.
 // - /camaras-con-ia-para-tiendas: comercio y «contador de personas para tienda».
 // - /camaras-con-ia-para-parkings, -almacenes y -gimnasios (este, «aforo gimnasio»).
+// - /camaras-con-ia-para-supermercados («IA para supermercados»; el artículo
+//   /blog/camaras-con-ia-en-supermercados cuenta el ejemplo), -talleres («IA para
+//   talleres mecánicos») y -limpieza («control de limpieza», «IA para empresas
+//   de limpieza»).
 // - /videoanalitica-varios-locales: cadenas y franquicias.
 // - /blog/analitica-de-video-con-ia: qué es y cómo funciona (informativa).
 //
@@ -211,7 +215,7 @@ export const PAGINAS_CAMARAS: PaginaClave[] = [
     ],
     enlaces: [
       { href: "/blog/analitica-de-video-con-ia", label: "Cómo funciona la analítica de vídeo con IA" },
-      { href: "/blog/camaras-con-ia-en-supermercados", label: "Cámaras con IA en supermercados" },
+      { href: "/camaras-con-ia-para-supermercados", label: "Cámaras con IA para supermercados" },
       { href: "/servicios/control-con-camaras-ia", label: "Control con cámaras e IA" },
       { href: "/videoanalitica-varios-locales", label: "Para cadenas con varios locales" },
       { href: "/camaras-con-ia-para-restaurantes", label: "Cámaras con IA para restaurantes" },
@@ -525,6 +529,248 @@ export const PAGINAS_CAMARAS: PaginaClave[] = [
       { href: "/videoanalitica-varios-locales", label: "Para cadenas con varios centros" },
       { href: "/servicios/agente-ia-whatsapp", label: "Agente de IA para reservas y dudas por WhatsApp" },
       { href: "/camaras-con-ia-para-tiendas", label: "Cámaras con IA para tiendas" },
+    ],
+  },
+  {
+    slug: "camaras-con-ia-para-supermercados",
+    nombre: "Cámaras con IA para supermercados",
+    seoTitle: "Cámaras con IA para supermercados: colas y afluencia",
+    metaDescription:
+      "IA para supermercados con tus cámaras: cuenta los coches que entran, avisa para abrir caja antes de que haya cola y te dice qué horas están flojas.",
+    serviceType: "Videoanalítica con IA para supermercados",
+    cta: "Consulta si tus cámaras sirven",
+    h1: "Cámaras con IA para supermercados: abre la caja antes de que haya cola",
+    lead: [
+      "Un supermercado con aparcamiento tiene un aviso que casi nadie aprovecha: los coches que entran ahora son la cola de dentro de un rato. Las cámaras los cuentan, miden cuánto se quedan y avisan al encargado con tiempo para abrir otra caja.",
+      "Dentro, las de la línea de cajas confirman la espera real. Con las semanas ves a qué horas viene la gente y cuáles son las mejores para reponer, limpiar o lanzar una oferta.",
+    ],
+    media: {
+      video: {
+        src: "/videos/camaras-supermercado.mp4",
+        poster: "/videos/camaras-supermercado.jpg",
+        ui: "/videos/camaras-supermercado-ui.webp",
+        duration: "PT1M41S",
+        uploadDate: "2026-11-24T09:00:00+01:00",
+        nota: "Simulación con un supermercado y datos ficticios: aparcamiento, cajas, limpieza y panel del gerente.",
+      },
+      panel: {
+        title: "Lo que ves en el panel",
+        texto: "Las visitas por día y hora, lo que dura la compra, la espera en caja y los avisos de limpieza. Al lado, propuestas para la semana que decides tú: cuántas cajas abrir el sábado o qué hora floja probar con una promoción.",
+        src: "/videos/panel-gerente-supermercado.jpg",
+        alt: "Panel de un supermercado con el mapa de visitas por día y hora, los coches de hoy, la duración de la compra, la espera en caja, los avisos de limpieza y las sugerencias de la semana.",
+        nota: "Ejemplo con datos ficticios. El panel se adapta a lo que quieras medir.",
+      },
+    },
+    trabajos: {
+      title: "Qué puedes medir en un supermercado",
+      items: [
+        { title: "Coches que entran", desc: "Recuento por cuartos de hora. Es la forma más sencilla de saber cuándo viene tu clientela sin tocar nada dentro de la tienda." },
+        { title: "Lo que dura la compra", desc: "Cuánto se queda cada coche en su plaza, sin leer la matrícula. Una compra rápida y una semanal piden cajas distintas." },
+        { title: "Aviso antes de la cola", desc: "Si entran muchos coches seguidos, el encargado lo sabe antes de que esos clientes lleguen a caja." },
+        { title: "Espera en cajas y mostradores", desc: "Personas en cola y minutos de espera en caja, en la carnicería o en la pescadería." },
+        { title: "Horas flojas", desc: "Las franjas más tranquilas de la semana, para reponer, limpiar o probar una promoción y ver después si ha traído más visitas." },
+        { title: "Limpieza de aseos según el uso", desc: "Se cuentan las entradas desde el pasillo, sin cámaras dentro, y el aviso salta al llegar al número que fijes." },
+      ],
+    },
+    proceso: {
+      title: "Cómo se pone en marcha",
+      items: [
+        { title: "Empezamos por el parking o por las cajas", desc: "Por donde más se note. El parking da mucho dato con pocas cámaras; las cajas resuelven el problema más visible." },
+        { title: "Probamos con tus grabaciones", desc: "Un sábado por la mañana, a ser posible. Contamos a mano coches y colas en varios tramos y los comparamos con el sistema." },
+        { title: "Medimos tu tiempo de reacción", desc: "Cuánto pasa entre que entra un coche y llega a caja en tu tienda. De ahí sale con cuánta antelación conviene avisar." },
+        { title: "Instalamos y conectamos los tickets", desc: "Con los tickets por hora se ve qué parte de las visitas compra y cuánto. Sin ellos, el resto funciona igual." },
+      ],
+    },
+    tabla: {
+      title: "Qué mide cada zona y qué decides con ello",
+      intro: "No hace falta cubrir la tienda entera. Cada zona responde a una pregunta:",
+      cabecera: ["Zona", "Qué se mide", "Qué decides"],
+      filas: [
+        ["Aparcamiento", "Coches por cuarto de hora y estancia", "Turnos y cuántas cajas abrir"],
+        ["Puerta", "Personas que entran y salen", "Si un mal día fue por visitas o por ventas"],
+        ["Línea de cajas", "Personas en cola y espera", "Abrir o cerrar una caja ahora"],
+        ["Mostradores", "Espera en carnicería, pescadería o charcutería", "Reforzar el mostrador en su hora punta"],
+        ["Pasillo de los aseos", "Entradas desde la última limpieza", "Cuándo toca limpiar"],
+        ["Pasillos de venta", "Objetos o líquidos en el suelo", "Avisar a limpieza; hay que probarlo con tu suelo y tu luz"],
+      ],
+      nota: "Un líquido transparente sobre un suelo brillante es difícil de ver incluso para una persona mirando la pantalla. Úsalo como ayuda y mantén las rondas.",
+    },
+    servicios: { title: "Con qué se combina", slugs: ["control-con-camaras-ia", "automatizacion-procesos-ia", "desarrollo-software-a-medida"] },
+    pruebas: [],
+    criterio: {
+      title: "Lo que cuidamos en un supermercado",
+      items: [
+        SIN_CARAS,
+        { title: "Sin matrículas para medir la estancia", desc: "Cada coche se sigue en su plaza mientras está aparcado y se olvida cuando se va." },
+        { title: "La espera es de la caja, no de la cajera", desc: "Los datos van por caja y franja. No hay una lista de quién va más lento." },
+        LEY,
+      ],
+    },
+    precio: { title: "Cuánto cuesta en un supermercado", texto: PRECIO },
+    faq: [
+      SIRVEN,
+      { q: "¿Y si mi supermercado no tiene aparcamiento?", a: "Se cuenta en la puerta. El aviso llega con menos margen, porque entre entrar y pagar pasa menos tiempo que desde que se aparca, pero la espera en caja y la afluencia por horas se miden igual." },
+      { q: "¿Con cuánto tiempo avisa antes de que haya cola?", a: "Depende de lo que dure una compra en tu tienda. Por eso lo medimos en la prueba en lugar de darte una cifra. Es una previsión y a veces fallará: la cámara de cajas confirma si la cola se ha formado de verdad." },
+      { q: "¿Sirve para saber si faltan productos en el lineal?", a: "Con las cámaras de seguridad, rara vez: están lejos y ven el lineal de lado. Hace falta una cámara dedicada a cada tramo, y eso es otro proyecto con otro coste." },
+      { q: "¿Detecta hurtos?", a: "No es lo que hacemos. Marcar a alguien como sospechoso por cómo se mueve da muchos falsos avisos y problemas legales. Medimos colas, visitas y zonas." },
+      VIDEO_FUERA,
+      PLAZO,
+    ],
+    enlaces: [
+      { href: "/blog/camaras-con-ia-en-supermercados", label: "Un sábado en el supermercado, explicado con vídeo" },
+      { href: "/blog/analitica-de-video-con-ia", label: "Cómo funciona la analítica de vídeo con IA" },
+      { href: "/servicios/control-con-camaras-ia", label: "Control con cámaras e IA" },
+      { href: "/camaras-con-ia-para-parkings", label: "Cámaras con IA para parkings" },
+      { href: "/videoanalitica-varios-locales", label: "Para cadenas con varias tiendas" },
+    ],
+  },
+  {
+    slug: "camaras-con-ia-para-talleres",
+    nombre: "Cámaras con IA para talleres mecánicos",
+    seoTitle: "Cámaras con IA para talleres mecánicos: elevadores y horas",
+    metaDescription:
+      "Las cámaras de tu taller miden cuánto está ocupado cada elevador, qué coche se pasa de las horas previstas y si alguien espera en recepción. Y te avisan.",
+    serviceType: "Videoanalítica con IA para talleres mecánicos",
+    cta: "Consulta si tus cámaras sirven",
+    h1: "Cámaras con IA para talleres: qué elevador está parado y por qué",
+    lead: [
+      "En un taller se vende tiempo de elevador, y casi nadie sabe cuánto usa de verdad. Las cámaras miden cuándo entra y sale cada coche de cada puesto, y avisan si un trabajo se pasa de las horas previstas o si hay un cliente esperando en recepción.",
+      "La productividad del taller deja de ser una sensación al final del mes. Ves qué puesto está ocupado por un coche que espera una pieza y cuántas citas más habrían cabido esta semana.",
+    ],
+    trabajos: {
+      title: "Qué puedes medir en un taller",
+      items: [
+        { title: "Ocupación de cada elevador", desc: "Horas con coche y horas vacío, por puesto y por día." },
+        { title: "Coches parados en el puesto", desc: "Un coche en el elevador sin nadie alrededor durante horas suele estar esperando una pieza o una autorización. Es sitio que podría usar otro." },
+        { title: "Horas reales frente a las previstas", desc: "Si tu programa de gestión comparte la orden de trabajo, aviso cuando el coche pasa del tiempo presupuestado." },
+        { title: "Recepción sin atender", desc: "Aviso cuando alguien lleva unos minutos en el mostrador y el equipo está dentro." },
+        { title: "Coches esperando fuera", desc: "Cuántos hay en la campa y desde cuándo, para ordenar el día." },
+        { title: "Huecos para más citas", desc: "Con unas semanas de datos se ve qué días y a qué horas cabe otro coche." },
+      ],
+    },
+    proceso: {
+      title: "Cómo se pone en marcha",
+      items: [
+        { title: "Contamos puestos y cámaras", desc: "Una captura de cada cámara basta para ver qué elevadores se ven enteros y cuáles quedan tapados." },
+        { title: "Probamos con tus grabaciones", desc: "Un par de jornadas normales. Apuntas las entradas y salidas de unos cuantos coches y las comparamos con lo que mide la IA." },
+        { title: "Marcamos cada puesto", desc: "Elevadores, boxes, recepción y campa sobre la imagen, con el tiempo que hace saltar cada aviso." },
+        { title: "Instalamos y cruzamos órdenes", desc: "Si tu programa del taller exporta las órdenes, unimos cada coche con la suya. Si no, medimos la ocupación." },
+      ],
+    },
+    tabla: {
+      title: "Lo que ves en la cámara y lo que suele haber detrás",
+      intro: "La cámara mide tiempos. El motivo lo pone quien conoce el taller:",
+      cabecera: ["Lo que se mide", "Qué suele pasar", "Qué puedes hacer"],
+      filas: [
+        ["Coche en el elevador y nadie cerca", "Falta una pieza o el cliente no ha autorizado", "Bajarlo y dar paso al siguiente"],
+        ["Elevador vacío a media mañana", "Citas juntas a primera hora", "Repartir las entradas del día"],
+        ["Trabajo muy por encima de lo previsto", "Avería añadida o presupuesto corto", "Avisar al cliente antes de facturar"],
+        ["Cliente solo en recepción", "Todos están en el foso", "Aviso al móvil de quien pueda salir"],
+        ["Campa llena y puestos libres", "Los coches llegan antes que las piezas", "Citar cuando la pieza esté en el taller"],
+      ],
+      nota: "Si tienes dos elevadores y los ves desde tu mesa, no te hace falta. Empieza a compensar cuando hay varios puestos o más de un taller.",
+    },
+    servicios: { title: "Con qué se combina", slugs: ["control-con-camaras-ia", "agente-ia-whatsapp", "automatizacion-procesos-ia"] },
+    pruebas: [],
+    criterio: {
+      title: "Lo que cuidamos en un taller",
+      items: [
+        { title: "Se mide el puesto, no al mecánico", desc: "Los datos dicen cuánto lleva un coche en el elevador 2, no quién lo está reparando. Si los quisieras usar para controlar el trabajo de alguien, la ley pide informar antes, y no es lo que recomendamos." },
+        { title: "Coches de clientes, matrículas de clientes", desc: "La matrícula es un dato personal. Para medir la ocupación no se lee; para unir el coche con su orden suele bastar el puesto y la hora." },
+        SIN_CARAS,
+        LEY,
+      ],
+    },
+    precio: { title: "Cuánto cuesta en un taller", texto: PRECIO },
+    faq: [
+      SIRVEN,
+      { q: "¿Se conecta con mi programa de gestión del taller?", a: "Si exporta las órdenes de trabajo con las horas previstas, por API o en un fichero, sí. Dinos cuál usas y lo comprobamos antes de darte precio. Sin conexión se mide la ocupación, pero no el desvío frente al presupuesto." },
+      { q: "¿Sabe qué reparación se está haciendo?", a: "No. Ve que hay un coche en el puesto, desde cuándo y si hay alguien trabajando cerca. El tipo de trabajo sale de la orden, no de la imagen." },
+      { q: "¿Sirve para que los mecánicos dejen de fichar en cada orden?", a: "Da una hora de entrada y salida del puesto, que sirve para contrastar. No sustituye al fichaje: un mismo coche puede pasar por varias manos, y la cámara no sabe por cuáles." },
+      { q: "¿Funciona en un taller con poca luz?", a: "Un coche es grande y se detecta bien incluso con luz regular. Lo que da problemas es el contraluz del portón abierto. Se ve en la prueba, y a veces se arregla girando la cámara." },
+      VIDEO_FUERA,
+      PLAZO,
+    ],
+    enlaces: [
+      { href: "/blog/analitica-de-video-con-ia", label: "Cómo funciona la analítica de vídeo con IA" },
+      { href: "/servicios/control-con-camaras-ia", label: "Control con cámaras e IA" },
+      { href: "/servicios/agente-ia-whatsapp", label: "Citas y avisos de «coche listo» por WhatsApp" },
+      { href: "/camaras-con-ia-para-parkings", label: "Cámaras con IA para parkings" },
+      { href: "/videoanalitica-varios-locales", label: "Para redes con varios talleres" },
+    ],
+  },
+  {
+    slug: "camaras-con-ia-para-limpieza",
+    nombre: "Cámaras con IA para el control de limpieza",
+    seoTitle: "Control de limpieza con cámaras e IA: limpiar según el uso",
+    metaDescription:
+      "IA para empresas de limpieza: las cámaras del edificio cuentan el uso de cada zona y avisan cuándo toca limpiar. Con informe para tu cliente y nunca en aseos.",
+    serviceType: "Videoanalítica con IA para servicios de limpieza",
+    cta: "Consulta si las cámaras sirven",
+    h1: "Control de limpieza con cámaras e IA: limpiar cuando hace falta",
+    lead: [
+      "Una hoja firmada en la puerta del baño dice que alguien pasó a las 12:00. No dice si desde entonces han entrado tres personas o doscientas. Las cámaras de las zonas comunes lo cuentan y avisan al equipo cuando toca, con la zona exacta.",
+      "Lo usan de forma distinta dos tipos de negocio: la empresa de limpieza que quiere organizar rondas y enseñar datos a su cliente, y el centro comercial, la oficina o el supermercado que quiere avisar a su propio equipo.",
+    ],
+    trabajos: {
+      title: "Qué puedes medir",
+      items: [
+        { title: "Uso de cada zona", desc: "Personas que pasan por un vestíbulo o entran en unos aseos, contadas siempre desde fuera." },
+        { title: "Aviso por número de usos", desc: "«Aseos de la planta 1: 60 usos». El número lo fijas tú y puede ser distinto en cada zona." },
+        { title: "Zonas que no se han usado", desc: "Una sala de reuniones vacía todo el día no necesita la misma limpieza que la de al lado." },
+        { title: "Algo en el suelo", desc: "Objetos o derrames visibles en pasillos y vestíbulos. Depende del suelo, de la luz y de la cámara, así que se decide en la prueba." },
+        { title: "Papeleras llenas", desc: "Si la cámara ve la papelera de cerca. Con una de techo en un vestíbulo grande, normalmente no llega." },
+        { title: "Informe por zona", desc: "Usos, avisos y tiempo hasta que se resuelven, cada semana. Útil para la reunión con el cliente." },
+      ],
+    },
+    proceso: {
+      title: "Cómo se pone en marcha",
+      items: [
+        { title: "Elegimos dos o tres zonas", desc: "Las que más quejas traen o las que se limpian de más. No hace falta empezar por todo el edificio." },
+        { title: "Aclaramos de quién son las cámaras", desc: "Suelen ser del edificio o del cliente. Hace falta su permiso y dejar por escrito quién trata los datos y para qué." },
+        { title: "Probamos con grabaciones", desc: "Contamos a mano las entradas de una mañana y las comparamos con las del sistema." },
+        { title: "Ponemos los avisos y ajustamos", desc: "Las primeras semanas sirven para encontrar el número de usos adecuado. Al principio casi siempre se pone demasiado bajo." },
+      ],
+    },
+    tabla: {
+      title: "Hoja de control, sensor o cámara con IA",
+      intro: "Hay formas más sencillas de controlar la limpieza, y a veces bastan:",
+      cabecera: ["", "Hoja o app de registro", "Sensor en la puerta", "Cámaras con IA"],
+      filas: [
+        ["Qué sabe", "Quién pasó y a qué hora", "Cuántas veces se cruza la puerta", "Uso por zona y, según la cámara, lo que hay en el suelo"],
+        ["Qué no sabe", "Si hacía falta limpiar", "Qué pasa fuera de esa puerta", "Si ha quedado limpio"],
+        ["Qué instala", "Nada", "Un sensor en cada puerta", "Un ordenador conectado al grabador del edificio"],
+        ["Cuándo elegirlo", "Pocas zonas o una norma que exige registro", "Solo te importan los aseos", "Varias zonas comunes que ya tienen cámara"],
+      ],
+      nota: "La cámara no certifica que algo esté limpio. Si una norma de higiene te pide un registro firmado, lo sigues necesitando.",
+    },
+    servicios: { title: "Con qué se combina", slugs: ["control-con-camaras-ia", "automatizacion-procesos-ia", "agente-ia-whatsapp"] },
+    pruebas: [],
+    criterio: {
+      title: "Lo que cuidamos en un servicio de limpieza",
+      items: [
+        { title: "Nunca dentro de aseos ni vestuarios", desc: "Se cuenta a quien pasa por el pasillo. Si la única cámara posible ve el interior, esa zona se queda fuera o se usa un sensor." },
+        { title: "No vigila a quien limpia", desc: "El tiempo de respuesta va por zona y turno. Si los datos se usan para organizar el trabajo, la plantilla tiene que saberlo antes, también la de la empresa contratada." },
+        { title: "Contratos claros", desc: "Cuando las cámaras son de un cliente, él responde de las imágenes. Preparamos la descripción técnica para que vuestros asesores firmen lo que corresponda." },
+        SIN_CARAS,
+      ],
+    },
+    precio: { title: "Cuánto cuesta", texto: PRECIO },
+    faq: [
+      { q: "¿Las cámaras tienen que ser mías?", a: "No, pero sí necesitas el permiso de quien las tiene. Lo normal es que sean del edificio o del cliente. Antes de conectar nada hay que acordar por escrito para qué se usan, qué datos salen y quién los ve." },
+      { ...SIRVEN, q: "¿Hay que poner cámaras nuevas?" },
+      { q: "¿Se puede saber cuánta gente usa un baño sin cámaras dentro?", a: "Sí. Basta con una cámara del pasillo que vea la puerta por fuera, o con un sensor. Se cuentan las entradas y el aviso salta al llegar al número que hayas fijado." },
+      { q: "¿Sustituye a la hoja de control de limpieza?", a: "No del todo. La cámara dice cuándo hacía falta limpiar; la hoja o la app dicen quién lo hizo y a qué hora. Si quieres dejar el papel, podemos hacer que el equipo confirme cada aviso desde el móvil." },
+      { q: "¿Se ahorran horas de limpieza?", a: "Puede ser, aunque a veces lo que sale es que una zona necesitaba más. No damos un porcentaje porque todavía no tenemos un caso publicado. En la prueba se ve cuántas rondas pasan por zonas que casi nadie ha usado." },
+      VIDEO_FUERA,
+      PLAZO,
+    ],
+    enlaces: [
+      { href: "/blog/analitica-de-video-con-ia", label: "Cómo funciona la analítica de vídeo con IA" },
+      { href: "/servicios/control-con-camaras-ia", label: "Control con cámaras e IA" },
+      { href: "/camaras-con-ia-para-supermercados", label: "Cámaras con IA para supermercados" },
+      { href: "/camaras-con-ia-para-gimnasios", label: "Cámaras con IA para gimnasios" },
+      { href: "/servicios/automatizacion-procesos-ia", label: "Automatización de procesos con IA" },
     ],
   },
 ];

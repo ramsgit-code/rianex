@@ -33,7 +33,7 @@ function otherLangHref(pathname: string, lang: Lang): string {
 }
 
 /** Paginas sin version inglesa: landings y las sueltas que solo existen en castellano. */
-const SOLO_ES = ["/herramientas/plantilla-presupuesto-eventos", "/ayuda-digitalizacion-castilla-y-leon", "/consultoria-ia-avila", "/chatbot-para-empresas", "/agencia-de-ia", "/consultoria-inteligencia-artificial", "/camaras-con-ia-para-restaurantes", "/camaras-con-ia-para-tiendas", "/videoanalitica-varios-locales", "/camaras-con-ia-para-parkings", "/camaras-con-ia-para-almacenes", "/camaras-con-ia-para-gimnasios"];
+const SOLO_ES = ["/herramientas/plantilla-presupuesto-eventos", "/ayuda-digitalizacion-castilla-y-leon", "/consultoria-ia-avila", "/chatbot-para-empresas", "/agencia-de-ia", "/consultoria-inteligencia-artificial", "/camaras-con-ia-para-restaurantes", "/camaras-con-ia-para-tiendas", "/videoanalitica-varios-locales", "/camaras-con-ia-para-parkings", "/camaras-con-ia-para-almacenes", "/camaras-con-ia-para-gimnasios", "/camaras-con-ia-para-supermercados", "/camaras-con-ia-para-talleres", "/camaras-con-ia-para-limpieza"];
 
 /** Las páginas locales de Castilla y León también son solo castellanas. */
 const SOLO_ES_PREFIX = "/automatizacion-ia-";

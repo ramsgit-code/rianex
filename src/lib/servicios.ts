@@ -2129,7 +2129,7 @@ export const SERVICIOS: Record<string, Servicio> = {
         {
           title: "Supermercados",
           desc: "Coches que entran al parking por hora, cuánto dura la compra, aviso para abrir caja antes de la cola y limpieza según el uso.",
-          href: "/l/camaras-ia-supermercados",
+          href: "/camaras-con-ia-para-supermercados",
         },
         {
           title: "Tiendas",
@@ -2144,12 +2144,12 @@ export const SERVICIOS: Record<string, Servicio> = {
         {
           title: "Talleres mecánicos",
           desc: "Ocupación de cada elevador, horas reales de cada coche frente a las previstas y clientes esperando en recepción.",
-          href: "/l/camaras-ia-talleres",
+          href: "/camaras-con-ia-para-talleres",
         },
         {
           title: "Limpieza",
           desc: "Usos por zona contados desde fuera, derrames y papeleras llenas avisados al momento y limpieza según el uso, no a horario fijo.",
-          href: "/l/camaras-ia-limpieza",
+          href: "/camaras-con-ia-para-limpieza",
         },
         {
           title: "Gimnasios",

@@ -722,6 +722,14 @@ Por orden de impacto:
 
 ## Hecho
 
+- **Cámaras con IA: supermercados, talleres y limpieza (30-dic-2026)**.
+  `/camaras-con-ia-para-supermercados`, `/camaras-con-ia-para-talleres` y
+  `/camaras-con-ia-para-limpieza`, solo en castellano. Apuntan a «IA para
+  supermercados», «IA para talleres mecánicos» y «control de limpieza» / «IA
+  para empresas de limpieza» (autocompletado, sin volumen medido). Con esto
+  los siete sectores de `/l/camaras-ia-*` tienen página indexable, y los
+  enlaces internos en castellano van a ella; las `/l/` quedan para campañas.
+
 - 2026-12-30 · PR #270 · Artículo «Factura electrónica obligatoria» (ES y EN),
   `/blog/factura-electronica-obligatoria`, con prueba propia (20 facturas
   estructuradas, programa con y sin tabla de equivalencias frente a dos modelos)
@@ -732,8 +740,7 @@ Por orden de impacto:
   `/camaras-con-ia-para-parkings`, `/camaras-con-ia-para-almacenes` y
   `/camaras-con-ia-para-gimnasios`, solo en castellano. En el autocompletado
   casi no hay búsquedas con «IA» en estos tres: apuntan también a «cámaras
-  para parking», «cámaras para almacenes» y «aforo gimnasio». Siguen en `/l/`
-  con noindex supermercados, talleres y limpieza.
+  para parking», «cámaras para almacenes» y «aforo gimnasio».
 
 - 2026-12-30 · PR #268 · Artículo «Presupuestos con IA» (ES y EN),
   `/blog/presupuestos-con-ia`, con prueba propia (20 correos con tarifa limpia y
