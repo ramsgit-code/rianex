@@ -716,7 +716,7 @@ Por orden de impacto:
 
 ## Hecho
 
-- 2026-12-30 · PR #NNN · `/blog/voicebot` ampliado en su misma URL para cubrir
+- 2026-12-30 · PR #267 · `/blog/voicebot` ampliado en su misma URL para cubrir
   «agente de IA para llamadas» y «automatizar llamadas» (precio, amortización,
   llamadas salientes, prefijo 400), con versión en inglés nueva. Enlaces desde
   Vapi vs Retell, agente de voz en WhatsApp, cobros, recepción de clínica y la
