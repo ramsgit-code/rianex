@@ -716,7 +716,7 @@ Por orden de impacto:
 
 ## Hecho
 
-- 2026-12-30 · PR #NNN · Artículo «Automatizar cobros con IA» (ES y EN),
+- 2026-12-30 · PR #266 · Artículo «Automatizar cobros con IA» (ES y EN),
   `/blog/automatizar-cobros-con-ia`, con prueba propia (40 respuestas clasificadas
   y 8 contestaciones redactadas) y la ley comprobada en el BOE. Enlaces desde
   facturas, clasificar correo y aprobación humana (ES y EN) y cuadro de mando
