@@ -722,7 +722,7 @@ Por orden de impacto:
 
 ## Hecho
 
-- 2027-01-01 · PR #NNN · Artículo «IA con los documentos de tu empresa» (ES y EN),
+- 2027-01-01 · PR #273 · Artículo «IA con los documentos de tu empresa» (ES y EN),
   `/blog/ia-con-documentos-de-tu-empresa`, con prueba propia (24 preguntas sobre una
   carpeta inventada, leída entera o con buscador, a dos modelos). Enlaces desde
   ChatGPT, Claude o Copilot y atención al cliente (ES y EN), gestión documental
