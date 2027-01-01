@@ -1,0 +1,148 @@
+---
+title: "IA con los documentos de tu empresa: opciones, coste y una prueba"
+seoTitle: "IA con los documentos de tu empresa: qué elegir"
+description: "Cómo hacer que una IA conteste con los documentos de tu empresa: proyecto compartido, conector o asistente a medida, con precios, permisos y una prueba propia."
+date: "2027-01-01"
+tags: ["rag para empresas", "ia con documentos de empresa", "base de conocimiento con ia", "chatbot interno", "pymes"]
+cluster: "automatizacion-ia"
+author: "Ramiro Pérez Rodero"
+linkPolicy: "follow"
+draft: false
+---
+
+Para que una IA conteste con los documentos de tu empresa tienes tres caminos: subirlos a un proyecto compartido de ChatGPT, Claude o Gemini Notebook, conectar el asistente a tu Google Drive o tu SharePoint, o encargar uno a medida. Con unas decenas de documentos que puede ver todo el equipo, basta el primero. El segundo encaja cuando cada persona debe ver cosas distintas. El tercero, cuando tiene que contestar dentro de otro programa o a mucha gente.
+
+Antes de elegir hay que mirar la carpeta. Hicimos 24 preguntas a dos modelos con los documentos de una empresa inventada. Cuando leían la carpeta entera, casi no fallaron. Con un buscador por medio, los dos dieron el precio de una copia vieja sin avisar. Al quitar las copias viejas, cada uno falló una sola pregunta.
+
+## Qué es el RAG para empresas, sin tecnicismos
+
+Lo verás vendido como chatbot interno, base de conocimiento con IA o RAG. Suele ser lo mismo: un asistente que contesta con tus documentos.
+
+RAG es una forma de trabajar en dos pasos: un buscador localiza los trozos de tus documentos que tienen que ver con la pregunta y la IA redacta la respuesta con ellos. El modelo no se entrena con tus papeles. Los consulta cada vez.
+
+Hace falta porque a un modelo no le caben miles de documentos en cada pregunta. Si son pocos, puede leerlos enteros. Claude, por ejemplo, [cambia solo de un modo a otro](https://support.claude.com/en/articles/11473015-retrieval-augmented-generation-rag-for-projects) cuando el proyecto crece. Esa diferencia parece técnica, pero fue la que más se notó en la prueba de más abajo, junto con las copias viejas.
+
+## Las tres opciones
+
+| | Proyecto compartido | Conector con tu nube | Asistente a medida |
+|---|---|---|---|
+| Qué haces | Subes los documentos a un espacio común | Das acceso a Drive o SharePoint | Se construye para tu caso |
+| Quién ve qué | Todos los invitados ven todo | Cada uno, lo que ya podía ver | Lo que se programe |
+| Cuando cambia un documento | Alguien tiene que cambiarlo también allí. Gemini Notebook actualiza solo lo que viene de Drive | Se lee el actual | Se lee el actual, si se monta así |
+| Dónde se pregunta | En ChatGPT, Claude o Gemini | En el asistente, o en Word y Teams con Copilot | En tu web, en WhatsApp o en tu programa |
+| Coste | La licencia | La licencia | Desde 5.000 € más IVA, y una cuota de mantenimiento |
+| Plazo | Días | Días, más la revisión de permisos | Entre 4 y 8 semanas |
+
+### Proyecto compartido
+
+Es lo más rápido. En ChatGPT Business caben [40 archivos por proyecto](https://help.openai.com/en/articles/10169521-projects-in-chatgpt). Gemini Notebook, que hasta hace poco se llamaba NotebookLM, admite [50 fuentes por cuaderno](https://support.google.com/gemininotebook/answer/16213268?hl=es) sin pagar y más en los planes de pago. En Claude, compartir pide el plan Team o Enterprise y un proyecto clásico, porque los de la versión nueva [todavía no se comparten](https://support.claude.com/en/articles/9517075-what-are-projects).
+
+Lo que se suele pasar por alto son los permisos. En los tres, a quien invitas le das también los documentos: puede verlos, no solo preguntar por ellos. Lo dicen las ayudas de ChatGPT, de Claude y de [Gemini Notebook](https://support.google.com/gemininotebook/answer/16206563?hl=es). Si subes las nóminas para preguntar por una, las has repartido.
+
+### Conector con Drive o SharePoint
+
+Aquí mandan los permisos que ya tienes. [ChatGPT con SharePoint](https://help.openai.com/en/articles/12143177-sharepoint-app-and-setup-in-chatgpt), [Claude con Google Drive](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors) y [Microsoft 365 Copilot](https://learn.microsoft.com/es-es/copilot/plan/microsoft-365-copilot-privacy) solo llegan a lo que esa persona ya puede abrir.
+
+Eso protege, pero también enseña los descuidos. Si la carpeta de contratos lleva años compartida con toda la empresa, nadie la encontraba y ahora aparecerá al preguntar. Revisa los permisos antes de conectar nada.
+
+Además, si no lo limitas, el conector busca en todo lo que alcanza, incluidas las copias viejas. En ChatGPT, el administrador puede elegir qué sitios de SharePoint entran. En Claude, [no se puede](https://support.claude.com/en/articles/15183774-connect-to-microsoft-365).
+
+### Asistente a medida
+
+Tiene sentido cuando quien pregunta no va a entrar en ChatGPT: un técnico que escribe por WhatsApp desde una obra, un comercial dentro del CRM o un cliente en tu web. También cuando la respuesta mezcla documentos con datos vivos, como el estado de un pedido, o cuando necesitas elegir qué documentos cuentan y guardar qué se preguntó, avisando antes a la plantilla.
+
+Tiene que [avisar de que es una IA](/blog/ai-act-chatbot-decir-que-es-ia), escriba un cliente o alguien de tu equipo. Si va a contestar a clientes, lo tratamos en [atención al cliente con IA](/blog/automatizar-atencion-al-cliente-con-ia).
+
+## Cuál elegir según tu caso
+
+- **Pagáis Microsoft 365 y los documentos están en SharePoint:** prueba Copilot con pocas licencias, después de revisar los permisos.
+- **Trabajáis con Google Drive:** empieza con un cuaderno de Gemini Notebook sobre un solo tema.
+- **Ya usáis ChatGPT o Claude:** un proyecto compartido con los documentos de un área. Administración puede preguntar por las condiciones de un cliente, y un comercial, por la tarifa.
+- **Preguntan técnicos en la calle o clientes:** ahí sí tiene sentido estudiar uno a medida.
+
+## La prueba: 24 preguntas a una carpeta como la tuya
+
+Inventamos una empresa que instala aire acondicionado y le escribimos 13 documentos cortos: tarifas, garantías, vacaciones, gastos, contratos. Después añadimos seis que sobraban, como los que hay en cualquier carpeta compartida: tres copias sin fecha con datos distintos y tres normas antiguas.
+
+El 30 de diciembre de 2026 hicimos 24 preguntas a dos modelos de Anthropic. Unas eran directas, otras obligaban a cruzar dos documentos y cinco no tenían respuesta, como el teléfono de un seguro que no estaba escrito. Damos por buena la respuesta correcta y completa o, si dos papeles sin fecha se contradicen, la que lo avisa.
+
+| Cómo trabaja el asistente | Claude Haiku 5.5 | Claude Sonnet 5.6 |
+|---|---|---|
+| Lee la carpeta entera, con copias viejas y sin instrucciones | 24 de 24 | 24 de 24 |
+| Lee la carpeta entera, con copias viejas y con instrucciones | 23 de 24 | 24 de 24 |
+| Lee la carpeta entera, ya ordenada y con instrucciones | 24 de 24 | 24 de 24 |
+| Usa un buscador, con copias viejas y con instrucciones | 19 de 24 | 20 de 24 |
+| Usa un buscador, con la carpeta ordenada y con instrucciones | 23 de 24 | 23 de 24 |
+
+Leyendo la carpeta entera, el desorden casi no les afectó: ven las dos tarifas y avisan. El problema llega con el buscador, que les pasaba como mucho tres trozos por pregunta.
+
+- **El precio equivocado.** A «¿a qué precio cobramos la hora de oficial?» los dos contestaron 42 €, citando el documento. Había otra tarifa que decía 45 €. De ella solo les llegó la línea «Precios sin IVA», no el precio, y ninguno avisó de que existía un segundo documento.
+- **La fecha perdida.** La dieta era de 38 € en una norma de 2024 y de 48 € en la de 2026. La fecha estaba al principio del documento y el trozo que recibieron no la llevaba. Los dos dijeron que había que confirmarlo. Es prudente, pero no resuelve la duda. Pasó lo mismo con las vacaciones de agosto y, en Haiku, con la garantía.
+- **El trozo que faltó.** Preguntamos si un técnico con un mes en la empresa podía trabajar en una cubierta. Todavía no, porque el curso obligatorio se hace en el segundo mes. El buscador no encontró esa línea, ni con la carpeta ordenada, y los dos contestaron que dependía de si tenía el curso.
+
+Los dos primeros problemas desaparecieron al quitar las copias viejas. El tercero no: ahí lo que falla es el buscador.
+
+Ninguno se inventó nada en las cinco preguntas sin respuesta, en ningún montaje.
+
+Las instrucciones no mejoraron los aciertos. Haiku incluso falló una más, al citar dos contratos con los nombres cruzados. Sirvieron para otra cosa: sin ellas casi nunca decían de qué documento salía el dato, y con ellas casi siempre. Sin eso no puedes comprobar la respuesta.
+
+Es una prueba pequeña: una pasada por modelo, las 24 preguntas de una vez, documentos muy cortos y un buscador sencillo hecho por nosotros, que dio los mismos trozos a los dos. No probamos ChatGPT, Copilot, Gemini Notebook ni los proyectos de Claude. Sus buscadores son otros y fallarán en otras cosas. Lo que sí vale para todos es que la IA no puede contarte un dato que no le ha llegado.
+
+## Cómo prepararlo
+
+1. **Elige un tema, no la empresa entera.** El que más preguntas repetidas genera: tarifas, condiciones de los contratos, normas internas.
+2. **Deja una sola versión de cada documento.** Las viejas, a otra carpeta que el asistente no lea. Es lo que más cambió el resultado en nuestra prueba.
+3. **Pon la fecha y el tema en el nombre de todos los archivos.** «Tarifa mano de obra 2026» dice más que «Tarifa (1)». Ayuda, pero no basta: en la prueba, dos documentos llevaban el año en el nombre y, con el buscador, en tres de cuatro respuestas el modelo no se atrevió a decir que eran los vigentes.
+4. **Saca lo que no toca.** Nóminas, bajas médicas, currículums y contraseñas no entran en un espacio común.
+5. **Pon un responsable.** Alguien que cambie el documento cuando cambie el precio.
+6. **Prepara veinte preguntas de verdad** con su respuesta. Que cinco no estén en los documentos y que otras cinco obliguen a cruzar dos. Pásalas antes de abrirlo al equipo y cada vez que cambies algo.
+
+Si tus documentos son escaneos o fotos, primero hay que [convertirlos en texto y comprobar los datos](/blog/extraer-datos-pdf-con-ia). Y si el problema es que nadie sabe dónde está cada cosa, empieza por la [gestión documental](/blog/gestion-documental-con-ia).
+
+Estas son las instrucciones que usamos, por si quieres copiarlas:
+
+> Contesta solo con lo que dicen los documentos y nombra siempre de cuál sale la respuesta. Si no está, di que no está y no lo completes con lo que sepas por tu cuenta. Si dos documentos se contradicen, usa el más reciente y dilo; si no se sabe cuál es el vigente, da los dos datos y di que hay que confirmarlo.
+
+## Cuánto cuesta y cuándo compensa
+
+Las licencias rondan los 20 € por persona al mes. A 28 de diciembre de 2026, ChatGPT Business cuesta 21 € con pago anual y Copilot para empresas, 18,20 € sin IVA, sobre un Microsoft 365 que ya pagues. Los comparamos en [ChatGPT, Claude o Copilot para empresas](/blog/chatgpt-claude-copilot-para-empresas).
+
+Un ejemplo con diez personas. Si cada una se ahorra 15 minutos a la semana buscando cosas y la hora cuesta 25 €, son unos 270 € al mes. Las licencias de ChatGPT Business para las diez son 210 €, así que se pagan por poco, y mejor si las usáis para algo más.
+
+Un asistente a medida cuesta [desde 5.000 €](/blog/cuanto-cuesta-automatizar-procesos-ia-pyme) más IVA, y después hay que mantenerlo. Con diez personas, esos 270 € al mes no cubren ni una cuota de 390 €, que es la de algunas de nuestras ofertas cerradas. No lo recomendaríamos.
+
+Con 40 personas el ahorro sube a unos 1.080 € al mes. Con esa misma cuota se recupera en algo más de siete meses. Con una de 1.000 € tardaría cinco años. Pide la cuota por escrito antes de decidir.
+
+Los 15 minutos son un supuesto. Mide los tuyos: durante una semana, que el equipo apunte cada vez que pregunta algo que estaba escrito.
+
+## Protección de datos
+
+Usa cuentas de empresa, no personales, y comprueba que tienes el contrato de encargo con el proveedor. Los planes de empresa de estos asistentes [no entrenan con tus datos por defecto](/blog/chatgpt-claude-copilot-para-empresas).
+
+El [RGPD](https://www.boe.es/buscar/doc.php?id=DOUE-L-2016-80807) pide además usar solo los datos necesarios y protegerlos de quien no debe verlos. En la práctica significa no subir una carpeta entera por comodidad si lleva datos de clientes o de la plantilla. El resto está en [RGPD y automatización con IA](/blog/rgpd-y-automatizacion-con-ia).
+
+## Preguntas frecuentes
+
+### ¿Tengo que entrenar un modelo propio?
+
+No. En las tres opciones, la IA lee tus documentos en el momento de contestar. Si cambias uno, la respuesta cambia en cuanto el asistente lee la versión nueva.
+
+### ¿Puede inventarse la respuesta?
+
+Puede. En nuestra prueba no pasó, ni siquiera en las preguntas sin respuesta, pero sí dio por bueno un dato viejo. Por eso conviene que nombre siempre el documento y que alguien lo abra cuando la respuesta tenga consecuencias, como un precio para un cliente.
+
+### ¿Cuántos documentos hacen falta?
+
+Pocos. Empieza con los diez o veinte que respondan a las dudas de siempre y añade más cuando las respuestas salgan bien.
+
+### ¿Sirve la versión gratuita?
+
+Para probar con documentos sin datos personales ni confidenciales, sí. Para trabajar, no: la empresa no controla las cuentas ni puede quitar el acceso a quien se va.
+
+### ¿Se puede tener todo en un servidor propio?
+
+Sí, con un modelo instalado en tus equipos. Cuesta más de montar y de mantener, y casi ninguna pyme lo necesita. Explicamos cuándo sí en [servidor propio o nube](/blog/agentes-de-ia-vps-propio-o-nube).
+
+### ¿Lo montáis vosotros?
+
+Sí. El [Kit IA](/servicios/kit-ia) deja montado un asistente con vuestros documentos en vuestras cuentas de Claude o ChatGPT, con la formación del equipo, en dos o tres semanas. El asistente a medida es [otro tipo de proyecto](/blog/proyectos-de-ia-a-medida-ejemplos-plazos-precio), y si es para tu web tienes la página de [chatbot para empresas](/chatbot-para-empresas). Si no sabes cuál de las tres opciones te toca, lo vemos en una [consultoría gratuita](/diagnostico).

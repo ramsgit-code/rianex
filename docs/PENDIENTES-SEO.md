@@ -722,6 +722,12 @@ Por orden de impacto:
 
 ## Hecho
 
+- 2027-01-01 · PR #NNN · Artículo «IA con los documentos de tu empresa» (ES y EN),
+  `/blog/ia-con-documentos-de-tu-empresa`, con prueba propia (24 preguntas sobre una
+  carpeta inventada, leída entera o con buscador, a dos modelos). Enlaces desde
+  ChatGPT, Claude o Copilot y atención al cliente (ES y EN), gestión documental
+  (solo ES) y la ficha del Kit IA. **Revisar cada trimestre los límites y precios
+  de ChatGPT, Claude, Gemini Notebook y Copilot.** Medir en GSC hacia el 21-ene.
 - **Cámaras con IA: supermercados, talleres y limpieza (30-dic-2026)**.
   `/camaras-con-ia-para-supermercados`, `/camaras-con-ia-para-talleres` y
   `/camaras-con-ia-para-limpieza`, solo en castellano. Apuntan a «IA para
