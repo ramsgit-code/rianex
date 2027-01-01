@@ -2441,6 +2441,7 @@ export const SERVICIOS: Record<string, Servicio> = {
   "kit-ia": {
     price: "quote",
     posts: [
+      "ia-con-documentos-de-tu-empresa",
       "como-implementar-ia-en-tu-empresa",
       "dots-chatgpt-agentes-empresa",
       "herramientas-ia-para-automatizar-procesos",

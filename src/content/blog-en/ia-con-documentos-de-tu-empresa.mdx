@@ -1,0 +1,148 @@
+---
+title: "AI with your company's documents: options, cost and a test"
+seoTitle: "AI with your company's documents: what to choose"
+description: "How to get an AI to answer from your company's documents: shared project, connector or custom assistant, with prices, permissions and a test of our own."
+date: "2027-01-01"
+tags: ["rag for business", "ai with company documents", "ai knowledge base", "internal chatbot", "small business"]
+cluster: "automatizacion-ia"
+author: "Ramiro Pérez Rodero"
+linkPolicy: "follow"
+draft: false
+---
+
+There are three ways to get an AI to answer from your company's documents: upload them to a shared project in ChatGPT, Claude or Gemini Notebook, connect the assistant to your Google Drive or SharePoint, or commission a custom one. With a few dozen documents that the whole team can see, the first is enough. The second fits when each person should see different things. The third, when it has to answer inside another program or to a lot of people.
+
+Before choosing, look at the folder. We put 24 questions to two models with the documents of an invented company. When they read the whole folder, they hardly failed. With a search step in between, both gave the price from an old copy without warning. Once the old copies were removed, each one failed a single question.
+
+## What RAG for business is, without the jargon
+
+You will see it sold as an internal chatbot, an AI knowledge base or RAG. It is usually the same thing: an assistant that answers from your documents.
+
+RAG is a way of working in two steps: a search engine finds the pieces of your documents that relate to the question, and the AI writes the answer with them. The model is not trained on your papers. It consults them each time.
+
+It is needed because a model cannot fit thousands of documents into every question. If there are only a few, it can read them whole. Claude, for example, [switches from one mode to the other by itself](https://support.claude.com/en/articles/11473015-retrieval-augmented-generation-rag-for-projects) as the project grows. That difference sounds technical, but it was the one we noticed most in the test below, together with the old copies.
+
+## The three options
+
+| | Shared project | Connector to your cloud | Custom assistant |
+|---|---|---|---|
+| What you do | Upload the documents to a common space | Give access to Drive or SharePoint | It is built for your case |
+| Who sees what | Everyone invited sees everything | Each person, what they could already see | Whatever is programmed |
+| When a document changes | Someone has to change it there too. Gemini Notebook only updates what comes from Drive | The current one is read | The current one is read, if it is built that way |
+| Where you ask | In ChatGPT, Claude or Gemini | In the assistant, or in Word and Teams with Copilot | On your website, on WhatsApp or in your software |
+| Cost | The licence | The licence | From €5,000 plus VAT, and a maintenance fee |
+| Time | Days | Days, plus the permissions review | Between 4 and 8 weeks |
+
+### Shared project
+
+This is the quickest. ChatGPT Business takes [40 files per project](https://help.openai.com/en/articles/10169521-projects-in-chatgpt). Gemini Notebook, called NotebookLM until recently, allows [50 sources per notebook](https://support.google.com/gemininotebook/answer/16213268?hl=en) without paying and more on the paid plans. In Claude, sharing requires the Team or Enterprise plan and a classic project, because those in the new version [cannot be shared yet](https://support.claude.com/en/articles/9517075-what-are-projects).
+
+What tends to be overlooked is permissions. In all three, whoever you invite also gets the documents: they can view them, not just ask about them. The help pages of ChatGPT, Claude and [Gemini Notebook](https://support.google.com/gemininotebook/answer/16206563?hl=en) say so. If you upload the payslips to ask about one, you have handed them all out.
+
+### Connector to Drive or SharePoint
+
+Here the permissions you already have are in charge. [ChatGPT with SharePoint](https://help.openai.com/en/articles/12143177-sharepoint-app-and-setup-in-chatgpt), [Claude with Google Drive](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors) and [Microsoft 365 Copilot](https://learn.microsoft.com/en-us/copilot/plan/microsoft-365-copilot-privacy) only reach what that person can already open.
+
+That protects you, but it also exposes oversights. If the contracts folder has been shared with the whole company for years, nobody used to find it and now it will come up when someone asks. Review the permissions before connecting anything.
+
+Also, unless you limit it, the connector searches everything it can reach, old copies included. In ChatGPT, the administrator can choose which SharePoint sites are included. In Claude, [that is not possible](https://support.claude.com/en/articles/15183774-connect-to-microsoft-365).
+
+### Custom assistant
+
+It makes sense when the person asking is not going to open ChatGPT: a technician writing on WhatsApp from a site, a salesperson inside the CRM or a customer on your website. Also when the answer mixes documents with live data, such as the status of an order, or when you need to choose which documents count and keep a record of what was asked, having told your staff beforehand.
+
+It has to [say that it is an AI](/en/blog/ai-act-chatbot-decir-que-es-ia), whether a customer or someone on your team is writing. If it is going to answer customers, we cover that in [customer service with AI](/en/blog/automatizar-atencion-al-cliente-con-ia).
+
+## Which one to choose in your case
+
+- **You pay for Microsoft 365 and the documents are in SharePoint:** try Copilot with a few licences, after reviewing the permissions.
+- **You work with Google Drive:** start with a Gemini Notebook notebook on a single topic.
+- **You already use ChatGPT or Claude:** a shared project with the documents of one department. Administration can ask about a customer's terms, and a salesperson, about the price list.
+- **The questions come from technicians out on jobs or from customers:** that is when a custom one is worth looking at.
+
+## The test: 24 questions to a folder like yours
+
+We invented a company that installs air conditioning and wrote 13 short documents for it: price lists, warranties, holidays, expenses, contracts. Then we added six that should not have been there, like the ones in any shared folder: three undated copies with different figures and three old rules.
+
+On 30 December 2026 we put 24 questions, in Spanish, to two Anthropic models. Some were direct, others meant combining two documents and five had no answer, such as the phone number of an insurer that was not written anywhere. We count as right an answer that is correct and complete or, if two undated papers contradict each other, one that says so.
+
+| How the assistant works | Claude Haiku 5.5 | Claude Sonnet 5.6 |
+|---|---|---|
+| Reads the whole folder, with old copies and no instructions | 24 out of 24 | 24 out of 24 |
+| Reads the whole folder, with old copies and instructions | 23 out of 24 | 24 out of 24 |
+| Reads the whole folder, tidied up and with instructions | 24 out of 24 | 24 out of 24 |
+| Uses a search engine, with old copies and instructions | 19 out of 24 | 20 out of 24 |
+| Uses a search engine, with the folder tidied up and instructions | 23 out of 24 | 23 out of 24 |
+
+When they read the whole folder, the mess hardly affected them: they see both price lists and say so. The trouble comes with the search engine, which passed them three pieces per question at most.
+
+- **The wrong price.** Asked "what do we charge per hour for a qualified technician?", both answered €42 and cited the document. There was another price list that said €45. All that reached them from it was the line "Prices exclude VAT", not the price, and neither warned that a second document existed.
+- **The lost date.** The daily allowance was €38 in a 2024 rule and €48 in the 2026 one. The date was at the top of the document and the piece they received did not include it. Both said it had to be confirmed. That is prudent, but it does not settle the question. The same happened with the August holidays and, in Haiku, with the warranty.
+- **The missing piece.** We asked whether a technician with one month in the company could work on a roof. Not yet, because the compulsory course takes place in the second month. The search engine did not find that line, not even with the folder tidied up, and both answered that it depended on whether the technician had done the course.
+
+The first two problems disappeared when the old copies were removed. The third did not: what fails there is the search engine.
+
+Neither made anything up in the five questions with no answer, in any of the set-ups.
+
+The instructions did not improve the score. Haiku even failed one more, by citing two contracts with their names swapped. They were useful for something else: without them the models hardly ever said which document a figure came from, and with them they almost always did. Without that you cannot check the answer.
+
+It is a small test: one run per model, all 24 questions at once, very short documents and a simple search engine we built ourselves, which gave both models the same pieces. We did not test ChatGPT, Copilot, Gemini Notebook or Claude's projects. Their search engines are different and will fail at different things. What does hold for all of them is that an AI cannot tell you something that never reached it.
+
+## How to prepare it
+
+1. **Choose one topic, not the whole company.** The one that generates the most repeated questions: price lists, contract terms, internal rules.
+2. **Leave a single version of each document.** Move the old ones to another folder the assistant does not read. It is what changed the result most in our test.
+3. **Put the date and the topic in every file name.** "Labour rates 2026" says more than "Rates (1)". It helps, but it is not enough: in the test, two documents had the year in their name and, with the search engine, in three out of four answers the model did not dare to say they were the current ones.
+4. **Take out what does not belong.** Payslips, sick notes, CVs and passwords do not go into a shared space.
+5. **Put someone in charge.** A person who changes the document when the price changes.
+6. **Prepare twenty real questions** with their answers. Make five of them things that are not in the documents and another five things that mean combining two. Run them before opening it to the team and every time you change something.
+
+If your documents are scans or photos, they first have to be [turned into text and the data checked](/en/blog/extraer-datos-pdf-con-ia).
+
+These are the instructions we used, translated from Spanish, in case you want to copy them:
+
+> Answer only with what the documents say and always name the one the answer comes from. If it is not there, say so and do not fill the gap with what you know yourself. If two documents contradict each other, use the most recent one and say so; if it is not clear which is current, give both figures and say it has to be confirmed.
+
+## What it costs and when it pays off
+
+Licences are around €20 per person per month. As of 28 December 2026, ChatGPT Business costs €21 with annual billing and Copilot for business, €18.20 excluding VAT, on top of a Microsoft 365 plan you already pay for. We compare them in [ChatGPT, Claude or Copilot for business](/en/blog/chatgpt-claude-copilot-para-empresas).
+
+An example with ten people. If each one saves 15 minutes a week looking for things and an hour costs €25, that is about €270 a month. ChatGPT Business licences for the ten come to €210, so they just about pay for themselves, and more comfortably if you use them for something else too.
+
+A custom assistant costs [from €5,000](/en/blog/cuanto-cuesta-automatizar-procesos-ia-pyme) plus VAT, and then it has to be maintained. With ten people, that €270 a month does not even cover a €390 fee, which is the one in some of our fixed-price offers. We would not recommend it.
+
+With 40 people the saving rises to about €1,080 a month. With that same fee it pays for itself in a little over seven months. With a €1,000 fee it would take five years. Ask for the fee in writing before deciding.
+
+The 15 minutes are an assumption. Measure yours: for one week, have the team note down every time they ask for something that was already written.
+
+## Data protection
+
+Use business accounts, not personal ones, and check that you have the data processing agreement with the provider. The business plans of these assistants [do not train on your data by default](/en/blog/chatgpt-claude-copilot-para-empresas).
+
+The [GDPR](https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng) also asks you to use only the data you need and to protect it from people who should not see it. In practice that means not uploading a whole folder for convenience if it contains customer or staff data. The rest is in [GDPR and AI automation](/en/blog/rgpd-y-automatizacion-con-ia).
+
+## Frequently asked questions
+
+### Do I have to train my own model?
+
+No. In all three options, the AI reads your documents when it answers. If you change one, the answer changes as soon as the assistant reads the new version.
+
+### Can it make up the answer?
+
+It can. In our test it did not happen, not even in the questions with no answer, but it did accept an old figure as good. That is why it should always name the document, and why someone should open it when the answer has consequences, such as a price for a customer.
+
+### How many documents do I need?
+
+Few. Start with the ten or twenty that answer the usual questions and add more once the answers come out right.
+
+### Is the free version good enough?
+
+To try it with documents that contain no personal or confidential data, yes. To work with, no: the company does not control the accounts and cannot remove access for someone who leaves.
+
+### Can everything run on our own server?
+
+Yes, with a model installed on your machines. It costs more to set up and maintain, and hardly any small business needs it. We explain when it does make sense in [own server or cloud](/en/blog/agentes-de-ia-vps-propio-o-nube).
+
+### Do you set it up?
+
+Yes. The [AI Kit](/en/servicios/kit-ia) leaves an assistant set up with your documents in your own Claude or ChatGPT accounts, with training for the team, in two or three weeks. A custom assistant is [a different kind of project](/en/blog/proyectos-de-ia-a-medida-ejemplos-plazos-precio). If you do not know which of the three options suits you, we can look at it in a [free consultation](/en/diagnostico).
